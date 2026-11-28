@@ -15092,12 +15092,44 @@ function gymLiveQueue(r, lg, dk) {
   cvq('cardio');
   return q;
 }
+// Imagen de un ejercicio para el widget: los cuadros de la base (URL, el teléfono los
+// descarga y guarda) o la foto propia, que se manda una sola vez y luego se nombra por su clave.
+const _gymImgKeys = new Map(), _gymImgSent = new Set();
+let _gymLiveDbTried = false;
+function gymLiveImgKey(src) {
+  if (_gymImgKeys.has(src)) return _gymImgKeys.get(src);
+  let h = 5381;
+  for (let i = 0; i < src.length; i++) h = (Math.imul(h, 33) ^ src.charCodeAt(i)) >>> 0;
+  const k = 'p' + h.toString(36) + src.length.toString(36);
+  _gymImgKeys.set(src, k);
+  return k;
+}
+function gymLiveImg(ex, sw) {
+  if (!ex) return null;
+  const photo = sw ? null : ex.photo, dbId = sw ? sw.dbId : ex.dbId;
+  if (photo && /^data:image\//.test(photo)) {
+    const k = gymLiveImgKey(photo), A = window.Android;
+    if (!_gymImgSent.has(k) && A && typeof A.setGymImg === 'function') { try { A.setGymImg(k, photo); _gymImgSent.add(k); } catch (e) {} }
+    return _gymImgSent.has(k) ? ['k:' + k] : null;
+  }
+  if (photo && /^https:\/\//.test(photo)) return [photo];
+  const fr = dbId ? gymDbFrames(dbId) : [];
+  return fr.length ? fr.slice(0, 2) : null;
+}
+function gymLiveFirstImg(r) {
+  for (const ex of (r && r.exercises) || []) { const im = gymLiveImg(ex); if (im) return im; }
+  return null;
+}
 function gymLiveSnap() {
   const L = { done: _tt('Serie hecha'), skip: _tt('Saltar'), plus: '+30 s', rest: _tt('Descanso'), next: _tt('Sigue'), go: _tt('¡A la siguiente serie!'),
     fin: _tt('¡Listo! Abre la app para terminar.'), start: _tt('Empezar'), today: _tt('Hoy toca'), none: _tt('Sin rutina para hoy'),
     noneSub: _tt('Programa tus rutinas en la pestaña Gym.'), open: _tt('Abrir Gym') };
   const week = {}, sch = gymSchedule(), lgT = gymLogs()[keyDate()];
-  Object.keys(sch).forEach(d => { const r = gymRoutineById(sch[d]); if (r) week[d] = { rid: r.id, name: r.name, info: `${r.exercises.length} ${_tt('ejercicios')}` }; });
+  Object.keys(sch).forEach(d => {
+    const r = gymRoutineById(sch[d]); if (!r) return;
+    week[d] = { rid: r.id, name: r.name, info: `${r.exercises.length} ${_tt('ejercicios')}` };
+    const im = gymLiveFirstImg(r); if (im) week[d].img = im;
+  });
   const td = String(new Date().getDay());
   if (week[td] && lgT && lgT.end && lgT.routineId === week[td].rid) week[td].info = _tt('Hecho hoy');
   const a = gymLiveLog();
@@ -15107,7 +15139,14 @@ function gymLiveSnap() {
   const total = a.r.exercises.reduce((n, ex) => n + Math.max(1, gymTotalSets(ex), ((a.lg.ex || {})[ex.id] || []).length), 0) + cvA.length;
   const done = a.r.exercises.reduce((n, ex) => n + ((a.lg.ex || {})[ex.id] || []).filter(x => x && x.done).length, 0) + cvA.filter(([, it]) => ((a.lg.cv || {})[it.id] || {}).done).length;
   const rest = _gymRest && _gymRest.end > Date.now() ? { end: _gymRest.end, total: _gymRest.total } : null;
-  return { v: 1, active: true, on: gymLiveOn(), exp: a.exp, date: a.dk, rid: a.r.id, name: a.r.name, done, total, queue: q.slice(0, 60), rest, week, L };
+  const queue = q.slice(0, 60), imgs = {};
+  queue.forEach(it => {
+    if (it.ex in imgs) return;
+    const ex = a.r.exercises.find(e => e.id === it.ex);
+    imgs[it.ex] = ex ? gymLiveImg(ex, a.lg.swap && a.lg.swap[ex.id]) : null;
+  });
+  Object.keys(imgs).forEach(k => { if (!imgs[k]) delete imgs[k]; });
+  return { v: 1, active: true, on: gymLiveOn(), exp: a.exp, date: a.dk, rid: a.r.id, name: a.r.name, done, total, queue, imgs, rest, week, L };
 }
 function gymLivePush() {
   clearTimeout(_gymLiveT); _gymLiveT = null;
@@ -15116,6 +15155,11 @@ function gymLivePush() {
   try { applyWidgetActions(); snap = gymLiveSnap(); } catch (e) { return; }
   const nat = window.Android && typeof window.Android.setGymLive === 'function';
   if (nat) { try { window.Android.setGymLive(JSON.stringify(snap)); } catch (e) {} }
+  // Las imágenes de la base salen de gym_db.js: si aún no se cargó y alguna rutina la usa, se carga y se vuelve a mandar
+  if (nat && !window.GYM_DB && !_gymLiveDbTried && gymRoutines().some(r => (r.exercises || []).some(e => e && e.dbId))) {
+    _gymLiveDbTried = true;
+    loadGymDb().then(gymLiveSoon).catch(() => {});
+  }
   gymPipPaint(snap);
   // Mientras hay entrenamiento, aplicar seguido lo que se toque en la notificación o el widget
   if (nat && snap.active && !_gymLivePoll) _gymLivePoll = setInterval(applyWidgetActions, 1500);

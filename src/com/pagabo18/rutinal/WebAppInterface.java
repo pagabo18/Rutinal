@@ -46,6 +46,12 @@ public class WebAppInterface {
         } catch (Exception ignored) {}
     }
 
+    /** Foto propia de un ejercicio para el widget de gym (la app la manda una vez por clave). */
+    @JavascriptInterface
+    public void setGymImg(String key, String dataUrl) {
+        try { GymImages.putData(ctx, key, dataUrl); } catch (Exception ignored) {}
+    }
+
     /** Hábitos en la pantalla de bloqueo (notificación fija con botones). */
     @JavascriptInterface
     public void setHabitsLive(boolean on) {

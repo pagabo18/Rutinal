@@ -64,30 +64,60 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:orientation="vertical"
+        android:orientation="horizontal"
         android:gravity="center_vertical">
 
-        <TextView
-            android:id="@+id/gw_ex"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Entrenamiento"
-            android:textColor="@color/widgetText1"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:maxLines="1"
-            android:ellipsize="end" />
+        <!-- Imagen del ejercicio: alterna sus dos posiciones como en la app (se encoge si falta alto) -->
+        <ViewFlipper
+            android:id="@+id/gw_img"
+            android:layout_width="76dp"
+            android:layout_height="match_parent"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:layout_marginRight="12dp"
+            android:autoStart="true"
+            android:flipInterval="1000"
+            android:visibility="gone">
+            <ImageView
+                android:id="@+id/gw_img0"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter" />
+            <ImageView
+                android:id="@+id/gw_img1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter" />
+        </ViewFlipper>
 
-        <TextView
-            android:id="@+id/gw_set"
-            android:layout_width="match_parent"
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="Abre Rutinal para empezar"
-            android:textColor="@color/widgetText2"
-            android:textSize="13sp"
-            android:maxLines="2"
-            android:ellipsize="end" />
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/gw_ex"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Entrenamiento"
+                android:textColor="@color/widgetText1"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@+id/gw_set"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Abre Rutinal para empezar"
+                android:textColor="@color/widgetText2"
+                android:textSize="13sp"
+                android:maxLines="2"
+                android:ellipsize="end" />
+        </LinearLayout>
     </LinearLayout>
 
     <!-- Valores de la serie que sigue: peso, repeticiones y RIR con − y + (solo si el widget es alto) -->

@@ -4,10 +4,12 @@ import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.os.SystemClock;
 import android.view.View;
 import android.widget.RemoteViews;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
@@ -16,7 +18,8 @@ import org.json.JSONObject;
  * Saltar. Si el widget tiene 3 filas o más de alto, muestra también el peso,
  * las repeticiones y el RIR de esa serie con botones − y + (como la fila de
  * series de la app): al marcarla se registra con esos valores y pasa a la siguiente. Sin entrenamiento en curso muestra
- * la rutina que toca hoy y un botón para empezarla. Lee la foto 'gym_live'
+ * la rutina que toca hoy y un botón para empezarla. Con 3 filas o más de alto
+ * muestra también la imagen del ejercicio (ver GymImages). Lee la foto 'gym_live'
  * que manda el JS (ver GymLive).
  */
 public class GymWidgetProvider extends AppWidgetProvider {
@@ -33,15 +36,40 @@ public class GymWidgetProvider extends AppWidgetProvider {
         try { updateOne(context, mgr, id); } catch (Exception ignored) {}
     }
 
-    /** ¿Cabe la fila de valores? (alto del widget en dp) */
-    private static boolean tall(AppWidgetManager mgr, int id) {
+    /** Alto del widget en dp (0 si no se sabe). */
+    private static int heightDp(AppWidgetManager mgr, int id) {
         try {
             android.os.Bundle o = mgr.getAppWidgetOptions(id);
-            int h = o == null ? 0 : Math.max(o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0), o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0));
-            return h >= 220;
+            return o == null ? 0 : Math.max(o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0), o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0));
         } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    /** ¿Cabe la fila de valores? */
+    private static boolean tall(AppWidgetManager mgr, int id) {
+        return heightDp(mgr, id) >= 220;
+    }
+
+    /**
+     * Imagen del ejercicio (uno o dos cuadros que se alternan). Solo si el widget
+     * tiene 3 filas o más; mientras se descarga, o si no hay, no ocupa lugar.
+     */
+    private static boolean bindImage(Context ctx, RemoteViews rv, AppWidgetManager mgr, int id, JSONArray srcs) {
+        Bitmap a = null, b = null;
+        int h = heightDp(mgr, id);
+        if (srcs != null && srcs.length() > 0 && (h == 0 || h >= 150)) {
+            a = GymImages.get(ctx, srcs.optString(0, ""));
+            if (srcs.length() > 1) b = GymImages.get(ctx, srcs.optString(1, ""));
+        }
+        if (a == null) {
+            rv.setViewVisibility(R.id.gw_img, View.GONE);
             return false;
         }
+        rv.setViewVisibility(R.id.gw_img, View.VISIBLE);
+        rv.setImageViewBitmap(R.id.gw_img0, a);
+        rv.setImageViewBitmap(R.id.gw_img1, b != null ? b : a);
+        return true;
     }
 
     private static void bindStepper(Context ctx, RemoteViews rv, String f, int minusId, int valueId, int plusId, String value) {
@@ -69,6 +97,8 @@ public class GymWidgetProvider extends AppWidgetProvider {
         rv.setOnClickPendingIntent(R.id.gw_body, GymLive.openIntent(ctx));
         rv.setViewVisibility(R.id.gw_edit, View.GONE);
         rv.setInt(R.id.gw_set, "setMaxLines", 2);
+        rv.setInt(R.id.gw_ex, "setMaxLines", 1);
+        rv.setViewVisibility(R.id.gw_img, View.GONE);
 
         if (GymLive.isActive(s)) {
             int done = s.optInt("done", 0), total = Math.max(1, s.optInt("total", 1));
@@ -84,6 +114,8 @@ public class GymWidgetProvider extends AppWidgetProvider {
                 end = 0;
             } else {
                 String tgt = it.optString("t");
+                JSONObject imgs = s.optJSONObject("imgs");
+                boolean img = bindImage(ctx, rv, mgr, id, imgs == null ? null : imgs.optJSONArray(it.optString("ex")));
                 rv.setTextViewText(R.id.gw_ex, (end > 0 ? GymLive.label(s, "next", "Sigue") + ": " : "") + it.optString("n"));
                 rv.setViewVisibility(R.id.gw_done, View.VISIBLE);
                 rv.setTextViewText(R.id.gw_done, "✓ " + GymLive.label(s, "done", "Serie hecha"));
@@ -99,6 +131,8 @@ public class GymWidgetProvider extends AppWidgetProvider {
                     bindStepper(ctx, rv, "rir", R.id.gw_rir_m, R.id.gw_rir_v, R.id.gw_rir_p, it.optString("rir", ""));
                     rv.setOnClickPendingIntent(R.id.gw_done, GymLive.actionIntent(ctx, "done_w"));
                 } else {
+                    // Con imagen el nombre puede ocupar dos renglones (si no, se cortaría)
+                    if (img) rv.setInt(R.id.gw_ex, "setMaxLines", 2);
                     rv.setTextViewText(R.id.gw_set, it.optString("s") + (tgt.isEmpty() ? "" : " · " + tgt));
                     rv.setOnClickPendingIntent(R.id.gw_done, GymLive.actionIntent(ctx, "done"));
                 }
@@ -131,6 +165,7 @@ public class GymWidgetProvider extends AppWidgetProvider {
             JSONObject today = GymLive.todayInfo(s);
             rv.setTextViewText(R.id.gw_head, GymLive.label(s, "today", "Hoy toca"));
             if (today != null) {
+                if (bindImage(ctx, rv, mgr, id, today.optJSONArray("img"))) rv.setInt(R.id.gw_ex, "setMaxLines", 2);
                 rv.setTextViewText(R.id.gw_ex, today.optString("name", "Gym"));
                 rv.setTextViewText(R.id.gw_set, today.optString("info", ""));
                 rv.setViewVisibility(R.id.gw_done, View.VISIBLE);
