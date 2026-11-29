@@ -3,9 +3,9 @@ class FakeSB:
     """Servidor simulado de Supabase (Auth, profiles, admin-users, user_docs) para playwright."""
     H={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'}
     def __init__(s):
-        s.users={}; s.acc={}; s.ref={}; s.n=0; s.net=True; s.docs={}; s.clock=0; s.calls=[]; s.up_bytes=0; s.down_bytes=0; s.down_vals=0
+        s.users={}; s.acc={}; s.ref={}; s.n=0; s.net=True; s.docs={}; s.clock=0; s.calls=[]; s.saved_principal=None; s.up_bytes=0; s.down_bytes=0; s.down_vals=0
     def add(s,u,pw,admin=False,specs=None,name=None):
-        s.users[u]={'pass':pw,'admin':admin,'active':True,'note':None,'specs':specs or [],'name':name,'last':None,'id':'uid-'+u}
+        s.users[u]={'pass':pw,'admin':admin,'active':True,'note':None,'specs':specs or [],'name':name,'last':None,'id':'uid-'+u,'principal':None,'created_by':None}
     def mint(s,u):
         s.n+=1; a='acc%d'%s.n; r='ref%d'%s.n; s.acc[a]=u; s.ref[r]=u
         return {'access_token':a,'refresh_token':r,'expires_in':3600,'user':{'id':s.users[u]['id']}}
@@ -74,14 +74,27 @@ class FakeSB:
             if not me: return J({'ok':False,'error':'session'})
             if not s.users[me]['admin']: return J({'ok':False,'error':'forbidden'})
             a=body['action']
-            if a=='list': return J({'ok':True,'users':[dict(username=k,display_name=v['name'],specialties=v['specs'],is_admin=v['admin'],active=v['active'],note=v['note'],created_at='2026-11-22T05:00:00Z',last_login=v['last']) for k,v in s.users.items()]})
+            if a=='list': return J({'ok':True,'users':[dict(username=k,display_name=v['name'],specialties=v['specs'],is_admin=v['admin'],active=v['active'],note=v['note'],created_at='2026-11-22T05:00:00Z',last_login=v['last'],principal=v.get('principal'),created_by=v.get('created_by')) for k,v in s.users.items()]})
             if a=='save':
                 un=body['username']
-                if un not in s.users: s.add(un,body['password'],body['is_admin'],body['specialties'],body['display_name'] or None); s.users[un]['active']=body['active']; s.users[un]['note']=body['note'] or None; return J({'ok':True,'created':True})
+                pr=body.get('principal')
+                if pr is not None and pr!='':
+                    P=s.users.get(pr)
+                    if not P or not P['active'] or not P['specs'] or pr==un: return J({'ok':False,'error':'principal'})
+                if pr is not None: s.saved_principal=(un,pr)
+                if un not in s.users:
+                    s.add(un,body['password'],body['is_admin'],body['specialties'],body['display_name'] or None); s.users[un]['active']=body['active']; s.users[un]['note']=body['note'] or None; s.users[un]['created_by']=me
+                    if pr: s.users[un]['principal']=pr
+                    return J({'ok':True,'created':True})
                 s.users[un].update(admin=body['is_admin'],active=body['active'],note=body['note'] or None,specs=body['specialties'],name=body['display_name'] or None)
                 if body.get('password'): s.users[un]['pass']=body['password']
+                if pr is not None: s.users[un]['principal']=pr or None
                 return J({'ok':True,'created':False})
-            if a=='delete': s.users.pop(body['username'],None); return J({'ok':True})
+            if a=='delete':
+                s.users.pop(body['username'],None)
+                for v in s.users.values():
+                    if v.get('principal')==body['username']: v['principal']=None
+                return J({'ok':True})
         r=s.extra(route,rq,base,qs,body,me)
         if r is None: return J({},404)
     def can_read(s,me,uid,key=None): return False

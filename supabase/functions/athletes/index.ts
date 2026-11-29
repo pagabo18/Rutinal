@@ -4,7 +4,8 @@
 //   - quien llama debe ser especialista activo, y los servicios (roles) deben ser suyos;
 //   - respeta su límite de atletas (profiles.athlete_limit; los administradores no tienen límite),
 //     contando atletas activos y cuentas creadas por él que aún no aceptan;
-//   - crea la cuenta (sin especialidades) y deja una invitación reservada a ese atleta.
+//   - crea la cuenta (sin especialidades, con él como creador y especialista principal) y deja una
+//     invitación reservada a ese atleta.
 //     El atleta la ve al entrar y decide si acepta compartir; nada se comparte antes.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -72,7 +73,7 @@ Deno.serve(async (req: Request) => {
     if (ce || !cu?.user) return json({ ok: false, error: "create" });
     const uid = cu.user.id;
     const { error: pe } = await db.from("profiles")
-      .insert({ id: uid, username, display_name, specialties: [], is_admin: false, active: true, created_by: me.id });
+      .insert({ id: uid, username, display_name, specialties: [], is_admin: false, active: true, created_by: me.id, principal_id: me.id });
     if (pe) { await db.auth.admin.deleteUser(uid); return json({ ok: false, error: "create" }); }
 
     let done = false;

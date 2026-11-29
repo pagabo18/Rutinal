@@ -2436,6 +2436,8 @@
   .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); max-width: calc(100% - 40px); padding: 10px 16px; border-radius: 12px; background: var(--text); color: var(--bg); font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 9999; text-align: center; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
   .sp-row-n { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sp-at { font-weight: 500; font-size: .86em; color: var(--text-3); }
+  .sp-princ { font-size: 12px; color: var(--text-3); margin-top: 2px; }
   .sp-row-d { font-size: 12.5px; color: var(--text-3); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sp-row-d .warn, .sp-kpi .warn { color: #B45309; font-weight: 600; }
   .sp-chev { color: var(--text-3); font-size: 20px; }
@@ -9386,6 +9388,7 @@ const AUTH_ERRORS = {
   forbidden: 'Tu cuenta no tiene permiso para administrar usuarios.',
   session: 'Tu sesión ya no es válida. Vuelve a iniciar sesión.',
   create: 'No se pudo crear el usuario.',
+  principal: 'El especialista principal debe ser un especialista con acceso activo (y no la misma cuenta).',
   rec_invalid: 'Usuario o código incorrectos. Tras varios intentos fallidos hay que esperar 30 minutos.',
 };
 function authErr(code) { return AUTH_ERRORS[code] || AUTH_ERRORS.network; }
@@ -9661,9 +9664,19 @@ async function openAuthUsers() {
   _authUsers.forEach(u => { u.reset_asked = asked.includes(u.username); });
   _authUsers.sort((a, b) => (b.reset_asked ? 1 : 0) - (a.reset_asked ? 1 : 0));
   const me = (authGet() || {}).user;
-  const rows = _authUsers.map((u, i) => {
-    const d = [u.display_name, u.email, u.note, (u.specialties || []).length && !u.is_admin ? `Límite: ${u.athlete_limit == null ? 5 : u.athlete_limit}` : null, u.created_by ? `Creado por ${u.created_by}` : null, u.last_login ? `Último acceso: ${authFmtDate(u.last_login)}` : 'Aún no ha entrado'].filter(Boolean);
-    const specs = (u.specialties || []).map(x => `<span class="usr-badge spec">${escapeHtml(AUTH_SPECS[x] || x)}</span>`).join('');
+  const byU = {}; _authUsers.forEach(u => { byU[u.username] = u; });
+  const specList = _authUsers.filter(u => u.active && (u.specialties || []).length);
+  const f = _authFilter, fOk = !f || f === '-' || specList.some(x => x.username === f) || _authUsers.some(x => x.principal === f);
+  if (!fOk) _authFilter = '';
+  const shownU = _authUsers.filter(u => !_authFilter ? true : _authFilter === '-' ? authNoPrincipal(u, byU) : u.principal === _authFilter);
+  const rows = shownU.map(u => {
+    const i = _authUsers.indexOf(u), p = u.principal ? byU[u.principal] : null;
+    const nAth = _authUsers.filter(x => x.principal === u.username).length;
+    const d = [u.display_name, u.email, u.note,
+      p ? `${_tt('Principal:')} ${authWho(p)}${p.active ? '' : ' ' + _tt('(desactivado)')}` : null,
+      (u.specialties || []).length ? `${nAth} ${_tt(nAth === 1 ? 'atleta' : 'atletas')}` : null,
+      (u.specialties || []).length && !u.is_admin ? `Límite: ${u.athlete_limit == null ? 5 : u.athlete_limit}` : null, u.created_by ? `Creado por ${u.created_by}` : null, u.last_login ? `Último acceso: ${authFmtDate(u.last_login)}` : 'Aún no ha entrado'].filter(Boolean);
+    const specs = (u.specialties || []).map(x => `<span class="usr-badge spec">${escapeHtml(AUTH_SPECS[x] || x)}</span>`).join('') + (authNoPrincipal(u, byU) ? '<span class="usr-badge off">Sin especialista</span>' : '');
     return `<div class="usr-row" data-usr="${i}">
       <div class="usr-body"><div class="usr-n" translate="no">${escapeHtml(u.username)}${u.username === me ? ' · <span style="font-weight:500;color:var(--text-3);">tú</span>' : ''}</div>
       <div class="usr-d">${d.map(x => `<span>${escapeHtml(x)}</span>`).join(' · ')}</div>
@@ -9673,13 +9686,28 @@ async function openAuthUsers() {
   openSheet('Usuarios', `
     ${_authApps.length ? `<div class="setting-label">Solicitudes de especialista</div>${_authApps.map((a, i) => `<div class="usr-row" data-app="${i}"><div class="usr-body"><div class="usr-n" translate="no">${escapeHtml(a.full_name)}</div><div class="usr-d"><span translate="no">${escapeHtml(a.username)}</span>${a.cedula ? ` · <span>Cédula</span> <span translate="no">${escapeHtml(a.cedula)}</span>` : ''}</div><div style="margin-top:6px;">${a.roles.map(x => `<span class="usr-badge spec">${escapeHtml(AUTH_SPECS[x] || x)}</span>`).join('')}<span class="usr-badge off">Por revisar</span></div></div></div>`).join('')}<div class="setting-label" style="margin-top:14px;">Usuarios</div>` : ''}
     <button class="btn-primary" id="usr-new" style="width:100%;margin-bottom:14px;">Nuevo usuario</button>
-    ${rows}
+    <label class="auth-field"><span>Mostrar</span><select class="auth-in" id="usr-f">
+      <option value="">${escapeHtml(_tt('Todos'))} (${_authUsers.length})</option>
+      <option value="-"${_authFilter === '-' ? ' selected' : ''}>${escapeHtml(_tt('Atletas sin especialista'))} (${_authUsers.filter(u => authNoPrincipal(u, byU)).length})</option>
+      ${specList.map(x => `<option value="${escapeHtml(x.username)}"${_authFilter === x.username ? ' selected' : ''}>${escapeHtml(_tt('Atletas de'))} ${escapeHtml(authWho(x))} (${_authUsers.filter(y => y.principal === x.username).length})</option>`).join('')}
+    </select></label>
+    ${rows || '<div class="fit-note">Nadie en esta lista.</div>'}
     <div class="fit-note" style="margin-top:10px;">Al desactivar o eliminar un usuario, pierde el acceso la próxima vez que su app tenga internet.</div>`);
   document.getElementById('usr-new').addEventListener('click', () => openAuthUserEditor(null));
+  document.getElementById('usr-f').addEventListener('change', e => { _authFilter = e.target.value; openAuthUsers(); });
   document.querySelectorAll('[data-app]').forEach(el => el.addEventListener('click', () => openAppReview(_authApps[+el.dataset.app])));
   document.querySelectorAll('[data-usr]').forEach(el => el.addEventListener('click', () => openAuthUserEditor(_authUsers[+el.dataset.usr])));
 }
 let _authApps = [];
+let _authFilter = '';
+// «Nombre (@usuario)»: el nombre se puede repetir, el usuario no
+function authWho(u) { return u ? (u.display_name && u.display_name !== u.username ? `${u.display_name} (@${u.username})` : '@' + u.username) : ''; }
+// Atleta (sin especialidades ni admin) cuyo principal no existe o está desactivado
+function authNoPrincipal(u, byU) {
+  if ((u.specialties || []).length || u.is_admin) return false;
+  const p = u.principal ? byU[u.principal] : null;
+  return !p || !p.active;
+}
 function openAppReview(a) {
   openSheet('Solicitud de especialista', `
     <div class="usr-cred" style="font-size:14px;line-height:1.6;"><b translate="no">${escapeHtml(a.full_name)}</b><br><span>Usuario:</span> <span translate="no">${escapeHtml(a.username)}</span><br><span>Enviada el</span> <span translate="no">${escapeHtml(authFmtDate(a.created_at))}</span>
@@ -9717,6 +9745,12 @@ function openAuthUserEditor(u) {
     </label>
     <label class="auth-field"><span>Nombre (opcional)</span><input class="auth-in" id="ue-name" type="text" maxlength="80" value="${isNew ? '' : escapeHtml(u.display_name || '')}"></label>
     <label class="auth-field"><span>Nota (opcional)</span><input class="auth-in" id="ue-note" type="text" maxlength="80" value="${isNew ? '' : escapeHtml(u.note || '')}" placeholder="Teléfono, plan, etc."></label>
+    <label class="auth-field"><span>Especialista principal</span><select class="auth-in" id="ue-princ">
+      <option value="">Ninguno</option>
+      ${_authUsers.filter(x => x.active && (x.specialties || []).length && (isNew || x.username !== u.username)).map(x => `<option value="${escapeHtml(x.username)}"${!isNew && u.principal === x.username ? ' selected' : ''}>${escapeHtml(authWho(x))}</option>`).join('')}
+      ${!isNew && u.principal && !_authUsers.some(x => x.username === u.principal && x.active) ? `<option value="${escapeHtml(u.principal)}" selected>@${escapeHtml(u.principal)} ${escapeHtml(_tt('(desactivado)'))}</option>` : ''}
+    </select></label>
+    <div class="fit-note" style="margin:-4px 0 4px;">De quién depende esta cuenta. Se asigna solo al crearla desde un especialista o al aceptar su primera invitación.${!isNew && u.created_by ? ` <span>Creada por</span> <span translate="no">@${escapeHtml(u.created_by)}</span>.` : ''}</div>
     <div class="setting-label" style="margin-top:14px;">Especialista en</div>
     <div class="fit-note" style="margin:-4px 0 4px;">Sin marcar ninguna, la cuenta es solo de atleta.</div>
     ${Object.keys(AUTH_SPECS).map(k => `<label class="usr-check"><input type="checkbox" data-spec="${k}" ${has(k) ? 'checked' : ''}><span>${AUTH_SPECS[k]}</span></label>`).join('')}
@@ -9740,6 +9774,7 @@ function openAuthUserEditor(u) {
       display_name: document.getElementById('ue-name').value, note: document.getElementById('ue-note').value,
       specialties: Array.from(document.querySelectorAll('[data-spec]')).filter(c => c.checked).map(c => c.dataset.spec),
       athlete_limit: Math.max(0, Math.min(1000, parseInt(document.getElementById('ue-limit').value, 10) || 0)),
+      ...(() => { const pv = document.getElementById('ue-princ').value; return pv !== ((u && u.principal) || '') ? { principal: pv } : {}; })(),
       is_admin: self ? true : document.getElementById('ue-admin').checked,
       active: self ? true : document.getElementById('ue-active').checked });
     if (!r.ok) { msg.textContent = authErr(r.error); return; }
@@ -9770,7 +9805,8 @@ function openAuthUserEditor(u) {
   document.getElementById('ue-gen').addEventListener('click', () => { document.getElementById('ue-pass').value = authGenPass(); });
   const del = document.getElementById('ue-del');
   if (del) del.addEventListener('click', async () => {
-    if (!confirm('¿Eliminar este usuario? Perderá el acceso a la app.')) return;
+    const nA = _authUsers.filter(x => x.principal === u.username).length;
+    if (!confirm(_tt('¿Eliminar este usuario? Perderá el acceso a la app.') + (nA ? ' ' + _tt('Sus atletas siguen activos y quedan sin especialista principal:') + ' ' + nA : ''))) return;
     const r = await authAdmin('delete', { username: u.username });
     if (!r.ok) { document.getElementById('ue-msg').textContent = authErr(r.error); return; }
     openAuthUsers();
@@ -10198,7 +10234,7 @@ async function openLinks() {
   _links = r;
   const s = authGet() || {}, specs = s.specs || [];
   const mineG = mySpecialists(r);
-  const mine = mineG.map((l, i) => `<div class="lk-row"><div class="lk-top"><div class="lk-n" translate="no">${escapeHtml(l.name)}</div><span class="sp-roles">${rolesBadges(l)}</span></div><div data-badge="${escapeHtml(l.username || '')}" style="margin-top:4px;"></div>
+  const mine = mineG.map((l, i) => `<div class="lk-row"><div class="lk-top"><div class="lk-n"><span translate="no">${escapeHtml(l.name)}</span>${spAt(l)}</div><span class="sp-roles">${l.principal ? '<span class="usr-badge on">Principal</span>' : ''}${rolesBadges(l)}</span></div><div data-badge="${escapeHtml(l.username || '')}" style="margin-top:4px;"></div>
       <div class="lk-d"><span>Puede ver:</span> ${linkSees(l.keys)}</div>
       <div style="display:flex;gap:8px;margin-top:8px;"><button class="btn-secondary" data-lk-notes="${i}" style="padding:8px 12px;flex:1;">Mensajes</button>
       <button class="btn-secondary" data-lk-stop="${i}" style="padding:8px 12px;flex:1;">Dejar de compartir</button></div></div>`).join('');
@@ -10998,13 +11034,15 @@ function spStatusLine(l) {
   if (l.pain7 != null && l.pain7 >= 6) bits.push(`<span class="warn">Dolor máximo: ${l.pain7}/10</span>`);
   return bits.join(' · ');
 }
+// «@usuario» junto al nombre: el nombre se puede repetir (dos «Javi»), el usuario no
+function spAt(l) { return l && l.username && l.username !== l.name ? ` <span class="sp-at" translate="no">@${escapeHtml(l.username)}</span>` : ''; }
 function spRowHtml(l, i) {
   if (l.self) return `<div class="sp-row sp-self" data-sp-open="${i}"><div class="sp-av">${escapeHtml((l.name || '?').slice(0, 1))}</div>
     <div class="sp-row-b"><div class="sp-row-n"><span translate="no">${escapeHtml(l.name || '')}</span> · <span>Tú</span></div><div class="sp-row-d"><span>Tu propio atleta: ponte rutinas, dietas, objetivos y fases</span></div></div>
     <span class="sp-roles"><span class="usr-badge on">Tú</span></span><span class="sp-chev">›</span></div>`;
   return `<div class="sp-row" data-sp-open="${i}"><div class="sp-av">${escapeHtml((l.name || '?').slice(0, 1))}</div>
-    <div class="sp-row-b"><div class="sp-row-n" translate="no">${escapeHtml(l.name || '')}</div><div class="sp-row-d">${spStatusLine(l)}</div></div>
-    <span class="sp-roles">${rolesBadges(l)}</span><span class="sp-chev">›</span></div>`;
+    <div class="sp-row-b"><div class="sp-row-n"><span translate="no">${escapeHtml(l.name || '')}</span>${spAt(l)}</div><div class="sp-row-d">${spStatusLine(l)}</div></div>
+    <span class="sp-roles">${l.principal ? '<span class="usr-badge on">Principal</span>' : ''}${rolesBadges(l)}</span><span class="sp-chev">›</span></div>`;
 }
 async function spSlots(force) {
   if (!force && _sp.slots && Date.now() - _sp.slots.at < 30000) return _sp.slots;
@@ -11363,7 +11401,7 @@ async function spOpenClient(l, fresh) {
     logs: logs.join('') + (nutri ? '<div id="sp-mp"></div>' : '') };
   if (!tabs[_sp.tab]) _sp.tab = 'plans';
   el.innerHTML = `<button class="sp-back" id="sp-back">‹ <span>Atletas</span></button>
-    <div class="sp-center"><div class="sp-av big">${escapeHtml((l.name || '?').slice(0, 1))}</div><div class="sp-name" translate="no">${escapeHtml(l.name || '')}</div>
+    <div class="sp-center"><div class="sp-av big">${escapeHtml((l.name || '?').slice(0, 1))}</div><div class="sp-name"><span translate="no">${escapeHtml(l.name || '')}</span>${spAt(l)}</div>${l.principal && !l.self ? '<div class="sp-princ">Eres su especialista principal</div>' : ''}
       <div class="sp-sub" style="margin-bottom:0;">${l.self ? '<span class="usr-badge on">Tú</span>' : rolesBadges(l)} · ${spStatusLine(l)}</div></div>
     ${l.self ? `<div class="sp-self-note">Eres tu propio atleta: lo que te asignes aquí te aparece en tu modo Atleta. No ocupa lugar en tu límite.</div><div class="sp-actions" style="grid-template-columns:1fr;"><button class="sp-act" id="sp-c-assign">Asignarme</button></div>`
       : `<div class="sp-actions"><button class="sp-act" id="sp-c-notes">Mensajes</button><button class="sp-act" id="sp-c-appt">Cita</button><button class="sp-act" id="sp-c-assign">Asignar</button></div>`}

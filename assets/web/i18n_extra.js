@@ -7406,6 +7406,96 @@ window.__I18N_EXTRA = {
    "pt-BR": "Segundos descendo · pausa · subindo. Ex. 3-1-2. Vazio para remover.",
    "fr": "Secondes en descente · pause · en montée. Ex. 3-1-2. Vide pour l’enlever."
   },
+  "Principal": {
+   "en": "Main",
+   "pt-BR": "Principal",
+   "fr": "Principal"
+  },
+  "Principal:": {
+   "en": "Main:",
+   "pt-BR": "Principal:",
+   "fr": "Principal :"
+  },
+  "Sin especialista": {
+   "en": "No specialist",
+   "pt-BR": "Sem especialista",
+   "fr": "Sans spécialiste"
+  },
+  "Mostrar": {
+   "en": "Show",
+   "pt-BR": "Mostrar",
+   "fr": "Afficher"
+  },
+  "Todos": {
+   "en": "All",
+   "pt-BR": "Todos",
+   "fr": "Tous"
+  },
+  "Atletas sin especialista": {
+   "en": "Athletes without a specialist",
+   "pt-BR": "Atletas sem especialista",
+   "fr": "Athlètes sans spécialiste"
+  },
+  "Atletas de": {
+   "en": "Athletes of",
+   "pt-BR": "Atletas de",
+   "fr": "Athlètes de"
+  },
+  "(desactivado)": {
+   "en": "(deactivated)",
+   "pt-BR": "(desativado)",
+   "fr": "(désactivé)"
+  },
+  "atleta": {
+   "en": "athlete",
+   "pt-BR": "atleta",
+   "fr": "athlète"
+  },
+  "atletas": {
+   "en": "athletes",
+   "pt-BR": "atletas",
+   "fr": "athlètes"
+  },
+  "Ninguno": {
+   "en": "None",
+   "pt-BR": "Nenhum",
+   "fr": "Aucun"
+  },
+  "Especialista principal": {
+   "en": "Main specialist",
+   "pt-BR": "Especialista principal",
+   "fr": "Spécialiste principal"
+  },
+  "Eres su especialista principal": {
+   "en": "You are their main specialist",
+   "pt-BR": "Você é o especialista principal",
+   "fr": "Vous êtes son spécialiste principal"
+  },
+  "Nadie en esta lista.": {
+   "en": "No one in this list.",
+   "pt-BR": "Ninguém nesta lista.",
+   "fr": "Personne dans cette liste."
+  },
+  "Creada por": {
+   "en": "Created by",
+   "pt-BR": "Criada por",
+   "fr": "Créé par"
+  },
+  "Sus atletas siguen activos y quedan sin especialista principal:": {
+   "en": "Their athletes stay active and are left without a main specialist:",
+   "pt-BR": "Os atletas continuam ativos e ficam sem especialista principal:",
+   "fr": "Ses athlètes restent actifs et n’ont plus de spécialiste principal :"
+  },
+  "De quién depende esta cuenta. Se asigna solo al crearla desde un especialista o al aceptar su primera invitación.": {
+   "en": "Who this account depends on. It is set automatically when a specialist creates the account or when its first invitation is accepted.",
+   "pt-BR": "De quem esta conta depende. É definido automaticamente quando um especialista cria a conta ou quando o primeiro convite é aceito.",
+   "fr": "De qui dépend ce compte. Il est défini automatiquement quand un spécialiste crée le compte ou quand sa première invitation est acceptée."
+  },
+  "El especialista principal debe ser un especialista con acceso activo (y no la misma cuenta).": {
+   "en": "The main specialist must be a specialist with active access (and not the same account).",
+   "pt-BR": "O especialista principal deve ser um especialista com acesso ativo (e não a mesma conta).",
+   "fr": "Le spécialiste principal doit être un spécialiste avec un accès actif (et pas le même compte)."
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

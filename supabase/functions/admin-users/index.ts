@@ -1,7 +1,9 @@
 // Rutinal · administración de usuarios (solo cuentas con is_admin).
 // La app la llama con el token de sesión del usuario en Authorization. Aquí se valida ese
 // token contra Supabase Auth y se comprueba que el perfil sea administrador y esté activo.
-// Acciones: list, save (alta o edición, incluye athlete_limit), delete.
+// Acciones: list, save (alta o edición, incluye athlete_limit y el especialista principal), delete.
+// Al dar de alta, created_by = el administrador que la crea. `principal` (usuario de un especialista
+// activo, o '' para quitarlo) cambia de quién depende la cuenta; si no se manda, no se toca.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const DOMAIN = "rutinal.invalid"; // los usuarios entran con nombre de usuario; el correo es interno y no recibe mensajes
@@ -54,6 +56,7 @@ Deno.serve(async (req: Request) => {
           is_admin: p.is_admin, active: p.active, note: p.note, created_at: p.created_at,
           athlete_limit: p.athlete_limit,
           created_by: (profs ?? []).find((x) => x.id === p.created_by)?.username ?? null,
+          principal: (profs ?? []).find((x) => x.id === p.principal_id)?.username ?? null,
           last_login: last.get(p.id) ?? null,
         })),
       });
@@ -74,6 +77,18 @@ Deno.serve(async (req: Request) => {
       const lim = Number(body.athlete_limit);
       const limit = Number.isInteger(lim) && lim >= 0 && lim <= 1000 ? lim : null;
 
+      // Especialista principal: usuario de un especialista activo, '' para quitarlo, undefined para no tocarlo
+      let principal: string | null | undefined = undefined;
+      if (body.principal !== undefined && body.principal !== null) {
+        const pu = String(body.principal).trim().toLowerCase();
+        if (!pu) principal = null;
+        else {
+          const { data: ps } = await db.from("profiles").select("id, active, specialties").eq("username", pu).maybeSingle();
+          if (!ps || !ps.active || !(ps.specialties ?? []).length || pu === username) return json({ ok: false, error: "principal" });
+          principal = ps.id;
+        }
+      }
+
       const { data: old } = await db.from("profiles").select("id").eq("username", username).maybeSingle();
       if (!old) {
         if (!password) return json({ ok: false, error: "weak" });
@@ -82,7 +97,8 @@ Deno.serve(async (req: Request) => {
         });
         if (ce || !cu?.user) return json({ ok: false, error: "create", detail: ce?.message ?? "" });
         const { error: pe } = await db.from("profiles")
-          .insert({ id: cu.user.id, username, display_name, specialties, is_admin, active, note, ...(limit != null ? { athlete_limit: limit } : {}) });
+          .insert({ id: cu.user.id, username, display_name, specialties, is_admin, active, note, created_by: me.id,
+            ...(limit != null ? { athlete_limit: limit } : {}), ...(principal !== undefined ? { principal_id: principal } : {}) });
         if (pe) {
           await db.auth.admin.deleteUser(cu.user.id);
           return json({ ok: false, error: "create", detail: pe.message });
@@ -97,7 +113,8 @@ Deno.serve(async (req: Request) => {
       const { error: ue } = await db.auth.admin.updateUserById(old.id, attrs);
       if (ue) return json({ ok: false, error: "server", detail: ue.message }, 500);
       const { error: pe } = await db.from("profiles")
-        .update({ display_name, specialties, is_admin, active, note, ...(limit != null ? { athlete_limit: limit } : {}) }).eq("id", old.id);
+        .update({ display_name, specialties, is_admin, active, note, ...(limit != null ? { athlete_limit: limit } : {}),
+          ...(principal !== undefined ? { principal_id: principal } : {}) }).eq("id", old.id);
       if (pe) return json({ ok: false, error: "server", detail: pe.message }, 500);
       // cerrar sus sesiones si se desactivó o se le cambió la contraseña
       if ((!active || password) && old.id !== me.id) await db.rpc("rutinal_revoke_sessions", { p_user: old.id });
