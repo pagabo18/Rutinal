@@ -3,7 +3,7 @@ class FakeSB:
     """Servidor simulado de Supabase (Auth, profiles, admin-users, user_docs) para playwright."""
     H={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'}
     def __init__(s):
-        s.users={}; s.acc={}; s.ref={}; s.n=0; s.net=True; s.docs={}; s.clock=0; s.calls=[]
+        s.users={}; s.acc={}; s.ref={}; s.n=0; s.net=True; s.docs={}; s.clock=0; s.calls=[]; s.up_bytes=0; s.down_bytes=0; s.down_vals=0
     def add(s,u,pw,admin=False,specs=None,name=None):
         s.users[u]={'pass':pw,'admin':admin,'active':True,'note':None,'specs':specs or [],'name':name,'last':None,'id':'uid-'+u}
     def mint(s,u):
@@ -47,21 +47,29 @@ class FakeSB:
             myid=s.users[me]['id']
             if rq.method=='POST':
                 assert 'merge-duplicates' in rq.headers.get('prefer','')
+                back=[]
                 for r in body:
                     if r['user_id']!=myid: return J({'message':'rls'},403)
                     s.docs[(r['user_id'],r['key'],r['sub'])]={'value':r['value'],'updated_at':s.ts()}
+                    back.append({'key':r['key'],'sub':r['sub'],'updated_at':s.docs[(r['user_id'],r['key'],r['sub'])]['updated_at']})
+                s.up_bytes+=len(json.dumps(body))
+                if 'return=representation' in (rq.headers.get('prefer') or ''): return J(back,201)
                 return route.fulfill(status=201,headers=s.H)
-            uid=qs['user_id'][0].replace('eq.',''); gt=qs.get('updated_at',[''])[0].replace('gt.','')
+            uid=qs['user_id'][0].replace('eq.',''); gt=qs.get('updated_at',[''])[0]; gte=gt.startswith('gte.'); gt=gt.replace('gte.','').replace('gt.','')
             if uid!=myid and not s.can_read(me,uid): rows=[]
             else:
                 rows=[{'key':k[1],'sub':k[2],'value':v['value'],'updated_at':v['updated_at']} for k,v in s.docs.items() if k[0]==uid and (uid==myid or s.can_read(me,uid,k[1]))]
             if gt:
                 from datetime import datetime
                 p=lambda x: datetime.fromisoformat(x.replace('Z','+00:00'))
-                rows=[r for r in rows if p(r['updated_at'])>p(gt)]
+                rows=[r for r in rows if (p(r['updated_at'])>=p(gt) if gte else p(r['updated_at'])>p(gt))]
             rows.sort(key=lambda r:r['updated_at'])
             # el servidor reordena las claves (jsonb)
-            return J(json.loads(json.dumps(rows[:500],sort_keys=True)))
+            rows=rows[:500]
+            sel=qs.get('select',[''])[0]
+            if sel and 'value' not in sel.split(','): rows=[{k:v for k,v in r.items() if k!='value'} for r in rows]
+            if uid==myid: s.down_bytes+=len(json.dumps(rows)); s.down_vals+=sum(1 for r in rows if 'value' in r)
+            return J(json.loads(json.dumps(rows,sort_keys=True)))
         if base=='/functions/v1/admin-users':
             if not me: return J({'ok':False,'error':'session'})
             if not s.users[me]['admin']: return J({'ok':False,'error':'forbidden'})

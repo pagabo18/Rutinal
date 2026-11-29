@@ -9938,39 +9938,68 @@ async function syncPush() {
       if (r.value !== null && JSON.stringify(r.value).length > SYNC_MAX_DOC) return; // demasiado grande: se queda solo en el dispositivo
       rows.push({ user_id: m.uid, key: r.key, sub: r.sub, value: r.value });
     });
+    let back = [];
     if (rows.length) {
-      const res = await sbFetch('/rest/v1/user_docs?on_conflict=user_id,key,sub', { method: 'POST', body: rows, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
+      // El servidor devuelve la fecha con la que guardó cada documento: así la siguiente bajada sabe que ya lo tiene
+      const res = await sbFetch('/rest/v1/user_docs?on_conflict=user_id,key,sub&select=key,sub,updated_at', { method: 'POST', body: rows, headers: { Prefer: 'resolution=merge-duplicates,return=representation' } });
       if (!res.ok) throw authErrObj('network');
+      try { back = await res.json(); } catch (e) { back = []; }
     }
     const cur = syncMeta();
+    cur.stamps = cur.stamps || {};
+    (Array.isArray(back) ? back : []).forEach(x => {
+      if (!x || !x.key || !x.updated_at) return;
+      const id = x.key + '|' + (x.sub || '');
+      if (cur.dirty && cur.dirty[id] === stamp[id]) cur.stamps[id] = x.updated_at; // lo de aquí es justo lo que se subió
+    });
     batch.forEach(id => { if (cur.dirty && cur.dirty[id] === stamp[id]) delete cur.dirty[id]; });
     syncSave(cur);
     sent += rows.length;
   }
   return sent;
 }
+// Fechas del servidor con precisión de microsegundos (Date.parse solo llega a milisegundos)
+function syncTsCmp(a, b) {
+  const d = Date.parse(a) - Date.parse(b);
+  if (d) return d;
+  const us = x => { const m = /\.(\d+)/.exec(String(x)); return m ? parseInt((m[1] + '000000').slice(0, 6), 10) : 0; };
+  return us(a) - us(b);
+}
 // Baja lo que cambió en el servidor desde la última vez (o todo, si full) y lo aplica en el dispositivo.
+// Para no gastar datos: se vuelve a mirar un margen de 5 s antes de lo último visto (por si algo estaba
+// a medio guardar en el servidor), pero de ese margen primero se piden solo las fechas; el contenido se
+// baja únicamente si hay algo que este dispositivo no tiene (m.stamps guarda las fechas ya vistas o subidas).
 async function syncPull(full) {
-  const m = syncMeta();
-  let cursor = (!full && m.pulledAt) ? new Date(Date.parse(m.pulledAt) - 5000).toISOString() : null;
-  let max = m.pulledAt || null;
-  const got = [];
-  for (let page = 0; page < 60; page++) {
-    let q = '/rest/v1/user_docs?select=key,sub,value,updated_at&user_id=eq.' + encodeURIComponent(m.uid) + '&order=updated_at.asc&limit=500';
-    if (cursor) q += '&updated_at=gt.' + encodeURIComponent(cursor);
-    const r = await sbFetch(q);
-    if (!r.ok) throw authErrObj('network');
-    const rows = await r.json();
-    got.push.apply(got, rows);
-    if (rows.length < 500) break;
-    cursor = rows[rows.length - 1].updated_at;
+  const m = syncMeta(), known = m.stamps || {};
+  const base = '/rest/v1/user_docs?user_id=eq.' + encodeURIComponent(m.uid) + '&order=updated_at.asc&limit=500';
+  const pages = async (select, first) => {
+    const out = []; let f = first;
+    for (let page = 0; page < 60; page++) {
+      const r = await sbFetch(base + '&select=' + select + f);
+      if (!r.ok) throw authErrObj('network');
+      const rows = await r.json();
+      out.push.apply(out, rows);
+      if (rows.length < 500) break;
+      f = '&updated_at=gt.' + encodeURIComponent(rows[rows.length - 1].updated_at);
+    }
+    return out;
+  };
+  const idOf = r => r.key + '|' + (r.sub || '');
+  let got = [], dates = [];
+  if (full) got = await pages('key,sub,value,updated_at', '');
+  else {
+    // Sin nada bajado aún (cuenta recién respaldada desde este dispositivo) se miran todas las fechas: lo que se acaba de subir ya se tiene
+    dates = await pages('key,sub,updated_at', m.pulledAt ? '&updated_at=gt.' + encodeURIComponent(new Date(Date.parse(m.pulledAt) - 5000).toISOString()) : '');
+    const news = dates.filter(r => known[idOf(r)] !== r.updated_at);
+    if (news.length) got = await pages('key,sub,value,updated_at', '&updated_at=gte.' + encodeURIComponent(news[0].updated_at));
   }
+  let max = m.pulledAt || null;
+  dates.concat(got).forEach(r => { if (!max || syncTsCmp(r.updated_at, max) > 0) max = r.updated_at; });
   const dirty = syncMeta().dirty || {}, byKey = {}, seen = new Set();
   let changed = false;
   got.forEach(row => {
     const id = row.key + '|' + (row.sub || '');
     seen.add(id);
-    if (!max || Date.parse(row.updated_at) > Date.parse(max)) max = row.updated_at;
     if (dirty[id]) return; // hay un cambio local pendiente: se sube después y gana
     (byKey[row.key] = byKey[row.key] || []).push(row);
   });
@@ -9995,7 +10024,13 @@ async function syncPull(full) {
     });
   } finally { _syncApplying = false; }
   const m2 = syncMeta();
-  if (max) m2.pulledAt = max;
+  if (max) {
+    m2.pulledAt = max;
+    // Fechas ya vistas dentro del margen: son las que la siguiente bajada va a encontrar otra vez
+    const lim = Date.parse(max) - 5000, st = {};
+    dates.concat(got).forEach(r => { if (Date.parse(r.updated_at) >= lim) st[idOf(r)] = r.updated_at; });
+    m2.stamps = st;
+  }
   syncSave(m2);
   return { changed, seen };
 }
@@ -10226,7 +10261,7 @@ async function openLinks() {
 }
 // ---- Ficha de un atleta (solo lectura) ----
 function cdFmtDay(k) { try { return parseKey(k).toLocaleDateString(_loc(), { weekday: 'short', day: 'numeric', month: 'short' }); } catch (e) { return k; } }
-function openClientDetail(l) { closeSheet(); if (!spMode()) spSetMode(true); spGo('sp-clients'); spOpenClient(l); }
+function openClientDetail(l) { closeSheet(); if (!spMode()) spSetMode(true); spGo('sp-clients'); spOpenClient(l, true); }
 document.getElementById('btn-acct-links').addEventListener('click', openLinks);
 
 // ============================================================
@@ -10991,8 +11026,8 @@ tabRenderers['sp-home'] = async function () {
     ${recent.length ? `<div class="sp-h">Actividad reciente</div>${recent.map(l => spRowHtml(l, cs.indexOf(l))).join('')}` : ''}
     <div class="sp-actions"><button class="sp-act primary" id="sp-invite">Agregar atleta</button><button class="sp-act" data-sp-tab="sp-templates">Mis plantillas</button></div>`;
   el.querySelectorAll('[data-sp-tab]').forEach(x => x.addEventListener('click', () => spGo(x.dataset.spTab)));
-  el.querySelectorAll('[data-sp-open]').forEach(x => x.addEventListener('click', () => { spGo('sp-clients'); spOpenClient(cs[+x.dataset.spOpen]); }));
-  el.querySelectorAll('[data-sp-ck]').forEach(x => x.addEventListener('click', () => { _sp.tab = 'checkins'; spGo('sp-clients'); spOpenClient(cs[+x.dataset.spCk]); }));
+  el.querySelectorAll('[data-sp-open]').forEach(x => x.addEventListener('click', () => { spGo('sp-clients'); spOpenClient(cs[+x.dataset.spOpen], true); }));
+  el.querySelectorAll('[data-sp-ck]').forEach(x => x.addEventListener('click', () => { _sp.tab = 'checkins'; spGo('sp-clients'); spOpenClient(cs[+x.dataset.spCk], true); }));
   document.getElementById('sp-invite').addEventListener('click', spInvite);
   el.querySelectorAll('[data-sp-agenda]').forEach(x => x.addEventListener('click', () => openAgenda()));
 };
@@ -11014,7 +11049,7 @@ tabRenderers['sp-clients'] = async function () {
   spSlots().then(sl => { const e2 = document.getElementById('sp-slots'); if (e2 && sl) { e2.innerHTML = spSlotsText(sl); try { i18n.apply && i18n.apply(e2); } catch (x) {} } });
   const inp = document.getElementById('sp-q');
   inp.addEventListener('input', () => { _sp.q = inp.value; const pos = inp.selectionStart; tabRenderers['sp-clients']().then(() => { const n = document.getElementById('sp-q'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }); });
-  el.querySelectorAll('[data-sp-open]').forEach(x => x.addEventListener('click', () => spOpenClient(cs[+x.dataset.spOpen])));
+  el.querySelectorAll('[data-sp-open]').forEach(x => x.addEventListener('click', () => spOpenClient(cs[+x.dataset.spOpen], true)));
   el.querySelectorAll('[data-sp-cancel]').forEach(x => x.addEventListener('click', async () => { for (const id of x.dataset.spCancel.split(',')) await linkRpc('rutinal_link_end', { p_id: id }); _sp.at = 0; tabRenderers['sp-clients'](); }));
   document.getElementById('sp-invite2').addEventListener('click', spInvite);
 };
@@ -11152,7 +11187,10 @@ function spPrintReport(title, inner) {
   f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
   setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {} setTimeout(() => f.remove(), 60000); }, 250);
 }
-async function spOpenClient(l) {
+// Documentos del atleta recién bajados (pueden pesar cientos de KB si su rutina trae fotos): moverse entre
+// las pestañas de su ficha o volver de una hoja no los baja otra vez. Al abrirlo desde la lista sí (fresh).
+let _spDocs = null;
+async function spOpenClient(l, fresh) {
   if (!l) return;
   const el = document.getElementById('tab-sp-clients');
   _sp.client = l;
@@ -11161,9 +11199,14 @@ async function spOpenClient(l) {
   const from = keyDate(new Date(Date.now() - 55 * 864e5)), me = (authGet() || {}).uid;
   let rows = [], asg = [];
   try {
-    const r = await sbFetch('/rest/v1/user_docs?select=key,sub,value&user_id=eq.' + encodeURIComponent(l.client_id) + '&or=(sub.eq.,sub.gte.' + from + ')&limit=2000');
-    if (!r.ok) throw authErrObj('network');
-    rows = await r.json();
+    const ck = l.client_id + '|' + linkRoles(l).join(',') + '|' + from;
+    if (!fresh && _spDocs && _spDocs.k === ck && Date.now() - _spDocs.at < 120000) rows = _spDocs.rows;
+    else {
+      const r = await sbFetch('/rest/v1/user_docs?select=key,sub,value&user_id=eq.' + encodeURIComponent(l.client_id) + '&or=(sub.eq.,sub.gte.' + from + ')&limit=2000');
+      if (!r.ok) throw authErrObj('network');
+      rows = await r.json();
+      _spDocs = { k: ck, at: Date.now(), rows };
+    }
     asg = await sbRest('assignments?select=id,kind,name,payload,created_at,expires_at&client_id=eq.' + encodeURIComponent(l.client_id) + '&specialist_id=eq.' + encodeURIComponent(me) + '&role=in.(' + linkRoles(l).join(',') + ')&status=eq.active&order=created_at.desc') || [];
   } catch (e) { el.innerHTML = `<button class="sp-back" id="sp-back">‹ <span>Atletas</span></button><p class="auth-msg">${escapeHtml(authErr(e.code))}</p>`; document.getElementById('sp-back').addEventListener('click', () => { _sp.client = null; tabRenderers['sp-clients'](); }); return; }
   if (_sp.client !== l) return;
