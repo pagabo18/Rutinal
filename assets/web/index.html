@@ -1741,6 +1741,12 @@
   .gym-pick-item span { font-size: 12px; color: var(--text-3); }
   .gym-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .gym-chip { font-size: 11px; background: var(--surface-2); border-radius: 999px; padding: 3px 9px; color: var(--text-2); }
+  button.gym-chip { border: 0; font-family: inherit; cursor: pointer; line-height: inherit; }
+  .gym-chip.empty { background: none; box-shadow: inset 0 0 0 1px var(--border, rgba(0,0,0,.12)); color: var(--text-3); }
+  .gym-tempo-ed { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-2); background: var(--surface-2); border-radius: 999px; padding: 2px 3px 2px 9px; }
+  .gym-tempo-in { width: 64px; font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid var(--border, rgba(0,0,0,.15)); border-radius: 8px; background: var(--surface); color: var(--text); }
+  .gym-tempo-ok { font: inherit; font-size: 12px; font-weight: 700; border: 0; border-radius: 999px; padding: 4px 10px; background: var(--text); color: var(--bg); cursor: pointer; }
+  .gym-tempo-hint { font-size: 11px; color: var(--text-3); margin-top: 4px; }
   .gym-chip b { font-weight: 700; color: var(--text); }
   .gym-wo-date { font-size: 13px; color: var(--text-3); text-transform: capitalize; }
   .gym-wo-btns { display: flex; gap: 8px; margin: 12px 0 6px; }
@@ -14732,6 +14738,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
   const exDoneCount = ex => (lg.ex[ex.id] || []).filter(s => s.done).length;
   const exComplete = ex => exDoneCount(ex) >= Math.max(1, gymTotalSets(ex));
   let openId = focusId || (r.exercises.find(ex => !exComplete(ex)) || {}).id || null;
+  let tempoEd = null; // ejercicio con el tempo abierto para escribirlo
 
   const chip = (k, v) => v ? `<span class="gym-chip"><b>${k}</b> ${escapeHtml(v)}</span>` : '';
   const sportR = gymIsSport(r);
@@ -14793,7 +14800,11 @@ function openGymWorkout(routineId, dateKey, focusId) {
     const best1rm = gymBestE1RM(ex.id, dateKey);
     const pr = gymRange(ex.pct1rm);
     const pctTxt = pr ? (best1rm ? `${ex.pct1rm}% ≈ ${gymFmtLoad(best1rm * pr[0] / 100)}${pr[1] !== pr[0] ? '–' + gymFmtLoad(best1rm * pr[1] / 100) : ''} ${U}` : `${ex.pct1rm}%`) : '';
-    const extra = sportR ? [chip('Descanso', ex.rest)].join('') : [chip('%1RM', pctTxt), chip('Tempo', tempo), chip('Descanso', ex.rest), best1rm ? chip('1RM est.', gymFmtKg(best1rm) + ' ' + U) : ''].join('');
+    // Tempo: todos los ejercicios lo tienen; se toca para escribirlo o cambiarlo y queda en la rutina
+    const tempoChip = tempoEd === exOrig.id
+      ? `<span class="gym-tempo-ed"><b>Tempo</b><input class="gym-tempo-in" data-gym-tempo-in="${exOrig.id}" value="${escapeHtml(exOrig.tempo || '')}" placeholder="${escapeHtml(r.tempo || '3-1-2')}" maxlength="12" autocomplete="off"><button class="gym-tempo-ok" data-gym-tempo-ok="${exOrig.id}">Listo</button></span>`
+      : `<button class="gym-chip gym-tempo${tempo ? '' : ' empty'}" data-gym-tempo="${exOrig.id}"><b>Tempo</b> ${tempo ? escapeHtml(tempo) : '+'}</button>`;
+    const extra = sportR ? [chip('Descanso', ex.rest)].join('') : [chip('%1RM', pctTxt), tempoChip, chip('Descanso', ex.rest), best1rm ? chip('1RM est.', gymFmtKg(best1rm) + ' ' + U) : ''].join('');
     const adv = sw || sportR ? null : gymAdvice(r, ex, dateKey);
     const advHtml = adv ? `<div class="gym-adv ${adv.kind}"><b>${adv.title}</b> <span>${escapeHtml(adv.text)}</span></div>` : '';
     const ef = (lg.exFeel && lg.exFeel[ex.id]) || {};
@@ -14804,6 +14815,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
     const lastTxt = last && sportR ? `<div class="gym-last"><span>Última vez</span> · ${escapeHtml(fmtD.format(new Date(last.date + 'T00:00:00')))}: ${escapeHtml(last.sets.filter(s => s.time || s.reps).map(s => [s.reps, s.time].filter(Boolean).join(' en ')).join('  '))}</div>` : last ? `<div class="gym-last"><span>Última vez</span> · ${escapeHtml(fmtD.format(new Date(last.date + 'T00:00:00')))}: ${escapeHtml(last.sets.filter(s => s.kg || s.reps).map(s => `${gymDispW(s.kg) || '?'}×${s.reps || '?'}${s.rir !== undefined && s.rir !== '' ? ' @' + s.rir : ''}`).join('  '))}</div>` : '';
     return `<div class="gym-ex open${complete ? ' complete' : ''}" data-g="${gymExGroup(ex)}" data-ex-card="${ex.id}">${head}${hero}
       ${extra ? `<div class="gym-chips">${extra}</div>` : ''}
+      ${tempoEd === exOrig.id ? '<div class="gym-tempo-hint">Segundos al bajar · pausa · al subir. Ej. 3-1-2. Vacío para quitarlo.</div>' : ''}
       ${ex.notes ? `<div class="gym-ex-notes">${escapeHtml(ex.notes)}</div>` : ''}
       ${!sw && exOrig.loads && exOrig.loads.length ? `<div class="gym-rec"><b>Carga recomendada</b>${r.assigned && r.assigned.by ? ` <span translate="no">· ${escapeHtml(r.assigned.by)}</span>` : ''}<span class="gym-rec-v" translate="no">${Array.from({ length: n }, (_, i) => escapeHtml(gymDispW(rec(i)))).join(' · ')} ${U}</span></div>` : ''}
       ${advHtml}
@@ -14992,6 +15004,25 @@ function openGymWorkout(routineId, dateKey, focusId) {
       setVal(row.dataset.ex, +row.dataset.i, inp.dataset.f, inp.dataset.f === 'kg' ? gymStoreW(v) : ef != null ? ef : inp.dataset.f === 'time' ? inp.value.replace(/[^0-9:.]/g, '').slice(0, 8) : v);
     }));
     sb.querySelectorAll('[data-gym-unit]').forEach(b => b.addEventListener('click', () => { S.set('gym_unit', b.dataset.gymUnit); draw(); }));
+    sb.querySelectorAll('[data-gym-tempo]').forEach(b => b.addEventListener('click', () => {
+      tempoEd = b.dataset.gymTempo; openId = tempoEd; draw();
+      const inp = sb.querySelector('[data-gym-tempo-in]'); if (inp) { inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} }
+    }));
+    const tempoSave = id => {
+      const inp = sb.querySelector(`[data-gym-tempo-in="${id}"]`);
+      const v = inp ? inp.value.replace(/\s*[–—/,:]\s*|\s+/g, '-').replace(/[^0-9xX-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 12) : '';
+      const ex = r.exercises.find(e => e.id === id);
+      tempoEd = null;
+      if (ex && (ex.tempo || '') !== v) {
+        ex.tempo = v;
+        // Queda guardado en la rutina para las próximas veces (si es de un especialista y la cambia, gana su versión)
+        const rs = gymRoutines(), rr = rs.find(x => x.id === r.id), re = rr && (rr.exercises || []).find(e => e.id === id);
+        if (re) { re.tempo = v; saveGymRoutines(rs); }
+      }
+      draw();
+    };
+    sb.querySelectorAll('[data-gym-tempo-ok]').forEach(b => b.addEventListener('click', () => tempoSave(b.dataset.gymTempoOk)));
+    sb.querySelectorAll('[data-gym-tempo-in]').forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); tempoSave(inp.dataset.gymTempoIn); } }));
     sb.querySelectorAll('[data-gym-addset]').forEach(b => b.addEventListener('click', () => {
       const id = b.dataset.gymAddset, ex = r.exercises.find(e => e.id === id);
       const arr = lg.ex[id] || (lg.ex[id] = []), base = Math.max(1, ex ? gymTotalSets(ex) : 1);

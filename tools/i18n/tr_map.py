@@ -1498,6 +1498,7 @@ MAP = [
 ("Listo: ya está en tu modo Atleta.", "Done: it’s now in your Athlete mode.", "Pronto: já está no seu modo Atleta.", "C’est fait : c’est dans ton mode Athlète."),
 ("Listo: ya están en tu modo Atleta.", "Done: they’re now in your Athlete mode.", "Pronto: já estão no seu modo Atleta.", "C’est fait : ils sont dans ton mode Athlète."),
 ("Tu cuenta no tiene la especialidad para asignarte esto.", "Your account doesn’t have the specialty to assign this to yourself.", "Sua conta não tem a especialidade para atribuir isso a você.", "Ton compte n’a pas la spécialité pour te l’assigner."),
+("Segundos al bajar · pausa · al subir. Ej. 3-1-2. Vacío para quitarlo.", "Seconds lowering · pause · lifting. E.g. 3-1-2. Leave empty to remove it.", "Segundos descendo · pausa · subindo. Ex. 3-1-2. Vazio para remover.", "Secondes en descente · pause · en montée. Ex. 3-1-2. Vide pour l’enlever."),
 # --- Acceso / inicio de sesión ---
 ("Perfil de atleta", "Athlete profile", "Perfil de atleta", "Profil d'athlète"),
 ("Tus deportes, nivel y marcas", "Your sports, level and personal bests", "Seus esportes, nível e marcas", "Vos sports, niveau et records"),

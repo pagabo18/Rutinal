@@ -7401,6 +7401,11 @@ window.__I18N_EXTRA = {
    "pt-BR": "Sua conta não tem a especialidade para atribuir isso a você.",
    "fr": "Ton compte n’a pas la spécialité pour te l’assigner."
   },
+  "Segundos al bajar · pausa · al subir. Ej. 3-1-2. Vacío para quitarlo.": {
+   "en": "Seconds lowering · pause · lifting. E.g. 3-1-2. Leave empty to remove it.",
+   "pt-BR": "Segundos descendo · pausa · subindo. Ex. 3-1-2. Vazio para remover.",
+   "fr": "Secondes en descente · pause · en montée. Ex. 3-1-2. Vide pour l’enlever."
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",
