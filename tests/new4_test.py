@@ -17,6 +17,7 @@ with sync_playwright() as p:
     print('R1 editor:',I.inner_text('#sheet-title'),'| días ocultos',I.locator('#ge-days').count()==0)
     I.fill('#ge-name','Torso A'); I.evaluate("gymEditorSync(); _gymEdit.exercises.push({id:'n1',name:'Press militar',sets:[{count:3,reps:'10',note:''}],circuit:null}); _gymEdit._open='n1'; gymDrawEditor(true)"); I.wait_for_timeout(300); I.fill('.ge-ex [data-f="sets"]','3x8-10'); I.fill('.ge-ex [data-f="loads"]','30, 30, 32.5'); I.click('#sheet-save'); I.wait_for_timeout(900)
     print('R2 plantilla:',I.evaluate("document.getElementById('tab-sp-templates').innerText.replace(/\\n+/g,' | ')")[:150],'| en mi Gym',I.evaluate("gymRoutines().length"))
+    (I.click('#ts-done') if I.locator('#ts-done').count() else None); I.wait_for_timeout(400)
     I.click('#tab-sp-templates [data-tp-assign]'); I.wait_for_timeout(600); I.locator('[data-as-c]').last.check(); I.click('#sheet-save'); I.wait_for_timeout(900)
     A.evaluate("asgRefresh(true)"); A.wait_for_timeout(900); print('R3 ana:',A.evaluate("JSON.stringify(gymRoutines().filter(r=>r.assigned).map(r=>[r.name,r.exercises.map(e=>[e.name,e.sets,e.loads])]))"))
     A.evaluate("(()=>{const r=gymRoutines().find(r=>r.assigned);const l=gymLogs();l[keyDate()]={routineId:r.id,ex:{[r.exercises[0].id]:[{kg:'30',reps:'9',done:true}]}};S.set('gym_logs',l);})()")

@@ -2427,6 +2427,8 @@
   .sp-av { width: 44px; height: 44px; border-radius: 50%; background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: var(--text-2); flex: none; text-transform: uppercase; }
   .sp-av.big { width: 76px; height: 76px; font-size: 28px; margin: 4px auto 10px; }
   .sp-row-b { flex: 1; min-width: 0; }
+  .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); max-width: calc(100% - 40px); padding: 10px 16px; border-radius: 12px; background: var(--text); color: var(--bg); font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 9999; text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
   .sp-row-n { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sp-row-d { font-size: 12.5px; color: var(--text-3); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sp-row-d .warn, .sp-kpi .warn { color: #B45309; font-weight: 600; }
@@ -10297,7 +10299,7 @@ async function openTemplates(forClient) {
   const usable = forClient ? asgKindsFor(forClient).filter(k => kinds.includes(k)) : kinds;
   const rows = _tpls.filter(tp => usable.includes(tp.kind)).map(tp => `<div class="lk-row"><div class="lk-top"><div class="lk-n">${escapeHtml(tp.name)}</div><span class="usr-badge">${ASG_KINDS[tp.kind]}</span></div>
       <div class="lk-d">${asgSummary(tp.kind, tp.payload || {})}</div>
-      <div style="display:flex;gap:8px;margin-top:8px;"><button class="btn-primary" data-tp-assign="${tp.id}" style="padding:8px 12px;flex:1;">Asignar</button>${forClient ? '' : `<button class="btn-secondary" data-tp-del="${tp.id}" style="padding:8px 12px;flex:1;">Eliminar</button>`}</div></div>`).join('');
+      <div style="display:flex;gap:8px;margin-top:8px;"><button class="btn-primary" data-tp-assign="${tp.id}" style="padding:8px 12px;flex:1;">Asignar</button>${forClient ? '' : `<button class="btn-secondary" data-tp-me="${tp.id}" style="padding:8px 12px;flex:1;">Para mí</button><button class="btn-secondary" data-tp-del="${tp.id}" style="padding:8px 12px;flex:1;">Eliminar</button>`}</div></div>`).join('');
   openSheet(title, `${forClient ? `<div class="lk-d" style="margin:0 0 10px;"><span>Para:</span> <b translate="no">${escapeHtml(forClient.name || '')}</b></div>` : ''}
     ${rows || '<div class="lk-d" style="margin-bottom:10px;">Aún no tienes plantillas de este tipo.</div>'}
     <div class="lk-h">Nueva plantilla</div>
@@ -10315,6 +10317,7 @@ async function openTemplates(forClient) {
     openTemplates(forClient);
   }));
   document.querySelectorAll('[data-tp-assign]').forEach(b => b.addEventListener('click', () => openAssign(_tpls.find(x => x.id === b.dataset.tpAssign), forClient)));
+  tplWireMe(document.getElementById('sheet-body'), _tpls);
 }
 // Editor de dieta: comidas con alimentos y gramos, y total del día.
 // target: { tpl } edita o crea una plantilla; { asg, link } edita la copia asignada a un atleta.
@@ -10417,7 +10420,7 @@ function openRoutineTemplateEditor(tpl, forClient) {
     onSave: async (r) => {
       try {
         if (tpl) await sbRest('templates?id=eq.' + encodeURIComponent(tpl.id), { method: 'PATCH', body: { name: r.name, payload: r }, headers: { Prefer: 'return=minimal' } });
-        else await sbRest('templates', { method: 'POST', body: { kind: 'routine', name: r.name, payload: r }, headers: { Prefer: 'return=minimal' } });
+        else { const row = await sbRest('templates?select=id,kind,name,payload', { method: 'POST', body: { kind: 'routine', name: r.name, payload: r }, headers: { Prefer: 'return=representation' } }); return tplSaved(row, forClient); }
       } catch (e) { alert(authErr(e.code)); }
       tplDone(forClient);
     }
@@ -10467,9 +10470,10 @@ function openTemplateEditor(kind, forClient) {
       if (!payload.text) { msg.textContent = 'Escribe las indicaciones.'; return; }
     }
     if (!name) { msg.textContent = 'Ponle un nombre a la plantilla.'; return; }
-    try { await sbRest('templates', { method: 'POST', body: { kind, name, payload }, headers: { Prefer: 'return=minimal' } }); }
+    let row = null;
+    try { row = await sbRest('templates?select=id,kind,name,payload', { method: 'POST', body: { kind, name, payload }, headers: { Prefer: 'return=representation' } }); }
     catch (e) { msg.textContent = authErr(e.code); return; }
-    tplDone(forClient);
+    tplSaved(row, forClient);
   });
   const nr = document.getElementById('te-new-routine');
   if (nr) nr.addEventListener('click', () => openRoutineTemplateEditor(null, forClient));
@@ -10477,6 +10481,78 @@ function openTemplateEditor(kind, forClient) {
     const upd = () => { const d = mealLog()[document.getElementById('te-src').value]; document.getElementById('te-prev').textContent = d && asgMealsKcal(d) ? asgMealsKcal(d) + ' kcal' : t('Ese día no tiene comidas registradas.'); };
     document.getElementById('te-src').addEventListener('change', upd); upd();
   }
+}
+// Crea la asignación de una plantilla para varios atletas (dieta y metas reemplazan las del mismo tipo)
+async function asgInsert(tp, sel, note, until) {
+  const s = authGet() || {};
+  if (tp.kind === 'diet' || tp.kind === 'targets') {
+    for (const l of sel) await sbRest('assignments?specialist_id=eq.' + encodeURIComponent(s.uid) + '&client_id=eq.' + encodeURIComponent(l.client_id) + '&kind=eq.' + tp.kind + '&status=eq.active', { method: 'PATCH', body: { status: 'ended' }, headers: { Prefer: 'return=minimal' } });
+  }
+  await sbRest('assignments', { method: 'POST', headers: { Prefer: 'return=minimal' },
+    body: sel.map(l => Object.assign({ client_id: l.client_id, role: asgRoleFor(l, tp.kind) || l.role, kind: tp.kind, name: tp.name, payload: tp.payload, note: note || null, author_name: s.name || s.user }, until ? { expires_at: until } : {})) });
+}
+// Tu propio vínculo de atleta (lo crea si aún no existe)
+async function asgSelfLink() {
+  let r = await linkRpc('rutinal_my_links');
+  let me = r.ok ? spClients(r).find(l => l.self) : null;
+  if (!me && r.ok) {
+    try { const x = await linkRpc('rutinal_self_link'); if (x && x.ok) { r = await linkRpc('rutinal_my_links'); me = r.ok ? spClients(r).find(l => l.self) : null; } } catch (e) {}
+  }
+  if (r.ok) { selfLinksNote(r); _sp.links = r; _sp.at = Date.now(); }
+  return me || null;
+}
+// Aviso breve abajo de la pantalla (se va solo)
+function showToast(text) {
+  let el = document.getElementById('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = text; el.classList.add('show');
+  clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+}
+// Asignarte a ti mismo una o varias plantillas: aparecen en tu modo Atleta
+async function asgToSelf(tps) {
+  const me = await asgSelfLink();
+  if (!me) throw authErrObj('network');
+  const ok = tps.filter(tp => asgRoleFor(me, tp.kind));
+  for (const tp of ok) await asgInsert(tp, [me], null, null);
+  try { await asgRefresh(true); } catch (e) {}
+  return ok.length;
+}
+// Botones «Para mí» de una lista de plantillas
+function tplWireMe(root, list) {
+  root.querySelectorAll('[data-tp-me]').forEach(b => b.addEventListener('click', async () => {
+    const tp = list.find(x => x.id === b.dataset.tpMe);
+    if (!tp || b.disabled) return;
+    b.disabled = true;
+    try { if (!(await asgToSelf([tp]))) { alert(t('Tu cuenta no tiene la especialidad para asignarte esto.')); b.disabled = false; return; } }
+    catch (e) { alert(authErr(e.code)); b.disabled = false; return; }
+    showToast(t('Listo: ya está en tu modo Atleta.'));
+    b.textContent = t('Asignada');
+  }));
+}
+// Tras guardar plantillas nuevas desde «Mis plantillas»: ofrecer asignártelas en un toque
+function tplSaved(rows, forClient, back) {
+  rows = (Array.isArray(rows) ? rows : [rows]).filter(x => x && x.id);
+  const fin = back || (() => tplDone(forClient));
+  if (!rows.length || forClient) return fin();
+  const one = rows.length === 1;
+  openSheet(one ? 'Plantilla guardada' : 'Plantillas guardadas', `<div class="lk-row"><div class="lk-n">${rows.map(r => escapeHtml(r.name)).join(' · ')}</div><div class="lk-d">${one ? asgSummary(rows[0].kind, rows[0].payload || {}) : `<span translate="no">${rows.length}</span> <span>plantillas</span>`}</div></div>
+    <button class="btn-primary" id="ts-me" style="width:100%;margin-top:6px;">${one ? 'Asignármela' : 'Asignármelas'}</button>
+    <div class="fit-note" style="margin:6px 0 0;">Te aparece en tu modo Atleta, como a cualquiera de tus atletas.</div>
+    <button class="btn-secondary" id="ts-ath" style="width:100%;margin-top:12px;">Asignar a atletas</button>
+    <button class="btn-secondary" id="ts-done" style="width:100%;margin-top:8px;">Listo</button>
+    <div class="auth-msg" id="ts-msg"></div>`);
+  document.getElementById('ts-done').addEventListener('click', fin);
+  document.getElementById('ts-ath').addEventListener('click', () => one ? openAssign(rows[0], null) : openTemplates(null));
+  document.getElementById('ts-me').addEventListener('click', async e => {
+    const b = e.currentTarget, msg = document.getElementById('ts-msg');
+    b.disabled = true; msg.textContent = '';
+    try {
+      const n = await asgToSelf(rows);
+      if (!n) { msg.textContent = t('Tu cuenta no tiene la especialidad para asignarte esto.'); b.disabled = false; return; }
+    } catch (err) { msg.textContent = authErr(err.code); b.disabled = false; return; }
+    showToast(t(one ? 'Listo: ya está en tu modo Atleta.' : 'Listo: ya están en tu modo Atleta.'));
+    fin();
+  });
 }
 async function openAssign(tp, forClient) {
   if (!tp) return;
@@ -10488,7 +10564,7 @@ async function openAssign(tp, forClient) {
   }
   openSheet('Asignar', `<div class="lk-row"><div class="lk-top"><div class="lk-n">${escapeHtml(tp.name)}</div><span class="usr-badge">${ASG_KINDS[tp.kind]}</span></div><div class="lk-d">${asgSummary(tp.kind, tp.payload || {})}</div></div>
     <div class="lk-h">Atletas</div>
-    ${clients.map((l, i) => `<label class="usr-check"><input type="checkbox" data-as-c="${i}" ${forClient ? 'checked' : ''}><span translate="no">${escapeHtml(l.name || '')}</span> ${rolesBadges(l)}</label>`).join('') || '<div class="lk-d">No tienes atletas a los que puedas asignar este tipo de plantilla.</div>'}
+    ${clients.map((l, i) => `<label class="usr-check"><input type="checkbox" data-as-c="${i}" ${forClient ? 'checked' : ''}>${l.self ? '<span class="usr-badge on">Tú</span>' : `<span translate="no">${escapeHtml(l.name || '')}</span> ${rolesBadges(l)}`}</label>`).join('') || '<div class="lk-d">No tienes atletas a los que puedas asignar este tipo de plantilla.</div>'}
     <label class="auth-field" style="margin-top:12px;"><span>Nota para el atleta (opcional)</span><input class="auth-in" id="as-note" type="text" maxlength="300"></label>
     ${tp.kind === 'diet' || tp.kind === 'targets' ? '<div class="fit-note">Reemplaza lo que ya le hayas asignado de este mismo tipo.</div>' : ''}
     ${asgTtlHtml('as-ttl')}
@@ -10498,15 +10574,9 @@ async function openAssign(tp, forClient) {
     if (!sel.length) { msg.textContent = 'Elige al menos un atleta.'; return; }
     const s = authGet() || {}, note = document.getElementById('as-note').value.trim() || null, until = asgTtlValue('as-ttl');
     if (until === 'bad') { msg.textContent = t('Elige una fecha y hora futuras.'); return; }
-    try {
-      if (tp.kind === 'diet' || tp.kind === 'targets') {
-        for (const l of sel) await sbRest('assignments?specialist_id=eq.' + encodeURIComponent(s.uid) + '&client_id=eq.' + encodeURIComponent(l.client_id) + '&kind=eq.' + tp.kind + '&status=eq.active', { method: 'PATCH', body: { status: 'ended' }, headers: { Prefer: 'return=minimal' } });
-      }
-      await sbRest('assignments', { method: 'POST', headers: { Prefer: 'return=minimal' },
-        body: sel.map(l => Object.assign({ client_id: l.client_id, role: asgRoleFor(l, tp.kind) || l.role, kind: tp.kind, name: tp.name, payload: tp.payload, note, author_name: s.name || s.user }, until ? { expires_at: until } : {})) });
-    } catch (e) { msg.textContent = authErr(e.code); return; }
-    // Aviso en el chat de cada atleta, con lo asignado adjunto
-    for (const l of sel) { if (l.id) { try { await ntPost(l.id, note || t('Te dejé esto en tu app.'), { t: 'asg', kind: tp.kind, name: tp.name }); } catch (e) {} } }
+    try { await asgInsert(tp, sel, note, until); } catch (e) { msg.textContent = authErr(e.code); return; }
+    // Aviso en el chat de cada atleta, con lo asignado adjunto (a uno mismo no)
+    for (const l of sel) { if (l.id && !l.self) { try { await ntPost(l.id, note || t('Te dejé esto en tu app.'), { t: 'asg', kind: tp.kind, name: tp.name }); } catch (e) {} } }
     tplDone(forClient);
   });
   asgTtlWire('as-ttl');
@@ -11381,7 +11451,7 @@ tabRenderers['sp-templates'] = async function () {
     <input class="sp-search" id="sp-tq" type="search" placeholder="Buscar plantillas…" value="${escapeHtml(_sp.tq || '')}">
     ${shown.map(tp => `<div class="sp-card"><div class="sp-card-top"><div class="sp-card-n">${escapeHtml(tp.name)}</div><span class="usr-badge">${ASG_KINDS[tp.kind]}</span></div>
       <div class="sp-card-d">${asgSummary(tp.kind, tp.payload || {})}</div>
-      <div class="sp-card-btns"><button class="btn-secondary" data-tp-del="${tp.id}">Eliminar</button>${tp.kind === 'diet' || tp.kind === 'routine' ? `<button class="btn-secondary" data-tp-edit="${tp.id}">Editar</button>` : ''}<button class="btn-primary" data-tp-assign="${tp.id}">Asignar</button></div></div>`).join('') || `<div class="sp-empty">${list.length ? 'Ninguna plantilla coincide con la búsqueda.' : 'Aún no tienes plantillas. Crea la primera aquí abajo.'}</div>`}
+      <div class="sp-card-btns"><button class="btn-secondary" data-tp-del="${tp.id}">Eliminar</button>${tp.kind === 'diet' || tp.kind === 'routine' ? `<button class="btn-secondary" data-tp-edit="${tp.id}">Editar</button>` : ''}<button class="btn-secondary" data-tp-me="${tp.id}">Para mí</button><button class="btn-primary" data-tp-assign="${tp.id}">Asignar</button></div></div>`).join('') || `<div class="sp-empty">${list.length ? 'Ninguna plantilla coincide con la búsqueda.' : 'Aún no tienes plantillas. Crea la primera aquí abajo.'}</div>`}
     <div class="sp-h">Nueva plantilla</div>
     <div class="sp-actions" style="margin-top:0;">${kinds.map(k => `<button class="sp-act" data-tp-new="${k}">${ASG_KINDS[k]}</button>`).join('')}</div>`;
   const inp = document.getElementById('sp-tq');
@@ -11389,6 +11459,7 @@ tabRenderers['sp-templates'] = async function () {
   el.querySelectorAll('[data-tp-new]').forEach(b => b.addEventListener('click', () => openTemplateEditor(b.dataset.tpNew, null)));
   el.querySelectorAll('[data-tp-edit]').forEach(b => b.addEventListener('click', () => { const tp = list.find(x => x.id === b.dataset.tpEdit); if (!tp) return; if (tp.kind === 'routine') openRoutineTemplateEditor(tp, null); else if (eqIsPlan(tp.payload)) openEqEditor({ tpl: tp }, null); else openDietEditor({ tpl: tp }, null); }));
   el.querySelectorAll('[data-tp-assign]').forEach(b => b.addEventListener('click', () => openAssign(list.find(x => x.id === b.dataset.tpAssign), null)));
+  tplWireMe(el, list);
   el.querySelectorAll('[data-tp-del]').forEach(b => b.addEventListener('click', async () => {
     if (!confirm('¿Eliminar esta plantilla? Lo que ya asignaste no cambia.')) return;
     try { await sbRest('templates?id=eq.' + b.dataset.tpDel, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); } catch (e) {}

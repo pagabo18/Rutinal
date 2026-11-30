@@ -56,6 +56,7 @@ class SB(FakeSB):
                 if v=='not.is.null': sel=[r for r in sel if r.get(k) is not None]
         if rq.method=='GET': s.J(route,sorted(sel,key=lambda r:(r.get('taken_on','') if tbl in('assessments','progress_photos') else r.get('week_of','') if tbl=='checkins' else '',r['created_at']),reverse='desc' in qs.get('order',[''])[0])); return True
         if rq.method=='POST':
+            made=[]
             for r in (body if isinstance(body,list) else [body]):
                 r=dict(r); s.n+=1; r['id']='id%d'%s.n; r['created_at']='2026-11-22T10:00:%02d+00:00'%(s.n%60); r.setdefault('status','active')
                 if tbl=='templates': r['owner_id']=myid
@@ -78,7 +79,8 @@ class SB(FakeSB):
                 if tbl=='notes':
                     r['author_id']=myid
                     if not any(l['id']==r['link_id'] and l['status']=='active' and myid in (l['spec'],l['client']) for l in s.links): s.J(route,{'message':'rls'},403); return True
-                T.append(r)
+                T.append(r); made.append(r)
+            if 'return=representation' in (rq.headers.get('prefer') or ''): s.J(route,made,201); return True
             route.fulfill(status=201,headers=s.H); return True
         if rq.method=='PATCH':
             for r in sel:

@@ -25,7 +25,7 @@ with sync_playwright() as p:
     I.click('[data-sp-t="progress"]'); I.wait_for_timeout(300); print('8 progreso:',I.inner_text('#sp-tabbody').replace('\n',' | ')[:200]); I.screenshot(path='/tmp/t/sp_%s_progress.png'%lang)
     I.click('[data-sp-t="logs"]'); I.wait_for_timeout(300); print('9 registros:',I.inner_text('#sp-tabbody').replace('\n',' | ')[:120])
     # plantillas
-    I.click('nav button[data-tab="sp-templates"]'); I.wait_for_timeout(600); I.click('#tab-sp-templates [data-tp-new="routine"]'); I.wait_for_timeout(300); I.click('#sheet-save'); I.wait_for_timeout(800)
+    I.click('nav button[data-tab="sp-templates"]'); I.wait_for_timeout(600); I.click('#tab-sp-templates [data-tp-new="routine"]'); I.wait_for_timeout(300); I.click('#sheet-save'); I.wait_for_timeout(800); (I.click('#ts-done') if I.locator('#ts-done').count() else None); I.wait_for_timeout(300)
     print('10 plantillas:',sec(I,'sp-templates')[:200],'| hoja abierta',I.evaluate("document.getElementById('sheet').classList.contains('show')")); I.screenshot(path='/tmp/t/sp_%s_tpl.png'%lang)
     I.click('#tab-sp-templates [data-tp-assign]'); I.wait_for_timeout(600); I.check('[data-as-c="0"]'); I.click('#sheet-save'); I.wait_for_timeout(800)
     I.click('nav button[data-tab="sp-clients"]'); I.wait_for_timeout(900); I.click('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]'); I.wait_for_timeout(900); I.click('[data-sp-t="plans"]'); I.wait_for_timeout(300); print('11 asignado en ficha:',I.inner_text('#sp-tabbody').replace('\n',' | ')[:120])

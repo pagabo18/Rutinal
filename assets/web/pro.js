@@ -1045,8 +1045,10 @@ function rxOpenPreview(title, cfg, ctx) {
       const rs = rxToRoutines(plan, cfg, ctx && ctx.prefix);
       if (ctx && ctx.spec) {
         const sv = document.getElementById('sheet-save'); if (sv) sv.disabled = true;
-        try { await sbRest('templates', { method: 'POST', body: rs.map(r => { const c = Object.assign({}, r); delete c._dow; return { kind: 'routine', name: r.name, payload: c }; }), headers: { Prefer: 'return=minimal' } }); }
+        let rows = null;
+        try { rows = await sbRest('templates?select=id,kind,name,payload', { method: 'POST', body: rs.map(r => { const c = Object.assign({}, r); delete c._dow; return { kind: 'routine', name: r.name, payload: c }; }), headers: { Prefer: 'return=representation' } }); }
         catch (e) { document.getElementById('rx-msg').textContent = authErr(e.code); if (sv) sv.disabled = false; return; }
+        if (typeof tplSaved === 'function') return tplSaved(rows, ctx.forClient, () => openTemplates(ctx.forClient));
         if (typeof openTemplates === 'function') openTemplates(ctx.forClient); return;
       }
       const all = gymRoutines(), sch = gymSchedule(), doSched = document.getElementById('rx-sched').checked;
@@ -1075,7 +1077,9 @@ function openRoutinePlans(ctx) {
     ${ctx && ctx.spec ? `<div class="setting-label" style="margin-top:14px;">Otros deportes</div>${SPORT_ROUTINES.map((r, i) => `<button class="rx-card" data-rp-sport="${i}"><b>${r.name}</b><span>${r.ex.map(e => e[0]).join(' · ')}</span></button>`).join('')}` : '<button class="btn-secondary" id="rp-sport" style="width:100%;margin-top:6px;">Rutinas por deporte</button>'}`);
   document.querySelectorAll('[data-rp-sport]').forEach(b => b.addEventListener('click', async () => {
     const r = SPORT_ROUTINES[+b.dataset.rpSport], payload = { name: r.name, meta: { sport: r.sport }, tempo: '', notes: r.note || '', exercises: r.ex.map(e => ({ id: uid(), name: e[0], sets: gymParseSetsText(e[1] + 'x' + e[2]).length ? gymParseSetsText(e[1] + 'x' + e[2]) : [{ count: e[1], reps: e[2], note: '' }] })) };
-    try { await sbRest('templates', { method: 'POST', body: { kind: 'routine', name: r.name, payload }, headers: { Prefer: 'return=minimal' } }); } catch (e) { alert(authErr(e.code)); return; }
+    let row = null;
+    try { row = await sbRest('templates?select=id,kind,name,payload', { method: 'POST', body: { kind: 'routine', name: r.name, payload }, headers: { Prefer: 'return=representation' } }); } catch (e) { alert(authErr(e.code)); return; }
+    if (typeof tplSaved === 'function') return tplSaved(row, ctx.forClient, () => openTemplates(ctx.forClient));
     if (typeof openTemplates === 'function') openTemplates(ctx.forClient);
   }));
   document.querySelectorAll('[data-rp]').forEach(b => b.addEventListener('click', () => {

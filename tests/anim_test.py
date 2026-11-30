@@ -20,7 +20,7 @@ with sync_playwright() as p:
     A=ctx2(b,SEEDA); login(A,'ana','secreta1',True); A.wait_for_timeout(600)
     A.evaluate("openLinks()"); A.wait_for_timeout(500); A.fill('#lk-code',code); A.click('#lk-go'); A.wait_for_timeout(500); shot(A,'aceptar_invitacion'); A.click('#lk-accept'); A.wait_for_timeout(900); A.evaluate("closeSheet()")
     # especialista prepara contenido
-    N.click('nav button[data-tab="sp-templates"]'); N.wait_for_timeout(600); N.click('#tab-sp-templates [data-tp-new="routine"]'); N.wait_for_timeout(300); N.click('#sheet-save'); N.wait_for_timeout(800)
+    N.click('nav button[data-tab="sp-templates"]'); N.wait_for_timeout(600); N.click('#tab-sp-templates [data-tp-new="routine"]'); N.wait_for_timeout(300); N.click('#sheet-save'); N.wait_for_timeout(800); (N.click('#ts-done') if N.locator('#ts-done').count() else None); N.wait_for_timeout(300)
     N.click('#tab-sp-templates [data-tp-new="diet"]'); N.wait_for_timeout(300); N.click('#dk-menu'); N.wait_for_timeout(400); N.fill('#de-name','Plan definición')
     for meal,q,g in (('breakfast','avena',80),('breakfast','huevo',150),('lunch','pollo',200),('dinner','arroz',150)):
         N.click('[data-de-add="%s"]'%meal); N.wait_for_timeout(200); N.fill('#de-q',q); N.wait_for_timeout(1300); N.click('[data-de-pick="0"]'); N.wait_for_timeout(200)

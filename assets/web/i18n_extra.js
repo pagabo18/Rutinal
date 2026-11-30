@@ -7341,6 +7341,66 @@ window.__I18N_EXTRA = {
    "pt-BR": "Essa senha é fácil demais de adivinhar. Use uma mais longa, que não seja uma palavra, uma sequência ou seu usuário.",
    "fr": "Ce mot de passe est trop facile à deviner. Choisis-en un plus long, qui ne soit ni un mot, ni une suite, ni ton identifiant."
   },
+  "Plantilla guardada": {
+   "en": "Template saved",
+   "pt-BR": "Modelo salvo",
+   "fr": "Modèle enregistré"
+  },
+  "Plantillas guardadas": {
+   "en": "Templates saved",
+   "pt-BR": "Modelos salvos",
+   "fr": "Modèles enregistrés"
+  },
+  "Asignármela": {
+   "en": "Assign it to me",
+   "pt-BR": "Atribuir a mim",
+   "fr": "Me l’assigner"
+  },
+  "Asignármelas": {
+   "en": "Assign them to me",
+   "pt-BR": "Atribuir a mim",
+   "fr": "Me les assigner"
+  },
+  "Te aparece en tu modo Atleta, como a cualquiera de tus atletas.": {
+   "en": "It shows up in your Athlete mode, just like for any of your athletes.",
+   "pt-BR": "Aparece no seu modo Atleta, como para qualquer um dos seus atletas.",
+   "fr": "Il apparaît dans ton mode Athlète, comme pour tes athlètes."
+  },
+  "Asignar a atletas": {
+   "en": "Assign to athletes",
+   "pt-BR": "Atribuir a atletas",
+   "fr": "Assigner aux athlètes"
+  },
+  "Para mí": {
+   "en": "For me",
+   "pt-BR": "Para mim",
+   "fr": "Pour moi"
+  },
+  "Asignada": {
+   "en": "Assigned",
+   "pt-BR": "Atribuída",
+   "fr": "Assignée"
+  },
+  "plantillas": {
+   "en": "templates",
+   "pt-BR": "modelos",
+   "fr": "modèles"
+  },
+  "Listo: ya está en tu modo Atleta.": {
+   "en": "Done: it’s now in your Athlete mode.",
+   "pt-BR": "Pronto: já está no seu modo Atleta.",
+   "fr": "C’est fait : c’est dans ton mode Athlète."
+  },
+  "Listo: ya están en tu modo Atleta.": {
+   "en": "Done: they’re now in your Athlete mode.",
+   "pt-BR": "Pronto: já estão no seu modo Atleta.",
+   "fr": "C’est fait : ils sont dans ton mode Athlète."
+  },
+  "Tu cuenta no tiene la especialidad para asignarte esto.": {
+   "en": "Your account doesn’t have the specialty to assign this to yourself.",
+   "pt-BR": "Sua conta não tem a especialidade para atribuir isso a você.",
+   "fr": "Ton compte n’a pas la spécialité pour te l’assigner."
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

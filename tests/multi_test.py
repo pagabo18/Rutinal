@@ -25,8 +25,8 @@ with sync_playwright() as p:
     N.click('[data-sp-t="progress"]'); N.wait_for_timeout(500); t=N.inner_text('#sp-tabbody').replace('\n',' | '); print('8 progreso tiene nutri y gym:','DÍAS CON COMIDAS' in t.upper(), 'ENTRENAMIENTOS' in t.upper())
     N.click('#sp-c-assign'); N.wait_for_timeout(600); print('9 tipos asignables:',N.evaluate("[...document.querySelectorAll('[data-tp-new]')].map(b=>b.dataset.tpNew).join(',')")); N.evaluate("closeSheet()")
     # plantilla de rutina (coach) y metas (nutri) al mismo entrenado
-    N.click('nav button[data-tab="sp-templates"]'); N.wait_for_timeout(600); N.click('#tab-sp-templates [data-tp-new="targets"]'); N.wait_for_timeout(300); N.fill('#te-name','Metas'); N.fill('#te-kcal','2100'); N.fill('#te-p','150'); N.click('#sheet-save'); N.wait_for_timeout(800)
-    N.click('#tab-sp-templates [data-tp-new="routine"]'); N.wait_for_timeout(300); N.click('#sheet-save'); N.wait_for_timeout(800)
+    N.click('nav button[data-tab="sp-templates"]'); N.wait_for_timeout(600); N.click('#tab-sp-templates [data-tp-new="targets"]'); N.wait_for_timeout(300); N.fill('#te-name','Metas'); N.fill('#te-kcal','2100'); N.fill('#te-p','150'); N.click('#sheet-save'); N.wait_for_timeout(800); (N.click('#ts-done') if N.locator('#ts-done').count() else None); N.wait_for_timeout(300)
+    N.click('#tab-sp-templates [data-tp-new="routine"]'); N.wait_for_timeout(300); N.click('#sheet-save'); N.wait_for_timeout(800); (N.click('#ts-done') if N.locator('#ts-done').count() else None); N.wait_for_timeout(300)
     for i in range(2):
         N.locator('#tab-sp-templates [data-tp-assign]').nth(i).click(); N.wait_for_timeout(600); N.check('[data-as-c="0"]'); N.click('#sheet-save'); N.wait_for_timeout(900)
     print('10 asignaciones por rol:',sorted((r['kind'],r['role']) for r in sb.tables['assignments']))
