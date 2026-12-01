@@ -7496,6 +7496,16 @@ window.__I18N_EXTRA = {
    "pt-BR": "O especialista principal deve ser um especialista com acesso ativo (e não a mesma conta).",
    "fr": "Le spécialiste principal doit être un spécialiste avec un accès actif (et pas le même compte)."
   },
+  "+ más": {
+   "en": "+ more",
+   "pt-BR": "+ mais",
+   "fr": "+ plus"
+  },
+  "+ Comentario del ejercicio": {
+   "en": "+ Exercise comment",
+   "pt-BR": "+ Comentário do exercício",
+   "fr": "+ Commentaire de l’exercice"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

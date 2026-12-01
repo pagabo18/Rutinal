@@ -1517,6 +1517,8 @@ MAP = [
 ("Sus atletas siguen activos y quedan sin especialista principal:", "Their athletes stay active and are left without a main specialist:", "Os atletas continuam ativos e ficam sem especialista principal:", "Ses athlètes restent actifs et n’ont plus de spécialiste principal :"),
 ("De quién depende esta cuenta. Se asigna solo al crearla desde un especialista o al aceptar su primera invitación.", "Who this account depends on. It is set automatically when a specialist creates the account or when its first invitation is accepted.", "De quem esta conta depende. É definido automaticamente quando um especialista cria a conta ou quando o primeiro convite é aceito.", "De qui dépend ce compte. Il est défini automatiquement quand un spécialiste crée le compte ou quand sa première invitation est acceptée."),
 ("El especialista principal debe ser un especialista con acceso activo (y no la misma cuenta).", "The main specialist must be a specialist with active access (and not the same account).", "O especialista principal deve ser um especialista com acesso ativo (e não a mesma conta).", "Le spécialiste principal doit être un spécialiste avec un accès actif (et pas le même compte)."),
+("+ más", "+ more", "+ mais", "+ plus"),
+("+ Comentario del ejercicio", "+ Exercise comment", "+ Comentário do exercício", "+ Commentaire de l’exercice"),
 # --- Acceso / inicio de sesión ---
 ("Perfil de atleta", "Athlete profile", "Perfil de atleta", "Profil d'athlète"),
 ("Tus deportes, nivel y marcas", "Your sports, level and personal bests", "Seus esportes, nível e marcas", "Vos sports, niveau et records"),

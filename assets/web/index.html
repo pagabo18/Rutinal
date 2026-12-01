@@ -1741,11 +1741,13 @@
   .gym-pick-item span { font-size: 12px; color: var(--text-3); }
   .gym-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .gym-chip { font-size: 11px; background: var(--surface-2); border-radius: 999px; padding: 3px 9px; color: var(--text-2); }
-  button.gym-chip { border: 0; font-family: inherit; cursor: pointer; line-height: inherit; }
-  .gym-chip.empty { background: none; box-shadow: inset 0 0 0 1px var(--border, rgba(0,0,0,.12)); color: var(--text-3); }
+  .gym-chips { align-items: center; }
+  button.gym-chip { border: 0; font-family: inherit; font-size: 11px; cursor: pointer; line-height: inherit; min-height: 0; min-width: 0; height: auto; width: auto; margin: 0; flex: 0 0 auto; }
+  .gym-chip.unset { background: none; box-shadow: inset 0 0 0 1px var(--border, rgba(0,0,0,.12)); color: var(--text-3); }
   .gym-tempo-ed { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-2); background: var(--surface-2); border-radius: 999px; padding: 2px 3px 2px 9px; }
   .gym-tempo-in { width: 64px; font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid var(--border, rgba(0,0,0,.15)); border-radius: 8px; background: var(--surface); color: var(--text); }
   .gym-tempo-ok { font: inherit; font-size: 12px; font-weight: 700; border: 0; border-radius: 999px; padding: 4px 10px; background: var(--text); color: var(--bg); cursor: pointer; }
+  .gym-ex-note-add { display: block; width: 100%; margin-top: 10px; padding: 8px 0; border: 0; background: none; text-align: left; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-3); cursor: pointer; }
   .gym-tempo-hint { font-size: 11px; color: var(--text-3); margin-top: 4px; }
   .gym-chip b { font-weight: 700; color: var(--text); }
   .gym-wo-date { font-size: 13px; color: var(--text-3); text-transform: capitalize; }
@@ -2971,10 +2973,10 @@
 
   /* ===== Foto grande del ejercicio abierto ===== */
   .gym-ex-hero { position: relative; display: block; width: 100%; padding: 0; margin: 2px 0 12px; border: 0; border-radius: 14px; overflow: hidden; background: var(--surface-2); cursor: pointer; }
-  .gym-ex-hero img { display: block; width: 100%; height: 210px; object-fit: contain; background: var(--surface-2); }
+  .gym-ex-hero img { display: block; width: 100%; height: 140px; object-fit: contain; background: var(--surface-2); }
   .gym-hero-zoom { position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(9, 9, 11, .72); color: #fff; }
   .gym-hero-zoom.gym-hero-info { width: auto; height: auto; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-  @media (min-width: 700px) { .gym-ex-hero img { height: 260px; } }
+  @media (min-width: 700px) { .gym-ex-hero img { height: 200px; } }
 
   .cv-addrow { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 12px; padding: 12px 14px; border: 1px dashed var(--border-strong); border-radius: 16px; background: transparent; color: var(--text); text-align: left; font: inherit; cursor: pointer; }
   .cv-addrow-ic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-size: 20px; font-weight: 600; flex: 0 0 32px; }
@@ -14777,6 +14779,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
   const exComplete = ex => exDoneCount(ex) >= Math.max(1, gymTotalSets(ex));
   let openId = focusId || (r.exercises.find(ex => !exComplete(ex)) || {}).id || null;
   let tempoEd = null; // ejercicio con el tempo abierto para escribirlo
+  let exNoteEd = null; // ejercicio con el comentario abierto (si ya tiene texto se ve siempre)
 
   const chip = (k, v) => v ? `<span class="gym-chip"><b>${k}</b> ${escapeHtml(v)}</span>` : '';
   const sportR = gymIsSport(r);
@@ -14827,7 +14830,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
       </div>${tagOpen === ex.id + ':' + i ? noteIn + gymSetPainHtml(ex.id, i, s, true) : noteView + gymSetPainHtml(ex.id, i, s, painAsk === ex.id + ':' + i)}`;
       const tg = (s.tags || []).filter(id => GYM_TECH_BY[id]), tOpen = tagOpen === ex.id + ':' + i;
       return `<div class="gym-set${s.done ? ' done' : ''}${tOpen ? ' tagging' : ''}" data-ex="${ex.id}" data-i="${i}">
-        <button class="gym-set-target" data-set-tags="${ex.id}:${i}" aria-label="Técnica de la serie"><b>${i + 1}</b><small>${i < base ? escapeHtml(gymSetRepsForIndex(ex, i)) : '+'}</small>${tg.length ? `<span class="set-tech">${tg.map(id => gymTechIcon(id, 11)).join('')}</span>` : '<span class="set-tech add">+ técnica</span>'}${s.note && String(s.note).trim() ? '' : '<span class="set-tech add">+ nota</span>'}${s.pain > 0 ? `<span class="set-pain-v p${gymPainLvl(s.pain)}"><span>Dolor</span> ${s.pain}</span>` : ''}</button>
+        <button class="gym-set-target" data-set-tags="${ex.id}:${i}" aria-label="Técnica de la serie"><b>${i + 1}</b><small>${i < base ? escapeHtml(gymSetRepsForIndex(ex, i)) : '+'}</small>${tg.length ? `<span class="set-tech">${tg.map(id => gymTechIcon(id, 11)).join('')}</span>` : ''}${tg.length || (s.note && String(s.note).trim()) || s.pain > 0 ? '' : '<span class="set-tech add">+ más</span>'}${s.pain > 0 ? `<span class="set-pain-v p${gymPainLvl(s.pain)}"><span>Dolor</span> ${s.pain}</span>` : ''}</button>
         <input class="gym-in" inputmode="decimal" data-f="kg" value="${escapeHtml(gymDispW(s.kg))}" placeholder="${rec(i) ? escapeHtml(gymDispW(rec(i))) : prev && prev.kg ? escapeHtml(gymDispW(prev.kg)) : U}">
         <input class="gym-in" inputmode="numeric" data-f="reps" value="${escapeHtml(s.reps || '')}" placeholder="${prev && prev.reps ? escapeHtml(prev.reps) : 'reps'}">
         <input class="gym-in rir" inputmode="numeric" data-f="rir" maxlength="3" value="${escapeHtml(s.rir == null ? '' : s.rir)}" placeholder="${escapeHtml(String(ex.rir || '').split(/[-–]/)[0] || '–')}">
@@ -14841,7 +14844,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
     // Tempo: todos los ejercicios lo tienen; se toca para escribirlo o cambiarlo y queda en la rutina
     const tempoChip = tempoEd === exOrig.id
       ? `<span class="gym-tempo-ed"><b>Tempo</b><input class="gym-tempo-in" data-gym-tempo-in="${exOrig.id}" value="${escapeHtml(exOrig.tempo || '')}" placeholder="${escapeHtml(r.tempo || '3-1-2')}" maxlength="12" autocomplete="off"><button class="gym-tempo-ok" data-gym-tempo-ok="${exOrig.id}">Listo</button></span>`
-      : `<button class="gym-chip gym-tempo${tempo ? '' : ' empty'}" data-gym-tempo="${exOrig.id}"><b>Tempo</b> ${tempo ? escapeHtml(tempo) : '+'}</button>`;
+      : `<button class="gym-chip gym-tempo${tempo ? '' : ' unset'}" data-gym-tempo="${exOrig.id}"><b>Tempo</b> ${tempo ? escapeHtml(tempo) : '+'}</button>`;
     const extra = sportR ? [chip('Descanso', ex.rest)].join('') : [chip('%1RM', pctTxt), tempoChip, chip('Descanso', ex.rest), best1rm ? chip('1RM est.', gymFmtKg(best1rm) + ' ' + U) : ''].join('');
     const adv = sw || sportR ? null : gymAdvice(r, ex, dateKey);
     const advHtml = adv ? `<div class="gym-adv ${adv.kind}"><b>${adv.title}</b> <span>${escapeHtml(adv.text)}</span></div>` : '';
@@ -14860,8 +14863,10 @@ function openGymWorkout(routineId, dateKey, focusId) {
       ${lastTxt}
       <div class="gym-sets"><div class="gym-set gym-set-h">${sportR ? '<div>Serie</div><div>Tiempo</div><div>Dist./reps</div><div translate="no">RPE</div><div>Hecho</div>' : `<div>Serie</div><div translate="no">${U}</div><div>Reps</div><div translate="no">RIR</div><div>Hecho</div>`}</div>${rows}</div>
       <div class="gym-setbtns"><button class="gym-addset" data-gym-addset="${ex.id}">+ Agregar serie</button>${cur.length > base ? `<button class="gym-addset rm" data-gym-rmset="${ex.id}">Quitar serie</button>` : ''}</div>
-      <div class="gym-set-hint">${sportR ? 'Toca el número de una serie para dejarle un comentario.' : 'Toca el número de una serie para marcar la técnica, el dolor o dejarle un comentario.'}</div>
-      <textarea class="field-input gym-ex-note" data-ex-note="${ex.id}" rows="2" maxlength="300" placeholder="Comentario del ejercicio (opcional): algo que haga falta explicar">${escapeHtml((lg.exNote || {})[ex.id] || '')}</textarea>
+      ${sportR ? '<div class="gym-set-hint">Toca el número de una serie para dejarle un comentario.</div>' : ''}
+      ${(lg.exNote || {})[ex.id] || exNoteEd === ex.id
+        ? `<textarea class="field-input gym-ex-note" data-ex-note="${ex.id}" rows="2" maxlength="300" placeholder="Comentario del ejercicio (opcional): algo que haga falta explicar">${escapeHtml((lg.exNote || {})[ex.id] || '')}</textarea>`
+        : `<button class="gym-ex-note-add" data-ex-note-open="${ex.id}">+ Comentario del ejercicio</button>`}
       ${feelHtml}
       ${swapBtn}
     </div>`;
@@ -15042,6 +15047,10 @@ function openGymWorkout(routineId, dateKey, focusId) {
       setVal(row.dataset.ex, +row.dataset.i, inp.dataset.f, inp.dataset.f === 'kg' ? gymStoreW(v) : ef != null ? ef : inp.dataset.f === 'time' ? inp.value.replace(/[^0-9:.]/g, '').slice(0, 8) : v);
     }));
     sb.querySelectorAll('[data-gym-unit]').forEach(b => b.addEventListener('click', () => { S.set('gym_unit', b.dataset.gymUnit); draw(); }));
+    sb.querySelectorAll('[data-ex-note-open]').forEach(b => b.addEventListener('click', () => {
+      exNoteEd = b.dataset.exNoteOpen; draw();
+      const ta = sb.querySelector(`[data-ex-note="${exNoteEd}"]`); if (ta) ta.focus();
+    }));
     sb.querySelectorAll('[data-gym-tempo]').forEach(b => b.addEventListener('click', () => {
       tempoEd = b.dataset.gymTempo; openId = tempoEd; draw();
       const inp = sb.querySelector('[data-gym-tempo-in]'); if (inp) { inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} }
@@ -15083,7 +15092,12 @@ function openGymWorkout(routineId, dateKey, focusId) {
         row.querySelectorAll('.gym-in').forEach(inp => { if (!inp.value && inp.placeholder && !/^(kg|lb|reps)$/.test(inp.placeholder)) { inp.value = inp.placeholder; setVal(exId, i, inp.dataset.f, inp.dataset.f === 'kg' ? gymStoreW(inp.value) : inp.value); } });
       }
       setVal(exId, i, 'done', !was);
-      painAsk = !was ? exId + ':' + i : null;
+      // Dolor: se pregunta en la primera serie hecha de cada ejercicio; en las siguientes, solo si ya hubo dolor
+      // (con el número de la serie se puede anotar siempre)
+      const sets = lg.ex[exId] || [];
+      const doneBefore = sets.filter((x, k) => k !== i && x && x.done);
+      const hurt = doneBefore.some(x => x.pain > 0);
+      painAsk = !was && (!doneBefore.length || hurt) ? exId + ':' + i : null;
       if (!was && !lg.start) { lg.start = Date.now(); persist(); }
       if (!was) {
         if (navigator.vibrate) navigator.vibrate(15);

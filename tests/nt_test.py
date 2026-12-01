@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.screenshot(path='/tmp/g/nt_1_serie.png')
     pg.click(row+' .gym-set-target'); pg.wait_for_timeout(400)
     print('nota visible:', pg.locator(row+' + .set-note').inner_text() if pg.locator('.set-note').count() else None)
-    pg.fill('[data-ex-note="x1"]','Sentí el hombro derecho raro al bajar'); pg.wait_for_timeout(300)
+    pg.click('[data-ex-note-open="x1"]'); pg.wait_for_timeout(200); pg.fill('[data-ex-note="x1"]','Sentí el hombro derecho raro al bajar'); pg.wait_for_timeout(300)
     pg.evaluate("document.querySelector('[data-ex-note=\"x1\"]').scrollIntoView({block:'center'})"); pg.wait_for_timeout(300); pg.screenshot(path='/tmp/g/nt_2_ejercicio.png')
     lg=pg.evaluate("gymLogs()[keyDate()]"); print('guardado:', lg['ex']['x1'][0].get('note'), '|', lg.get('exNote'))
     pg.evaluate("openGymWorkout('rc1', keyDate())"); pg.wait_for_timeout(600); print('al reabrir:', pg.input_value('[data-ex-note="x1"]'))
