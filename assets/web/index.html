@@ -2750,6 +2750,10 @@
   .aev-t { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--mc); border-radius: 14px; padding: 10px 12px; } .aev-t.old { opacity: .62; }
   .aev-t > span { display: block; font-size: 11px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; } .aev-t b { display: block; font-size: 19px; color: var(--mc); margin-top: 3px; font-variant-numeric: tabular-nums; } .aev-t small { display: block; font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
   .aev-open { width: 100%; margin-bottom: 10px; }
+  /* Importar programa en PDF */
+  .rx-ex.pp-abs .rx-ex-n::before { content: 'Abs · '; color: var(--text-3); font-weight: 500; }
+  .pp-note { color: var(--text-3); font-size: 12px; } .pp-tip { font-size: 12.5px; color: var(--text-2); line-height: 1.45; padding: 8px 10px; margin-top: 8px; background: var(--surface-2); border-radius: 10px; }
+  .pp-det { margin-top: 12px; font-size: 13px; } .pp-det summary { cursor: pointer; font-weight: 600; } .pp-det div { white-space: pre-wrap; color: var(--text-2); line-height: 1.45; margin-top: 8px; } .pp-det small { color: var(--text-3); }
   /* Plantillas: crear arriba, filtros y tarjetas con imagen */
   .tpl-new { margin: 8px 0 6px; } .tpl-new-h { font-size: 13px; font-weight: 700; color: var(--text-2); margin-bottom: 8px; }
   .tpl-new-b { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; } .tpl-new-b::-webkit-scrollbar { display: none; }
@@ -10464,7 +10468,7 @@ function tplBrowserHtml(list, opts) {
   shown = shown.slice().sort((a, b) => _tplF.sort === 'name' ? String(a.name).localeCompare(String(b.name), _loc(), { numeric: true }) : _tplF.sort === 'kind' ? (KO.indexOf(a.kind) - KO.indexOf(b.kind)) || String(a.name).localeCompare(String(b.name), _loc(), { numeric: true }) : String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
   const kc = k => shown0.filter(tp => tp.kind === k).length;
   return `<div class="tpl-new"><div class="tpl-new-h">Nueva plantilla</div><div class="tpl-new-b">${kinds.map(k => `<button class="tpl-nb" data-tp-new="${k}"><i style="${tplClass({ kind: k, name: '', payload: {} }).img}"></i><span>${ASG_KINDS[k]}</span></button>`).join('')}
-      ${kinds.includes('routine') ? '<button class="tpl-nb alt" id="tp-rx-plans"><i style="--ph:url(img/ph-squat.jpg)"></i><span>Rutinas prehechas</span></button><button class="tpl-nb alt" id="tp-rx-ai"><i style="--ph:url(img/ph-pullup.jpg)"></i><span>Asistente</span></button>' : ''}</div></div>
+      ${kinds.includes('routine') ? '<button class="tpl-nb alt" id="tp-rx-plans"><i style="--ph:url(img/ph-squat.jpg)"></i><span>Rutinas prehechas</span></button><button class="tpl-nb alt" id="tp-rx-ai"><i style="--ph:url(img/ph-pullup.jpg)"></i><span>Asistente</span></button><button class="tpl-nb alt" id="tp-rx-pdf"><i style="--ph:url(img/tpl-note.svg)"></i><span>Importar PDF</span></button>' : ''}</div></div>
     ${shown0.length ? `<div class="pl-f tpl-f">
       <div class="pl-chips" data-tpl-g="k"><button class="${!_tplF.k ? 'on' : ''}" data-v="">Todas <small translate="no">${shown0.length}</small></button>${kinds.filter(kc).map(k => `<button class="${_tplF.k === k ? 'on' : ''}" data-v="${k}">${ASG_KINDS[k]} <small translate="no">${kc(k)}</small></button>`).join('')}</div>
       ${tags.length > 1 ? `<div class="pl-chips sub" data-tpl-g="tag"><button class="${!_tplF.tag ? 'on' : ''}" data-v="">Todo</button>${tags.map(t2 => `<button class="${_tplF.tag === t2 ? 'on' : ''}" data-v="${escapeHtml(t2)}" translate="no">${escapeHtml(t2)}</button>`).join('')}</div>` : ''}
@@ -10500,6 +10504,7 @@ async function openTemplates(forClient) {
   document.querySelectorAll('[data-tp-new]').forEach(b => b.addEventListener('click', () => openTemplateEditor(b.dataset.tpNew, forClient)));
   const rxp = document.getElementById('tp-rx-plans'); if (rxp) rxp.addEventListener('click', () => openRoutinePlans({ spec: true, forClient }));
   const rxa = document.getElementById('tp-rx-ai'); if (rxa) rxa.addEventListener('click', () => openRoutineAssistant({ spec: true, forClient }));
+  const rxf = document.getElementById('tp-rx-pdf'); if (rxf) rxf.addEventListener('click', () => gymPickPdf({ spec: true, forClient }));
   document.querySelectorAll('[data-tp-del]').forEach(b => b.addEventListener('click', async () => {
     if (!confirm('¿Eliminar esta plantilla? Lo que ya asignaste no cambia.')) return;
     try { await sbRest('templates?id=eq.' + b.dataset.tpDel, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); } catch (e) {}
@@ -11677,6 +11682,7 @@ tabRenderers['sp-templates'] = async function (cached) {
   tplBrowserWire(el, () => { const y = window.scrollY; tabRenderers['sp-templates'](true).then(() => window.scrollTo(0, y)); });
   const rxp = document.getElementById('tp-rx-plans'); if (rxp) rxp.addEventListener('click', () => openRoutinePlans({ spec: true }));
   const rxa = document.getElementById('tp-rx-ai'); if (rxa) rxa.addEventListener('click', () => openRoutineAssistant({ spec: true }));
+  const rxf = document.getElementById('tp-rx-pdf'); if (rxf) rxf.addEventListener('click', () => gymPickPdf({ spec: true }));
   const inp = document.getElementById('sp-tq');
   inp.addEventListener('change', () => { _sp.tq = inp.value; tabRenderers['sp-templates'](true); });
   el.querySelectorAll('[data-tp-new]').forEach(b => b.addEventListener('click', () => openTemplateEditor(b.dataset.tpNew, null)));
@@ -16593,7 +16599,7 @@ function loadPdfJs() {
   return _pdfJsPromise;
 }
 
-async function gymImportPdf(file) {
+async function gymImportPdf(file, ctx) {
   const t = s => (window.i18n && window.i18n.t) ? window.i18n.t(s) : s;
   openSheet('Importar PDF', '<div class="food-loader">Leyendo el PDF…</div>');
   try {
@@ -16607,6 +16613,9 @@ async function gymImportPdf(file) {
       const tc = await p.getTextContent();
       pages.push({ w: vp.width, h: vp.height, page: p, items: tc.items.map(it => ({ str: it.str, x: it.transform[4], top: vp.height - it.transform[5] - (it.height || 0), w: it.width, h: it.height })) });
     }
+    // Programa de varios días (Día 1, Día 2… con tabla Series | Reps | RIR)
+    let prog = null; try { prog = gymParsePdfProgram(pages); } catch (e) { prog = null; }
+    if (prog) { await loadGymDb().catch(() => {}); return gymProgramPreview(prog, (file.name || '').replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').replace(/^[0-9a-f]{6,}\s+/i, '').trim(), ctx); }
     const parsed = gymParsePdfPages(pages);
     if (!parsed.exercises.length) {
       openSheet('Importar PDF', `<div class="empty">No encontré ejercicios en este PDF. Puedes crear la rutina a mano.</div>`);
@@ -16646,7 +16655,12 @@ async function gymImportPdf(file) {
       })),
       _days: [],
     };
-    openGymEditor(null, draft);
+    if (ctx && ctx.spec) {
+      delete draft._days;
+      openRoutineEditorFor(draft, { title: 'Nueva plantilla', onSave: async (r) => {
+        try { const row = await sbRest('templates?select=id,kind,name,payload', { method: 'POST', body: { kind: 'routine', name: r.name, payload: r }, headers: { Prefer: 'return=representation' } }); return tplSaved(row, ctx.forClient); }
+        catch (e) { alert(authErr(e.code)); } } });
+    } else openGymEditor(null, draft);
     const sb = document.getElementById('sheet-body');
     if (sb) sb.insertAdjacentHTML('afterbegin', `<div class="gym-import-ok">${t('Revisa lo que encontré en el PDF y guarda.')} <b>${draft.exercises.length}</b> ${t('ejercicios')}.</div>`);
   } catch (e) {
@@ -16867,6 +16881,167 @@ function gymParsePdfPages(pages) {
   return { meta, exercises: exercises.filter(e => e.name && (e.sets.length || e.rir || e.rpe)) };
 }
 
+
+/* ---------- Programa de varios días en PDF (tabla Ejercicio | Series | Reps | RIR) ----------
+ * Formato de coach con: indicaciones generales, progresión, distribución semanal (Lunes → Día 1),
+ * un bloque de abdomen para ciertos días, cardio y pasos, y por cada día su tabla e «Indicaciones especiales».
+ * Devuelve null si el PDF no tiene este formato (entonces se usa gymParsePdfPages). */
+function gymParsePdfProgram(pages) {
+  const DAY_RE = /^D[ií]a\s*(\d{1,2})\s*[:.\-–]\s*(.+)$/i;
+  const WD = { lunes: 1, martes: 2, miercoles: 3, jueves: 4, viernes: 5, sabado: 6, domingo: 0 };
+  const fold = x => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  const norm = x => String(x || '').replace(/\s+/g, ' ').trim();
+  // 1) Filas: elementos a la misma altura (±3 pt), unidos si están pegados
+  const rows = [];
+  pages.forEach((pg, pi) => {
+    const its = pg.items.filter(it => it.str && it.str.trim()).sort((a, b) => a.top - b.top || a.x - b.x), rs = [];
+    its.forEach(it => { let r = rs.find(q => Math.abs(q.top - it.top) <= 3); if (!r) rs.push(r = { page: pi, top: it.top, its: [] }); r.its.push(it); });
+    rs.sort((a, b) => a.top - b.top).forEach(r => {
+      r.its.sort((a, b) => a.x - b.x); const segs = [];
+      r.its.forEach(it => { const sg = segs[segs.length - 1];
+        if (sg && it.x - sg.x1 < 8) { sg.str += (it.x - sg.x1 > 1.5 ? ' ' : '') + it.str; sg.x1 = Math.max(sg.x1, it.x + (it.w || 0)); }
+        else segs.push({ str: it.str, x: it.x, x1: it.x + (it.w || 0) }); });
+      segs.forEach(sg => { sg.str = norm(sg.str); });
+      rows.push({ page: pi, top: r.top, segs: segs.filter(sg => sg.str), text: norm(segs.map(sg => sg.str).join(' ')) });
+    });
+  });
+  const isHeader = r => r.segs.some(sg => /^ejercicios?$/i.test(sg.str)) && r.segs.some(sg => /^series$/i.test(sg.str)) && r.segs.some(sg => /^(reps|repeticiones)$/i.test(sg.str));
+  if (rows.filter(isHeader).length < 1 || !rows.some(r => r.segs.length === 1 && DAY_RE.test(r.text))) return null;
+  // 2) Recorrido por secciones
+  const days = {}, sched = {}, intro = [], prog = [], cardio = [], abs = { days: [], ex: [] };
+  let sec = 'intro', ctx = null, cols = null, ccols = null, tipFor = null;
+  const nearest = (x, cs) => { let best = null, bd = 1e9; Object.keys(cs).forEach(k => { const d = Math.abs(cs[k] - x); if (d < bd) { bd = d; best = k; } }); return best; };
+  const reps = x => norm(x).replace(/\s*(a|–|—|-|al)\s*/i, '-').replace(/\s+/g, '');
+  rows.forEach(r => {
+    const t = r.text, f = fold(t), s0 = r.segs[0];
+    if (/^entrenamiento personalizado$/i.test(t)) return;
+    // Distribución semanal: «Lunes | Día 1: …» u «OFF»
+    const wd = s0 && WD[fold(s0.str)];
+    if (wd != null && r.segs.length >= 2) {
+      const rest = norm(r.segs.slice(1).map(sg => sg.str).join(' ')), dm = rest.match(DAY_RE);
+      if (dm) { sched[wd] = +dm[1]; (days[+dm[1]] = days[+dm[1]] || { n: +dm[1], title: norm(dm[2]), ex: [], tips: [] }); }
+      sec = 'sched'; return;
+    }
+    const dm = r.segs.length === 1 && t.match(DAY_RE);
+    if (dm) { const n = +dm[1]; const d = days[n] = days[n] || { n, title: '', ex: [], tips: [] }; d.title = norm(dm[2]); ctx = { kind: 'day', d }; cols = null; sec = 'day'; return; }
+    if (/^abdomen|^abs\b|^core\b/i.test(f) && r.segs.length === 1) { const m = f.match(/d[ií]as?\s+([\d\s,y]+)/); abs.days = m ? (m[1].match(/\d+/g) || []).map(Number) : []; ctx = { kind: 'abs' }; cols = null; sec = 'abs'; return; }
+    if (/^cardio/i.test(f) && r.segs.length === 1) { ctx = { kind: 'cardio' }; ccols = null; sec = 'cardio'; return; }
+    if (/^indicaciones especiales/i.test(f)) { sec = 'tips'; cols = null; tipFor = ctx && ctx.kind === 'day' ? ctx.d : null; return; }
+    if (/^indicaciones$/i.test(f)) { sec = 'intro'; return; }
+    if (/^progresi[oó]n/i.test(f)) { sec = 'prog'; prog.push(t); return; }
+    if (/^distribuci[oó]n/i.test(f)) { sec = 'sched'; return; }
+    if (isHeader(r)) { cols = {}; r.segs.forEach(sg => { const k = fold(sg.str), c = (sg.x + sg.x1) / 2;
+      if (/^series$/.test(k)) cols.sets = c; else if (/^(reps|repeticiones)$/.test(k)) cols.reps = c; else if (/^rir$/.test(k)) cols.rir = c; else if (/^rpe$/.test(k)) cols.rpe = c;
+      else if (/^(descanso|desc)$/.test(k)) cols.rest = c; else if (/^(tempo|cadencia)$/.test(k)) cols.tempo = c; else if (/^ejercicio/.test(k)) cols._x = sg.x; });
+      return; }
+    if (sec === 'cardio' && r.segs.some(sg => /^tipo$/i.test(sg.str))) { ccols = {}; r.segs.forEach(sg => { const k = fold(sg.str), c = (sg.x + sg.x1) / 2; if (/^dias$/.test(k)) ccols.days = c; else if (/^tiempo|^duracion/.test(k)) ccols.time = c; else if (/^intensidad/.test(k)) ccols.int = c; }); return; }
+    // Filas de tabla de ejercicios
+    if (cols && cols.sets != null && (ctx && (ctx.kind === 'day' || ctx.kind === 'abs')) && s0 && s0.x1 < cols.sets - 8) {
+      const left = r.segs.filter(sg => sg.x1 < cols.sets - 8), right = r.segs.filter(sg => sg.x1 >= cols.sets - 8), v = {};
+      right.forEach(sg => { const k = nearest((sg.x + sg.x1) / 2, Object.assign({}, cols, { _x: -1e9 })); if (k && k !== '_x') v[k] = norm((v[k] ? v[k] + ' ' : '') + sg.str); });
+      const cnt = parseInt(v.sets, 10);
+      if (cnt > 0 && cnt < 20 && v.reps) {
+        const ex = { name: norm(left.map(sg => sg.str).join(' ')), sets: [{ count: cnt, reps: reps(v.reps), note: '' }], rir: v.rir ? norm(v.rir).replace(/\s+/g, '') : '', rpe: v.rpe ? norm(v.rpe) : '', rest: v.rest || '', tempo: v.tempo || '', notes: '' };
+        ex._top = r.page * 1e4 + r.top; (ctx.kind === 'abs' ? abs.ex : ctx.d.ex).push(ex); return;
+      }
+      // nombre en dos renglones: se une al ejercicio anterior (solo si va pegado debajo)
+      const list = ctx.kind === 'abs' ? abs.ex : ctx.d.ex, last = list[list.length - 1];
+      if (last && !right.length && !/^[•·\-*▪●]/.test(t) && r.page * 1e4 + r.top - last._top < 13) { last.name = norm(last.name + ' ' + t); last._top = r.page * 1e4 + r.top; return; }
+    }
+    if (sec === 'cardio') {
+      if (!ccols) return;
+      if (s0.x1 < (ccols.days || 1e9) - 8) { const v = {}; r.segs.slice(1).forEach(sg => { const k = nearest((sg.x + sg.x1) / 2, ccols); v[k] = norm((v[k] ? v[k] + ' ' : '') + sg.str); });
+        const pend = cardio._pend && cardio._pend.page === r.page && r.top - cardio._pend.top < 14 ? cardio._pend.t + ' ' : ''; if (pend) cardio._pend = null;
+        cardio.push({ top: r.top, page: r.page, name: s0.str, days: v.days || '', time: v.time || '', int: norm(pend + (v.int || '')) }); }
+      else { const near = cardio.slice().sort((a, b) => Math.abs(a.top - r.top) - Math.abs(b.top - r.top))[0]; if (near && near.page === r.page && Math.abs(near.top - r.top) < 10) near.int = norm(near.int + ' ' + t); else cardio._pend = { t: norm(((cardio._pend || {}).t || '') + ' ' + t), top: r.top, page: r.page }; }
+      return;
+    }
+    if (sec === 'tips' && tipFor) { if (/^[•·\-*▪●]/.test(t)) tipFor.tips.push(norm(t.replace(/^[•·\-*▪●]\s*/, ''))); else if (tipFor.tips.length) tipFor.tips[tipFor.tips.length - 1] += ' ' + t; return; }
+    if (sec === 'prog') { prog.push(t); return; }
+    if (sec === 'intro') intro.push({ t, top: r.page * 1e4 + r.top });
+  });
+  if (cardio._pend && cardio.length) { const c = cardio.slice().sort((a, b) => Math.abs(a.top - cardio._pend.top) - Math.abs(b.top - cardio._pend.top))[0]; c.int = norm(c.int + ' ' + cardio._pend.t); }
+  const list = Object.values(days).filter(d => d.ex.length).sort((a, b) => a.n - b.n);
+  if (!list.length) return null;
+  list.concat([{ ex: abs.ex }]).forEach(d => d.ex.forEach(ex => { delete ex._top; }));
+  // 3) Indicaciones generales: párrafos y campos conocidos
+  // Párrafos: renglones seguidos (≤13 pt) van juntos; un hueco mayor empieza otro
+  const paras = []; let lastTop = -1e9; intro.forEach(l => { if (paras.length && l.top - lastTop <= 13 && !/^>/.test(l.t)) paras[paras.length - 1] += ' ' + l.t; else paras.push(l.t); lastTop = l.top; });
+  const meta = { calentamiento: '', descanso: '', notas: '', extra: '' }, other = [];
+  paras.forEach(p => { const m = p.match(/^([^:]{3,40}):\s*(.*)$/), k = m ? fold(m[1]) : '';
+    if (/^calentamiento/.test(k)) meta.calentamiento = m[2]; else if (/^descans/.test(k)) meta.descanso = m[2]; else other.push(p); });
+  const progTxt = prog.length ? prog[0] + '\n' + prog.slice(1).join('\n') : '';
+  meta.notas = progTxt.trim();
+  meta.extra = other.join('\n');
+  // 4) Indicaciones especiales → nota del ejercicio que nombran (o de la rutina si no se encuentra)
+  const STOP = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'en', 'con', 'c', 'o', 'y', 'al', 'a', 'un', 'una', 'por', 'para']);
+  const toks = x => fold(x).replace(/[^a-z0-9ñ ]+/g, ' ').split(/\s+/).filter(w => w.length > 1 && !STOP.has(w)).map(w => w.replace(/(es|s)$/, ''));
+  list.forEach(d => { d.extra = [];
+    d.tips.forEach(tp => { const m = tp.match(/^([^:]{2,40}):\s*(.+)$/), lab = m ? toks(m[1]) : [];
+      const hit = lab.length && lab.length <= 5 ? d.ex.filter(ex => { const et = toks(ex.name); return lab.every(w => et.some(e => e === w || e.startsWith(w) || w.startsWith(e))); }) : [];
+      if (hit.length) hit.forEach(ex => { ex.notes = norm((ex.notes ? ex.notes + ' ' : '') + m[2]); }); else d.extra.push(tp); }); });
+  // 5) Cardio y pasos
+  const goal = {}, cnotes = [];
+  cardio.forEach(c => { const nm = fold(c.name), nums = (c.time.replace(/,(?=\d{3})/g, '').match(/\d+/g) || []).map(Number);
+    if (/paso/.test(nm) && nums.length) goal.steps = nums[0];
+    else if (/min/.test(fold(c.time)) && nums.length && !goal.min && !/posing|estir|movilidad/.test(nm)) { goal.min = nums[0]; goal.days = parseInt(c.days, 10) || null; goal.what = c.name; goal.int = c.int; }
+    cnotes.push(`${c.name}: ${[c.days ? c.days + ' d/sem' : '', c.time, c.int].filter(Boolean).join(' · ')}`); });
+  return { days: list, sched, abs, meta, goal, cardioNotes: cnotes };
+}
+// Rutinas del programa: «Día N · título», abdomen al final de los días indicados, coincidencias con la base de ejercicios.
+function gymProgramRoutines(prog, progName) {
+  const days = prog.days, absFor = new Set(prog.abs.days || []);
+  return days.map(d => {
+    const exs = d.ex.concat(absFor.has(d.n) ? prog.abs.ex.map(x => Object.assign({}, x, { _abs: 1 })) : []).map(ex => ({ id: uid(), name: ex.name,
+      dbId: window.GYM_DB && typeof gymBestMatch === 'function' ? gymBestMatch(ex.name, d.title) : null, circuit: null,
+      sets: ex.sets, rir: ex.rir, rpe: ex.rpe, tempo: ex.tempo || '', rest: ex.rest || '', notes: ex.notes || '' }));
+    const extra = [prog.meta.extra, d.extra.length ? d.extra.map(x => '• ' + x).join('\n') : '', absFor.has(d.n) && prog.abs.ex.length ? t('Abdomen al final de este día.') : '', prog.cardioNotes.length ? prog.cardioNotes.join('\n') : ''].filter(Boolean).join('\n\n');
+    return { id: uid(), name: `${t('Día')} ${d.n} · ${d.title}`, source: 'pdf', createdAt: Date.now(), tempo: '', _n: d.n,
+      meta: { programa: progName || '', musculos: d.title, calentamiento: prog.meta.calentamiento, descanso: prog.meta.descanso, notas: prog.meta.notas, extra, objetivo: '', periodo: '' },
+      exercises: exs };
+  });
+}
+function gymProgramPreview(prog, progName, ctx) {
+  const spec = ctx && ctx.spec, WDN = [1, 2, 3, 4, 5, 6, 0], dowOf = {};
+  Object.entries(prog.sched).forEach(([wd, n]) => { (dowOf[n] = dowOf[n] || []).push(+wd); });
+  const wdn = d => { const x = new Date(2024, 0, 7 + d).toLocaleDateString(_loc(), { weekday: 'short' }); return x.charAt(0).toUpperCase() + x.slice(1); };
+  const absSet = new Set(prog.abs.days || []), g = prog.goal || {};
+  openSheet('Importar PDF', `<div class="gym-import-ok"><span>Encontré un programa de</span> <b translate="no">${prog.days.length}</b> <span>${prog.days.length === 1 ? 'día' : 'días'}</span>. <span>Revisa y guarda; después puedes editar cada rutina.</span></div>
+    <label class="auth-field"><span>${spec ? 'Nombre del programa (prefijo de las plantillas)' : 'Nombre del programa'}</span><input class="auth-in" id="pp-name" maxlength="60" value="${escapeHtml(progName)}"></label>
+    ${prog.days.map(d => `<div class="rx-day"><div class="rx-day-h"><b translate="no">${escapeHtml(t('Día') + ' ' + d.n + ' · ' + d.title)}</b>${(dowOf[d.n] || []).length ? `<span translate="no">${dowOf[d.n].sort((a, b) => WDN.indexOf(a) - WDN.indexOf(b)).map(wdn).join(' · ')}</span>` : ''}</div>
+      ${d.ex.concat(absSet.has(d.n) ? prog.abs.ex.map(x => Object.assign({ _abs: 1 }, x)) : []).map(ex => `<div class="rx-ex${ex._abs ? ' pp-abs' : ''}"><div class="rx-ex-n" translate="no">${escapeHtml(ex.name)}${ex.notes ? ' <span class="pp-note" title="Tiene indicación">✎</span>' : ''}</div><div class="rx-ex-d" translate="no">${ex.sets.map(s => s.count + '×' + escapeHtml(s.reps)).join(', ')}${ex.rir ? ' · RIR ' + escapeHtml(ex.rir) : ''}</div></div>`).join('')}
+      ${d.extra.length ? `<div class="pp-tip">${d.extra.map(x => escapeHtml(x)).join('<br>')}</div>` : ''}</div>`).join('')}
+    ${Object.keys(prog.sched).length && !spec ? '<label class="usr-check" style="margin-top:10px;"><input type="checkbox" id="pp-sched" checked><span>Programarla en mi semana como dice el PDF</span></label>' : ''}
+    ${(g.steps || g.min) && !spec ? `<label class="usr-check"><input type="checkbox" id="pp-goal" checked><span><span>Usar sus metas:</span> <span translate="no">${[g.steps ? g.steps.toLocaleString(_loc()) + ' ' + t('pasos al día') : '', g.min ? g.min + ' min ' + t('de cardio') : ''].filter(Boolean).join(' · ')}</span></span></label>` : ''}
+    ${prog.meta.notas || prog.meta.extra ? `<details class="pp-det"><summary>Indicaciones generales del PDF</summary><div>${escapeHtml([prog.meta.calentamiento && t('Calentamiento') + ': ' + prog.meta.calentamiento, prog.meta.descanso && t('Descanso') + ': ' + prog.meta.descanso, prog.meta.extra, prog.meta.notas].filter(Boolean).join('\n\n'))}</div><small>Se guardan en cada rutina.</small></details>` : ''}
+    <div class="auth-msg" id="pp-msg"></div>`, async () => {
+    const name = (document.getElementById('pp-name').value || progName || '').trim();
+    const rs = gymProgramRoutines(prog, name);
+    if (spec) {
+      const sv = document.getElementById('sheet-save'); if (sv) sv.disabled = true;
+      let rows = null;
+      try { rows = await sbRest('templates?select=id,kind,name,payload', { method: 'POST', body: rs.map(r => { const c = Object.assign({}, r); delete c._n; c.name = (name ? name + ' · ' : '') + r.name; return { kind: 'routine', name: c.name, payload: c }; }), headers: { Prefer: 'return=representation' } }); }
+      catch (e) { document.getElementById('pp-msg').textContent = authErr(e.code); if (sv) sv.disabled = false; return; }
+      if (typeof tplSaved === 'function') return tplSaved(rows, ctx.forClient, () => openTemplates(ctx.forClient));
+      return openTemplates(ctx.forClient);
+    }
+    const all = gymRoutines(), sch = gymSchedule(), doS = document.getElementById('pp-sched'), doG = document.getElementById('pp-goal');
+    const byN = {}; rs.forEach(r => { byN[r._n] = r.id; delete r._n; all.push(r); });
+    saveGymRoutines(all);
+    if (doS && doS.checked) { Object.entries(prog.sched).forEach(([wd, n]) => { if (byN[n]) sch[wd] = byN[n]; }); saveGymSchedule(sch); }
+    if (doG && doG.checked) { const cg = Object.assign({}, S.get('cardio_goal', null) || {}); if (g.steps) cg.steps = g.steps; if (g.min) cg.min = g.min; S.set('cardio_goal', cg); }
+    closeSheet(); try { renderGym(); } catch (e) {} try { renderHoyDash(); } catch (e) {}
+    try { showToast(rs.length + ' ' + (t('rutinas agregadas') || 'rutinas agregadas')); } catch (e) {}
+  });
+  const sv = document.getElementById('sheet-save'); if (sv) sv.textContent = t(spec ? 'Guardar plantillas' : 'Agregar rutinas');
+}
+// Elegir un PDF desde cualquier lado (también para plantillas del especialista)
+function gymPickPdf(ctx) {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/pdf,.pdf'; inp.style.display = 'none';
+  document.body.appendChild(inp);
+  inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.remove(); if (f) gymImportPdf(f, ctx); });
+  inp.click();
+}
 tabRenderers.gym = renderGym;
 
 

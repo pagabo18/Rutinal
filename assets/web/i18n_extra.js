@@ -7836,6 +7836,71 @@ window.__I18N_EXTRA = {
    "pt-BR": "Glúteos",
    "fr": "Fessiers"
   },
+  "Encontré un programa de": {
+   "en": "I found a program of",
+   "pt-BR": "Encontrei um programa de",
+   "fr": "J'ai trouvé un programme de"
+  },
+  "Revisa y guarda; después puedes editar cada rutina.": {
+   "en": "Review and save; you can edit each routine later.",
+   "pt-BR": "Revise e salve; depois você pode editar cada rotina.",
+   "fr": "Vérifiez et enregistrez ; vous pourrez modifier chaque routine ensuite."
+  },
+  "Nombre del programa": {
+   "en": "Program name",
+   "pt-BR": "Nome do programa",
+   "fr": "Nom du programme"
+  },
+  "Nombre del programa (prefijo de las plantillas)": {
+   "en": "Program name (template prefix)",
+   "pt-BR": "Nome do programa (prefixo dos modelos)",
+   "fr": "Nom du programme (préfixe des modèles)"
+  },
+  "Programarla en mi semana como dice el PDF": {
+   "en": "Schedule it in my week as the PDF says",
+   "pt-BR": "Programar na minha semana como diz o PDF",
+   "fr": "La programmer dans ma semaine comme l'indique le PDF"
+  },
+  "Usar sus metas:": {
+   "en": "Use its goals:",
+   "pt-BR": "Usar as metas:",
+   "fr": "Utiliser ses objectifs :"
+  },
+  "pasos al día": {
+   "en": "steps a day",
+   "pt-BR": "passos por dia",
+   "fr": "pas par jour"
+  },
+  "Indicaciones generales del PDF": {
+   "en": "General instructions from the PDF",
+   "pt-BR": "Instruções gerais do PDF",
+   "fr": "Consignes générales du PDF"
+  },
+  "Se guardan en cada rutina.": {
+   "en": "They're saved in each routine.",
+   "pt-BR": "Ficam salvas em cada rotina.",
+   "fr": "Elles sont enregistrées dans chaque routine."
+  },
+  "Agregar rutinas": {
+   "en": "Add routines",
+   "pt-BR": "Adicionar rotinas",
+   "fr": "Ajouter les routines"
+  },
+  "rutinas agregadas": {
+   "en": "routines added",
+   "pt-BR": "rotinas adicionadas",
+   "fr": "routines ajoutées"
+  },
+  "Abdomen al final de este día.": {
+   "en": "Abs at the end of this day.",
+   "pt-BR": "Abdômen no final deste dia.",
+   "fr": "Abdos à la fin de cette journée."
+  },
+  "Tiene indicación": {
+   "en": "Has a note",
+   "pt-BR": "Tem indicação",
+   "fr": "A une consigne"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",
