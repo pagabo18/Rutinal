@@ -1,6 +1,6 @@
 // Service worker de Rutinal (PWA): app shell offline-first.
 // Sube la versión del caché en cada release para forzar actualización.
-const CACHE = 'rutinal-v1.91.0';
+const CACHE = 'rutinal-v1.92.0';
 const SHELL = [
   './',
   './index.html',
@@ -21,6 +21,14 @@ const SHELL = [
   './img/ph-deadlift.jpg',
   './img/ph-bench.jpg',
   './img/ph-pullup.jpg',
+  './img/tpl-diet-cut.svg',
+  './img/tpl-diet-bulk.svg',
+  './img/tpl-diet-maint.svg',
+  './img/tpl-diet-lowcarb.svg',
+  './img/tpl-targets.svg',
+  './img/tpl-note.svg',
+  './img/tpl-goal.svg',
+  './img/tpl-phase.svg',
 ];
 
 self.addEventListener('install', (e) => {

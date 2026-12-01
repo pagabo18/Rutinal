@@ -36,7 +36,7 @@ with sync_playwright() as p:
     A.locator('.mc-photos .mp-t').first.click(); shot(A,'ver',700); A.evaluate("closeSheet()")
     # nutri
     N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]'); N.wait_for_timeout(1000)
-    N.evaluate("_sp.tab='logs';spOpenClient(_sp.client)"); N.wait_for_timeout(1800); print('nutri ve',N.locator('#sp-mp .ph-t').count()); N.evaluate("document.getElementById('sp-mp').scrollIntoView({block:'start'})"); N.evaluate("window.scrollBy(0,-80)"); shot(N,'nutri',900)
+    N.evaluate("_sp.tab='logs';spOpenClient(_sp.client)"); N.wait_for_timeout(1800); print('nutri ve',N.locator('#sp-logs .lg-ph button').count()); N.evaluate("document.getElementById('sp-logs').scrollIntoView({block:'start'})"); N.evaluate("window.scrollBy(0,-80)"); shot(N,'nutri',900)
     # borrar
     A.locator('.mc-photos .mp-t').first.click(); A.wait_for_timeout(500); A.click('#mp-del'); A.wait_for_timeout(1200); print('tras borrar',len(sb.tables['meal_photos']),len(sb.files))
     print('errs',A.errs,N.errs)

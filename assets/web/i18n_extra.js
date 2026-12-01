@@ -7506,6 +7506,336 @@ window.__I18N_EXTRA = {
    "pt-BR": "+ Comentário do exercício",
    "fr": "+ Commentaire de l’exercice"
   },
+  "Toca una tarjeta para ver su detalle": {
+   "en": "Tap a card to see its details",
+   "pt-BR": "Toque um cartão para ver os detalhes",
+   "fr": "Touchez une carte pour voir le détail"
+  },
+  "Promedio de los pesajes de la semana. Sirve más que un solo día porque el agua, la sal y la comida del día anterior mueven la báscula de un día a otro.": {
+   "en": "Average of the week's weigh-ins. It tells you more than a single day, because water, salt and the previous day's food move the scale from one day to the next.",
+   "pt-BR": "Média das pesagens da semana. Diz mais que um único dia, porque a água, o sal e a comida do dia anterior mudam a balança de um dia para o outro.",
+   "fr": "Moyenne des pesées de la semaine. Elle en dit plus qu'un seul jour, car l'eau, le sel et le repas de la veille font varier la balance d'un jour à l'autre."
+  },
+  "Sesiones de gym marcadas como hechas en los 7 días, contra los días que tiene la rutina en el calendario.": {
+   "en": "Gym sessions marked as done in the 7 days, against the days the routine has on the calendar.",
+   "pt-BR": "Sessões de academia marcadas como feitas nos 7 dias, contra os dias que a rotina tem no calendário.",
+   "fr": "Séances marquées comme faites sur les 7 jours, comparées aux jours prévus au calendrier."
+  },
+  "Carreras, bici y otros deportes registrados en la semana, con su distancia y tiempo.": {
+   "en": "Runs, rides and other sports logged this week, with distance and time.",
+   "pt-BR": "Corridas, bike e outros esportes registrados na semana, com distância e tempo.",
+   "fr": "Courses, vélo et autres sports enregistrés dans la semaine, avec distance et durée."
+  },
+  "Días con al menos una comida registrada. Las calorías promedio solo cuentan esos días, así que con pocos días el promedio dice menos.": {
+   "en": "Days with at least one meal logged. Average calories only count those days, so with few days the average tells you less.",
+   "pt-BR": "Dias com pelo menos uma refeição registrada. As calorias médias só contam esses dias; com poucos dias, a média diz menos.",
+   "fr": "Jours avec au moins un repas enregistré. Les calories moyennes ne comptent que ces jours ; avec peu de jours, la moyenne en dit moins."
+  },
+  "Gramos de proteína al día, en promedio de los días con comidas registradas. Ayuda a cuidar el músculo, sobre todo en déficit.": {
+   "en": "Grams of protein per day, averaged over days with meals logged. It helps protect muscle, especially in a deficit.",
+   "pt-BR": "Gramas de proteína por dia, na média dos dias com refeições registradas. Ajuda a preservar o músculo, sobretudo em déficit.",
+   "fr": "Grammes de protéines par jour, en moyenne sur les jours avec repas. Aide à préserver le muscle, surtout en déficit."
+  },
+  "Qué tanto se siguió el plan de alimentación, según el propio atleta. Abajo está lo que registró la app para compararlo.": {
+   "en": "How closely the meal plan was followed, according to the athlete. Below is what the app logged, to compare.",
+   "pt-BR": "Quanto o plano alimentar foi seguido, segundo o próprio atleta. Abaixo está o que o app registrou para comparar.",
+   "fr": "Dans quelle mesure le plan alimentaire a été suivi, selon l'athlète. En dessous, ce que l'app a enregistré pour comparer."
+  },
+  "Qué tanto se siguió la rutina (series, cargas y descansos), según el propio atleta. Abajo están las sesiones que registró la app.": {
+   "en": "How closely the routine was followed (sets, loads and rests), according to the athlete. Below are the sessions the app logged.",
+   "pt-BR": "Quanto a rotina foi seguida (séries, cargas e descansos), segundo o próprio atleta. Abaixo estão as sessões que o app registrou.",
+   "fr": "Dans quelle mesure la routine a été suivie (séries, charges, repos), selon l'athlète. En dessous, les séances enregistrées par l'app."
+  },
+  "Horas que duerme por noche, en promedio. Entre 7 y 9 horas es lo recomendado para recuperarse bien.": {
+   "en": "Hours of sleep per night, on average. Between 7 and 9 hours is recommended to recover well.",
+   "pt-BR": "Horas de sono por noite, em média. Entre 7 e 9 horas é o recomendado para se recuperar bem.",
+   "fr": "Heures de sommeil par nuit, en moyenne. Entre 7 et 9 heures est recommandé pour bien récupérer."
+  },
+  "Promedio de pasos al día en los días con registro. Si el atleta no lo escribe, se toma de lo que registró la app.": {
+   "en": "Average steps per day on days with data. If the athlete doesn't enter it, it comes from what the app logged.",
+   "pt-BR": "Média de passos por dia nos dias com registro. Se o atleta não preencher, vem do que o app registrou.",
+   "fr": "Moyenne de pas par jour sur les jours enregistrés. Si l'athlète ne la saisit pas, elle vient de ce que l'app a enregistré."
+  },
+  "Minutos de cardio sumados en la semana. Si el atleta no lo escribe, se toma de lo que registró la app.": {
+   "en": "Cardio minutes added up over the week. If the athlete doesn't enter it, it comes from what the app logged.",
+   "pt-BR": "Minutos de cardio somados na semana. Se o atleta não preencher, vem do que o app registrou.",
+   "fr": "Minutes de cardio cumulées sur la semaine. Si l'athlète ne les saisit pas, elles viennent de ce que l'app a enregistré."
+  },
+  "Medida a la altura del ombligo. Junto con el peso ayuda a ver si se pierde grasa o se gana músculo.": {
+   "en": "Measured at navel height. Along with weight, it helps show whether fat is being lost or muscle gained.",
+   "pt-BR": "Medida na altura do umbigo. Junto com o peso, ajuda a ver se está perdendo gordura ou ganhando músculo.",
+   "fr": "Mesure au niveau du nombril. Avec le poids, elle aide à voir si l'on perd du gras ou gagne du muscle."
+  },
+  "1 = sin energía, 5 = mucha energía durante el día.": {
+   "en": "1 = no energy, 5 = lots of energy during the day.",
+   "pt-BR": "1 = sem energia, 5 = muita energia durante o dia.",
+   "fr": "1 = aucune énergie, 5 = beaucoup d'énergie dans la journée."
+  },
+  "1 = casi sin hambre, 5 = mucha hambre. Si se queda alta varias semanas en déficit, conviene más volumen de comida o más fibra.": {
+   "en": "1 = barely hungry, 5 = very hungry. If it stays high for several weeks in a deficit, more food volume or fiber helps.",
+   "pt-BR": "1 = quase sem fome, 5 = muita fome. Se ficar alta por várias semanas em déficit, vale mais volume de comida ou fibra.",
+   "fr": "1 = presque pas faim, 5 = très faim. Si elle reste haute plusieurs semaines en déficit, plus de volume ou de fibres aide."
+  },
+  "1 = durmió muy mal, 5 = descansó muy bien.": {
+   "en": "1 = slept very badly, 5 = rested very well.",
+   "pt-BR": "1 = dormiu muito mal, 5 = descansou muito bem.",
+   "fr": "1 = très mal dormi, 5 = très bien reposé."
+  },
+  "1 = tranquilo, 5 = mucho estrés. El estrés alto afecta el hambre, el sueño y la recuperación.": {
+   "en": "1 = calm, 5 = very stressed. High stress affects hunger, sleep and recovery.",
+   "pt-BR": "1 = tranquilo, 5 = muito estresse. Estresse alto afeta a fome, o sono e a recuperação.",
+   "fr": "1 = calme, 5 = très stressé. Un stress élevé affecte la faim, le sommeil et la récupération."
+  },
+  "1 = molestias frecuentes, 5 = sin molestias.": {
+   "en": "1 = frequent discomfort, 5 = no discomfort.",
+   "pt-BR": "1 = desconforto frequente, 5 = sem desconforto.",
+   "fr": "1 = gênes fréquentes, 5 = aucune gêne."
+  },
+  "1 = muy adolorido o cansado, 5 = recuperado para entrenar.": {
+   "en": "1 = very sore or tired, 5 = recovered and ready to train.",
+   "pt-BR": "1 = muito dolorido ou cansado, 5 = recuperado para treinar.",
+   "fr": "1 = très courbaturé ou fatigué, 5 = récupéré pour s'entraîner."
+  },
+  "1 = sin ganas, 5 = muy motivado.": {
+   "en": "1 = no drive, 5 = very motivated.",
+   "pt-BR": "1 = sem vontade, 5 = muito motivado.",
+   "fr": "1 = aucune envie, 5 = très motivé."
+  },
+  "Sesiones de la semana": {
+   "en": "Sessions this week",
+   "pt-BR": "Sessões da semana",
+   "fr": "Séances de la semaine"
+  },
+  "No hay sesiones registradas en esos días.": {
+   "en": "No sessions logged on those days.",
+   "pt-BR": "Nenhuma sessão registrada nesses dias.",
+   "fr": "Aucune séance enregistrée ces jours-là."
+  },
+  "Proteína por día": {
+   "en": "Protein per day",
+   "pt-BR": "Proteína por dia",
+   "fr": "Protéines par jour"
+  },
+  "✓ a ±10 % de la meta": {
+   "en": "✓ within ±10% of the goal",
+   "pt-BR": "✓ a ±10% da meta",
+   "fr": "✓ à ±10 % de l'objectif"
+  },
+  "Pesajes de la semana": {
+   "en": "Weigh-ins this week",
+   "pt-BR": "Pesagens da semana",
+   "fr": "Pesées de la semaine"
+  },
+  "Rango": {
+   "en": "Range",
+   "pt-BR": "Faixa",
+   "fr": "Plage"
+  },
+  "Registrado en la app": {
+   "en": "Logged in the app",
+   "pt-BR": "Registrado no app",
+   "fr": "Enregistré dans l'app"
+  },
+  "días con comidas": {
+   "en": "days with meals",
+   "pt-BR": "dias com refeições",
+   "fr": "jours avec repas"
+  },
+  "de la meta de calorías": {
+   "en": "of the calorie goal",
+   "pt-BR": "da meta de calorias",
+   "fr": "de l'objectif calorique"
+  },
+  "Minutos de cardio por día": {
+   "en": "Cardio minutes per day",
+   "pt-BR": "Minutos de cardio por dia",
+   "fr": "Minutes de cardio par jour"
+  },
+  "Semana a semana": {
+   "en": "Week by week",
+   "pt-BR": "Semana a semana",
+   "fr": "Semaine après semaine"
+  },
+  "Mínimo": {
+   "en": "Minimum",
+   "pt-BR": "Mínimo",
+   "fr": "Minimum"
+  },
+  "Máximo": {
+   "en": "Maximum",
+   "pt-BR": "Máximo",
+   "fr": "Maximum"
+  },
+  "Semana anterior": {
+   "en": "Previous week",
+   "pt-BR": "Semana anterior",
+   "fr": "Semaine précédente"
+  },
+  "Semana siguiente": {
+   "en": "Next week",
+   "pt-BR": "Semana seguinte",
+   "fr": "Semaine suivante"
+  },
+  "vs. semana anterior": {
+   "en": "vs. previous week",
+   "pt-BR": "vs. semana anterior",
+   "fr": "vs. semaine précédente"
+  },
+  "Igual que la semana anterior": {
+   "en": "Same as the previous week",
+   "pt-BR": "Igual à semana anterior",
+   "fr": "Comme la semaine précédente"
+  },
+  "Anterior": {
+   "en": "Previous",
+   "pt-BR": "Anterior",
+   "fr": "Précédent"
+  },
+  "Siguiente": {
+   "en": "Next",
+   "pt-BR": "Seguinte",
+   "fr": "Suivant"
+  },
+  "Pesaje": {
+   "en": "Weigh-in",
+   "pt-BR": "Pesagem",
+   "fr": "Pesée"
+  },
+  "Ver la evaluación de este día": {
+   "en": "See this day's assessment",
+   "pt-BR": "Ver a avaliação deste dia",
+   "fr": "Voir l'évaluation de ce jour"
+  },
+  "No hubo evaluación este día; se muestran los últimos valores registrados.": {
+   "en": "No assessment on this day; showing the latest recorded values.",
+   "pt-BR": "Não houve avaliação neste dia; mostramos os últimos valores registrados.",
+   "fr": "Pas d'évaluation ce jour-là ; voici les dernières valeurs enregistrées."
+  },
+  "Todavía no había evaluaciones en esta fecha.": {
+   "en": "There were no assessments yet on this date.",
+   "pt-BR": "Ainda não havia avaliações nesta data.",
+   "fr": "Il n'y avait pas encore d'évaluation à cette date."
+  },
+  "Medido este día": {
+   "en": "Measured this day",
+   "pt-BR": "Medido neste dia",
+   "fr": "Mesuré ce jour"
+  },
+  "Pesaje de este día": {
+   "en": "Weigh-in from this day",
+   "pt-BR": "Pesagem deste dia",
+   "fr": "Pesée de ce jour"
+  },
+  "Último:": {
+   "en": "Latest:",
+   "pt-BR": "Último:",
+   "fr": "Dernier :"
+  },
+  "En el periodo": {
+   "en": "In this period",
+   "pt-BR": "No período",
+   "fr": "Sur la période"
+  },
+  "Sin registros en este periodo.": {
+   "en": "No entries in this period.",
+   "pt-BR": "Sem registros neste período.",
+   "fr": "Aucun relevé sur cette période."
+  },
+  "Sin datos en este periodo:": {
+   "en": "No data in this period:",
+   "pt-BR": "Sem dados neste período:",
+   "fr": "Pas de données sur cette période :"
+  },
+  "En meta": {
+   "en": "On target",
+   "pt-BR": "Na meta",
+   "fr": "Dans l'objectif"
+  },
+  "Abajo": {
+   "en": "Below",
+   "pt-BR": "Abaixo",
+   "fr": "En dessous"
+  },
+  "Arriba": {
+   "en": "Above",
+   "pt-BR": "Acima",
+   "fr": "Au-dessus"
+  },
+  "Entreno": {
+   "en": "Workout",
+   "pt-BR": "Treino",
+   "fr": "Entraînement"
+  },
+  "Abajo de la meta": {
+   "en": "Below the goal",
+   "pt-BR": "Abaixo da meta",
+   "fr": "En dessous de l'objectif"
+  },
+  "Este día todavía no llega.": {
+   "en": "This day hasn't come yet.",
+   "pt-BR": "Este dia ainda não chegou.",
+   "fr": "Ce jour n'est pas encore arrivé."
+  },
+  "No registró comidas este día.": {
+   "en": "No meals logged this day.",
+   "pt-BR": "Não registrou refeições neste dia.",
+   "fr": "Aucun repas enregistré ce jour."
+  },
+  "No entrenó este día.": {
+   "en": "No workout this day.",
+   "pt-BR": "Não treinou neste dia.",
+   "fr": "Pas d'entraînement ce jour."
+  },
+  "Cualquier día": {
+   "en": "Any day",
+   "pt-BR": "Qualquer dia",
+   "fr": "N'importe quel jour"
+  },
+  "Ordenar": {
+   "en": "Sort",
+   "pt-BR": "Ordenar",
+   "fr": "Trier"
+  },
+  "Más recientes": {
+   "en": "Newest",
+   "pt-BR": "Mais recentes",
+   "fr": "Plus récents"
+  },
+  "Más antiguos": {
+   "en": "Oldest",
+   "pt-BR": "Mais antigos",
+   "fr": "Plus anciens"
+  },
+  "Tipo": {
+   "en": "Type",
+   "pt-BR": "Tipo",
+   "fr": "Type"
+  },
+  "Día de la semana": {
+   "en": "Day of the week",
+   "pt-BR": "Dia da semana",
+   "fr": "Jour de la semaine"
+  },
+  "Nada coincide con el filtro.": {
+   "en": "Nothing matches the filter.",
+   "pt-BR": "Nada corresponde ao filtro.",
+   "fr": "Rien ne correspond au filtre."
+  },
+  "Ninguna plantilla coincide con el filtro.": {
+   "en": "No template matches the filter.",
+   "pt-BR": "Nenhum modelo corresponde ao filtro.",
+   "fr": "Aucun modèle ne correspond au filtre."
+  },
+  "Aún no tienes plantillas. Crea la primera arriba.": {
+   "en": "You don't have templates yet. Create the first one above.",
+   "pt-BR": "Você ainda não tem modelos. Crie o primeiro acima.",
+   "fr": "Vous n'avez pas encore de modèles. Créez le premier ci-dessus."
+  },
+  "Glúteo": {
+   "en": "Glutes",
+   "pt-BR": "Glúteos",
+   "fr": "Fessiers"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

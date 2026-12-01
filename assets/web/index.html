@@ -2723,6 +2723,105 @@
   .ck-sc:first-of-type { border-top: 0; margin-top: 4px; } .ck-sc b { text-align: right; font-variant-numeric: tabular-nums; } .ck-sc .ant-d { margin: 0; }
   .ck-tx { padding: 6px 0; } .ck-tx span { font-size: 11px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; } .ck-tx p { margin: 4px 0 0; font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
   .ck-rv { padding: 8px 0; border-top: 1px solid var(--border); } .ck-rv:first-of-type { border-top: 0; } .ck-rv > span { font-size: 12px; color: var(--text-3); } .ck-rv p { margin: 4px 0 0; font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
+  /* Evolución de la evaluación en modo calendario */
+  .ant-evo-print { display: none; }
+  .aev { margin: 6px 0 18px; } .aev-top { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 10px; }
+  .aev-today { border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+  .aev-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-2); }
+  .aev-seg button { border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: 13px; font-weight: 600; padding: 8px 0; border-radius: 9px; cursor: pointer; } .aev-seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .aev-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 8px; }
+  .aev-lbl { position: relative; flex: 1; text-align: center; font-size: 15px; font-weight: 700; cursor: pointer; } .aev-c.one { padding-bottom: 12px; } .aev-lbl input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+  .aec { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 10px; margin-bottom: 12px; }
+  .aec-wh, .aec-g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; } .aec-wh span { text-align: center; font-size: 11px; font-weight: 600; color: var(--text-3); padding-bottom: 4px; text-transform: uppercase; }
+  .aec-d { border: 0; background: transparent; color: var(--text); font: inherit; border-radius: 10px; padding: 6px 0 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; min-height: 42px; }
+  .aec-d b { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; width: 28px; height: 28px; line-height: 28px; border-radius: 50%; } .aec-d.today b { box-shadow: inset 0 0 0 1.5px var(--text-3); }
+  .aec-d.on b { background: var(--text); color: var(--bg, #fff); } .aec-d.fut { opacity: .45; } .aec-d > span { display: flex; gap: 3px; height: 6px; }
+  .aec i, .aec-leg i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; } .aec i.ev, .aec-leg i.ev { background: var(--text); } .aec i.w, .aec-leg i.w { background: #2563EB; }
+  .aec-y { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .aec-m { border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; border-radius: 12px; padding: 10px 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .aec-m.on { border-color: var(--text); } .aec-m b { font-size: 13px; text-transform: capitalize; } .aec-m small { display: flex; align-items: center; gap: 3px; font-size: 11px; color: var(--text-3); min-height: 14px; } .aec-m small span { margin-right: 4px; }
+  .aec-leg { display: flex; gap: 14px; justify-content: center; font-size: 11px; color: var(--text-3); margin-top: 8px; } .aec-leg span { display: flex; align-items: center; gap: 5px; }
+  .aev-c { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px 8px; margin-bottom: 10px; border-top: 3px solid var(--mc); }
+  .aev-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .aev-h span { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; }
+  .aev-h span i { width: 9px; height: 9px; border-radius: 50%; background: var(--mc); } .aev-h b { font-size: 18px; color: var(--mc); font-variant-numeric: tabular-nums; }
+  .aev-s { font-size: 12px; color: var(--text-3); margin: 2px 0 4px; } .aev-ch { color: var(--text); font-weight: 600; }
+  .aev-note { font-size: 12.5px; color: var(--text-3); padding: 4px 2px 10px; }
+  .aev-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .aev-t { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--mc); border-radius: 14px; padding: 10px 12px; } .aev-t.old { opacity: .62; }
+  .aev-t > span { display: block; font-size: 11px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; } .aev-t b { display: block; font-size: 19px; color: var(--mc); margin-top: 3px; font-variant-numeric: tabular-nums; } .aev-t small { display: block; font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+  .aev-open { width: 100%; margin-bottom: 10px; }
+  /* Plantillas: crear arriba, filtros y tarjetas con imagen */
+  .tpl-new { margin: 8px 0 6px; } .tpl-new-h { font-size: 13px; font-weight: 700; color: var(--text-2); margin-bottom: 8px; }
+  .tpl-new-b { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; } .tpl-new-b::-webkit-scrollbar { display: none; }
+  .tpl-nb { flex: 0 0 104px; display: flex; flex-direction: column; align-items: stretch; gap: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 5px 5px 8px; border-radius: 14px; cursor: pointer; text-align: center; }
+  .tpl-nb.alt i::after { content: '›'; }
+  .tpl-nb i { display: block; height: 46px; border-radius: 10px; background: var(--ph) center / cover no-repeat #15191E; position: relative; } .tpl-nb i::after { content: '+'; position: absolute; right: 6px; bottom: 4px; width: 20px; height: 20px; line-height: 19px; border-radius: 50%; background: rgba(255,255,255,.92); color: #111; font-size: 16px; font-weight: 700; font-style: normal; }
+  .tpl-f { margin-top: 10px; } .pl-chips.sub button { font-size: 12px; font-weight: 500; padding: 5px 10px; }
+  .tpx { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 12px; }
+  .tpl-ph { min-height: 124px; display: flex; align-items: stretch; background: linear-gradient(90deg, rgba(10,12,15,.94) 0%, rgba(10,12,15,.82) 44%, rgba(10,12,15,.12) 82%), var(--ph) right center / cover no-repeat #15191E; color: #fff; }
+  .tpl-tx { padding: 14px 16px; max-width: 64%; display: flex; flex-direction: column; gap: 3px; justify-content: center; }
+  .tpl-k { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.7); } .tpl-tx b { font-size: 16.5px; line-height: 1.25; } .tpl-tx small { font-size: 12px; color: rgba(255,255,255,.78); }
+  .tpl-tx small * { color: inherit !important; background: transparent !important; }
+  .tpl-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; } .tpl-tags span { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .tpl-btns { display: flex; gap: 8px; padding: 10px; } .tpl-btns button { flex: 1 1 0; width: auto !important; min-width: 0; margin: 0 !important; padding: 9px 6px !important; font-size: 13px; white-space: nowrap; }
+  .tpl-btns .tpl-del { flex: 0 0 42px; display: flex; align-items: center; justify-content: center; padding: 0 !important; color: var(--text-2); } .tpl-del svg { width: 18px; height: 18px; }
+  /* Planes del atleta: acciones arriba, filtros y orden */
+  .pl-acts { margin-bottom: 12px; } .pl-acts > .sp-act { width: 100%; } .pl-acts .sp-actions { margin-top: 8px; }
+  .pl-f { display: grid; gap: 8px; margin: 4px 0 12px; padding: 10px 0 12px; border-bottom: 1px solid var(--border); }
+  .pl-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } .pl-chips::-webkit-scrollbar { display: none; }
+  .pl-chips button { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .pl-chips button small { font-size: 11px; color: var(--text-3); margin-left: 2px; } .pl-chips button.on { background: var(--text); color: var(--bg, #fff); border-color: var(--text); } .pl-chips button.on small { color: inherit; opacity: .7; }
+  .pl-chips.days button { font-weight: 500; }
+  .pl-sort { display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-size: 12.5px; color: var(--text-3); } .pl-sort select { font: inherit; font-size: 13px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; }
+  .pl-card[hidden] { display: none; }
+  .pl-days { display: flex; gap: 4px; margin: 8px 0 2px; } .pl-days span { width: 28px; height: 24px; line-height: 24px; text-align: center; border-radius: 7px; font-size: 11px; font-weight: 600; color: var(--text-3); background: var(--surface-2); text-transform: capitalize; } .pl-days span.on { background: #0D9488; color: #fff; }
+  /* Registros del atleta: calendario y día enfocado */
+  .aev-seg.two { grid-template-columns: 1fr 1fr; margin-top: 4px; }
+  .aec i.m, .aec-leg i.m { background: var(--text); } .aec i.m.ok, .aec-leg i.m.ok { background: #16A34A; } .aec i.m.under, .aec-leg i.m.under { background: #D97706; } .aec i.m.over, .aec-leg i.m.over { background: #DC2626; }
+  .aec i.g, .aec-leg i.g { background: #0D9488; border-radius: 2px; }
+  .lg-day { margin-top: 4px; } .lg-dh { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 10px; } .lg-dh b { font-size: 16px; text-align: center; flex: 1; }
+  .lg-sum { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+  .lg-k { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; } .lg-k span { display: block; font-size: 11px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; }
+  .lg-k b { font-size: 26px; font-variant-numeric: tabular-nums; } .lg-k b small { font-size: 13px; font-weight: 500; color: var(--text-3); }
+  .lg-st { font-style: normal; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; } .lg-st.ok { background: rgba(22,163,74,.12); color: #15803D; } .lg-st.under { background: rgba(217,119,6,.14); color: #B45309; } .lg-st.over { background: rgba(220,38,38,.12); color: #B91C1C; }
+  .lg-kb { height: 10px; border-radius: 5px; background: var(--surface-2); margin: 10px 0 12px; overflow: hidden; } .lg-kb i { display: block; height: 100%; border-radius: 5px; background: var(--text); } .lg-kb i.ok { background: #16A34A; } .lg-kb i.under { background: #D97706; } .lg-kb i.over { background: #DC2626; }
+  .lg-mac { display: grid; grid-template-columns: 96px 1fr auto; gap: 10px; align-items: center; font-size: 12.5px; padding: 4px 0; } .lg-mac > span:first-child { color: var(--text-2); } .lg-mac b { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .lg-mb { height: 7px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .lg-mb i { display: block; height: 100%; border-radius: 4px; }
+  .lg-meals { display: grid; gap: 10px; }
+  .lg-meal, .lg-gym { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; } .lg-meal.empty { padding: 10px 14px; opacity: .6; } .lg-gym { margin-top: 10px; border-left: 4px solid #0D9488; }
+  .lg-mh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .lg-mh b { font-size: 15px; } .lg-mh > span { font-size: 13px; color: var(--text-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .lg-it { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border); } .lg-mh + .lg-it { margin-top: 8px; }
+  .lg-ic { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 21px; background: var(--surface-2); overflow: hidden; } .lg-ic img { width: 100%; height: 100%; object-fit: cover; }
+  .lg-ic.g-carne, .lg-ic.g-pescado, .lg-ic.g-huevo, .lg-ic.g-protveg { background: color-mix(in srgb, var(--c-prot) 13%, transparent); } .lg-ic.g-cereal, .lg-ic.g-fruta, .lg-ic.g-legumbre, .lg-ic.g-dulce, .lg-ic.g-bebida { background: color-mix(in srgb, var(--c-carb) 16%, transparent); }
+  .lg-ic.g-frutoseco, .lg-ic.g-grasa, .lg-ic.g-verdura { background: color-mix(in srgb, var(--c-fat) 15%, transparent); }
+  .lg-in { min-width: 0; } .lg-in b { display: block; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .lg-in small { font-size: 11.5px; color: var(--text-3); }
+  .lg-ik { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; } .lg-ik::after { content: ' kcal'; font-size: 11px; font-weight: 500; color: var(--text-3); }
+  .lg-ph { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; } .lg-ph button { flex: 0 0 auto; width: 72px; height: 72px; border: 0; padding: 0; border-radius: 10px; overflow: hidden; background: var(--surface-2); cursor: pointer; } .lg-ph img { width: 100%; height: 100%; object-fit: cover; }
+  .lg-none { text-align: center; font-size: 13px; color: var(--text-3); padding: 18px 10px; background: var(--surface); border: 1px dashed var(--border-strong, var(--border)); border-radius: 16px; }
+  /* Tarjetas del check-in que abren su detalle */
+  .ck-tap { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s, border-color .12s; }
+  .ant-c.ck-tap { position: relative; padding-right: 22px; } .ant-c.ck-tap::after { content: '›'; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--text-3); }
+  .ant-c.ck-tap:active, .ck-sc.ck-tap:active { transform: scale(.98); } .ant-c.ck-tap:focus-visible, .ck-sc.ck-tap:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .ck-sc.ck-tap { grid-template-columns: 1fr auto 34px auto 10px; } .ck-sc.ck-tap::after { content: '›'; color: var(--text-3); font-size: 16px; text-align: right; }
+  .ck-tap-hint { font-size: 12px; color: var(--text-3); margin: 8px 0 -4px; }
+  .ckd-back { width: auto !important; padding: 8px 14px !important; margin-bottom: 10px; }
+  .ckd-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; } .ckd-nav span { font-size: 13px; font-weight: 600; color: var(--text-2); }
+  .ckd-arr { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 20px; line-height: 1; cursor: pointer; } .ckd-arr:disabled { opacity: .3; cursor: default; }
+  .ckd-hero { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--mc); }
+  .ckd-hero > b { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--mc); } .ckd-dl { font-size: 12px; color: var(--text-3); width: 100%; }
+  .ckd-desc { font-size: 13.5px; line-height: 1.5; color: var(--text-2); margin: 12px 2px; }
+  .ckd-days { margin-top: 4px; } .ckd-row { display: grid; grid-template-columns: 88px 1fr auto; gap: 10px; align-items: center; font-size: 12.5px; padding: 7px 0; border-top: 1px solid var(--border); }
+  .ckd-row:first-child { border-top: 0; } .ckd-row > span:first-child { color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ckd-row b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; min-width: 64px; }
+  .ckd-bar { position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); } .ckd-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--mc); } .ckd-row.miss .ckd-bar i { opacity: .38; }
+  .ckd-row.ok b::before { content: '✓ '; color: #16A34A; font-weight: 700; } .ckd-row-w { grid-template-columns: 1fr 50px 74px; } .ckd-row-w i { font-style: normal; font-size: 11.5px; color: var(--text-3); text-align: right; font-variant-numeric: tabular-nums; }
+  .ckd-bar em, .ckd-leg em { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text); border-radius: 1px; }
+  .ckd-leg { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-3); margin-top: 8px; } .ckd-leg em { position: static; display: inline-block; height: 12px; }
+  .ckd-ses { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--border); } .ckd-ses:first-of-type { border-top: 0; }
+  .ckd-ses > div:first-child b { display: block; font-size: 14px; } .ckd-ses > div:first-child small { font-size: 12px; color: var(--text-3); }
+  .ckd-ses-n { display: flex; gap: 12px; text-align: right; } .ckd-ses-n span { display: flex; flex-direction: column; align-items: flex-end; } .ckd-ses-n b { font-size: 14px; font-variant-numeric: tabular-nums; } .ckd-ses-n small { font-size: 10.5px; color: var(--text-3); } .ckd-ses-n .bad b { color: #DC2626; }
+  .ckd-ref { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); margin-bottom: 10px; font-size: 12.5px; } .ckd-ref > span { color: var(--text-3); width: 100%; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; } .ckd-ref b { font-size: 18px; } .ckd-ref small { color: var(--text-2); }
+  .ckd-st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; } .ckd-st span { text-align: center; } .ckd-st small { display: block; font-size: 11px; color: var(--text-3); } .ckd-st b { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .ckd-wk { display: grid; grid-template-columns: 1fr auto 54px; gap: 8px; align-items: center; padding: 9px 8px; margin: 0 -8px; border-radius: 10px; font-size: 13px; cursor: pointer; } .ckd-wk.on { background: var(--surface-2); font-weight: 600; } .ckd-wk b { font-variant-numeric: tabular-nums; } .ckd-wk i { font-style: normal; font-size: 11px; color: var(--text-3); text-align: right; }
   .ck-reply { width: 100%; box-sizing: border-box; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; padding: 10px; margin: 8px 0; }
   .ck-chips { justify-content: flex-start !important; } .ck-chips .chip { min-width: 40px; text-align: center; }
   .ck-tr { overflow-x: auto; margin-top: 8px; } .ck-trh, .ck-trr { display: grid; grid-template-columns: 96px repeat(8, minmax(34px, 1fr)); gap: 4px; align-items: center; font-size: 11px; padding: 4px 0; min-width: 380px; }
@@ -10331,27 +10430,73 @@ function asgSummary(kind, p) {
   if (kind === 'targets') return `${p.kcal} kcal · P ${p.protein || 0} g · C ${p.carbs || 0} g · G ${p.fat || 0} g`;
   return escapeHtml(String(p.text || '').slice(0, 70));
 }
+// ---- Tarjetas de plantilla con imagen y filtros (pestaña Plantillas y hoja «Asignar») ----
+// Clasifica una plantilla para su imagen de fondo y sus filtros: programa, enfoque muscular u objetivo de la dieta.
+function tplClass(tp) {
+  const p = tp.payload || {}, name = String(tp.name || ''), o = { img: '', tags: [], prog: '' };
+  if (tp.kind === 'routine') {
+    const gs = typeof gymRoutineGroups === 'function' ? gymRoutineGroups(p) : [];
+    o.img = typeof gymPhotoVar === 'function' ? gymPhotoVar(p, false) : '';
+    const i = name.indexOf(' · '); if (i > 0) o.prog = name.slice(0, i);
+    if (/full ?body|cuerpo completo/i.test(name) || gs.length >= 4) o.tags.push('Cuerpo completo');
+    else gs.slice(0, 2).forEach(g => o.tags.push(GYM_GROUP_ES[g]));
+    if (/gl[uú]te/i.test(i > 0 ? name.slice(i + 3) : name) && !o.tags.includes('Glúteo')) o.tags.unshift('Glúteo');
+  } else if (tp.kind === 'diet' || tp.kind === 'targets') {
+    const k = +((p.goal || {}).kcal || p.kcal || 0) || (p.meals ? asgMealsKcal(p.meals) : 0);
+    let g = /baja en carb|low ?carb|keto/i.test(name) ? 'lowcarb' : /defin|d[eé]ficit|perder|corte|bajar/i.test(name) ? 'cut' : /volumen|ganar|super[aá]vit|masa/i.test(name) ? 'bulk' : /manten/i.test(name) ? 'maint' : '';
+    if (!g && k) g = k < 1900 ? 'cut' : k > 2500 ? 'bulk' : 'maint';
+    o.tags.push({ cut: 'Definición', bulk: 'Volumen', maint: 'Mantenimiento', lowcarb: 'Baja en carbohidratos' }[g || 'maint']);
+    o.img = `--ph:url(img/${tp.kind === 'targets' ? 'tpl-targets' : 'tpl-diet-' + (g || 'maint')}.svg)`;
+  } else o.img = `--ph:url(img/${tp.kind === 'note' ? 'tpl-note' : tp.kind === 'phase' ? 'tpl-phase' : 'tpl-goal'}.svg)`;
+  return o;
+}
+const _tplF = { k: '', tag: '', sort: 'new' };
+// opts: { kinds, forClient, q, actions(tp) → html de botones }
+function tplBrowserHtml(list, opts) {
+  const kinds = opts.kinds, shown0 = list.filter(tp => kinds.includes(tp.kind));
+  if (_tplF.k && !shown0.some(tp => tp.kind === _tplF.k)) _tplF.k = '';
+  const byK = shown0.filter(tp => !_tplF.k || tp.kind === _tplF.k), cls = {}; shown0.forEach(tp => { cls[tp.id] = tplClass(tp); });
+  const tags = []; byK.forEach(tp => { const c = cls[tp.id]; [c.prog].concat(c.tags).filter(Boolean).forEach(t2 => { if (!tags.includes(t2)) tags.push(t2); }); });
+  if (_tplF.tag && !tags.includes(_tplF.tag)) _tplF.tag = '';
+  const q = normalizeFoodQuery(opts.q || '');
+  let shown = byK.filter(tp => (!_tplF.tag || cls[tp.id].prog === _tplF.tag || cls[tp.id].tags.includes(_tplF.tag)) && (!q || normalizeFoodQuery(tp.name).includes(q)));
+  const KO = Object.keys(ASG_KINDS);
+  shown = shown.slice().sort((a, b) => _tplF.sort === 'name' ? String(a.name).localeCompare(String(b.name), _loc(), { numeric: true }) : _tplF.sort === 'kind' ? (KO.indexOf(a.kind) - KO.indexOf(b.kind)) || String(a.name).localeCompare(String(b.name), _loc(), { numeric: true }) : String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
+  const kc = k => shown0.filter(tp => tp.kind === k).length;
+  return `<div class="tpl-new"><div class="tpl-new-h">Nueva plantilla</div><div class="tpl-new-b">${kinds.map(k => `<button class="tpl-nb" data-tp-new="${k}"><i style="${tplClass({ kind: k, name: '', payload: {} }).img}"></i><span>${ASG_KINDS[k]}</span></button>`).join('')}
+      ${kinds.includes('routine') ? '<button class="tpl-nb alt" id="tp-rx-plans"><i style="--ph:url(img/ph-squat.jpg)"></i><span>Rutinas prehechas</span></button><button class="tpl-nb alt" id="tp-rx-ai"><i style="--ph:url(img/ph-pullup.jpg)"></i><span>Asistente</span></button>' : ''}</div></div>
+    ${shown0.length ? `<div class="pl-f tpl-f">
+      <div class="pl-chips" data-tpl-g="k"><button class="${!_tplF.k ? 'on' : ''}" data-v="">Todas <small translate="no">${shown0.length}</small></button>${kinds.filter(kc).map(k => `<button class="${_tplF.k === k ? 'on' : ''}" data-v="${k}">${ASG_KINDS[k]} <small translate="no">${kc(k)}</small></button>`).join('')}</div>
+      ${tags.length > 1 ? `<div class="pl-chips sub" data-tpl-g="tag"><button class="${!_tplF.tag ? 'on' : ''}" data-v="">Todo</button>${tags.map(t2 => `<button class="${_tplF.tag === t2 ? 'on' : ''}" data-v="${escapeHtml(t2)}" translate="no">${escapeHtml(t2)}</button>`).join('')}</div>` : ''}
+      <label class="pl-sort"><span>Ordenar</span><select data-tpl-sort="1"><option value="new"${_tplF.sort === 'new' ? ' selected' : ''}>Más recientes</option><option value="name"${_tplF.sort === 'name' ? ' selected' : ''}>Nombre</option><option value="kind"${_tplF.sort === 'kind' ? ' selected' : ''}>Tipo</option></select></label></div>` : ''}
+    ${shown.map(tp => { const c = cls[tp.id]; return `<div class="tpx"><div class="tpl-ph" style="${c.img}"><div class="tpl-tx"><span class="tpl-k">${ASG_KINDS[tp.kind]}</span><b translate="no">${escapeHtml(tp.name)}</b><small>${asgSummary(tp.kind, tp.payload || {})}</small>
+        ${c.tags.length ? `<div class="tpl-tags">${c.tags.map(t2 => `<span translate="no">${escapeHtml(t2)}</span>`).join('')}</div>` : ''}</div></div>
+        <div class="tpl-btns">${opts.actions(tp)}</div></div>`; }).join('') || `<div class="sp-empty">${shown0.length ? 'Ninguna plantilla coincide con el filtro.' : 'Aún no tienes plantillas. Crea la primera arriba.'}</div>`}`;
+}
+function tplBrowserWire(root, rerender) {
+  root.querySelectorAll('[data-tpl-g] button').forEach(b => b.addEventListener('click', () => { const g = b.closest('[data-tpl-g]').dataset.tplG; _tplF[g] = b.dataset.v; if (g === 'k') _tplF.tag = ''; rerender(); }));
+  const so = root.querySelector('[data-tpl-sort]'); if (so) so.addEventListener('change', () => { _tplF.sort = so.value; rerender(); });
+}
 // ---- Especialista: biblioteca ----
 let _tpls = [];
 async function openTemplates(forClient) {
   const title = 'Mis plantillas';
+  _tplF.k = ''; _tplF.tag = '';
   openSheet(title, '<div class="skel" aria-busy="true"><i class="a"></i><i></i><i></i><i class="s"></i></div>');
   try { _tpls = await sbRest('templates?select=id,kind,name,payload,updated_at&order=updated_at.desc') || []; }
   catch (e) { openSheet(title, `<p class="auth-msg">${escapeHtml(authErr(e.code))}</p>`); return; }
   const specs = (authGet() || {}).specs || [];
   const kinds = Object.keys(ASG_KINDS).filter(k => (forClient && forClient.self) || specs.some(sp => (ASG_ROLE_KINDS[sp] || []).includes(k)));
   const usable = forClient ? asgKindsFor(forClient).filter(k => kinds.includes(k)) : kinds;
-  const rows = _tpls.filter(tp => usable.includes(tp.kind)).map(tp => `<div class="lk-row"><div class="lk-top"><div class="lk-n">${escapeHtml(tp.name)}</div><span class="usr-badge">${ASG_KINDS[tp.kind]}</span></div>
-      <div class="lk-d">${asgSummary(tp.kind, tp.payload || {})}</div>
-      <div style="display:flex;gap:8px;margin-top:8px;"><button class="btn-primary" data-tp-assign="${tp.id}" style="padding:8px 12px;flex:1;">Asignar</button>${forClient ? '' : `<button class="btn-secondary" data-tp-me="${tp.id}" style="padding:8px 12px;flex:1;">Para mí</button><button class="btn-secondary" data-tp-del="${tp.id}" style="padding:8px 12px;flex:1;">Eliminar</button>`}</div></div>`).join('');
+  const actions = tp => `<button class="btn-primary" data-tp-assign="${tp.id}">Asignar</button>${forClient ? '' : `<button class="btn-secondary" data-tp-me="${tp.id}">Para mí</button><button class="btn-secondary tpl-del" data-tp-del="${tp.id}" aria-label="Eliminar" title="Eliminar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>`}`;
   openSheet(title, `${forClient ? `<div class="lk-d" style="margin:0 0 10px;"><span>Para:</span> <b translate="no">${escapeHtml(forClient.name || '')}</b></div>` : ''}
-    ${rows || '<div class="lk-d" style="margin-bottom:10px;">Aún no tienes plantillas de este tipo.</div>'}
-    <div class="lk-h">Nueva plantilla</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">${usable.map(k => `<button class="btn-secondary" data-tp-new="${k}" style="flex:1 1 45%;">${ASG_KINDS[k]}</button>`).join('')}</div>
-    ${usable.includes('routine') ? '<div style="display:flex;gap:8px;margin-top:8px;"><button class="btn-secondary" id="tp-rx-plans" style="flex:1;">Rutinas prehechas</button><button class="btn-secondary" id="tp-rx-ai" style="flex:1;">Asistente</button></div>' : ''}
+    <div id="tp-browser">${tplBrowserHtml(_tpls, { kinds: usable, actions })}</div>
     <div class="auth-msg" id="tp-msg"></div>
     <button class="btn-secondary" id="tp-back" style="width:100%;margin-top:12px;">Volver</button>`);
   document.getElementById('tp-back').addEventListener('click', () => closeSheet());
+  const rer = () => { const bx = document.getElementById('tp-browser'); if (!bx) return; const sc = document.getElementById('sheet-body').scrollTop; bx.innerHTML = tplBrowserHtml(_tpls, { kinds: usable, actions }); wireT(); document.getElementById('sheet-body').scrollTop = sc; };
+  const wireT = () => {
+  const root = document.getElementById('tp-browser'); tplBrowserWire(root, rer);
   document.querySelectorAll('[data-tp-new]').forEach(b => b.addEventListener('click', () => openTemplateEditor(b.dataset.tpNew, forClient)));
   const rxp = document.getElementById('tp-rx-plans'); if (rxp) rxp.addEventListener('click', () => openRoutinePlans({ spec: true, forClient }));
   const rxa = document.getElementById('tp-rx-ai'); if (rxa) rxa.addEventListener('click', () => openRoutineAssistant({ spec: true, forClient }));
@@ -10361,7 +10506,9 @@ async function openTemplates(forClient) {
     openTemplates(forClient);
   }));
   document.querySelectorAll('[data-tp-assign]').forEach(b => b.addEventListener('click', () => openAssign(_tpls.find(x => x.id === b.dataset.tpAssign), forClient)));
-  tplWireMe(document.getElementById('sheet-body'), _tpls);
+  tplWireMe(root, _tpls);
+  };
+  wireT();
 }
 // Editor de dieta: comidas con alimentos y gramos, y total del día.
 // target: { tpl } edita o crea una plantilla; { asg, link } edita la copia asignada a un atleta.
@@ -11303,6 +11450,25 @@ function spPrintReport(title, inner) {
   f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
   setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {} setTimeout(() => f.remove(), 60000); }, 250);
 }
+// Filtros y orden de lo asignado (pestaña Planes de la ficha del atleta)
+const _plF = { k: '', d: '', sort: 'new' };
+function spPlanFilter() {
+  const f = document.getElementById('sp-pl-f'), list = document.getElementById('sp-pl-list'); if (!f || !list) return;
+  const KO = Object.keys(ASG_KINDS), WD = [1, 2, 3, 4, 5, 6, 0];
+  const apply = () => {
+    f.querySelectorAll('[data-pl-g]').forEach(g => g.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === String(_plF[g.dataset.plG]))));
+    const cards = [...list.querySelectorAll('.pl-card')], fd = d => { const a = (d.dataset.plDays || '').split(',').filter(Boolean).map(Number); return a.length ? Math.min(...a.map(x => WD.indexOf(x))) : 99; };
+    cards.sort((a, b) => _plF.sort === 'name' ? a.dataset.plN.localeCompare(b.dataset.plN) : _plF.sort === 'kind' ? (KO.indexOf(a.dataset.plK) - KO.indexOf(b.dataset.plK)) || a.dataset.plN.localeCompare(b.dataset.plN)
+      : _plF.sort === 'day' ? fd(a) - fd(b) : _plF.sort === 'old' ? (a.dataset.plT < b.dataset.plT ? -1 : 1) : (a.dataset.plT < b.dataset.plT ? 1 : -1)).forEach(c => list.appendChild(c));
+    let n = 0; cards.forEach(c => { const ok = (!_plF.k || c.dataset.plK === _plF.k) && (_plF.d === '' || (c.dataset.plDays || '').split(',').includes(String(_plF.d))); c.hidden = !ok; if (ok) n++; });
+    const none = document.getElementById('sp-pl-none'); if (none) none.hidden = n > 0;
+  };
+  f.querySelectorAll('[data-pl-g] button').forEach(b => b.addEventListener('click', () => { _plF[b.closest('[data-pl-g]').dataset.plG] = b.dataset.v; apply(); }));
+  const so = document.getElementById('sp-pl-sort'); so.value = _plF.sort; so.addEventListener('change', () => { _plF.sort = so.value; apply(); });
+  if (_plF.k && !f.querySelector(`[data-pl-g="k"] [data-v="${_plF.k}"]`)) _plF.k = '';
+  if (_plF.d !== '' && !f.querySelector('[data-pl-g="d"]')) _plF.d = '';
+  apply();
+}
 // Documentos del atleta recién bajados (pueden pesar cientos de KB si su rutina trae fotos): moverse entre
 // las pestañas de su ficha o volver de una hoja no los baja otra vez. Al abrirlo desde la lista sí (fresh).
 let _spDocs = null;
@@ -11329,26 +11495,23 @@ async function spOpenClient(l, fresh) {
   const D = {};
   rows.forEach(x => { if (x.value === null) return; if (x.sub) (D[x.key] = D[x.key] || {})[x.sub] = x.value; else D[x.key] = x.value; });
   const nutri = linkRoles(l).includes('nutriologo'), gymR = linkRoles(l).some(r => r !== 'nutriologo'), d7 = keyDate(new Date(Date.now() - 6 * 864e5));
-  // --- Registros ---
-  const logs = [], kpis = [];
+  // --- Registros (calendario: spLogsPaint) ---
+  const kpis = [], logCtx = { l, D, nutri, gymR: false, meals: {}, gym: {} };
   if (nutri) {
     let tg = null;
     try { if (D.nutri_profile && D.nutri_profile.heightCm) tg = calcNutriTargets(D.nutri_profile, true); } catch (e) {}
     if (!tg && D.food_goal_kcal) tg = { kcal: +D.food_goal_kcal || 0 };
-    if (tg && tg.kcal) logs.push(`<div class="lk-d" style="margin-bottom:6px;"><span>Meta diaria:</span> ${tg.kcal} kcal${tg.protein ? ` · P ${tg.protein} g · C ${tg.carbs} g · G ${tg.fat} g` : ''}</div>`);
+    logCtx.tg = tg;
     let n7 = 0, k7 = 0;
     Object.keys(D.meal_log || {}).sort().reverse().forEach(d => {
       const day = D.meal_log[d] || {};
-      let k = 0, p = 0, c = 0, f = 0; const lines = [];
-      ASG_MEALS.forEach(([mid, lab]) => { const its = day[mid] || []; if (!its.length) return;
-        lines.push(`<b>${lab}</b>: ` + its.map(it => { const m = calcItemMacros(it); k += m.kcal; p += m.protein; c += m.carbs; f += m.fat; return `${escapeHtml(it.name || '')} (${Math.round(it.grams || 0)} g)`; }).join(', ')); });
-      if (!lines.length) return;
+      let k = 0, p = 0, c = 0, f = 0; const meals = [];
+      ASG_MEALS.forEach(([mid, lab]) => { const its = (day[mid] || []).map(it => { const m = calcItemMacros(it); k += m.kcal; p += m.protein; c += m.carbs; f += m.fat; return { it, m }; });
+        meals.push({ mid, lab, its }); });
+      if (!meals.some(x => x.its.length)) return;
       if (d >= d7) { n7++; k7 += k; }
-      const cls = tg && tg.kcal ? (k > tg.kcal * 1.1 ? 'over' : k >= tg.kcal * 0.85 ? 'ok' : '') : '';
-      logs.push(`<details class="cd-day"><summary><span class="cd-date">${escapeHtml(cdFmtDay(d))}</span><span class="cd-num ${cls}">${Math.round(k)} kcal</span></summary>
-        <div class="cd-sub">P ${Math.round(p)} g · C ${Math.round(c)} g · G ${Math.round(f)} g</div><div class="cd-items">${lines.join('<br>')}</div></details>`);
+      logCtx.meals[d] = { k, p, c, f, meals };
     });
-    if (logs.length <= (tg && tg.kcal ? 1 : 0)) logs.push('<div class="sp-empty">Sin comidas registradas en este periodo.</div>');
     kpis.push(`<div class="sp-kpi"><span>Días con comidas (7)</span><b class="${n7 < 4 ? 'warn' : ''}">${n7}/7</b></div>`);
     kpis.push(`<div class="sp-kpi"><span>Promedio diario</span><b>${n7 ? Math.round(k7 / n7) : 0} kcal</b></div>`);
   }
@@ -11370,10 +11533,9 @@ async function spOpenClient(l, fresh) {
       const fl = feelNum(lg.feel);
       if (d >= d7) { if (lg.done) n7++; if (fl.pain != null && (pmax == null || fl.pain > pmax)) pmax = fl.pain; }
       const feel = [fl.mood ? `<span>${GYM_MOODS[fl.mood - 1][1]}</span>` : '', fl.pain != null ? `<span>Dolor</span> ${fl.pain}/10` : '', fl.rpe != null ? `RPE ${fl.rpe}` : ''].filter(Boolean).join(' · ');
-      logs.push(`<details class="cd-day"><summary><span class="cd-date">${escapeHtml(cdFmtDay(d))}</span><span class="cd-num ${fl.pain >= 6 ? 'over' : ''}">${escapeHtml(rt.name || '')}</span></summary>
-        ${feel ? `<div class="cd-sub">${feel}</div>` : ''}${fl.note ? `<div class="cd-sub">“${escapeHtml(fl.note)}”</div>` : ''}<div class="cd-items">${lines.join('<br>') || '<span>Sin series registradas</span>'}</div></details>`);
+      logCtx.gym[d] = { name: rt.name || '', feel, note: fl.note || '', pain: fl.pain, rpe: fl.rpe, min: lg.start && lg.end ? Math.round((lg.end - lg.start) / 60000) : null, lines };
     });
-    if (!logs.length) logs.push('<div class="sp-empty">Sin entrenamientos registrados en este periodo.</div>');
+    logCtx.gymR = true;
     kpis.push(`<div class="sp-kpi"><span>Entrenamientos (7 días)</span><b>${n7}</b></div>`);
     try {
       const lk = Object.keys(D.gym_logs || {}).sort()[0] || '';
@@ -11391,16 +11553,28 @@ async function spOpenClient(l, fresh) {
     weight = `<div class="sp-card"><div class="sp-card-top"><div class="sp-card-n"><span>Peso</span>: <span translate="no">${bwDisp(last)} ${bwUnit()}</span></div><span class="cd-num" translate="no">${bwDiff(diff)} ${bwUnit()}</span></div>
       <div class="sp-card-d">${escapeHtml(cdFmtDay(ws[0]))} → ${escapeHtml(cdFmtDay(ws[ws.length - 1]))}</div>${spWeightChart(D.weight_log)}</div>`;
   }
-  const plans = asg.map(a => `<div class="sp-card"><div class="sp-card-top"><div class="sp-card-n">${escapeHtml(a.name)}</div><span class="usr-badge">${ASG_KINDS[a.kind] || a.kind}</span></div>
-      <div class="sp-card-d"><span>Asignado</span>: ${escapeHtml(cdFmtDay(String(a.created_at).slice(0, 10)))}${a.expires_at ? ` · ${asgUntilText(a.expires_at)}` : ` · <span>Permanente</span>`}</div><div class="sp-card-btns">${a.kind === 'routine' ? `<button class="btn-secondary" data-asg-loads="${a.id}">Cargas por serie</button><button class="btn-secondary" data-asg-rt="${a.id}">Editar</button>` : ''}${a.kind === 'diet' ? `<button class="btn-secondary" data-asg-diet="${a.id}">Editar</button>` : ''}${a.kind === 'goal' ? `<button class="btn-secondary" data-asg-goal="${a.id}">Editar</button>` : ''}${a.kind === 'phase' ? `<button class="btn-secondary" data-asg-phase="${a.id}">Editar</button>` : ''}<button class="btn-secondary" data-asg-end="${a.id}">Quitar</button></div></div>`).join('') || '<div class="sp-empty">Nada asignado todavía.</div>';
+  // Días de la semana en que el atleta tiene cada rutina asignada (gym_schedule: getDay → 'asg_<id>')
+  const asgDays = {}; Object.entries(D.gym_schedule || {}).forEach(([wd, rid]) => { const m = /^asg_(.+)$/.exec(String(rid || '')); if (m) (asgDays[m[1]] = asgDays[m[1]] || []).push(+wd); });
+  const WD = [1, 2, 3, 4, 5, 6, 0], wdName = d => { const x = new Date(2024, 0, 7 + d).toLocaleDateString(_loc(), { weekday: 'short' }); return x.charAt(0).toUpperCase() + x.slice(1); };
+  const planCards = asg.map(a => { const dd = (asgDays[a.id] || []).sort((x, y) => WD.indexOf(x) - WD.indexOf(y));
+    return `<div class="sp-card pl-card" data-pl-k="${a.kind}" data-pl-days="${dd.join(',')}" data-pl-n="${escapeHtml(String(a.name || '').toLowerCase())}" data-pl-t="${escapeHtml(String(a.created_at || ''))}"><div class="sp-card-top"><div class="sp-card-n">${escapeHtml(a.name)}</div><span class="usr-badge pl-k-${a.kind}">${ASG_KINDS[a.kind] || a.kind}</span></div>
+      ${dd.length ? `<div class="pl-days">${WD.map(d => `<span class="${dd.includes(d) ? 'on' : ''}" translate="no">${wdName(d).slice(0, 2)}</span>`).join('')}</div>` : ''}
+      <div class="sp-card-d"><span>Asignado</span>: ${escapeHtml(cdFmtDay(String(a.created_at).slice(0, 10)))}${a.expires_at ? ` · ${asgUntilText(a.expires_at)}` : ` · <span>Permanente</span>`}</div><div class="sp-card-btns">${a.kind === 'routine' ? `<button class="btn-secondary" data-asg-loads="${a.id}">Cargas por serie</button><button class="btn-secondary" data-asg-rt="${a.id}">Editar</button>` : ''}${a.kind === 'diet' ? `<button class="btn-secondary" data-asg-diet="${a.id}">Editar</button>` : ''}${a.kind === 'goal' ? `<button class="btn-secondary" data-asg-goal="${a.id}">Editar</button>` : ''}${a.kind === 'phase' ? `<button class="btn-secondary" data-asg-phase="${a.id}">Editar</button>` : ''}<button class="btn-secondary" data-asg-end="${a.id}">Quitar</button></div></div>`; });
+  const kindsHere = Object.keys(ASG_KINDS).filter(k => asg.some(a => a.kind === k)), anyDays = Object.keys(asgDays).length > 0;
+  const plans = `<div class="pl-acts"><button class="sp-act primary" id="sp-assign">Asignar plantilla</button><div class="sp-actions"><button class="sp-act" id="sp-goal-new">Poner objetivo</button>${linkRoles(l).some(r => r !== 'fisioterapeuta') ? '<button class="sp-act" id="sp-phase-edit">Fases del plan</button>' : ''}</div></div>
+    ${asg.length > 1 ? `<div class="pl-f" id="sp-pl-f">
+      <div class="pl-chips" data-pl-g="k"><button class="on" data-v="">Todo <small translate="no">${asg.length}</small></button>${kindsHere.map(k => `<button data-v="${k}">${ASG_KINDS[k]} <small translate="no">${asg.filter(a => a.kind === k).length}</small></button>`).join('')}</div>
+      ${anyDays ? `<div class="pl-chips days" data-pl-g="d"><button class="on" data-v="">Cualquier día</button>${WD.map(d => `<button data-v="${d}" translate="no">${wdName(d)}</button>`).join('')}</div>` : ''}
+      <label class="pl-sort"><span>Ordenar</span><select id="sp-pl-sort"><option value="new">Más recientes</option><option value="old">Más antiguos</option><option value="name">Nombre</option><option value="kind">Tipo</option><option value="day">Día de la semana</option></select></label></div>` : ''}
+    <div id="sp-pl-list">${planCards.join('') || '<div class="sp-empty">Nada asignado todavía.</div>'}</div><div class="sp-empty" id="sp-pl-none" hidden>Nada coincide con el filtro.</div>`;
   // --- Resumen de la semana y gráficas (8 semanas) ---
   const rep = spClientReport(D, l, asg);
-  const tabs = { plans: plans + '<button class="sp-act primary" id="sp-assign" style="width:100%;">Asignar plantilla</button><div class="sp-actions" style="margin-top:8px;"><button class="sp-act" id="sp-goal-new">Poner objetivo</button>' + (linkRoles(l).some(r => r !== 'fisioterapeuta') ? '<button class="sp-act" id="sp-phase-edit">Fases del plan</button>' : '') + '</div>',
+  const tabs = { plans,
     progress: `<div class="sp-rep-btns"><button class="sp-act" id="sp-rep-copy">Copiar resumen</button><button class="sp-act" id="sp-rep-pdf">Guardar PDF</button></div>
       <div id="sp-report"><div class="sp-kpis">${kpis.join('')}</div>${typeof phaseClientHtml === 'function' ? phaseClientHtml(D) : ''}${typeof goalsClientHtml === 'function' ? goalsClientHtml(D) : ''}${rep}${typeof spRecordsHtml === 'function' ? spRecordsHtml(D) : ''}${gymR && typeof exLogIndex === 'function' && exLogIndex(D).length ? '<button class="sp-act exl-open" id="sp-exlog" style="width:100%;margin:2px 0 12px;">Progreso por ejercicio · gráficas de peso, reps y RIR</button>' : ''}${weight || (linkRoles(l).every(r => r === 'fisioterapeuta') ? '' : '<div class="sp-empty">Sin registros de peso en este periodo.</div>')}${typeof cardioClientHtml === 'function' ? cardioClientHtml(D) : ''}${typeof actClientHtml === 'function' ? actClientHtml(D) : ''}</div><div id="sp-photos"></div>`,
     checkins: '<div id="sp-ck"></div>',
     assess: '<div id="sp-assess"></div>',
-    logs: logs.join('') + (nutri ? '<div id="sp-mp"></div>' : '') };
+    logs: '<div id="sp-logs"></div>' };
   if (!tabs[_sp.tab]) _sp.tab = 'plans';
   el.innerHTML = `<button class="sp-back" id="sp-back">‹ <span>Atletas</span></button>
     <div class="sp-center"><div class="sp-av big">${escapeHtml((l.name || '?').slice(0, 1))}</div><div class="sp-name"><span translate="no">${escapeHtml(l.name || '')}</span>${spAt(l)}</div>${l.principal && !l.self ? '<div class="sp-princ">Eres su especialista principal</div>' : ''}
@@ -11412,9 +11586,10 @@ async function spOpenClient(l, fresh) {
     ${l.self ? '' : '<button class="btn-secondary" id="sp-c-end" style="width:100%;margin-top:22px;">Terminar vínculo</button>'}`;
   const wire = () => {
     const as = document.getElementById('sp-assign'); if (as) as.addEventListener('click', () => openTemplates(l));
+    if (document.getElementById('sp-pl-f')) spPlanFilter();
     if (typeof proWireClient === 'function') proWireClient(l, asg, D);
     if (document.getElementById('sp-photos')) spClientPhotos(l);
-    if (document.getElementById('sp-mp') && typeof mpRenderFor === 'function') mpRenderFor(l, document.getElementById('sp-mp'));
+    if (document.getElementById('sp-logs')) spLogsPaint(logCtx);
     if (document.getElementById('sp-ck')) ckRenderFor(l, document.getElementById('sp-ck'));
     if (document.getElementById('sp-assess')) antRender(l.client_id, l.name, document.getElementById('sp-assess'), { D, link: l, onSaved: () => { closeSheet(); _sp.tab = 'assess'; spOpenClient(l); } });
     const tt = x => (window.i18n && window.i18n.t) ? window.i18n.t(x) : x;
@@ -11482,26 +11657,28 @@ async function spOpenClient(l, fresh) {
 }
 function tplDone(forClient) { closeSheet(); _sp.tpls = null; if (forClient && spCurrentTab() === 'sp-clients') spOpenClient(forClient); else spRender(); }
 // ---- Plantillas ----
-tabRenderers['sp-templates'] = async function () {
+tabRenderers['sp-templates'] = async function (cached) {
   const el = document.getElementById('tab-sp-templates');
   if (!el.innerHTML) el.innerHTML = '<div class="skel" aria-busy="true"><i class="a"></i><i></i><i></i><i class="s"></i></div>';
   let list = [];
-  try { list = await sbRest('templates?select=id,kind,name,payload,updated_at&order=updated_at.desc') || []; }
-  catch (e) { el.innerHTML = `<p class="auth-msg">${escapeHtml(authErr(e.code))}</p>`; return; }
+  // Filtrar u ordenar no vuelve a bajar las plantillas
+  if (cached === true && _tpls.length) list = _tpls;
+  else {
+    try { list = await sbRest('templates?select=id,kind,name,payload,updated_at&order=updated_at.desc') || []; }
+    catch (e) { el.innerHTML = `<p class="auth-msg">${escapeHtml(authErr(e.code))}</p>`; return; }
+  }
   _tpls = list;
   const specs = (authGet() || {}).specs || [];
   const kinds = Object.keys(ASG_KINDS).filter(k => specs.some(sp => (ASG_ROLE_KINDS[sp] || []).includes(k)));
-  const q = normalizeFoodQuery(_sp.tq || '');
-  const shown = list.filter(tp => kinds.includes(tp.kind) && (!q || normalizeFoodQuery(tp.name).includes(q)));
+  const actions = tp => `<button class="btn-primary" data-tp-assign="${tp.id}">Asignar</button><button class="btn-secondary" data-tp-me="${tp.id}">Para mí</button>${tp.kind === 'diet' || tp.kind === 'routine' ? `<button class="btn-secondary" data-tp-edit="${tp.id}">Editar</button>` : ''}<button class="btn-secondary tpl-del" data-tp-del="${tp.id}" aria-label="Eliminar" title="Eliminar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>`;
   el.innerHTML = `<div class="sp-hello">Plantillas</div><div class="sp-sub">Lo que dejas a tus atletas</div>
     <input class="sp-search" id="sp-tq" type="search" placeholder="Buscar plantillas…" value="${escapeHtml(_sp.tq || '')}">
-    ${shown.map(tp => `<div class="sp-card"><div class="sp-card-top"><div class="sp-card-n">${escapeHtml(tp.name)}</div><span class="usr-badge">${ASG_KINDS[tp.kind]}</span></div>
-      <div class="sp-card-d">${asgSummary(tp.kind, tp.payload || {})}</div>
-      <div class="sp-card-btns"><button class="btn-secondary" data-tp-del="${tp.id}">Eliminar</button>${tp.kind === 'diet' || tp.kind === 'routine' ? `<button class="btn-secondary" data-tp-edit="${tp.id}">Editar</button>` : ''}<button class="btn-secondary" data-tp-me="${tp.id}">Para mí</button><button class="btn-primary" data-tp-assign="${tp.id}">Asignar</button></div></div>`).join('') || `<div class="sp-empty">${list.length ? 'Ninguna plantilla coincide con la búsqueda.' : 'Aún no tienes plantillas. Crea la primera aquí abajo.'}</div>`}
-    <div class="sp-h">Nueva plantilla</div>
-    <div class="sp-actions" style="margin-top:0;">${kinds.map(k => `<button class="sp-act" data-tp-new="${k}">${ASG_KINDS[k]}</button>`).join('')}</div>`;
+    ${tplBrowserHtml(list, { kinds, q: _sp.tq, actions })}`;
+  tplBrowserWire(el, () => { const y = window.scrollY; tabRenderers['sp-templates'](true).then(() => window.scrollTo(0, y)); });
+  const rxp = document.getElementById('tp-rx-plans'); if (rxp) rxp.addEventListener('click', () => openRoutinePlans({ spec: true }));
+  const rxa = document.getElementById('tp-rx-ai'); if (rxa) rxa.addEventListener('click', () => openRoutineAssistant({ spec: true }));
   const inp = document.getElementById('sp-tq');
-  inp.addEventListener('change', () => { _sp.tq = inp.value; tabRenderers['sp-templates'](); });
+  inp.addEventListener('change', () => { _sp.tq = inp.value; tabRenderers['sp-templates'](true); });
   el.querySelectorAll('[data-tp-new]').forEach(b => b.addEventListener('click', () => openTemplateEditor(b.dataset.tpNew, null)));
   el.querySelectorAll('[data-tp-edit]').forEach(b => b.addEventListener('click', () => { const tp = list.find(x => x.id === b.dataset.tpEdit); if (!tp) return; if (tp.kind === 'routine') openRoutineTemplateEditor(tp, null); else if (eqIsPlan(tp.payload)) openEqEditor({ tpl: tp }, null); else openDietEditor({ tpl: tp }, null); }));
   el.querySelectorAll('[data-tp-assign]').forEach(b => b.addEventListener('click', () => openAssign(list.find(x => x.id === b.dataset.tpAssign), null)));
@@ -15958,7 +16135,9 @@ function gymLineSvg(series, opts) {
   const grid = (opts.ticks || [min, max]).map(v => `<line x1="20" x2="${W}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--border)" stroke-width="1"/>
     <text x="0" y="${(Y(v) + 3).toFixed(1)}" font-size="9" fill="var(--text-3)">${v}</text>`).join('');
   const labels = (opts.labels || []).map(l => `<text x="${(l.x * (W - 30) + 22).toFixed(1)}" y="${H - 2}" font-size="8" text-anchor="middle" fill="var(--text-3)">${escapeHtml(l.t)}</text>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;"><defs>${defs.join('')}</defs>${grid}${lines}${labels}</svg>`;
+  const vl = opts.vline != null && opts.vline >= 0 && opts.vline <= 1 ? `<line x1="${(opts.vline * (W - 30) + 22).toFixed(1)}" x2="${(opts.vline * (W - 30) + 22).toFixed(1)}" y1="${pad - 6}" y2="${H - pad}" stroke="var(--text-3)" stroke-width="1" stroke-dasharray="3 3"/>` : '';
+  const mk = opts.mark && opts.mark.y != null && isFinite(opts.mark.y) ? `<circle cx="${(opts.mark.x * (W - 30) + 22).toFixed(1)}" cy="${Y(opts.mark.y).toFixed(1)}" r="5.5" fill="var(--surface)" stroke="${opts.mark.color}" stroke-width="2.6"/>` : '';
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;"><defs>${defs.join('')}</defs>${grid}${vl}${lines}${mk}${labels}</svg>`;
 }
 function gymBarsSvg(vals, labels, color, h) {
   const W = 320, H = h || 110, n = vals.length, max = Math.max(1, ...vals);

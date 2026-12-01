@@ -238,6 +238,7 @@ function antDate(k) { try { return parseKey(k).toLocaleDateString(_loc(), { day:
 function antWeightOut(kg) { return kg == null ? '—' : bwDisp(kg) + ' ' + bwUnit(); }
 
 async function antRender(clientId, name, el, ctx) {
+  if (_ant.clientId !== clientId) _ant.cal = null;
   Object.assign(_ant, { clientId, name: name || '', el, ctx: ctx || {} });
   el.innerHTML = '<div class="skel" aria-busy="true"><i class="a"></i><i></i><i></i><i class="s"></i></div>';
   try {
@@ -250,7 +251,7 @@ async function antRender(clientId, name, el, ctx) {
 function antCard(label, value, sub, delta) {
   return `<div class="ant-c"><span>${label}</span><b translate="no">${value}</b>${sub ? `<small>${sub}</small>` : ''}${delta || ''}</div>`;
 }
-function antTrend(title, unit, pts, dec) {
+function antTrend(title, unit, pts, dec, col) {
   pts = pts.filter(p => p.v != null && isFinite(p.v));
   if (pts.length < 2) return '';
   const vals = pts.map(p => p.v), lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = Math.max((hi0 - lo0) * 0.15, hi0 * 0.01, 0.5);
@@ -258,7 +259,7 @@ function antTrend(title, unit, pts, dec) {
   const first = vals[0], last = vals[vals.length - 1], avg = vals.reduce((a, b) => a + b, 0) / vals.length;
   return `<div class="sp-card"><div class="sp-card-top"><div class="sp-card-n">${title}</div><span class="cd-num" translate="no">${antN(last, dec, unit)}</span></div>
     <div class="sp-card-d"><span>Al inicio</span> <span translate="no">${antN(first, dec)}</span> · <span>Promedio</span> <span translate="no">${antN(avg, dec)}</span> · <span>Cambio</span> <span translate="no">${(last - first > 0 ? '+' : '') + antN(last - first, dec)}</span></div>
-    ${gymLineSvg([{ color: '#52525B', pts: pts.map((p, i) => ({ x: i / nn, y: p.v })) }], { min: lo, max: hi, ticks: [lo, hi], h: 110,
+    ${gymLineSvg([{ color: col || '#52525B', pts: pts.map((p, i) => ({ x: i / nn, y: p.v })) }], { min: lo, max: hi, ticks: [lo, hi], h: 110,
       labels: [0, nn].map(i => ({ x: i / nn, t: parseKey(pts[i].d).toLocaleDateString(_loc(), { day: 'numeric', month: 'short' }) })) })}</div>`;
 }
 
@@ -334,11 +335,11 @@ function antReportHtml(row, prevRow, all) {
   let evo = '';
   if (all.length > 1) {
     const asc = all.slice().reverse().map(r => ({ d: r.taken_on, c: antCalc(r.data || {}), w: +(r.data || {}).weight || null }));
-    evo = antTrend('Peso', wu, asc.map(x => ({ d: x.d, v: kg(x.w) })), 1) + antTrend('% de grasa', '%', asc.map(x => ({ d: x.d, v: x.c.pct })), 1)
-      + antTrend('Masa libre de grasa', wu, asc.map(x => ({ d: x.d, v: kg(x.c.ffm) })), 1) + antTrend('Cintura', 'cm', asc.map(x => ({ d: x.d, v: x.c.gi.waist })), 1)
-      + antTrend('Σ pliegues', 'mm', asc.map(x => ({ d: x.d, v: x.c.sum6 != null ? x.c.sum6 : x.c.sumAll })), 1)
-      + antTrend('Masa muscular (equipo)', wu, all.slice().reverse().map(r => ({ d: r.taken_on, v: +(r.data || {}).biaMuscle ? kg(+(r.data || {}).biaMuscle) : null })), 1)
-      + antTrend('Grasa visceral', '', all.slice().reverse().map(r => ({ d: r.taken_on, v: +(r.data || {}).biaVisceral || null })), 1);
+    evo = antTrend('Peso', wu, asc.map(x => ({ d: x.d, v: kg(x.w) })), 1, MET_COL.peso) + antTrend('% de grasa', '%', asc.map(x => ({ d: x.d, v: x.c.pct })), 1, MET_COL.grasa)
+      + antTrend('Masa libre de grasa', wu, asc.map(x => ({ d: x.d, v: kg(x.c.ffm) })), 1, MET_COL.ffm) + antTrend('Cintura', 'cm', asc.map(x => ({ d: x.d, v: x.c.gi.waist })), 1, MET_COL.cintura)
+      + antTrend('Σ pliegues', 'mm', asc.map(x => ({ d: x.d, v: x.c.sum6 != null ? x.c.sum6 : x.c.sumAll })), 1, MET_COL.pliegues)
+      + antTrend('Masa muscular (equipo)', wu, all.slice().reverse().map(r => ({ d: r.taken_on, v: +(r.data || {}).biaMuscle ? kg(+(r.data || {}).biaMuscle) : null })), 1, MET_COL.musculo)
+      + antTrend('Grasa visceral', '', all.slice().reverse().map(r => ({ d: r.taken_on, v: +(r.data || {}).biaVisceral || null })), 1, MET_COL.visceral);
   }
   return `<div class="ant-h"><b>${escapeHtml(antDate(row.taken_on))}</b><span>${d.sex === 'F' ? 'Mujer' : 'Hombre'} · <span translate="no">${+d.age || '—'}</span> <span>años</span>${prevRow ? ` · <span>cambios vs.</span> ${escapeHtml(antDate(prevRow.taken_on))}` : ''}</span></div>
     <div class="ant-grid">${comp.join('')}</div>
@@ -353,8 +354,111 @@ function antReportHtml(row, prevRow, all) {
     ${sec('Perímetros', raw(ANT_GI, c.gi, pc.gi, 'cm'))}
     ${sec('Diámetros óseos', raw(ANT_BD, c.bd, pc.bd, 'cm'))}
     ${d.notes ? sec('Notas', `<div class="sp-card-d" style="white-space:pre-wrap;color:var(--text);">${escapeHtml(d.notes)}</div>`) : ''}
-    ${evo ? `<h3 class="ant-sub">Evolución</h3>${evo}` : ''}
+    ${evo ? `<div class="ant-evo-print"><h3 class="ant-sub">Evolución</h3>${evo}</div>` : ''}
     <div class="ant-foot">Estimaciones de campo. Sirven para comparar a la misma persona con el mismo método y la misma técnica; no sustituyen una valoración clínica.</div>`;
+}
+
+// ---- Evolución en modo calendario (día / semana / mes / año) ----
+// Cada métrica tiene su color (MET_COL) para reconocerla de un vistazo.
+const ANT_EVO_MODES = [['day', 'Día'], ['week', 'Semana'], ['month', 'Mes'], ['year', 'Año']];
+function antEvoSeries() {
+  const lb = bwUnit() === 'lb', wu = bwUnit(), kg = v => v == null || !isFinite(v) ? null : (lb ? v * GYM_LB : +v);
+  const asc = _ant.rows.slice().reverse().map(r => ({ d: r.taken_on, r, c: antCalc(r.data || {}), x: r.data || {} }));
+  const S0 = (id, n, u, f) => ({ id, n, u, col: MET_COL[id], pts: asc.map(a => ({ d: a.d, v: f(a), ev: 1 })).filter(p => p.v != null && isFinite(p.v)) });
+  const peso = S0('peso', 'Peso', wu, a => kg(+a.x.weight || null));
+  // El peso también toma los pesajes diarios del atleta; si ese día hubo evaluación, gana la evaluación
+  const wl = (_ant.ctx.D && _ant.ctx.D.weight_log) || {}, have = {}; peso.pts.forEach(p => { have[p.d] = 1; });
+  Object.keys(wl).forEach(d => { if (!have[d] && wl[d] != null && isFinite(+wl[d])) peso.pts.push({ d, v: kg(+wl[d]) }); });
+  peso.pts.sort((a, b) => a.d < b.d ? -1 : 1);
+  return [peso, S0('grasa', '% de grasa', '%', a => a.c.pct), S0('ffm', 'Masa libre de grasa', wu, a => kg(a.c.ffm)), S0('musculo', 'Masa muscular (equipo)', wu, a => kg(+a.x.biaMuscle || null)),
+    S0('cintura', 'Cintura', 'cm', a => a.c.gi.waist), S0('pliegues', 'Σ pliegues', 'mm', a => a.c.sum6 != null ? a.c.sum6 : a.c.sumAll), S0('visceral', 'Grasa visceral', '', a => +a.x.biaVisceral || null)].filter(x => x.pts.length);
+}
+function antEvoRange(mode, focus) {
+  const f = parseKey(focus); f.setHours(12, 0, 0, 0);
+  let a, b;
+  if (mode === 'day') { a = b = f; }
+  else if (mode === 'week') { a = new Date(f.getTime() - ((f.getDay() + 6) % 7) * 864e5); b = new Date(a.getTime() + 6 * 864e5); }
+  else if (mode === 'month') { a = new Date(f.getFullYear(), f.getMonth(), 1, 12); b = new Date(f.getFullYear(), f.getMonth() + 1, 0, 12); }
+  else { a = new Date(f.getFullYear(), 0, 1, 12); b = new Date(f.getFullYear(), 11, 31, 12); }
+  return { a: keyDate(a), b: keyDate(b), ta: a.getTime(), tb: b.getTime() };
+}
+function antEvoShift(mode, focus, dir) {
+  const f = parseKey(focus); f.setHours(12, 0, 0, 0);
+  if (mode === 'day') f.setDate(f.getDate() + dir); else if (mode === 'week') f.setDate(f.getDate() + 7 * dir);
+  else if (mode === 'month') { const d = f.getDate(); f.setDate(1); f.setMonth(f.getMonth() + dir); f.setDate(Math.min(d, new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate())); }
+  else f.setFullYear(f.getFullYear() + dir);
+  return keyDate(f);
+}
+function antEvoLabel(mode, focus, R) {
+  const L = _loc(), f = parseKey(focus);
+  if (mode === 'day') { const t = f.toLocaleDateString(L, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); }
+  if (mode === 'week') { const o = { day: 'numeric', month: 'short' }; return parseKey(R.a).toLocaleDateString(L, o) + ' – ' + parseKey(R.b).toLocaleDateString(L, Object.assign({ year: 'numeric' }, o)); }
+  if (mode === 'month') { const t = f.toLocaleDateString(L, { month: 'long', year: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); }
+  return String(f.getFullYear());
+}
+function antEvoPaint() {
+  const box = document.getElementById('ant-evo'); if (!box) return;
+  let st = {}; try { st = JSON.parse(localStorage.getItem('__antcal') || '{}'); } catch (e) {}
+  const cal = _ant.cal = _ant.cal || { mode: ANT_EVO_MODES.some(m => m[0] === st.mode) ? st.mode : 'year', focus: (_ant.rows[0] && _ant.rows[0].taken_on) || keyDate() };
+  const ser = antEvoSeries(), R = antEvoRange(cal.mode, cal.focus), today = keyDate(), L = _loc();
+  const evDays = {}; _ant.rows.forEach(r => { evDays[r.taken_on] = r.id; });
+  const wDays = {}; ser.length && ser[0].id === 'peso' && ser[0].pts.forEach(p => { wDays[p.d] = 1; });
+  // --- calendario ---
+  const cell = k => { const d = parseKey(k); return `<button class="aec-d${k === cal.focus ? ' on' : ''}${k === today ? ' today' : ''}${k > today ? ' fut' : ''}" data-aec-day="${k}"><b translate="no">${d.getDate()}</b><span>${evDays[k] ? '<i class="ev"></i>' : ''}${wDays[k] && !evDays[k] ? '<i class="w"></i>' : ''}</span></button>`; };
+  const wkHead = () => { const m = parseKey(antEvoRange('week', today).a); return `<div class="aec-wh">${[0, 1, 2, 3, 4, 5, 6].map(i => `<span translate="no">${new Date(m.getTime() + i * 864e5).toLocaleDateString(L, { weekday: 'narrow' })}</span>`).join('')}</div>`; };
+  let calHtml = '';
+  if (cal.mode === 'day' || cal.mode === 'week') { const w = antEvoRange('week', cal.focus), s0 = parseKey(w.a); calHtml = wkHead() + `<div class="aec-g">${[0, 1, 2, 3, 4, 5, 6].map(i => cell(keyDate(new Date(s0.getTime() + i * 864e5 + 432e5)))).join('')}</div>`; }
+  else if (cal.mode === 'month') { const s0 = parseKey(R.a), lead = (s0.getDay() + 6) % 7, n = parseKey(R.b).getDate(), cs = [];
+    for (let i = 0; i < lead; i++) cs.push('<span class="aec-e"></span>');
+    for (let i = 1; i <= n; i++) cs.push(cell(keyDate(new Date(s0.getFullYear(), s0.getMonth(), i, 12))));
+    calHtml = wkHead() + `<div class="aec-g">${cs.join('')}</div>`; }
+  else { const y = parseKey(cal.focus).getFullYear();
+    calHtml = `<div class="aec-y">${Array.from({ length: 12 }, (_, m) => { const pre = `${y}-${String(m + 1).padStart(2, '0')}`, ne = Object.keys(evDays).filter(k => k.indexOf(pre) === 0).length, nw = Object.keys(wDays).filter(k => k.indexOf(pre) === 0).length;
+      return `<button class="aec-m${cal.focus.indexOf(pre) === 0 ? ' on' : ''}" data-aec-month="${pre}-01"><b translate="no">${new Date(y, m, 1).toLocaleDateString(L, { month: 'short' })}</b><small>${ne ? `<i class="ev"></i><span translate="no">${ne}</span>` : ''}${nw ? `<i class="w"></i><span translate="no">${nw}</span>` : ''}${!ne && !nw ? '·' : ''}</small></button>`; }).join('')}</div>`; }
+  // --- contenido del periodo ---
+  const fmt = (x, v) => antN(v, 1, x.u);
+  let body = '';
+  if (cal.mode === 'day') {
+    const evId = evDays[cal.focus];
+    const tiles = ser.map(x => { const on = x.pts.find(p => p.d === cal.focus), last = on || x.pts.filter(p => p.d < cal.focus).pop(), i = last ? x.pts.indexOf(last) : -1, pv = i > 0 ? x.pts[i - 1] : null;
+      if (!last) return '';
+      const dd = pv ? Math.round((last.v - pv.v) * 10) / 10 : null;
+      return `<div class="aev-t${on ? '' : ' old'}" style="--mc:${x.col}"><span>${x.n}</span><b translate="no">${fmt(x, last.v)}</b><small>${on ? (dd ? `<span translate="no">${dd > 0 ? '▲ +' : '▼ '}${Math.abs(dd)}</span> <span>vs.</span> <span translate="no">${escapeHtml(antDate(pv.d))}</span>` : (on.ev ? 'Medido este día' : 'Pesaje de este día')) : `<span>Último:</span> <span translate="no">${escapeHtml(antDate(last.d))}</span>`}</small></div>`; }).join('');
+    body = `${evId ? `<button class="sp-act aev-open" data-aec-open="${evId}">Ver la evaluación de este día</button>` : `<div class="aev-note">${Object.keys(evDays).some(k => k <= cal.focus) ? 'No hubo evaluación este día; se muestran los últimos valores registrados.' : 'Todavía no había evaluaciones en esta fecha.'}</div>`}
+      ${tiles ? `<div class="aev-tiles">${tiles}</div>` : ''}`;
+  } else {
+    const span = Math.max(1, R.tb - R.ta), X = d => { const t = parseKey(d); t.setHours(12, 0, 0, 0); return (t.getTime() - R.ta) / span; };
+    const labels = cal.mode === 'week' ? Array.from({ length: 7 }, (_, i) => ({ x: i / 6, t: new Date(R.ta + i * 864e5).toLocaleDateString(L, { weekday: 'narrow' }) }))
+      : cal.mode === 'month' ? [1, 8, 15, 22, parseKey(R.b).getDate()].map(d => ({ x: (d - 1) / Math.max(1, parseKey(R.b).getDate() - 1), t: String(d) }))
+      : Array.from({ length: 12 }, (_, m) => ({ x: (new Date(parseKey(R.a).getFullYear(), m, 1, 12).getTime() - R.ta) / span, t: new Date(2000, m, 1).toLocaleDateString(L, { month: 'narrow' }) }));
+    const fx = cal.focus >= R.a && cal.focus <= R.b ? X(cal.focus) : null, empty = [];
+    const cards = ser.map(x => {
+      const pts = x.pts.filter(p => p.d >= R.a && p.d <= R.b); if (!pts.length) { empty.push(x.n); return ''; }
+      const first = pts[0], last = pts[pts.length - 1], ch = Math.round((last.v - first.v) * 10) / 10, vs = pts.map(p => p.v);
+      let lo = Math.min(...vs), hi = Math.max(...vs); const pad = Math.max((hi - lo) * .2, Math.abs(hi) * .01, .3); lo = Math.floor((lo - pad) * 2) / 2; hi = Math.ceil((hi + pad) * 2) / 2;
+      if (pts.length === 1) { const pv = x.pts[x.pts.indexOf(last) - 1], dd = pv ? Math.round((last.v - pv.v) * 10) / 10 : null;
+        return `<div class="aev-c one" style="--mc:${x.col}"><div class="aev-h"><span><i></i>${x.n}</span><b translate="no">${fmt(x, last.v)}</b></div>
+          <div class="aev-s"><span translate="no">${escapeHtml(antDate(last.d))}</span>${pv ? ` · <span translate="no" class="aev-ch">${dd > 0 ? '+' : ''}${antN(dd, 1)}</span> <span>vs.</span> <span translate="no">${escapeHtml(antDate(pv.d))}</span>` : ''}</div></div>`; }
+      const svg = gymLineSvg([{ color: x.col, pts: pts.map(p => ({ x: X(p.d), y: p.v })) }], { min: lo, max: hi, ticks: [lo, hi], h: 112, labels, vline: fx });
+      return `<div class="aev-c" style="--mc:${x.col}"><div class="aev-h"><span><i></i>${x.n}</span><b translate="no">${fmt(x, last.v)}</b></div>
+        <div class="aev-s"><span>En el periodo</span> <span translate="no" class="aev-ch">${ch > 0 ? '+' : ''}${antN(ch, 1)}</span> · <span translate="no">${pts.length}</span> <span>registros</span></div>${svg}</div>`;
+    }).join('');
+    body = (cards || '<div class="aev-note">Sin registros en este periodo.</div>') + (cards && empty.length ? `<div class="aev-note"><span>Sin datos en este periodo:</span> ${empty.join(', ')}</div>` : '');
+  }
+  box.innerHTML = `<div class="aev">
+    <div class="aev-top"><h3 class="ant-sub" style="margin:0;">Evolución</h3><button class="aev-today" data-aec-today="1">Hoy</button></div>
+    <div class="aev-seg" role="tablist">${ANT_EVO_MODES.map(([m, n]) => `<button role="tab" class="${cal.mode === m ? 'on' : ''}" data-aec-mode="${m}">${n}</button>`).join('')}</div>
+    <div class="aev-nav"><button class="ckd-arr" data-aec-go="-1" aria-label="Anterior">‹</button><label class="aev-lbl"><span translate="no">${escapeHtml(antEvoLabel(cal.mode, cal.focus, R))}</span><input type="date" data-aec-pick="1" value="${cal.focus}"></label><button class="ckd-arr" data-aec-go="1" aria-label="Siguiente">›</button></div>
+    <div class="aec">${calHtml}<div class="aec-leg"><span><i class="ev"></i> Evaluación</span>${Object.keys(wDays).length ? '<span><i class="w"></i> Pesaje</span>' : ''}</div></div>
+    ${body}</div>`;
+  const set = (o) => { Object.assign(cal, o); try { localStorage.setItem('__antcal', JSON.stringify({ mode: cal.mode })); } catch (e) {} antEvoPaint(); };
+  box.querySelectorAll('[data-aec-mode]').forEach(b => b.addEventListener('click', () => set({ mode: b.dataset.aecMode })));
+  box.querySelectorAll('[data-aec-go]').forEach(b => b.addEventListener('click', () => set({ focus: antEvoShift(cal.mode, cal.focus, +b.dataset.aecGo) })));
+  box.querySelectorAll('[data-aec-day]').forEach(b => b.addEventListener('click', () => set({ focus: b.dataset.aecDay, mode: 'day' })));
+  box.querySelectorAll('[data-aec-month]').forEach(b => b.addEventListener('click', () => set({ focus: b.dataset.aecMonth, mode: 'month' })));
+  box.querySelector('[data-aec-today]').addEventListener('click', () => set({ focus: today }));
+  const pk = box.querySelector('[data-aec-pick]'); pk.addEventListener('change', () => { if (pk.value) set({ focus: pk.value }); });
+  box.querySelectorAll('[data-aec-open]').forEach(b => b.addEventListener('click', () => { _ant.sel = b.dataset.aecOpen; antPaint(); try { document.getElementById('ant-report').scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} }));
 }
 
 function antPaint() {
@@ -363,10 +467,11 @@ function antPaint() {
   if (_ant.sel == null || !rows.find(r => r.id === _ant.sel)) _ant.sel = rows[0] ? rows[0].id : null;
   const idx = rows.findIndex(r => r.id === _ant.sel), row = rows[idx], prev = rows[idx + 1] || null;
   el.innerHTML = `<div class="sp-rep-btns"><button class="sp-act primary" id="ant-new">Nueva evaluación</button>${row ? '<button class="sp-act" id="ant-pdf">Guardar PDF</button>' : ''}</div>
-    ${row ? `<div id="ant-report">${antReportHtml(row, prev, rows)}</div>` : `<div class="sp-empty">Aún no hay evaluaciones. Registra peso, talla, pliegues y perímetros; la app calcula IMC, % de grasa, masa libre de grasa, índices y gasto energético.</div>`}
+    ${row ? `<div id="ant-evo"></div><div id="ant-report">${antReportHtml(row, prev, rows)}</div>` : `<div class="sp-empty">Aún no hay evaluaciones. Registra peso, talla, pliegues y perímetros; la app calcula IMC, % de grasa, masa libre de grasa, índices y gasto energético.</div>`}
     ${rows.length ? `<h3 class="ant-sub">Historial</h3>${rows.map(r => { const c = antCalc(r.data || {}); return `<div class="ant-row${r.id === _ant.sel ? ' on' : ''}" data-ant-sel="${r.id}"><div><b>${escapeHtml(antDate(r.taken_on))}</b><small translate="no">${antWeightOut(+(r.data || {}).weight || null)}${c.pct != null ? ' · ' + antN(c.pct, 1) + ' %' : ''}${c.bmi != null ? ' · IMC ' + antN(c.bmi, 1) : ''}</small></div>
       ${r.author_id === me ? `<span><button class="lk-mini" data-ant-edit="${r.id}">Editar</button><button class="lk-mini" data-ant-del="${r.id}">Eliminar</button></span>` : ''}</div>`; }).join('')}` : ''}`;
   el.querySelector('#ant-new').addEventListener('click', () => antOpenEditor(null));
+  if (row) antEvoPaint();
   const pdf = el.querySelector('#ant-pdf');
   if (pdf) pdf.addEventListener('click', () => {
     const css = `<style>.ant-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0;} .ant-c{border:1px solid #ddd;border-radius:10px;padding:10px;} .ant-c span{font-size:11px;color:#777;} .ant-c>span{display:block;} .ant-c b{font-size:17px;display:block;} .ant-c small{font-size:11px;color:#777;display:block;} .ant-d{font-style:normal;font-size:11px;color:#555;margin-left:6px;}
@@ -375,7 +480,7 @@ function antPaint() {
       .ant-som{display:grid;grid-template-columns:100px 1fr 40px;gap:8px;align-items:center;margin-top:6px;} .ant-som div{height:8px;background:#eee;border-radius:4px;overflow:hidden;} .ant-som i{display:block;height:100%;background:#333;}</style>`;
     spPrintReport(`Rutinal - ${_ant.name} - ${row.taken_on}`, `${css}<h1>${escapeHtml(_ant.name)}</h1><div class="sub">Evaluación antropométrica · Rutinal</div>${document.getElementById('ant-report').innerHTML}`);
   });
-  el.querySelectorAll('[data-ant-sel]').forEach(b => b.addEventListener('click', e => { if (e.target.closest('button')) return; _ant.sel = b.dataset.antSel; antPaint(); try { el.scrollIntoView({ block: 'start' }); } catch (x) {} }));
+  el.querySelectorAll('[data-ant-sel]').forEach(b => b.addEventListener('click', e => { if (e.target.closest('button')) return; _ant.sel = b.dataset.antSel; if (_ant.cal) { const r = rows.find(x => x.id === _ant.sel); if (r) _ant.cal.focus = r.taken_on; } antPaint(); try { el.scrollIntoView({ block: 'start' }); } catch (x) {} }));
   el.querySelectorAll('[data-ant-edit]').forEach(b => b.addEventListener('click', () => antOpenEditor(rows.find(r => r.id === b.dataset.antEdit))));
   el.querySelectorAll('[data-ant-del]').forEach(b => b.addEventListener('click', async () => {
     if (!confirm(t('¿Eliminar esta evaluación?'))) return;
@@ -2970,10 +3075,245 @@ function ckViewHtml(row, prev, reviews, names) {
   if (stp) cells.push(antCard('Pasos por día', stp.toLocaleString(_loc()), d.steps ? '' : metSub(a.stepsGoal, a.stepsOk, ''), pstp ? dl(stp, pstp) : ''));
   if (cmin) cells.push(antCard('Cardio en la semana', cmin + ' min', d.cardioMin ? '' : metSub(a.cardioGoal, a.cardioOk, ' min'), pcmin ? dl(cmin, pcmin) : ''));
   if (d.waist) cells.push(antCard('Cintura', antN(d.waist, 1, 'cm'), '', dl(d.waist, pd.waist)));
-  const scales = CK_SCALES.filter(([k]) => d[k]).map(([k, n]) => `<div class="ck-sc"><span>${n}</span>${ckScaleBar(+d[k])}<b translate="no">${d[k]}/5</b>${pd[k] ? dl(+d[k], +pd[k]) : ''}</div>`).join('');
+  // Cada tarjeta se puede tocar para ver su detalle (ckWireDetail)
+  const ks = [];
+  if (a.wAvg != null) ks.push('wAvg'); if (a.workouts != null) ks.push('workouts'); if (a.acts) ks.push('acts'); if (a.mealDays != null) ks.push('mealDays'); if (a.protAvg) ks.push('protAvg');
+  if (d.dietAdh != null) ks.push('dietAdh'); if (d.trainAdh != null) ks.push('trainAdh'); if (d.sleepH) ks.push('sleepH');
+  if (+d.steps || a.stepsAvg) ks.push('steps'); if (+d.cardioMin || a.cardioMin) ks.push('cardioMin'); if (d.waist) ks.push('waist');
+  for (let i = 0; i < cells.length && i < ks.length; i++) cells[i] = cells[i].replace('<div class="ant-c">', `<div class="ant-c ck-tap" data-ckd="${ks[i]}" role="button" tabindex="0">`);
+  const scales = CK_SCALES.filter(([k]) => d[k]).map(([k, n]) => `<div class="ck-sc ck-tap" data-ckd="${k}" role="button" tabindex="0"><span>${n}</span>${ckScaleBar(+d[k])}<b translate="no">${d[k]}/5</b>${pd[k] ? dl(+d[k], +pd[k]) : '<i></i>'}</div>`).join('');
   const texts = CK_TEXTS.filter(([k]) => d[k]).map(([k, n]) => `<div class="ck-tx"><span>${n}</span><p translate="no">${escapeHtml(d[k])}</p></div>`).join('');
   const rv = (reviews || []).map(r => `<div class="ck-rv"><span><b translate="no">${escapeHtml((names && (names[r.reviewer_id] || names._)) || '')}</b> <span translate="no">${escapeHtml(cdFmtDay(String(r.created_at).slice(0, 10)))}</span></span><p translate="no">${escapeHtml(r.body)}</p></div>`).join('');
-  return `${cells.length ? `<div class="ant-grid">${cells.join('')}</div>` : ''}${scales ? `<div class="sp-card"><div class="sp-card-n">Cómo se sintió</div>${scales}</div>` : ''}${texts ? `<div class="sp-card">${texts}</div>` : ''}${rv ? `<div class="sp-card"><div class="sp-card-n">Respuesta</div>${rv}</div>` : ''}`;
+  return `${cells.length || scales ? '<div class="ck-tap-hint">Toca una tarjeta para ver su detalle</div>' : ''}${cells.length ? `<div class="ant-grid">${cells.join('')}</div>` : ''}${scales ? `<div class="sp-card"><div class="sp-card-n">Cómo se sintió</div>${scales}</div>` : ''}${texts ? `<div class="sp-card">${texts}</div>` : ''}${rv ? `<div class="sp-card"><div class="sp-card-n">Respuesta</div>${rv}</div>` : ''}`;
+}
+
+// ---- Registros del atleta en modo calendario (vista del especialista) ----
+// ctx: { l, D, tg, nutri, gymR, meals:{día:{k,p,c,f,meals:[{mid,lab,its:[{it,m}]}]}}, gym:{día:{name,feel,note,pain,rpe,min,lines}} }
+const FOOD_GLYPH = { carne: '🍗', pescado: '🐟', huevo: '🥚', lacteo: '🥛', cereal: '🍚', verdura: '🥦', fruta: '🍎', legumbre: '🫘', frutoseco: '🥜', protveg: '🌱', bebida: '🥤', dulce: '🍫', grasa: '🫒', platillo: '🍲' };
+function foodGroupOf(it) {
+  if (it.cat && FOOD_GLYPH[it.cat]) return it.cat;
+  try { const f = (typeof LOCAL_FOODS !== 'undefined' ? LOCAL_FOODS : []).find(x => x.n === it.name); if (f && FOOD_GLYPH[f.g]) return f.g; } catch (e) {}
+  return 'platillo';
+}
+function spLogsStatus(k, tg) { if (!tg || !tg.kcal) return 'n'; return k > tg.kcal * 1.1 ? 'over' : k >= tg.kcal * .85 ? 'ok' : 'under'; }
+async function spLogsPaint(ctx) {
+  const box = document.getElementById('sp-logs'); if (!box) return;
+  const today = keyDate(), L = _loc(), tg = ctx.tg;
+  if (!_sp.logs || _sp.logs.cid !== ctx.l.client_id) {
+    const all = Object.keys(ctx.meals).concat(Object.keys(ctx.gym)).filter(k => k <= today).sort();
+    _sp.logs = { cid: ctx.l.client_id, mode: 'week', focus: all.length ? all[all.length - 1] : today };
+  }
+  const st = _sp.logs, R = antEvoRange(st.mode === 'month' ? 'month' : 'week', st.focus);
+  // --- calendario ---
+  const cell = k => { const d = parseKey(k), m = ctx.meals[k], g = ctx.gym[k];
+    const hp = !m && (ctx.mp || []).some(r => r.day === k);
+    return `<button class="aec-d${k === st.focus ? ' on' : ''}${k === today ? ' today' : ''}${k > today ? ' fut' : ''}" data-lg-day="${k}"><b translate="no">${d.getDate()}</b><span>${m ? `<i class="m ${spLogsStatus(m.k, tg)}"></i>` : hp ? '<i class="m n"></i>' : ''}${g ? '<i class="g"></i>' : ''}</span></button>`; };
+  const s0 = parseKey(R.a), cs = [];
+  if (st.mode === 'month') { const lead = (s0.getDay() + 6) % 7, n = parseKey(R.b).getDate(); for (let i = 0; i < lead; i++) cs.push('<span class="aec-e"></span>'); for (let i = 1; i <= n; i++) cs.push(cell(keyDate(new Date(s0.getFullYear(), s0.getMonth(), i, 12)))); }
+  else for (let i = 0; i < 7; i++) cs.push(cell(keyDate(new Date(s0.getTime() + i * 864e5 + 432e5))));
+  const mon = parseKey(antEvoRange('week', today).a);
+  const head = `<div class="aec-wh">${[0, 1, 2, 3, 4, 5, 6].map(i => `<span translate="no">${new Date(mon.getTime() + i * 864e5).toLocaleDateString(L, { weekday: 'narrow' })}</span>`).join('')}</div>`;
+  const lbl = st.mode === 'month' ? (t => t.charAt(0).toUpperCase() + t.slice(1))(parseKey(st.focus).toLocaleDateString(L, { month: 'long', year: 'numeric' })) : antEvoLabel('week', st.focus, R);
+  // --- día enfocado ---
+  const m = ctx.meals[st.focus], g = ctx.gym[st.focus], F = n => Math.round(n).toLocaleString(L);
+  let day = '';
+  const ph = (ctx.mp || []).filter(r => r.day === st.focus);
+  if (ctx.nutri) {
+    if (m || ph.length) {
+      const stt = spLogsStatus(m.k, tg), pc = tg && tg.kcal ? Math.min(100, m.k / tg.kcal * 100) : 0;
+      const mac = (n, v, goal, cv) => `<div class="lg-mac"><span>${n}</span><span class="lg-mb"><i style="width:${goal ? Math.min(100, v / goal * 100).toFixed(0) : 100}%;background:${cv}"></i></span><b translate="no">${Math.round(v)}${goal ? ` / ${Math.round(goal)}` : ''} g</b></div>`;
+      if (m) day += `<div class="lg-sum"><div class="lg-k"><div><span>Calorías</span><b translate="no">${F(m.k)}${tg && tg.kcal ? ` <small>/ ${F(tg.kcal)} kcal</small>` : ' <small>kcal</small>'}</b></div>${tg && tg.kcal ? `<em class="lg-st ${stt}">${stt === 'ok' ? 'En meta' : stt === 'over' ? 'Arriba de la meta' : 'Abajo de la meta'}</em>` : ''}</div>
+        ${tg && tg.kcal ? `<div class="lg-kb"><i class="${stt}" style="width:${pc.toFixed(0)}%"></i></div>` : ''}
+        ${mac('Proteína', m.p, tg && tg.protein, 'var(--c-prot)')}${mac('Carbohidratos', m.c, tg && tg.carbs, 'var(--c-carb)')}${mac('Grasa', m.f, tg && tg.fat, 'var(--c-fat)')}</div>`;
+      const ml = m ? m.meals : ASG_MEALS.map(([mid, lab]) => ({ mid, lab, its: [] }));
+      day += `<div class="lg-meals">${ml.map(x => { const mk = x.its.reduce((a, y) => a + y.m.kcal, 0), mph = ph.filter(r => r.meal === x.mid);
+        if (!x.its.length && !mph.length) return `<div class="lg-meal empty"><div class="lg-mh"><b>${x.lab}</b><span>Sin registro</span></div></div>`;
+        return `<div class="lg-meal"><div class="lg-mh"><b>${x.lab}</b><span translate="no">${F(mk)} kcal</span></div>
+          ${x.its.map(({ it, m: mm }) => { const gk = foodGroupOf(it); return `<div class="lg-it"><span class="lg-ic g-${gk}">${it.image ? `<img src="${escapeHtml(it.image)}" alt="" loading="lazy">` : FOOD_GLYPH[gk]}</span><div class="lg-in"><b translate="no">${escapeHtml(it.name || '')}</b><small translate="no">${Math.round(it.grams || 0)} g · P ${Math.round(mm.protein)} · C ${Math.round(mm.carbs)} · G ${Math.round(mm.fat)}</small></div><span class="lg-ik" translate="no">${F(mm.kcal)}</span></div>`; }).join('')}
+          ${mph.length ? `<div class="lg-ph">${mph.map(r => `<button data-mp-open="${r.id}"><img data-mp-img="${escapeHtml(r.path)}" alt=""></button>`).join('')}</div>` : ''}</div>`; }).join('')}</div>`;
+    } else day += `<div class="lg-none">${st.focus > today ? 'Este día todavía no llega.' : 'No registró comidas este día.'}</div>`;
+  }
+  if (ctx.gymR && g) day += `<div class="lg-gym"><div class="lg-mh"><b translate="no">${escapeHtml(g.name || t('Entrenamiento'))}</b><span>${g.min ? `<span translate="no">${g.min} min</span>` : ''}</span></div>${g.feel ? `<div class="cd-sub">${g.feel}</div>` : ''}${g.note ? `<div class="cd-sub">“${escapeHtml(g.note)}”</div>` : ''}<div class="cd-items">${g.lines.join('<br>') || '<span>Sin series registradas</span>'}</div></div>`;
+  else if (ctx.gymR && !ctx.nutri) day += `<div class="lg-none">${st.focus > today ? 'Este día todavía no llega.' : 'No entrenó este día.'}</div>`;
+  const dl = parseKey(st.focus).toLocaleDateString(L, { weekday: 'long', day: 'numeric', month: 'long' });
+  box.innerHTML = `<div class="lg">
+    <div class="aev-seg two">${[['week', 'Semana'], ['month', 'Mes']].map(([k, n]) => `<button class="${st.mode === k ? 'on' : ''}" data-lg-mode="${k}">${n}</button>`).join('')}</div>
+    <div class="aev-nav"><button class="ckd-arr" data-lg-go="-1" aria-label="Anterior">‹</button><label class="aev-lbl"><span translate="no">${escapeHtml(lbl)}</span><input type="date" data-lg-pick="1" value="${st.focus}"></label><button class="ckd-arr" data-lg-go="1" aria-label="Siguiente">›</button></div>
+    <div class="aec">${head}<div class="aec-g">${cs.join('')}</div>
+      <div class="aec-leg">${ctx.nutri ? (tg && tg.kcal ? '<span><i class="m ok"></i> En meta</span><span><i class="m under"></i> Abajo</span><span><i class="m over"></i> Arriba</span>' : '<span><i class="m n"></i> Comidas</span>') : ''}${ctx.gymR ? '<span><i class="g"></i> Entreno</span>' : ''}</div></div>
+    <div class="lg-day"><div class="lg-dh"><button class="ckd-arr" data-lg-step="-1" aria-label="Día anterior">‹</button><b translate="no">${escapeHtml(dl.charAt(0).toUpperCase() + dl.slice(1))}</b><button class="ckd-arr" data-lg-step="1" aria-label="Día siguiente">›</button></div>${day}</div></div>`;
+  const set = o => { Object.assign(st, o); spLogsPaint(ctx); };
+  box.querySelectorAll('[data-lg-mode]').forEach(b => b.addEventListener('click', () => set({ mode: b.dataset.lgMode })));
+  box.querySelectorAll('[data-lg-go]').forEach(b => b.addEventListener('click', () => set({ focus: antEvoShift(st.mode === 'month' ? 'month' : 'week', st.focus, +b.dataset.lgGo) })));
+  box.querySelectorAll('[data-lg-step]').forEach(b => b.addEventListener('click', () => set({ focus: antEvoShift('day', st.focus, +b.dataset.lgStep) })));
+  box.querySelectorAll('[data-lg-day]').forEach(b => b.addEventListener('click', () => set({ focus: b.dataset.lgDay })));
+  const pk = box.querySelector('[data-lg-pick]'); pk.addEventListener('change', () => { if (pk.value) set({ focus: pk.value }); });
+  box.querySelectorAll('[data-mp-open]').forEach(b => b.addEventListener('click', () => mpOpen((ctx.mp || []).find(r => r.id === b.dataset.mpOpen), false)));
+  if (ctx.mp) { try { mpFill(box); } catch (e) {} }
+  else if (ctx.nutri && !ctx.mpLoading) {
+    ctx.mpLoading = true;
+    try { ctx.mp = await sbRest('meal_photos?select=id,path,day,meal&user_id=eq.' + encodeURIComponent(ctx.l.client_id) + '&order=day.desc,created_at.asc&limit=200') || []; } catch (e) { ctx.mp = []; }
+    if (ctx.mp.length && box.isConnected) spLogsPaint(ctx);
+  }
+}
+
+// ---- Detalle de una tarjeta del check-in ----
+// Colores fijos por métrica: el mismo dato se ve del mismo color en check-ins y evaluaciones.
+const MET_COL = { peso: '#2563EB', grasa: '#EA580C', ffm: '#16A34A', musculo: '#059669', cintura: '#0891B2', pliegues: '#CA8A04', visceral: '#DC2626',
+  entreno: '#0D9488', comida: '#D97706', proteina: '#E11D48', pasos: '#65A30D', cardio: '#0284C7', sueno: '#475569', cumple: '#16A34A', escala: '#52525B' };
+const _ckA = r => ((r && r.data) || {}).auto || {}, _ckD = r => (r && r.data) || {};
+const CK_INFO = {
+  wAvg: { n: 'Peso promedio', col: MET_COL.peso, dec: 1, u: () => bwUnit(), v: r => { const w = _ckA(r).wAvg; return w == null ? null : (bwUnit() === 'lb' ? w * GYM_LB : w); },
+    d: 'Promedio de los pesajes de la semana. Sirve más que un solo día porque el agua, la sal y la comida del día anterior mueven la báscula de un día a otro.' },
+  workouts: { n: 'Entrenamientos', col: MET_COL.entreno, dec: 0, rng: 'zero', u: () => '', v: r => _ckA(r).workouts, hero: r => { const a = _ckA(r); return a.planned ? a.workouts + '/' + a.planned : null; },
+    d: 'Sesiones de gym marcadas como hechas en los 7 días, contra los días que tiene la rutina en el calendario.' },
+  acts: { n: 'Cardio y otros deportes', col: MET_COL.cardio, dec: 0, rng: 'zero', u: () => '', v: r => _ckA(r).acts || 0,
+    d: 'Carreras, bici y otros deportes registrados en la semana, con su distancia y tiempo.' },
+  mealDays: { n: 'Días con comidas', col: MET_COL.comida, dec: 0, rng: [0, 7], u: () => '/7', v: r => _ckA(r).mealDays,
+    d: 'Días con al menos una comida registrada. Las calorías promedio solo cuentan esos días, así que con pocos días el promedio dice menos.' },
+  protAvg: { n: 'Proteína promedio', col: MET_COL.proteina, dec: 0, u: () => 'g', v: r => _ckA(r).protAvg || null,
+    d: 'Gramos de proteína al día, en promedio de los días con comidas registradas. Ayuda a cuidar el músculo, sobre todo en déficit.' },
+  dietAdh: { n: 'Cumplimiento de dieta', col: MET_COL.cumple, dec: 0, rng: [0, 100], u: () => '%', v: r => _ckD(r).dietAdh, self: 1,
+    d: 'Qué tanto se siguió el plan de alimentación, según el propio atleta. Abajo está lo que registró la app para compararlo.' },
+  trainAdh: { n: 'Cumplimiento de entreno', col: MET_COL.cumple, dec: 0, rng: [0, 100], u: () => '%', v: r => _ckD(r).trainAdh, self: 1,
+    d: 'Qué tanto se siguió la rutina (series, cargas y descansos), según el propio atleta. Abajo están las sesiones que registró la app.' },
+  sleepH: { n: 'Horas de sueño', col: MET_COL.sueno, dec: 1, u: () => 'h', v: r => _ckD(r).sleepH || null, self: 1,
+    d: 'Horas que duerme por noche, en promedio. Entre 7 y 9 horas es lo recomendado para recuperarse bien.' },
+  steps: { n: 'Pasos por día', col: MET_COL.pasos, dec: 0, u: () => '', v: r => +_ckD(r).steps || _ckA(r).stepsAvg || null,
+    d: 'Promedio de pasos al día en los días con registro. Si el atleta no lo escribe, se toma de lo que registró la app.' },
+  cardioMin: { n: 'Cardio en la semana', col: MET_COL.cardio, dec: 0, u: () => 'min', v: r => +_ckD(r).cardioMin || _ckA(r).cardioMin || null,
+    d: 'Minutos de cardio sumados en la semana. Si el atleta no lo escribe, se toma de lo que registró la app.' },
+  waist: { n: 'Cintura', col: MET_COL.cintura, dec: 1, u: () => 'cm', v: r => _ckD(r).waist || null, self: 1,
+    d: 'Medida a la altura del ombligo. Junto con el peso ayuda a ver si se pierde grasa o se gana músculo.' },
+  energy: { d: '1 = sin energía, 5 = mucha energía durante el día.' },
+  hunger: { d: '1 = casi sin hambre, 5 = mucha hambre. Si se queda alta varias semanas en déficit, conviene más volumen de comida o más fibra.' },
+  sleep: { d: '1 = durmió muy mal, 5 = descansó muy bien.' },
+  stress: { d: '1 = tranquilo, 5 = mucho estrés. El estrés alto afecta el hambre, el sueño y la recuperación.' },
+  digestion: { d: '1 = molestias frecuentes, 5 = sin molestias.' },
+  recovery: { d: '1 = muy adolorido o cansado, 5 = recuperado para entrenar.' },
+  mood: { d: '1 = sin ganas, 5 = muy motivado.' }
+};
+CK_SCALES.forEach(([k, n]) => Object.assign(CK_INFO[k], { n, col: MET_COL.escala, dec: 0, u: () => '/5', v: r => _ckD(r)[k] || null, scale: 1, self: 1 }));
+// Documentos del atleta en la forma de user_docs: { weight_log:{día:kg}, meal_log:{día:{…}}, gym_logs, gym_routines, act_log, steps_log, cardio_goal }
+function ckLocalDocs() {
+  return { weight_log: S.get('weight_log', {}) || {}, meal_log: typeof mealLog === 'function' ? mealLog() : {}, gym_logs: gymLogs(), gym_routines: gymRoutinesRaw(),
+    act_log: actLog(), steps_log: stepsLog(), cardio_goal: S.get('cardio_goal', null) };
+}
+function ckDocsFrom(rows) { const D = {}; (rows || []).forEach(x => { if (x.value === null) return; if (x.sub) (D[x.key] = D[x.key] || {})[x.sub] = x.value; else D[x.key] = x.value; }); return D; }
+// Los 7 días que resume el check-in: terminan el día en que se envió (o editó) por última vez.
+function ckDayKeys(row) {
+  let end = keyDate(new Date(row.updated_at || row.created_at || Date.now()));
+  const wEnd = keyDate(new Date(parseKey(row.week_of).getTime() + 6 * 864e5 + 432e5));
+  if (end > wEnd && end > keyDate()) end = keyDate();
+  const e = parseKey(end); e.setHours(12, 0, 0, 0);
+  const out = []; for (let i = 6; i >= 0; i--) out.push(keyDate(new Date(e.getTime() - i * 864e5)));
+  return out;
+}
+function ckMealDay(D, k) {
+  const day = (D.meal_log || {})[k]; if (!day) return null;
+  let kcal = 0, p = 0, n = 0;
+  ['breakfast', 'lunch', 'dinner', 'snack'].forEach(m => (day[m] || []).forEach(it => { const x = calcItemMacros(it); kcal += x.kcal; p += x.protein; n++; }));
+  return n ? { kcal: Math.round(kcal), p: Math.round(p), n } : null;
+}
+// Una fila por día con barra: valor contra la meta (verde si la cumple)
+// okFn: cuándo el día cumple (por defecto, llegar a la meta). Los días que no cumplen se ven tenues.
+function ckDayRows(days, val, fmt, goal, okFn) {
+  const vs = days.map(val), mx = Math.max(goal || 0, ...vs.filter(v => v != null)) * 1.04 || 1;
+  okFn = okFn || ((v, g) => v >= g);
+  return `<div class="ckd-days">${days.map((k, i) => { const v = vs[i], ok = goal && v != null && okFn(v, goal);
+    return `<div class="ckd-row${goal && v != null ? (ok ? ' ok' : ' miss') : ''}"><span translate="no">${escapeHtml(cdFmtDay(k))}</span><span class="ckd-bar">${v != null ? `<i style="width:${Math.max(3, Math.min(100, v / mx * 100)).toFixed(0)}%"></i>` : ''}${goal ? `<em style="left:${Math.min(100, goal / mx * 100).toFixed(0)}%"></em>` : ''}</span><b translate="no">${v != null ? fmt(v) : '—'}</b></div>`; }).join('')}</div>`;
+}
+function ckDetailDays(key, row, D) {
+  if (!D) return '';
+  const days = ckDayKeys(row), a = _ckA(row), H = t => `<div class="sp-card"><div class="sp-card-n">${t}</div>`, lbU = bwUnit() === 'lb';
+  const F = n => Math.round(n).toLocaleString(_loc());
+  const gym = () => {
+    const rs = D.gym_routines || [], out = [];
+    days.forEach(k => { const lg = (D.gym_logs || {})[k]; if (!lg) return;
+      let sets = 0, vol = 0; Object.values(lg.ex || {}).forEach(arr => (arr || []).forEach(x => { if (x && x.done) { sets++; vol += (parseFloat(x.kg) || 0) * (parseFloat(x.reps) || 0); } }));
+      if (!sets && !lg.done) return;
+      const r = rs.find(x => x.id === lg.routineId), min = lg.start && lg.end ? Math.round((lg.end - lg.start) / 60000) : null, f = lg.feel || {};
+      out.push(`<div class="ckd-ses"><div><b translate="no">${escapeHtml(r ? r.name : t('Entrenamiento'))}</b><small><span translate="no">${escapeHtml(cdFmtDay(k))}</span>${min ? ` · <span translate="no">${min} min</span>` : ''}</small></div>
+        <div class="ckd-ses-n"><span><b translate="no">${sets}</b> <small>series</small></span>${vol ? `<span><b translate="no">${F(lbU ? vol * GYM_LB : vol)}</b> <small translate="no">${bwUnit()}</small></span>` : ''}${f.rpe != null ? `<span><b translate="no">${f.rpe}</b> <small>RPE</small></span>` : ''}${f.pain != null ? `<span class="${f.pain >= 4 ? 'bad' : ''}"><b translate="no">${f.pain}</b> <small>dolor</small></span>` : ''}</div></div>`);
+    });
+    return out.length ? H('Sesiones de la semana') + out.join('') + '</div>' : H('Sesiones de la semana') + '<div class="sp-sub">No hay sesiones registradas en esos días.</div></div>';
+  };
+  const meals = (what) => {
+    const g = what === 'p' ? a.protGoal : a.kcalGoal;
+    return H(what === 'p' ? 'Proteína por día' : 'Calorías por día') + ckDayRows(days, k => { const m = ckMealDay(D, k); return m ? (what === 'p' ? m.p : m.kcal) : null; }, v => what === 'p' ? v + ' g' : F(v) + ' kcal', g, what === 'p' ? null : (v, x) => Math.abs(v - x) <= x * .1)
+      + (g ? `<div class="ckd-leg"><em></em> <span>Meta</span> <span translate="no">${what === 'p' ? g + ' g' : F(g) + ' kcal'}</span>${what === 'p' ? '' : ' · <span>✓ a ±10 % de la meta</span>'}</div>` : '') + '</div>';
+  };
+  const acts = () => {
+    const out = [];
+    days.forEach(k => ((D.act_log || {})[k] || []).forEach(x => { const min = Math.round((x.time || 0) / 60), pace = x.dist_km && x.time ? x.time / 60 / x.dist_km : null;
+      out.push(`<div class="ckd-ses"><div><b translate="no">${escapeHtml(x.type || x.sport || t('Actividad'))}</b><small translate="no">${escapeHtml(cdFmtDay(k))}</small></div><div class="ckd-ses-n">${x.dist_km ? `<span><b translate="no">${x.dist_km}</b> <small>km</small></span>` : ''}<span><b translate="no">${min}</b> <small>min</small></span>${pace ? `<span><b translate="no">${Math.floor(pace)}:${String(Math.round(pace % 1 * 60)).padStart(2, '0')}</b> <small>min/km</small></span>` : ''}</div></div>`); }));
+    return out.length ? H('Actividades') + out.join('') + '</div>' : '';
+  };
+  switch (key) {
+    case 'wAvg': {
+      const wl = D.weight_log || {}, vs = days.map(k => wl[k] != null ? +wl[k] : null).filter(v => v != null);
+      const pts = days.map((k, i) => ({ x: i / 6, y: wl[k] != null ? (lbU ? wl[k] * GYM_LB : +wl[k]) : null })).filter(p => p.y != null);
+      let ch = '';
+      if (pts.length > 1) { const ys = pts.map(p => p.y), l0 = Math.floor((Math.min(...ys) - .3) * 2) / 2, h0 = Math.ceil((Math.max(...ys) + .3) * 2) / 2;
+        ch = gymLineSvg([{ color: MET_COL.peso, pts }], { min: l0, max: h0, ticks: [l0, h0], h: 110, labels: days.map((k, i) => ({ x: i / 6, t: parseKey(k).toLocaleDateString(_loc(), { weekday: 'narrow' }) })) }); }
+      return H('Pesajes de la semana') + ch + `<div class="ckd-days">${days.map((k, i) => { const w = wl[k] != null ? +wl[k] : null, pk = days.slice(0, i).reverse().find(x => wl[x] != null), dd = w != null && pk ? Math.round((w - wl[pk]) * (lbU ? GYM_LB : 1) * 10) / 10 : null;
+          return `<div class="ckd-row ckd-row-w"><span translate="no">${escapeHtml(cdFmtDay(k))}</span><i translate="no">${dd ? (dd > 0 ? '+' : '') + dd : ''}</i><b translate="no">${w != null ? antN(lbU ? w * GYM_LB : w, 1, bwUnit()) : '—'}</b></div>`; }).join('')}</div>`
+        + (vs.length > 1 ? `<div class="ckd-leg"><span>Rango</span> <span translate="no">${antN(lbU ? Math.min(...vs) * GYM_LB : Math.min(...vs), 1)} – ${antN(lbU ? Math.max(...vs) * GYM_LB : Math.max(...vs), 1, bwUnit())}</span></div>` : '') + '</div>';
+    }
+    case 'workouts': case 'trainAdh': return (key === 'trainAdh' && a.workouts != null ? `<div class="ckd-ref"><span>Registrado en la app</span><b translate="no">${a.planned ? a.workouts + '/' + a.planned : a.workouts}</b><small>sesiones</small></div>` : '') + gym();
+    case 'mealDays': case 'dietAdh': return (key === 'dietAdh' && a.mealDays != null ? `<div class="ckd-ref"><span>Registrado en la app</span><b translate="no">${a.mealDays}/7</b><small>días con comidas${a.kcalAvg && a.kcalGoal ? ` · <span translate="no">${Math.round(a.kcalAvg / a.kcalGoal * 100)}%</span> <span>de la meta de calorías</span>` : ''}</small></div>` : '') + meals('k');
+    case 'protAvg': return meals('p');
+    case 'steps': case 'cardioMin': {
+      const cw = cardioWeek(D, 7, days[days.length - 1]);
+      return key === 'steps' ? H('Pasos por día') + ckDayRows(days, k => { const x = cw.days.find(d => d.k === k); return x && x.steps ? x.steps : null; }, v => F(v), cw.goal.steps) + (cw.goal.steps ? `<div class="ckd-leg"><em></em> <span>Meta</span> <span translate="no">${F(cw.goal.steps)}</span></div>` : '') + '</div>'
+        : H('Minutos de cardio por día') + ckDayRows(days, k => { const x = cw.days.find(d => d.k === k); return x && x.min ? x.min : null; }, v => v + ' min', cw.goal.min) + '</div>' + acts();
+    }
+    case 'acts': return acts();
+  }
+  return '';
+}
+function ckDetailHtml(key, rows, idx, D) {
+  const I = CK_INFO[key], row = rows[idx], prev = rows[idx + 1]; if (!I || !row) return '';
+  const v = I.v(row), pv = prev ? I.v(prev) : null, u = I.u(), fmt = x => x == null ? '—' : (I.scale ? x + '/5' : u === '/7' ? x + '/7' : antN(x, I.dec, u === '/5' || u === '/7' ? '' : u));
+  const dv = v != null && pv != null ? Math.round((v - pv) * 10) / 10 : null;
+  const hist = rows.slice(idx, idx + 12).reverse(), pts = hist.map((r, i) => ({ r, v: I.v(r), i })).filter(p => p.v != null && isFinite(p.v));
+  let chart = '';
+  if (pts.length > 1) {
+    const vs = pts.map(p => +p.v), n = hist.length - 1 || 1;
+    let lo = I.scale ? 1 : Math.min(...vs), hi = I.scale ? 5 : Math.max(...vs);
+    if (Array.isArray(I.rng)) { lo = I.rng[0]; hi = Math.max(I.rng[1], hi); }
+    else if (I.rng === 'zero') { lo = 0; hi = Math.max(1, Math.ceil(hi * 1.15)); }
+    else if (!I.scale) { const pad = Math.max((hi - lo) * .15, Math.abs(hi) * .02, .5); lo -= pad; hi += pad; if (lo < 0 && Math.min(...vs) >= 0) lo = 0;
+      const st = hi - lo > 2000 ? 500 : hi - lo > 200 ? 50 : hi - lo > 20 ? 5 : I.dec ? .5 : 1; lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st; lo = Math.round(lo * 10) / 10; hi = Math.round(hi * 10) / 10; }
+    const avg = vs.reduce((x, y) => x + y, 0) / vs.length;
+    chart = `<div class="sp-card"><div class="sp-card-n">Semana a semana</div>
+      ${gymLineSvg([{ color: I.col, pts: pts.map(p => ({ x: p.i / n, y: +p.v })) }], { min: lo, max: hi, ticks: I.scale ? [1, 3, 5] : [lo, hi], h: 120, mark: { x: (hist.length - 1) / n, y: +v, color: I.col },
+        labels: [0, hist.length - 1].filter((x, j, a) => a.indexOf(x) === j).map(i => ({ x: i / n, t: parseKey(hist[i].week_of).toLocaleDateString(_loc(), { day: 'numeric', month: 'short' }) })) })}
+      <div class="ckd-st"><span><small>Promedio</small><b translate="no">${fmt(Math.round(avg * 10) / 10)}</b></span><span><small>Mínimo</small><b translate="no">${fmt(Math.min(...vs))}</b></span><span><small>Máximo</small><b translate="no">${fmt(Math.max(...vs))}</b></span></div></div>`;
+  }
+  const weeks = rows.slice(0, 12).map((r, i) => { const x = I.v(r), y = rows[i + 1] ? I.v(rows[i + 1]) : null, dd = x != null && y != null ? Math.round((x - y) * 10) / 10 : null;
+    return `<div class="ckd-wk${i === idx ? ' on' : ''}" data-ckd-i="${i}"><span translate="no">${escapeHtml(ckWeekLabel(r.week_of))}</span><b translate="no">${I.hero && I.hero(r) || fmt(x)}</b><i translate="no">${dd ? (dd > 0 ? '▲ ' : '▼ ') + Math.abs(dd) : ''}</i></div>`; }).join('');
+  return `<div class="ckd" style="--mc:${I.col}">
+    <div class="ckd-nav"><button class="ckd-arr" data-ckd-go="1" ${idx >= rows.length - 1 ? 'disabled' : ''} aria-label="Semana anterior">‹</button><span translate="no">${escapeHtml(ckWeekLabel(row.week_of))}</span><button class="ckd-arr" data-ckd-go="-1" ${idx <= 0 ? 'disabled' : ''} aria-label="Semana siguiente">›</button></div>
+    <div class="ckd-hero"><b translate="no">${I.hero && I.hero(row) || fmt(v)}</b>${I.scale && v ? ckScaleBar(+v) : ''}${dv ? `<span class="ckd-dl"><span translate="no">${dv > 0 ? '▲' : '▼'} ${Math.abs(dv)}</span> <span>vs. semana anterior</span></span>` : prev && v != null && pv != null ? '<span class="ckd-dl">Igual que la semana anterior</span>' : ''}</div>
+    <p class="ckd-desc">${I.d}</p>
+    ${ckDetailDays(key, row, D)}${chart}
+    ${rows.length > 1 ? `<div class="sp-card"><div class="sp-card-n">Todas las semanas</div>${weeks}</div>` : ''}</div>`;
+}
+// Enlaza las tarjetas de un check-in con su detalle. back: función para volver (si la vista ya estaba en una hoja).
+function ckWireDetail(root, rows, idx, D, back) {
+  const open = (key, i) => {
+    const I = CK_INFO[key]; if (!I) return;
+    openSheet(I.n, (back ? '<button class="btn-secondary ckd-back" id="ckd-back">‹ Volver</button>' : '') + ckDetailHtml(key, rows, i, D));
+    const sb = document.getElementById('sheet-body');
+    const bb = document.getElementById('ckd-back'); if (bb) bb.addEventListener('click', back);
+    sb.querySelectorAll('[data-ckd-go]').forEach(b => b.addEventListener('click', () => { const j = i + +b.dataset.ckdGo; if (j >= 0 && j < rows.length) open(key, j); }));
+    sb.querySelectorAll('[data-ckd-i]').forEach(b => b.addEventListener('click', () => open(key, +b.dataset.ckdI)));
+  };
+  root.querySelectorAll('[data-ckd]').forEach(c => {
+    c.addEventListener('click', () => open(c.dataset.ckd, idx));
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c.dataset.ckd, idx); } });
+  });
 }
 
 function openCheckinForm(row) {
@@ -3023,9 +3363,8 @@ function openCheckinForm(row) {
   document.querySelectorAll('.ck-ed .ck-chips .chip').forEach(c => c.addEventListener('click', () => { const was = c.classList.contains('selected'); c.parentNode.querySelectorAll('.chip').forEach(x => x.classList.remove('selected')); if (!was) c.classList.add('selected'); }));
 }
 
-async function openMyCheckins() {
-  openSheet('Check-ins', '<div class="skel" aria-busy="true"><i class="a"></i><i></i><i></i><i class="s"></i></div>');
-  await ckRefresh(true);
+async function openMyCheckins(cached) {
+  if (!cached) { openSheet('Check-ins', '<div class="skel" aria-busy="true"><i class="a"></i><i></i><i></i><i class="s"></i></div>'); await ckRefresh(true); }
   const c = ckCache(), wk = ckWeekOf(), cur = c.rows.find(r => r.week_of === wk), names = {};
   try { const ls = msgCache().links || []; names._ = ls.length === 1 ? ls[0].name : t('Tu especialista'); } catch (e) {}
   if (!_ckSel || !c.rows.find(r => r.id === _ckSel)) _ckSel = c.rows[0] ? c.rows[0].id : null;
@@ -3037,7 +3376,8 @@ async function openMyCheckins() {
     ${c.rows.length > 1 ? `<h3 class="ant-sub">Semanas anteriores</h3>${c.rows.map(r => `<div class="ant-row${r.id === _ckSel ? ' on' : ''}" data-ck-sel="${r.id}"><div><b translate="no">${escapeHtml(ckWeekLabel(r.week_of))}</b><small>${reviewed(r.id) ? 'Respondido' : 'Sin respuesta'}</small></div></div>`).join('')}` : ''}`);
   const nb = document.getElementById('ck-new'); if (nb) nb.addEventListener('click', () => openCheckinForm(null));
   const eb = document.getElementById('ck-edit'); if (eb) eb.addEventListener('click', () => openCheckinForm(row));
-  document.querySelectorAll('[data-ck-sel]').forEach(b => b.addEventListener('click', () => { _ckSel = b.dataset.ckSel; openMyCheckins(); }));
+  document.querySelectorAll('[data-ck-sel]').forEach(b => b.addEventListener('click', () => { _ckSel = b.dataset.ckSel; openMyCheckins(true); }));
+  if (row) ckWireDetail(document.getElementById('sheet-body'), c.rows, i, ckLocalDocs(), () => openMyCheckins(true));
 }
 let _ckSel = null;
 
@@ -3089,6 +3429,7 @@ async function ckRenderFor(l, el) {
       : '<div class="sp-empty">Este atleta aún no envía check-ins. Le aparece en Hoy cada semana; al enviarlo te llega un mensaje.</div>';
     try { photoFill(el); } catch (e) {}
     el.querySelectorAll('[data-ck-sel]').forEach(b => b.addEventListener('click', () => { sel = b.dataset.ckSel; paint(); try { el.scrollIntoView({ block: 'start' }); } catch (e) {} }));
+    if (row) ckWireDetail(el, rows, i, typeof _spDocs !== 'undefined' && _spDocs && String(_spDocs.k).indexOf(l.client_id + '|') === 0 ? ckDocsFrom(_spDocs.rows) : null);
     el.querySelectorAll('[data-ck-q]').forEach(b => b.addEventListener('click', () => { const ta = document.getElementById('ck-reply'); ta.value = (ta.value ? ta.value.trim() + ' ' : '') + b.textContent; ta.focus(); }));
     const sb = document.getElementById('ck-send');
     if (sb) sb.addEventListener('click', async () => {

@@ -46,9 +46,8 @@ with sync_playwright() as p:
     print('coach ficha:', N.evaluate(chk))
     for tab in ['progress','logs']:
         if N.locator(f'[data-sp-t="{tab}"]').count(): N.click(f'[data-sp-t="{tab}"]'); N.wait_for_timeout(800); print('coach', tab, N.evaluate(chk))
-    N.evaluate("document.querySelectorAll('#tab-sp-clients details').forEach(d=>d.open=true)"); N.wait_for_timeout(300)
-    print('registro (día manipulado):', N.locator('#tab-sp-clients details.cd-day').first.inner_text().replace('\n',' | ')[:260])
-    print('registro (día normal):', N.locator('#tab-sp-clients details.cd-day').nth(1).inner_text().replace('\n',' | ')[:160])
+    N.evaluate(f"(()=>{{const i=document.querySelector('#sp-logs input[data-lg-pick]'); i.value='{last}'; i.dispatchEvent(new Event('change'))}})()"); N.wait_for_timeout(400)
+    print('registro (día manipulado):', N.inner_text('#sp-logs .lg-day').replace('\n',' | ')[:260], N.evaluate(chk))
     link=N.evaluate("spOthers(spClients(_sp.links))[0]")
     N.evaluate(f"spDaySummary(spOthers(spClients(_sp.links))[0], '{last}', 'gym')"); N.wait_for_timeout(1500)
     print('coach resumen:', N.evaluate(chk), '|', N.inner_text('#sheet-body .dr').replace('\n',' | ')[-200:])

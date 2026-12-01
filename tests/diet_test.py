@@ -25,7 +25,7 @@ with sync_playwright() as p:
     N.click('[data-de-x="breakfast:1"]'); N.wait_for_timeout(200); print('5 quitar huevo → filas desayuno',N.locator('[data-de-g^="breakfast:"]').count())
     N.click('#sheet-save'); N.wait_for_timeout(900); print('6 guardada:',N.evaluate("document.getElementById('tab-sp-templates').innerText.replace(/\\n+/g,' | ')")[:160])
     N.click('#tab-sp-templates [data-tp-edit]'); N.wait_for_timeout(400); print('7 editar:',N.inner_text('#sheet-title'),'| nombre',N.input_value('#de-name'),'| filas',N.locator('[data-de-g]').count())
-    add(N,'dinner','arroz',150); N.click('#sheet-save'); N.wait_for_timeout(900); print('8 tras editar:',N.evaluate("document.querySelector('#tab-sp-templates .sp-card-d').innerText"))
+    add(N,'dinner','arroz',150); N.click('#sheet-save'); N.wait_for_timeout(900); print('8 tras editar:',N.evaluate("document.querySelector('#tab-sp-templates .tpl-tx small').innerText"))
     N.click('#tab-sp-templates [data-tp-assign]'); N.wait_for_timeout(600); N.locator('[data-as-c]').last.check(); N.click('#sheet-save'); N.wait_for_timeout(900)
     A.evaluate("asgRefresh(true)"); A.wait_for_timeout(900); A.click('nav button[data-tab="comida"]'); A.wait_for_timeout(500); print('9 ana ve plan:',A.evaluate("[...document.querySelectorAll('.mc-plan')].map(x=>x.innerText.replace(/\\n+/g,' | ')).join(' || ')")[:260])
     # editar la copia de ana
