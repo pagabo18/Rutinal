@@ -157,9 +157,9 @@ class SB(FakeSB):
             if not s.users[me]['admin'] and act+pen>=lim: s.J(route,{'ok':False,'error':'athlete_limit'}); return True
             if un in s.users: s.J(route,{'ok':False,'error':'taken'}); return True
             s.add(un,body['password'],name=body.get('display_name') or None)
-            code=''.join(random.choice('ABCDEFGHJKMNPQRSTUVWXYZ23456789') for _ in range(8))
-            for r in body['roles']: s.links.append({'id':'l%d'%len(s.links),'spec':myid,'client':s.users[un]['id'],'role':r,'status':'pending','code':code})
-            s.J(route,{'ok':True,'username':un}); return True
+            # La cuenta creada por el especialista queda vinculada de una vez (como la función real)
+            for r in body['roles']: s.links.append({'id':'l%d'%len(s.links),'spec':myid,'client':s.users[un]['id'],'role':r,'status':'active','code':None,'accepted_at':'2026-12-01T12:00:00Z','created_at':'2026-12-01T12:00:00Z'})
+            s.J(route,{'ok':True,'username':un,'id':s.users[un]['id'],'roles':body['roles']}); return True
         if not base.startswith('/rest/v1/rpc/rutinal_'): return None
         J=lambda o: s.J(route,o) or True
         if not me: return J({'ok':False,'error':'session'})

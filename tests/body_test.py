@@ -56,7 +56,7 @@ with sync_playwright() as p:
     # entrenado
     A.evaluate("asgRefresh(true); msgRefresh(true); antHoyRefresh(true)"); A.wait_for_timeout(1300)
     A.evaluate("(()=>{const w=S.get('weight_log',{})||{};[[1,78.6],[2,78.9],[3,79.0],[5,79.3],[8,79.6],[9,79.9],[11,80.1],[12,80.0]].forEach(([d,v])=>{w[keyDate(new Date(Date.now()-d*864e5))]=v});w[keyDate()]=78.4;S.set('weight_log',w)})()")
-    A.click('nav button[data-tab="hoy"]'); A.wait_for_timeout(800); A.evaluate("renderHoyDash();document.querySelector('.hd-body').scrollIntoView({block:'center'})"); A.wait_for_timeout(400); A.screenshot(path='/tmp/t/body1.png')
-    A.click('.hd-body [data-hd-weight]'); A.wait_for_timeout(600); A.screenshot(path='/tmp/t/body2.png'); A.evaluate("closeSheet()"); A.wait_for_timeout(300)
-    A.click('.hd-body .hd-body-g'); A.wait_for_timeout(1500); A.screenshot(path='/tmp/t/body3.png')
+    A.click('nav button[data-tab="hoy"]'); A.wait_for_timeout(800); A.evaluate("renderHoyDash();document.querySelector('.hd-prog').scrollIntoView({block:'center'})"); A.wait_for_timeout(400); A.screenshot(path='/tmp/t/body1.png')
+    A.click('.hd-prog [data-hd-weight]'); A.wait_for_timeout(600); A.screenshot(path='/tmp/t/body2.png'); A.evaluate("closeSheet()"); A.wait_for_timeout(300)
+    A.click('.hd-prog .hd-prog-m'); A.wait_for_timeout(1500); A.screenshot(path='/tmp/t/body3.png')
     print('errs',A.errs); b.close()

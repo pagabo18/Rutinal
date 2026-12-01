@@ -38,12 +38,12 @@ with sync_playwright() as p:
     cards=lambda: A.evaluate("[...document.querySelectorAll('#hoy-dash > .hd-card, #hoy-dash > .hd-sum')].map(e=>e.querySelector('.hd-k span')?e.querySelector('.hd-k span').innerText:e.querySelector('b').innerText)")
     rows=lambda: A.evaluate("[...document.querySelectorAll('#hl-list .hl-row')].map(r=>r.dataset.id+(r.classList.contains('off')?'(off)':''))")
     print('1 orden inicial:', cards())
-    A.click('#hd-layout'); A.wait_for_timeout(400); print('2 hoja:', A.inner_text('#sheet-title'), rows())
-    # flechas: comida hasta arriba
-    for _ in range(5): A.click('.hl-row[data-id="comida"] [data-hl-mv="-1"]')
-    print('3 comida arriba:', rows()[:3], '| flecha subir deshabilitada:', A.locator('.hl-row[data-id="comida"] [data-hl-mv="-1"]').is_disabled())
-    # arrastrar "semana" a la segunda posición
-    g=A.locator('.hl-row[data-id="semana"] .hl-grip').bounding_box(); t=A.locator('#hl-list .hl-row').nth(1).bounding_box()
+    A.evaluate('openHoyLayout()'); A.wait_for_timeout(400); print('2 hoja:', A.inner_text('#sheet-title'), rows())
+    # flechas: «Tu día» hasta arriba
+    for _ in range(1): A.click('.hl-row[data-id="dia"] [data-hl-mv="-1"]')
+    print('3 comida arriba:', rows()[:3], '| flecha subir deshabilitada:', A.locator('.hl-row[data-id="dia"] [data-hl-mv="-1"]').is_disabled())
+    # arrastrar "progreso" a la segunda posición
+    g=A.locator('.hl-row[data-id="progreso"] .hl-grip').bounding_box(); t=A.locator('#hl-list .hl-row').nth(1).bounding_box()
     A.mouse.move(g['x']+g['width']/2, g['y']+g['height']/2); A.mouse.down(); A.mouse.move(g['x']+g['width']/2, t['y']+t['height']/2+60, steps=6); A.mouse.move(g['x']+g['width']/2, t['y']+t['height']/2, steps=6)
     A.wait_for_timeout(150); A.screenshot(path='/tmp/g/hl_drag.png'); A.mouse.up(); A.wait_for_timeout(200)
     print('4 tras arrastrar:', rows()[:4])

@@ -14,12 +14,12 @@ sb.users['nora']['specs']=['coach','nutriologo']
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     N=ctx2(b,SEEDN); N.fill('#auth-user','nora'); N.fill('#auth-pass','secreta3'); N.click('#auth-submit'); N.wait_for_timeout(1200); N.click('[data-who="spec"]'); N.wait_for_timeout(700)
-    N.click('#sp-invite'); N.wait_for_timeout(600); (N.click('[data-add="code"]') if N.locator('[data-add="code"]').count() else None); N.wait_for_timeout(400); print('1 invitar:',body(N)[:150],'| botón',N.inner_text('#sheet-save')); N.click('#sheet-save'); N.wait_for_timeout(600)
+    N.click('#sp-invite'); N.wait_for_timeout(600); N.wait_for_timeout(900); (N.click('#ca-code') if N.locator('#ca-code').count() else None); N.wait_for_timeout(400); print('1 invitar:',body(N)[:150],'| botón',N.inner_text('#sheet-save')); N.click('#sheet-save'); N.wait_for_timeout(600)
     print('2 código:',body(N)[:40],'|',N.evaluate("[...document.querySelectorAll('#sheet-body .usr-badge')].map(x=>x.innerText).join('+')")); code=N.inner_text('.lk-code'); N.evaluate("closeSheet()")
     A=new_ctx(b,lang,True); login(A,'ana','secreta1',True)
     A.evaluate("openLinks()"); A.wait_for_timeout(500); A.fill('#lk-code',code); A.click('#lk-go'); A.wait_for_timeout(500); print('3 vista previa:',body(A)[:230]); A.click('#lk-accept'); A.wait_for_timeout(900)
     print('4 mis especialistas:',body(A)[:230],'| filas',A.locator('[data-lk-notes]').count()); A.evaluate("closeSheet()"); A.wait_for_timeout(500)
-    A.evaluate("msgRefresh(true)"); A.wait_for_timeout(700); print('5 Hoy mensajes:',A.inner_text('.hd-chat').replace('\n',' | '),'| filas',A.locator('[data-hd-chat]').count())
+    A.evaluate("msgRefresh(true)"); A.wait_for_timeout(700); print('5 Hoy mensajes: botón',A.locator('#hd-chat').count())
     N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); print('6 lista:',sec(N,'sp-clients')[:200],'| filas',N.locator('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]').count())
     N.click('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]'); N.wait_for_timeout(1000); print('7 ficha:',sec(N,'sp-clients')[:140])
     N.click('[data-sp-t="progress"]'); N.wait_for_timeout(500); t=N.inner_text('#sp-tabbody').replace('\n',' | '); print('8 progreso tiene nutri y gym:','DÍAS CON COMIDAS' in t.upper(), 'ENTRENAMIENTOS' in t.upper())
@@ -30,7 +30,7 @@ with sync_playwright() as p:
     for i in range(2):
         N.locator('#tab-sp-templates [data-tp-assign]').nth(i).click(); N.wait_for_timeout(600); N.check('[data-as-c="0"]'); N.click('#sheet-save'); N.wait_for_timeout(900)
     print('10 asignaciones por rol:',sorted((r['kind'],r['role']) for r in sb.tables['assignments']))
-    A.evaluate("asgRefresh(true); msgRefresh(true)"); A.wait_for_timeout(1000); A.click('nav button[data-tab="hoy"]'); A.wait_for_timeout(300); A.click('[data-hd-chat="0"]'); A.wait_for_timeout(900)
+    A.evaluate("asgRefresh(true); msgRefresh(true)"); A.wait_for_timeout(1000); A.click('nav button[data-tab="hoy"]'); A.wait_for_timeout(300); A.click('#hd-chat'); A.wait_for_timeout(900)
     print('11 un solo chat con todo:',A.evaluate("document.getElementById('nt-list').innerText.replace(/\\n+/g,' | ')")[:230],'| insignias',A.evaluate("[...document.querySelectorAll('.chat-sub .usr-badge')].map(x=>x.innerText).join('+')"))
     A.fill('#nt-text','Gracias por los dos planes'); A.click('#nt-send'); A.wait_for_timeout(700); A.screenshot(path='/tmp/t/multi_chat.png'); A.evaluate("closeSheet()")
     N.click('nav button[data-tab="sp-notes"]'); N.wait_for_timeout(900); print('12 mensajes especialista:',sec(N,'sp-notes')[:170],'| filas',N.locator('[data-sp-note]').count()); N.screenshot(path='/tmp/t/multi_lista.png')

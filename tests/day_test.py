@@ -30,8 +30,8 @@ with sync_playwright() as p:
     A.evaluate(TODAY); A.evaluate("['gym_logs','gym_routines','meal_log','act_log','hydration_log','weight_log'].forEach(k=>{const v=S.get(k); localStorage.removeItem(k); S.set(k,v)})"); A.wait_for_timeout(300); A.evaluate("syncPush()"); A.wait_for_timeout(2500); print('sync on:', A.evaluate("syncOn()"))
     # Hoy: botón
     A.click('nav button[data-tab="hoy"]'); A.wait_for_timeout(600); A.evaluate("renderHoy()"); A.wait_for_timeout(300)
-    print('botón en Hoy:', A.locator('#hd-daysum').count())
-    A.click('#hd-daysum'); A.wait_for_timeout(700); shot(A,'1_dia')
+    print('en Más:', 'Resumen del día' in A.evaluate("document.getElementById('tab-mas') ? document.getElementById('tab-mas').innerText : ''"))
+    A.evaluate("openDaySummary(keyDate(),{mode:'day'})"); A.wait_for_timeout(700); shot(A,'1_dia')
     A.evaluate("document.querySelector('.dr-sec:nth-of-type(3)')?.scrollIntoView({block:'start'})"); shot(A,'2_dia_comida')
     A.click('[data-ds-mode="gym"]'); A.wait_for_timeout(500); shot(A,'3_gym')
     # imágenes

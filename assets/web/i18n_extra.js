@@ -7901,6 +7901,221 @@ window.__I18N_EXTRA = {
    "pt-BR": "Tem indicação",
    "fr": "A une consigne"
   },
+  "Nombre y apellido": {
+   "en": "First and last name",
+   "pt-BR": "Nome e sobrenome",
+   "fr": "Prénom et nom"
+  },
+  "Se llenan solos con el nombre; puedes cambiarlos.": {
+   "en": "Filled in from the name; you can change them.",
+   "pt-BR": "Preenchidos a partir do nome; você pode mudá-los.",
+   "fr": "Remplis à partir du nom ; vous pouvez les modifier."
+  },
+  "Otra contraseña": {
+   "en": "Another password",
+   "pt-BR": "Outra senha",
+   "fr": "Autre mot de passe"
+  },
+  "Le das": {
+   "en": "You provide",
+   "pt-BR": "Você oferece",
+   "fr": "Vous fournissez"
+  },
+  "Asignar de una vez": {
+   "en": "Assign right away",
+   "pt-BR": "Atribuir agora",
+   "fr": "Attribuer tout de suite"
+  },
+  "Nada por ahora": {
+   "en": "Nothing for now",
+   "pt-BR": "Nada por enquanto",
+   "fr": "Rien pour l'instant"
+  },
+  "Programas": {
+   "en": "Programs",
+   "pt-BR": "Programas",
+   "fr": "Programmes"
+  },
+  "Un programa queda programado en su semana.": {
+   "en": "A program gets scheduled in their week.",
+   "pt-BR": "Um programa fica agendado na semana dele.",
+   "fr": "Un programme est planifié dans sa semaine."
+  },
+  "Queda como tu atleta en cuanto crees la cuenta. Al entrar, la app le avisa que tú la creaste y qué ves de sus registros.": {
+   "en": "They become your athlete as soon as you create the account. When they sign in, the app tells them you created it and what you can see.",
+   "pt-BR": "Vira seu atleta assim que você cria a conta. Ao entrar, o app avisa que você a criou e o que você vê dos registros.",
+   "fr": "Il devient votre athlète dès la création du compte. À sa connexion, l'app lui indique que vous l'avez créé et ce que vous voyez."
+  },
+  "Ya tiene cuenta: darle un código": {
+   "en": "Already has an account: give a code",
+   "pt-BR": "Já tem conta: dar um código",
+   "fr": "A déjà un compte : donner un code"
+  },
+  "Crear y asignar": {
+   "en": "Create and assign",
+   "pt-BR": "Criar e atribuir",
+   "fr": "Créer et attribuer"
+  },
+  "ya es tu atleta": {
+   "en": "is now your athlete",
+   "pt-BR": "já é seu atleta",
+   "fr": "est maintenant votre athlète"
+  },
+  "Le asignaste": {
+   "en": "You assigned",
+   "pt-BR": "Você atribuiu",
+   "fr": "Vous avez attribué"
+  },
+  "Lo verá al entrar.": {
+   "en": "They'll see it when they sign in.",
+   "pt-BR": "Verá ao entrar.",
+   "fr": "Il le verra à sa connexion."
+  },
+  "Ya puedes asignarle rutinas y planes desde su ficha.": {
+   "en": "You can now assign routines and plans from their profile.",
+   "pt-BR": "Agora você pode atribuir rotinas e planos pela ficha.",
+   "fr": "Vous pouvez maintenant lui attribuer routines et plans depuis sa fiche."
+  },
+  "No se pudo asignar:": {
+   "en": "Couldn't assign:",
+   "pt-BR": "Não foi possível atribuir:",
+   "fr": "Impossible d'attribuer :"
+  },
+  "Pásale estos datos por un medio privado. La contraseña no se vuelve a mostrar.": {
+   "en": "Send these details privately. The password won't be shown again.",
+   "pt-BR": "Envie esses dados por um meio privado. A senha não será mostrada de novo.",
+   "fr": "Transmettez ces données en privé. Le mot de passe ne sera plus affiché."
+  },
+  "Enviar por WhatsApp": {
+   "en": "Send via WhatsApp",
+   "pt-BR": "Enviar pelo WhatsApp",
+   "fr": "Envoyer par WhatsApp"
+  },
+  "Ver su ficha": {
+   "en": "See their profile",
+   "pt-BR": "Ver a ficha",
+   "fr": "Voir sa fiche"
+  },
+  "Bienvenida": {
+   "en": "Welcome",
+   "pt-BR": "Boas-vindas",
+   "fr": "Bienvenue"
+  },
+  "creó tu cuenta": {
+   "en": "created your account",
+   "pt-BR": "criou sua conta",
+   "fr": "a créé votre compte"
+  },
+  "Te acompaña como": {
+   "en": "Works with you as",
+   "pt-BR": "Acompanha você como",
+   "fr": "Vous accompagne en tant que"
+  },
+  "Lo que te asigne aparece en Gym y en Comida.": {
+   "en": "What they assign shows up in Gym and Food.",
+   "pt-BR": "O que atribuir aparece em Gym e em Comida.",
+   "fr": "Ce qu'il vous attribue apparaît dans Gym et Repas."
+  },
+  "Ve tus": {
+   "en": "Sees your",
+   "pt-BR": "Vê seus",
+   "fr": "Voit vos"
+  },
+  "Así ajusta tu plan. No puede cambiar lo que registras. Tus datos se respaldan en la nube.": {
+   "en": "That's how they adjust your plan. They can't change what you log. Your data is backed up in the cloud.",
+   "pt-BR": "Assim ajusta seu plano. Não pode mudar o que você registra. Seus dados ficam salvos na nuvem.",
+   "fr": "C'est ainsi qu'il ajuste votre plan. Il ne peut pas modifier vos entrées. Vos données sont sauvegardées dans le cloud."
+  },
+  "Puedes dejar de compartir cuando quieras en Más → Especialistas y atletas.": {
+   "en": "You can stop sharing anytime in More → Specialists and athletes.",
+   "pt-BR": "Você pode parar de compartilhar quando quiser em Mais → Especialistas e atletas.",
+   "fr": "Vous pouvez arrêter le partage à tout moment dans Plus → Spécialistes et athlètes."
+  },
+  "Check-in de la semana": {
+   "en": "This week's check-in",
+   "pt-BR": "Check-in da semana",
+   "fr": "Bilan de la semaine"
+  },
+  "Unos minutos · tu especialista lo revisa": {
+   "en": "A few minutes · your specialist reviews it",
+   "pt-BR": "Alguns minutos · seu especialista revisa",
+   "fr": "Quelques minutes · votre spécialiste le lit"
+  },
+  "Respuesta a tu check-in": {
+   "en": "Reply to your check-in",
+   "pt-BR": "Resposta ao seu check-in",
+   "fr": "Réponse à votre bilan"
+  },
+  "Mensaje de": {
+   "en": "Message from",
+   "pt-BR": "Mensagem de",
+   "fr": "Message de"
+  },
+  "+ Peso": {
+   "en": "+ Weight",
+   "pt-BR": "+ Peso",
+   "fr": "+ Poids"
+  },
+  "esta semana": {
+   "en": "this week",
+   "pt-BR": "esta semana",
+   "fr": "cette semaine"
+  },
+  "Estable esta semana": {
+   "en": "Steady this week",
+   "pt-BR": "Estável esta semana",
+   "fr": "Stable cette semaine"
+  },
+  "en 3 meses": {
+   "en": "in 3 months",
+   "pt-BR": "em 3 meses",
+   "fr": "en 3 mois"
+  },
+  "Lo que sigue:": {
+   "en": "Up next:",
+   "pt-BR": "A seguir:",
+   "fr": "Ensuite :"
+  },
+  "No tienes rutina programada esta semana.": {
+   "en": "No routine scheduled this week.",
+   "pt-BR": "Nenhuma rotina agendada esta semana.",
+   "fr": "Aucune routine prévue cette semaine."
+  },
+  "Qué tarjetas ves y en qué orden": {
+   "en": "Which cards you see and in what order",
+   "pt-BR": "Quais cartões você vê e em que ordem",
+   "fr": "Quelles cartes et dans quel ordre"
+  },
+  "Indicaciones de tus especialistas": {
+   "en": "Instructions from your specialists",
+   "pt-BR": "Instruções dos seus especialistas",
+   "fr": "Consignes de vos spécialistes"
+  },
+  "Ver todo el historial": {
+   "en": "See full history",
+   "pt-BR": "Ver todo o histórico",
+   "fr": "Voir tout l'historique"
+  },
+  "Nada esta semana": {
+   "en": "Nothing this week",
+   "pt-BR": "Nada esta semana",
+   "fr": "Rien cette semaine"
+  },
+  "Agregar rutina: plantillas, importar PDF o nueva": {
+   "en": "Add routine: templates, import PDF or new",
+   "pt-BR": "Adicionar rotina: modelos, importar PDF ou nova",
+   "fr": "Ajouter une routine : modèles, importer un PDF ou nouvelle"
+  },
+  "Tu día: comida, pasos y cardio": {
+   "en": "Your day: food, steps and cardio",
+   "pt-BR": "Seu dia: comida, passos e cardio",
+   "fr": "Votre journée : repas, pas et cardio"
+  },
+  "Pendientes: check-in y mensajes": {
+   "en": "To do: check-in and messages",
+   "pt-BR": "Pendências: check-in e mensagens",
+   "fr": "À faire : bilan et messages"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

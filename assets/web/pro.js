@@ -688,8 +688,10 @@ function modSet(k, on) {
 }
 // ---- Hoy a tu gusto: orden de las tarjetas y cuáles se ven ----
 // [id, nombre, módulo del que depende (o null)]. Se guarda en app_prefs: hoyOrder (ids) y hoyOff (ocultas).
-const HOY_BLOCKS = [['gym', 'Entrenamiento de hoy', 'gym'], ['cardio', 'Cardio y pasos', 'cardio'], ['checkin', 'Check-in semanal', 'checkin'], ['agenda', 'Próxima cita', 'agenda'],
-  ['chat', 'Mensajes', null], ['comida', 'Comida de hoy', 'comida'], ['cuerpo', 'Tu cuerpo', 'cuerpo'], ['fase', 'Fase del plan', null], ['objetivos', 'Objetivos', null], ['semana', 'Tu semana', null], ['resumen', 'Resumen del día', null]];
+// Hoy simple: lo de hoy arriba, una tarjeta con comida, pasos y cardio, solo lo pendiente y el progreso en una línea.
+// (Antes: cardio, check-in, mensajes, comida, tu cuerpo, tu semana y resumen por separado; el detalle sigue en su sección.)
+const HOY_BLOCKS = [['gym', 'Entrenamiento de hoy', 'gym'], ['dia', 'Tu día: comida, pasos y cardio', null], ['pendiente', 'Pendientes: check-in y mensajes', null], ['agenda', 'Próxima cita', 'agenda'],
+  ['progreso', 'Tu progreso', 'cuerpo'], ['fase', 'Fase del plan', null], ['objetivos', 'Objetivos', null]];
 function hoyLayout(p) {
   p = p || modPrefs();
   const ids = HOY_BLOCKS.map(b => b[0]), order = Array.isArray(p.hoyOrder) ? p.hoyOrder.filter((x, i, a) => ids.includes(x) && a.indexOf(x) === i) : [];
@@ -910,11 +912,28 @@ function actGymHtml() {
     ${rows.length ? rows.slice(0, 8).map(([k, a]) => `<div class="act-row" data-act-edit="${k}:${a.id}"><div><b>${(SPORT_BY[a.sport] || { name: a.sport }).name}${a.type ? ` <small>${escapeHtml(a.type)}</small>` : ''}</b><span translate="no">${escapeHtml(actLine(a))}</span></div><em translate="no">${escapeHtml(cdFmtDay(k))}</em></div>`).join('')
       : `<div class="sp-empty" style="margin-bottom:8px;">Registra tus carreras, natación, bici, box o cualquier otra sesión: tiempo, distancia, ritmo y esfuerzo.${athSports().length ? '' : ' Elige tus deportes en Más → Perfil de atleta para ver solo los tuyos.'}</div>`}`;
 }
+// En Gym: una sola fila con lo de la semana; el detalle se abre al tocarla
+function actGymCompactHtml() {
+  const l = actLog(), w = actWeek(7), any = Object.keys(l).some(k => (l[k] || []).length);
+  const bys = Object.keys(w.by).map(id => ({ sp: SPORT_BY[id] || { name: id }, b: w.by[id] }));
+  const km = bys.reduce((a, x) => a + (x.b.km || 0), 0);
+  const line = w.n ? `${km ? `<span translate="no">${(Math.round(km * 10) / 10).toLocaleString(_loc())} km</span> · ` : ''}<span translate="no">${w.n}</span> <span>${w.n === 1 ? 'sesión' : 'sesiones'}</span> · <span>${bys.map(x => x.sp.name).join(', ')}</span>` : '<span>Nada esta semana</span>';
+  return `<h2>Cardio y otros deportes <span class="gym-h2-btns"><button class="h2-btn" id="act-new">+ Registrar</button></span></h2>
+    ${any ? `<button class="act-one" id="act-all"><span><b>Esta semana</b><small>${line}</small></span><span class="mas-chev">›</span></button>`
+      : `<div class="sp-empty" style="margin-bottom:8px;">Registra tus carreras, natación, bici, box o cualquier otra sesión.${athSports().length ? '' : ' Elige tus deportes en Más → Perfil de atleta para ver solo los tuyos.'}</div>`}`;
+}
+function actWire(root) {
+  root.querySelectorAll('[data-act-edit]').forEach(r => r.addEventListener('click', () => { const [k, id] = r.dataset.actEdit.split(':'), a = (actLog()[k] || []).find(x => x.id === id); if (a) openActivityForm(a, k); }));
+}
 function actMountGym() {
   const el = document.getElementById('gym-acts'); if (!el) return;
-  el.innerHTML = actGymHtml();
+  el.innerHTML = actGymCompactHtml();
   document.getElementById('act-new').addEventListener('click', () => openActivityForm(null));
-  el.querySelectorAll('[data-act-edit]').forEach(r => r.addEventListener('click', () => { const [k, id] = r.dataset.actEdit.split(':'), a = (actLog()[k] || []).find(x => x.id === id); if (a) openActivityForm(a, k); }));
+  const all = document.getElementById('act-all');
+  if (all) all.addEventListener('click', () => {
+    openSheet('Cardio y otros deportes', `<div class="act-sheet">${actGymHtml().replace(/<h2>[\s\S]*?<\/h2>/, '')}</div>`);
+    actWire(document.getElementById('sheet-body'));
+  });
 }
 
 // Perfil de atleta: deportes, nivel y marcas (los campos dependen de los deportes elegidos).

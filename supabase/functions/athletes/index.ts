@@ -4,14 +4,14 @@
 //   - quien llama debe ser especialista activo, y los servicios (roles) deben ser suyos;
 //   - respeta su límite de atletas (profiles.athlete_limit; los administradores no tienen límite),
 //     contando atletas activos y cuentas creadas por él que aún no aceptan;
-//   - crea la cuenta (sin especialidades, con él como creador y especialista principal) y deja una
-//     invitación reservada a ese atleta.
-//     El atleta la ve al entrar y decide si acepta compartir; nada se comparte antes.
+//   - crea la cuenta (sin especialidades, con él como creador y especialista principal) y la deja
+//     vinculada con él de una vez (vínculos activos): no hay que esperar a que el atleta acepte.
+//     Al entrar, la app le avisa quién creó su cuenta, qué comparte y cómo dejar de compartir.
+//   - devuelve el id del atleta para asignarle plantillas en el mismo paso.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const DOMAIN = "rutinal.invalid";
 const SPECS = ["coach", "nutriologo", "fisioterapeuta"];
-const ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -26,10 +26,6 @@ function secretKey(): string {
     if (k && k.default) return k.default;
   } catch (_) { /* sin llaves nuevas */ }
   return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-}
-function code8(): string {
-  const b = crypto.getRandomValues(new Uint8Array(8));
-  return Array.from(b, (x) => ALPHA[x % ALPHA.length]).join("");
 }
 
 Deno.serve(async (req: Request) => {
@@ -76,15 +72,11 @@ Deno.serve(async (req: Request) => {
       .insert({ id: uid, username, display_name, specialties: [], is_admin: false, active: true, created_by: me.id, principal_id: me.id });
     if (pe) { await db.auth.admin.deleteUser(uid); return json({ ok: false, error: "create" }); }
 
-    let done = false;
-    for (let i = 0; i < 5 && !done; i++) {
-      const code = code8();
-      const { error: le } = await db.from("links")
-        .insert(roles.map((role) => ({ specialist_id: me.id, client_id: uid, role, status: "pending", code })));
-      if (!le) done = true;
-    }
-    if (!done) { await db.auth.admin.deleteUser(uid); return json({ ok: false, error: "server" }, 500); }
-    return json({ ok: true, username });
+    const now = new Date().toISOString();
+    const { error: le } = await db.from("links")
+      .insert(roles.map((role) => ({ specialist_id: me.id, client_id: uid, role, status: "active", code: null, accepted_at: now })));
+    if (le) { await db.from("profiles").delete().eq("id", uid); await db.auth.admin.deleteUser(uid); return json({ ok: false, error: "server" }, 500); }
+    return json({ ok: true, username, id: uid, roles });
   } catch (e) {
     console.error("athletes", e);
     return json({ ok: false, error: "server" }, 500);
