@@ -1904,7 +1904,7 @@ function dayData(D, dk, opts) {
         trend = d1 != null && Math.abs(d1) > 0.01 ? (d1 > 0 ? 'up' : 'dn') : Math.abs(dv) > 0.02 ? (dv > 0 ? 'up' : 'dn') : 'eq';
       }
       const f = feelNum((lg.exFeel || {})[e.id]);
-      ex.push({ id: e.id, name, grp: exGrp((sw && sw.dbId) || e.dbId, name), hist, sets: sets.map(x => ({ kg: x.kg, reps: x.reps, rir: x.rir, pain: x.pain, time: x.time, rpe: x.rpe, note: x.note ? String(x.note).trim().slice(0, 200) : '' })), vol, e1rm: e1, prev, pain: f.pain, rpe: f.rpe,
+      ex.push({ id: e.id, name, unit: (typeof gymLogUnit === 'function' ? gymLogUnit(lg, e.id) : 'kg'), grp: exGrp((sw && sw.dbId) || e.dbId, name), hist, sets: sets.map(x => ({ kg: x.kg, reps: x.reps, rir: x.rir, tempo: x.tempo || '', pain: x.pain, time: x.time, rpe: x.rpe, note: x.note ? String(x.note).trim().slice(0, 200) : '' })), vol, e1rm: e1, prev, pain: f.pain, rpe: f.rpe,
         note: String((lg.exNote || {})[e.id] || '').trim().slice(0, 300), plan, top: me.top, reps: me.reps, last, trend, dTop, dReps, pr: e1 > 0 && bestE1 > 0 && e1 > bestE1 * 1.001, prTop: me.top > 0 && bestTop > 0 && me.top > bestTop,
         maxPain: Math.max(-1, ...sets.map(x => (x.pain == null ? -1 : +x.pain))) });
     });
@@ -2045,7 +2045,7 @@ function dayPainCol(v) { return v >= 7 ? DAY_COL.dn : v >= 4 ? DAY_COL.warn : '#
 // Vista en la app (con gráficas en SVG)
 function dayReportHtml(dd) {
   const E = x => (typeof escapeHtml === 'function' ? escapeHtml(String(x)) : String(x)), U = typeof gymUnit === 'function' ? gymUnit() : 'kg';
-  const W = kg => (typeof gymDispW === 'function' ? gymDispW(kg) : kg);
+  const W = (kg, u) => (typeof gymDispW === 'function' ? gymDispW(kg, u) : kg);
   if (dayIsEmpty(dd)) return '<div class="dr-empty">Nada registrado este día.</div>';
   let h = `<div class="dr-kpis">${dayKpis(dd).map(([v, l]) => `<div class="dr-kpi"><b translate="no">${E(v)}</b><span>${E(l)}</span></div>`).join('')}</div>`;
   const g = dd.gym;
@@ -2054,9 +2054,9 @@ function dayReportHtml(dd) {
     if (!g.sport) h += dayCmpHtml(g) + dayProgHtml(g.ex);
     h += g.ex.map(x => {
       const ch = x.prev && x.e1rm ? Math.round((x.e1rm - x.prev) / x.prev * 100) : null, dl = g.sport ? null : dayExDelta(x, t);
-      const lastTxt = dl && x.last ? x.last.sets.map(s => (s.time ? E(s.time) + (s.reps ? ' · ' + E(s.reps) : '') : +s.kg ? `${E(W(s.kg))}×${E(s.reps || 0)}` : `${E(s.reps || 0)} reps`)).join(' · ') : '';
+      const xu = x.unit || U, lastTxt = dl && x.last ? x.last.sets.map(s => (s.time ? E(s.time) + (s.reps ? ' · ' + E(s.reps) : '') : +s.kg ? `${E(W(s.kg, xu))}×${E(s.reps || 0)}` : `${E(s.reps || 0)} reps`)).join(' · ') : '';
       return `<div class="dr-ex" data-dr-ex="${E(x.name)}" style="--gc:${exGrpCol(x.grp)}"><div class="dr-ex-h"><b translate="no"><i class="dr-dot" title="${E(EX_GRP_ES[x.grp] || '')}"></i>${E(x.name)}${x.pr || x.prTop ? ' <span class="dr-badge" translate="yes">Récord</span>' : ''}</b>${x.e1rm ? `<span class="dr-e1"><span>1RM est.</span> <span translate="no">${typeof gymFmtKg === 'function' ? gymFmtKg(x.e1rm) : Math.round(x.e1rm)} ${U}</span>${ch ? ` <b class="${ch > 0 ? 'up' : 'dn'}" translate="no">${ch > 0 ? '+' : ''}${ch}%</b>` : ''}</span>` : ''}</div>
-        <div class="dr-sets" translate="no">${x.sets.map((s, i) => `<span class="dr-set">${i + 1}. ${s.time ? E(s.time) + (s.reps ? ' · ' + E(s.reps) : '') : (+s.kg ? `${E(W(s.kg))}×${E(s.reps || 0)}` : `${E(s.reps || 0)} reps`)}${s.rir !== undefined && s.rir !== '' && s.rir != null ? ` <small>RIR ${E(s.rir)}</small>` : ''}${s.pain > 0 ? ` <i style="background:${dayPainCol(+s.pain)}">${E(s.pain)}</i>` : ''}</span>`).join('')}</div>
+        <div class="dr-sets" translate="no">${x.sets.map((s, i) => `<span class="dr-set">${i + 1}. ${s.time ? E(s.time) + (s.reps ? ' · ' + E(s.reps) : '') : (+s.kg ? `${E(W(s.kg, xu))} ${xu}×${E(s.reps || 0)}` : `${E(s.reps || 0)} reps`)}${s.rir !== undefined && s.rir !== '' && s.rir != null ? ` <small>RIR ${E(s.rir)}</small>` : ''}${s.tempo ? ` <small>tempo ${E(s.tempo)}</small>` : ''}${s.pain > 0 ? ` <i style="background:${dayPainCol(+s.pain)}">${E(s.pain)}</i>` : ''}</span>`).join('')}</div>
         ${x.sets.map((s, i) => (s.note ? `<div class="dr-cm"><span>Serie</span><span translate="no">${i + 1}: “${E(s.note)}”</span></div>` : '')).join('')}${x.note ? `<div class="dr-cm"><span>Comentario</span><span translate="no">“${E(x.note)}”</span></div>` : ''}
         ${dl ? `<div class="dr-vs"><span class="dr-chg ${dl.cls}" translate="no">${dl.arrow} ${E(dl.txt)}</span><span class="dr-last"><span>Vez anterior</span> · <span translate="no">${E(dayFmtD(x.last.d))}: ${lastTxt}</span></span></div>` : ''}</div>`;
     }).join('');
@@ -2093,7 +2093,7 @@ function dayReportText(dd) {
     const cl = dd.gym.sport ? '' : dayCmpLine(dd.gym, tx);
     if (cl) L.push(`${tx('Comparado con la vez anterior')}${dd.gym.cmp.d ? ' (' + dayFmtD(dd.gym.cmp.d) + ')' : ''}: ${cl}`);
     if (!dd.gym.sport && dd.gym.planned) L.push(`${tx('Series hechas de las planeadas')}: ${dd.gym.sets}/${dd.gym.planned}${dd.gym.skipped.length ? ` · ${tx('Sin hacer:')} ${dd.gym.skipped.join(', ')}` : ''}`);
-    dd.gym.ex.forEach(x => L.push(`${x.name}: ${x.sets.map(s => (s.time ? s.time + (s.reps ? ' · ' + s.reps : '') : +s.kg ? `${typeof gymDispW === 'function' ? gymDispW(s.kg) : s.kg} ${U} × ${s.reps || 0}` : `${s.reps || 0} reps`) + (s.pain > 0 ? ` (${tx('dolor')} ${s.pain})` : '')).join(', ')}${(d => (d ? ` [${d.arrow} ${d.txt}]` : ''))(dd.gym.sport ? null : dayExDelta(x, tx))}${x.pr || x.prTop ? ` · ${tx('Récord')}` : ''}${x.sets.map((s, i) => (s.note ? `\n   · ${tx('Serie')} ${i + 1}: “${s.note}”` : '')).join('')}${x.note ? `\n   · ${tx('Comentario')}: “${x.note}”` : ''}`));
+    dd.gym.ex.forEach(x => L.push(`${x.name}: ${x.sets.map(s => (s.time ? s.time + (s.reps ? ' · ' + s.reps : '') : +s.kg ? `${typeof gymDispW === 'function' ? gymDispW(s.kg, x.unit || U) : s.kg} ${x.unit || U} × ${s.reps || 0}${s.tempo ? ' · tempo ' + s.tempo : ''}` : `${s.reps || 0} reps`) + (s.pain > 0 ? ` (${tx('dolor')} ${s.pain})` : '')).join(', ')}${(d => (d ? ` [${d.arrow} ${d.txt}]` : ''))(dd.gym.sport ? null : dayExDelta(x, tx))}${x.pr || x.prTop ? ` · ${tx('Récord')}` : ''}${x.sets.map((s, i) => (s.note ? `\n   · ${tx('Serie')} ${i + 1}: “${s.note}”` : '')).join('')}${x.note ? `\n   · ${tx('Comentario')}: “${x.note}”` : ''}`));
     dd.gym.cv.forEach(c => L.push(`${tx(CV_KIND[c.kind])} · ${c.name}: ${c.text}`));
   }
   dd.acts.forEach(a => L.push(`${a.name}: ${a.text}`));
@@ -2271,7 +2271,8 @@ function exLogIndex(D) {
       const sets = (lg.ex[exId] || []).filter(x => x && x.done && (N(x.reps) > 0 || N(x.kg) > 0));
       if (!sets.length) return;
       const k = goalNorm(name), it = by[k] || (by[k] = { key: k, name, dbId: (sw && sw.dbId) || ex.dbId, grp: exGrp((sw && sw.dbId) || ex.dbId, name), sessions: [] });
-      const ss = exCleanSets(lg.ex[exId] || [], N).map(x => ({ kg: N(x.kg) || 0, reps: N(x.reps) || 0, rir: x.rir, pain: x.pain == null ? null : +x.pain, tags: x.tags || [], note: x.note ? String(x.note).trim().slice(0, 200) : '' }));
+      it.unit = (typeof gymLogUnit === 'function' ? gymLogUnit(lg, exId) : 'kg'); // la unidad con que se anotó la última vez
+      const ss = exCleanSets(lg.ex[exId] || [], N).map(x => ({ kg: N(x.kg) || 0, reps: N(x.reps) || 0, rir: x.rir, tempo: x.tempo || '', pain: x.pain == null ? null : +x.pain, tags: x.tags || [], note: x.note ? String(x.note).trim().slice(0, 200) : '' }));
       if (!ss.length) return;
       const rirs = ss.filter(x => x.rir != null && !isNaN(x.rir));
       const e1s = ss.filter(x => x.kg > 0 && x.reps > 0).map(x => (typeof gymE1RM === 'function' ? gymE1RM(x.kg, x.reps) : x.kg * (1 + x.reps / 30)));
@@ -2349,14 +2350,15 @@ function exLogListHtml(idx, limit) {
   const E = x => escapeHtml(String(x)), U = typeof gymUnit === 'function' ? gymUnit() : 'kg', V = kg => (typeof gymVolU === 'function' ? gymVolU(kg) : kg);
   if (!idx.length) return '<div class="empty">Registra pesos y repeticiones en tus entrenamientos para ver el progreso de cada ejercicio.</div>';
   return idx.slice(0, limit || idx.length).map((it, i) => {
+    const U = it.unit || gymUnit(), V = kg => (U === 'lb' ? kg * GYM_LB : kg);
     const ss = it.sessions, last = ss[ss.length - 1], first = ss[0], ch = first.e1 && last.e1 && ss.length > 1 ? Math.round((last.e1 - first.e1) / first.e1 * 100) : null;
     return `<button class="exl-row" data-exl="${i}" style="--gc:${exGrpCol(it.grp)}"><span class="exl-b"><b translate="no"><i class="dr-dot"></i>${E(it.name)}</b><small><span translate="no">${ss.length}</span> <span>${ss.length === 1 ? 'sesión' : 'sesiones'}</span> · <span translate="no">${E(exFmtD(last.d))}</span></small></span>
       <span class="exl-sp" style="color:${exGrpCol(it.grp)}">${exSpark(ss.map(x => x.e1 || x.reps))}</span><span class="exl-v">${last.e1 ? `<b translate="no">${Math.round(V(last.e1) * 10) / 10}</b><small translate="no">${U}${ch ? ` · <i class="${ch > 0 ? 'up' : 'dn'}">${ch > 0 ? '+' : ''}${ch}%</i>` : ''}</small>` : `<b translate="no">${last.reps}</b><small>reps</small>`}</span><span class="sp-chev">›</span></button>`;
   }).join('');
 }
 function exLogDetailHtml(it, range) {
-  const E = x => escapeHtml(String(x)), U = typeof gymUnit === 'function' ? gymUnit() : 'kg', V = kg => (typeof gymVolU === 'function' ? gymVolU(kg) : kg);
-  const W = kg => (typeof gymDispW === 'function' ? gymDispW(kg) : kg), r1 = v => Math.round(V(v) * 10) / 10;
+  const E = x => escapeHtml(String(x)), U = it.unit || (typeof gymUnit === 'function' ? gymUnit() : 'kg'), V = kg => (U === 'lb' ? kg * GYM_LB : kg);
+  const W = kg => (typeof gymDispW === 'function' ? gymDispW(kg, U) : kg), r1 = v => Math.round(V(v) * 10) / 10;
   const all = it.sessions, ss = range && range !== 'all' ? all.slice(-range) : all, dates = ss.map(x => x.d);
   const hasKg = ss.some(x => x.top > 0), best = all.reduce((a, x) => (x.e1 > a.e1 ? x : a), all[0]), last = all[all.length - 1], first = ss[0];
   const ch = first.e1 && last.e1 && ss.length > 1 ? Math.round((last.e1 - first.e1) / first.e1 * 100) : null;
@@ -2377,7 +2379,7 @@ function exLogDetailHtml(it, range) {
   if (hasKg) h += `<div class="dr-sec"><div class="dr-h"><span>Volumen por sesión</span><b translate="no">${U}</b></div>
     ${exLineSvg(dates, [{ vals: ss.map(x => Math.round(V(x.vol))), col: gc, w: 2.4 }], { min: 0, h: 120, fmt: v => (v >= 1000 ? (Math.round(v / 100) / 10) + 'k' : String(Math.round(v))) })}</div>`;
   h += `<div class="dr-sec"><div class="dr-h"><span>Registro</span></div>${all.slice().reverse().map(x => `<div class="exl-log"><div class="exl-log-h"><b translate="no">${E(exFmtD(x.d, true))}</b>${x.e1 ? `<span translate="no">1RM ${r1(x.e1)} ${U}</span>` : ''}</div>
-    <div class="dr-sets" translate="no">${x.sets.map((st, i) => `<span class="dr-set">${i + 1}. ${st.kg ? E(W(st.kg)) + '×' + E(st.reps) : E(st.reps) + ' reps'}${st.rir != null && !isNaN(st.rir) ? ` <small style="color:${exRirCol(st.rir)}">RIR ${E(st.rir)}</small>` : ''}${st.pain > 0 ? ` <i style="background:${dayPainCol(st.pain)}">${E(st.pain)}</i>` : ''}</span>`).join('')}</div>
+    <div class="dr-sets" translate="no">${x.sets.map((st, i) => `<span class="dr-set">${i + 1}. ${st.kg ? E(W(st.kg)) + '×' + E(st.reps) : E(st.reps) + ' reps'}${st.rir != null && !isNaN(st.rir) ? ` <small style="color:${exRirCol(st.rir)}">RIR ${E(st.rir)}</small>` : ''}${st.tempo ? ` <small>tempo ${E(st.tempo)}</small>` : ''}${st.pain > 0 ? ` <i style="background:${dayPainCol(st.pain)}">${E(st.pain)}</i>` : ''}</span>`).join('')}</div>
     ${x.sets.map((st, i) => (st.note ? `<div class="dr-cm"><span>Serie</span><span translate="no">${i + 1}: “${E(st.note)}”</span></div>` : '')).join('')}${x.note ? `<div class="dr-cm"><span>Comentario</span><span translate="no">“${E(x.note)}”</span></div>` : ''}</div>`).join('')}</div>`;
   return h;
 }

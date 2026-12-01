@@ -8116,6 +8116,16 @@ window.__I18N_EXTRA = {
    "pt-BR": "Pendências: check-in e mensagens",
    "fr": "À faire : bilan et messages"
   },
+  "Unidad de este ejercicio": {
+   "en": "Unit for this exercise",
+   "pt-BR": "Unidade deste exercício",
+   "fr": "Unité de cet exercice"
+  },
+  "Tempo de la serie": {
+   "en": "Set tempo",
+   "pt-BR": "Tempo da série",
+   "fr": "Tempo de la série"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

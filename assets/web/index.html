@@ -3004,8 +3004,12 @@
   .ck-ph figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 5px; font-size: 10px; font-weight: 600; color: #fff; background: linear-gradient(to top, rgba(0,0,0,.6), transparent); }
 
   /* ===== RIR por serie y técnicas ===== */
-  .gym-set[data-ex], .gym-set-h { grid-template-columns: 54px 1fr 1fr 46px 44px; gap: 6px; }
+  .gym-set[data-ex], .gym-set-h { grid-template-columns: 44px 1fr 0.85fr 38px 56px 36px; gap: 5px; }
   .gym-set[data-ex] .gym-in.rir { font-size: 15px; }
+  .gym-set[data-ex] .gym-in.tempo { font-size: 13px; font-weight: 600; padding-left: 2px; padding-right: 2px; letter-spacing: -0.02em; }
+  .gym-sport .gym-set[data-ex], .gym-sport .gym-set-h { grid-template-columns: 54px 1fr 1fr 46px 44px; gap: 6px; }
+  .gym-exunit button { padding: 4px 10px; font-size: 11px; }
+  .gym-chips .gym-exunit { margin-right: 2px; }
   button.gym-set-target { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
   .set-tech { display: flex; gap: 2px; margin-top: 2px; color: var(--text); } .set-tech.add { font-size: 9px; color: var(--text-3); font-weight: 600; white-space: nowrap; }
   .gym-set.tagging .gym-set-target b { text-decoration: underline; text-underline-offset: 3px; }
@@ -11102,7 +11106,7 @@ function openAssignmentView(a) {
   const p = a.payload || {};
   let body = '';
   if (a.kind === 'routine') {
-    body = `<div class="cd-items">${(p.exercises || []).map(ex => `<b>${escapeHtml(ex.name || '')}</b>${Array.isArray(ex.sets) && ex.sets.length ? ' · ' + escapeHtml(gymSetsText(ex.sets)) : ''}${ex.loads && ex.loads.length ? ' · ' + escapeHtml(gymLoadsText(ex)) + ' ' + gymUnit() : ''}`).join('<br>')}</div>
+    body = `<div class="cd-items">${(p.exercises || []).map(ex => `<b>${escapeHtml(ex.name || '')}</b>${Array.isArray(ex.sets) && ex.sets.length ? ' · ' + escapeHtml(gymSetsText(ex.sets)) : ''}${ex.loads && ex.loads.length ? ' · ' + escapeHtml(gymLoadsText(ex)) + ' ' + gymUnitOf(ex) : ''}`).join('<br>')}</div>
       <div class="fit-note" style="margin:10px 0;">Ya está en tu pestaña Gym, lista para registrar.</div>
       <button class="btn-primary" id="av-go" style="width:100%;">Ir a Gym</button>`;
   } else if (a.kind === 'diet' && eqIsPlan(p)) {
@@ -11137,12 +11141,12 @@ function openAssignmentView(a) {
 function openAsgLoads(a, l, onDone) {
   const p = JSON.parse(JSON.stringify(a.payload || {})), U = gymUnit();
   const rows = (p.exercises || []).map((ex, i) => `<label class="auth-field"><span><b translate="no">${escapeHtml(ex.name || '')}</b>${Array.isArray(ex.sets) && ex.sets.length ? ' · <span translate="no">' + escapeHtml(gymSetsText(ex.sets)) + '</span>' : ''}</span>
-      <input class="auth-in" data-al="${i}" type="text" inputmode="text" value="${escapeHtml(gymLoadsText(ex))}" placeholder="${U === 'lb' ? '135, 135, 145' : '60, 60, 62.5'}"></label>`).join('');
+      <input class="auth-in" data-al="${i}" type="text" inputmode="text" value="${escapeHtml(gymLoadsText(ex))}" placeholder="${gymUnitOf(ex) === 'lb' ? '135, 135, 145 (lb)' : '60, 60, 62.5 (kg)'}"></label>`).join('');
   openSheet('Cargas por serie', `<div class="lk-d" style="margin:0 0 4px;"><b translate="no">${escapeHtml(a.name)}</b> · <span translate="no">${escapeHtml(l.name || '')}</span></div>
     <p class="fit-note" style="margin:0 0 12px;"><span>Escribe la carga de cada serie separada por comas, en</span> ${U}. <span>Si pones menos cargas que series, la última se repite. Déjalo vacío para no recomendar carga.</span></p>
     ${rows || '<div class="sp-empty">Esta rutina no tiene ejercicios.</div>'}<div class="auth-msg" id="al-msg"></div>`, async () => {
     document.querySelectorAll('[data-al]').forEach(inp => {
-      const ex = p.exercises[+inp.dataset.al], ld = gymParseLoads(inp.value);
+      const ex = p.exercises[+inp.dataset.al], ld = gymParseLoads(inp.value, gymUnitOf(ex));
       if (ld.length) ex.loads = ld; else delete ex.loads;
     });
     try { await sbRest('assignments?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', body: { payload: p }, headers: { Prefer: 'return=minimal' } }); }
@@ -11641,7 +11645,7 @@ async function spOpenClient(l, fresh) {
       Object.keys(lg.ex || {}).forEach(exId => {
         const ex = (rt.exercises || []).find(x => x.id === exId) || {}, sw = lg.swap && lg.swap[exId];
         (lg.ex[exId] || []).forEach(x => { const pv = x && x.done && x.pain != null ? +x.pain : NaN; if (pv >= 0 && pv <= 10 && d >= d7 && (pmax == null || pv > pmax)) pmax = pv; });
-        const sets = (lg.ex[exId] || []).filter(x => x && x.done).map(x => `${x.pain > 0 ? `<span class="pain-n p${gymPainLvl(+x.pain)}" title="Dolor">${+x.pain}</span> ` : ''}${escapeHtml(String(gymDispW(x.kg) || 0))}×${escapeHtml(String(x.reps || 0))}${x.rir !== undefined && x.rir !== '' ? ` <span class="rir-n">RIR ${escapeHtml(String(x.rir))}</span>` : ''}${(x.tags || []).length ? ` ${(x.tags || []).filter(id => GYM_TECH_BY[id]).map(id => `<span class="tech-mini" title="${escapeHtml(t(GYM_TECH_BY[id][1]))}">${gymTechIcon(id, 11)}</span>`).join('')}` : ''}${x.note && String(x.note).trim() ? ` <span class="cd-note">“${escapeHtml(String(x.note).trim().slice(0, 200))}”</span>` : ''}`);
+        const sets = (lg.ex[exId] || []).filter(x => x && x.done).map(x => `${x.pain > 0 ? `<span class="pain-n p${gymPainLvl(+x.pain)}" title="Dolor">${+x.pain}</span> ` : ''}${escapeHtml(String(gymDispW(x.kg, gymLogUnit(lg, exId)) || 0))} ${gymLogUnit(lg, exId)}×${escapeHtml(String(x.reps || 0))}${x.rir !== undefined && x.rir !== '' ? ` <span class="rir-n">RIR ${escapeHtml(String(x.rir))}</span>` : ''}${x.tempo ? ` <span class="rir-n">tempo ${escapeHtml(String(x.tempo))}</span>` : ''}${(x.tags || []).length ? ` ${(x.tags || []).filter(id => GYM_TECH_BY[id]).map(id => `<span class="tech-mini" title="${escapeHtml(t(GYM_TECH_BY[id][1]))}">${gymTechIcon(id, 11)}</span>`).join('')}` : ''}${x.note && String(x.note).trim() ? ` <span class="cd-note">“${escapeHtml(String(x.note).trim().slice(0, 200))}”</span>` : ''}`);
         if (!sets.length) return;
         const ef = feelNum(lg.exFeel && lg.exFeel[exId]), exNote = String((lg.exNote && lg.exNote[exId]) || '').trim().slice(0, 300);
         lines.push(`<b>${escapeHtml((sw && sw.name) || ex.name || exId)}</b>: ${sets.join(', ')}${ef.pain != null ? ` · <span>Dolor</span> ${ef.pain}/10` : ''}${ef.rpe != null ? ` · RPE ${ef.rpe}` : ''}${exNote ? `<div class="cd-note">“${escapeHtml(exNote)}”</div>` : ''}`);
@@ -15145,7 +15149,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
     const done = exDoneCount(ex);
     const complete = done >= base;
     const isOpen = ex.id === openId;
-    const U = gymUnit();
+    const U = gymUnitOf(exOrig, lg);
     const last = gymLastLog(ex.id, dateKey, sw ? sw.name : null, sw ? sw.dbId : null);
     const rec = i => (sw ? null : gymRecLoad(exOrig, i));
     // Abierto y con foto: la imagen va grande debajo del nombre (tocarla la abre a pantalla completa)
@@ -15184,21 +15188,23 @@ function openGymWorkout(routineId, dateKey, focusId) {
       const tg = (s.tags || []).filter(id => GYM_TECH_BY[id]), tOpen = tagOpen === ex.id + ':' + i;
       return `<div class="gym-set${s.done ? ' done' : ''}${tOpen ? ' tagging' : ''}" data-ex="${ex.id}" data-i="${i}">
         <button class="gym-set-target" data-set-tags="${ex.id}:${i}" aria-label="Técnica de la serie"><b>${i + 1}</b><small>${i < base ? escapeHtml(gymSetRepsForIndex(ex, i)) : '+'}</small>${tg.length ? `<span class="set-tech">${tg.map(id => gymTechIcon(id, 11)).join('')}</span>` : ''}${tg.length || (s.note && String(s.note).trim()) || s.pain > 0 ? '' : '<span class="set-tech add">+ más</span>'}${s.pain > 0 ? `<span class="set-pain-v p${gymPainLvl(s.pain)}"><span>Dolor</span> ${s.pain}</span>` : ''}</button>
-        <input class="gym-in" inputmode="decimal" data-f="kg" value="${escapeHtml(gymDispW(s.kg))}" placeholder="${rec(i) ? escapeHtml(gymDispW(rec(i))) : prev && prev.kg ? escapeHtml(gymDispW(prev.kg)) : U}">
+        <input class="gym-in" inputmode="decimal" data-f="kg" value="${escapeHtml(gymDispW(s.kg, U))}" placeholder="${rec(i) ? escapeHtml(gymDispW(rec(i), U)) : prev && prev.kg ? escapeHtml(gymDispW(prev.kg, U)) : U}">
         <input class="gym-in" inputmode="numeric" data-f="reps" value="${escapeHtml(s.reps || '')}" placeholder="${prev && prev.reps ? escapeHtml(prev.reps) : 'reps'}">
         <input class="gym-in rir" inputmode="numeric" data-f="rir" maxlength="3" value="${escapeHtml(s.rir == null ? '' : s.rir)}" placeholder="${escapeHtml(String(ex.rir || '').split(/[-–]/)[0] || '–')}">
+        <input class="gym-in tempo" inputmode="text" data-f="tempo" maxlength="12" autocomplete="off" value="${escapeHtml(s.tempo || '')}" placeholder="${escapeHtml(ex.tempo || r.tempo || 'tempo')}" aria-label="Tempo de la serie">
         <button class="gym-check" aria-label="Hecho">✓</button>
       </div>${tOpen ? `${noteIn}<div class="set-tags-pick" data-ex="${ex.id}" data-i="${i}">${GYM_TECH.map(([id, n]) => `<button class="tech-chip${tg.includes(id) ? ' on' : ''}" data-tech="${id}">${gymTechIcon(id, 13)}<span>${n}</span></button>`).join('')}</div>${gymSetPainHtml(ex.id, i, s, true)}` : noteView + gymSetPainHtml(ex.id, i, s, painAsk === ex.id + ':' + i)}`;
     }).join('');
     const tempo = ex.tempo || r.tempo;
     const best1rm = gymBestE1RM(ex.id, dateKey);
     const pr = gymRange(ex.pct1rm);
-    const pctTxt = pr ? (best1rm ? `${ex.pct1rm}% ≈ ${gymFmtLoad(best1rm * pr[0] / 100)}${pr[1] !== pr[0] ? '–' + gymFmtLoad(best1rm * pr[1] / 100) : ''} ${U}` : `${ex.pct1rm}%`) : '';
+    const pctTxt = pr ? (best1rm ? `${ex.pct1rm}% ≈ ${gymFmtLoad(best1rm * pr[0] / 100, U)}${pr[1] !== pr[0] ? '–' + gymFmtLoad(best1rm * pr[1] / 100, U) : ''} ${U}` : `${ex.pct1rm}%`) : '';
+    const unitSw = `<span class="gym-unit gym-exunit" translate="no" role="group" aria-label="Unidad de este ejercicio"><button data-gym-exunit="${exOrig.id}" data-u="kg" class="${U === 'kg' ? 'on' : ''}">kg</button><button data-gym-exunit="${exOrig.id}" data-u="lb" class="${U === 'lb' ? 'on' : ''}">lb</button></span>`;
     // Tempo: todos los ejercicios lo tienen; se toca para escribirlo o cambiarlo y queda en la rutina
     const tempoChip = tempoEd === exOrig.id
       ? `<span class="gym-tempo-ed"><b>Tempo</b><input class="gym-tempo-in" data-gym-tempo-in="${exOrig.id}" value="${escapeHtml(exOrig.tempo || '')}" placeholder="${escapeHtml(r.tempo || '3-1-2')}" maxlength="12" autocomplete="off"><button class="gym-tempo-ok" data-gym-tempo-ok="${exOrig.id}">Listo</button></span>`
       : `<button class="gym-chip gym-tempo${tempo ? '' : ' unset'}" data-gym-tempo="${exOrig.id}"><b>Tempo</b> ${tempo ? escapeHtml(tempo) : '+'}</button>`;
-    const extra = sportR ? [chip('Descanso', ex.rest)].join('') : [chip('%1RM', pctTxt), tempoChip, chip('Descanso', ex.rest), best1rm ? chip('1RM est.', gymFmtKg(best1rm) + ' ' + U) : ''].join('');
+    const extra = sportR ? [chip('Descanso', ex.rest)].join('') : [unitSw, chip('%1RM', pctTxt), tempoChip, chip('Descanso', ex.rest), best1rm ? chip('1RM est.', gymFmtLoad(best1rm, U) + ' ' + U) : ''].join('');
     const adv = sw || sportR ? null : gymAdvice(r, ex, dateKey);
     const advHtml = adv ? `<div class="gym-adv ${adv.kind}"><b>${adv.title}</b> <span>${escapeHtml(adv.text)}</span></div>` : '';
     const ef = (lg.exFeel && lg.exFeel[ex.id]) || {};
@@ -15206,15 +15212,15 @@ function openGymWorkout(routineId, dateKey, focusId) {
     const swapBtn = sportR ? '' : sw
       ? `<button class="gym-swap-btn" data-gym-unswap="${ex.id}">↺ Volver al original</button>`
       : `<button class="gym-swap-btn" data-gym-swap="${ex.id}">⇄ Reemplazar ejercicio</button>`;
-    const lastTxt = last && sportR ? `<div class="gym-last"><span>Última vez</span> · ${escapeHtml(fmtD.format(new Date(last.date + 'T00:00:00')))}: ${escapeHtml(last.sets.filter(s => s.time || s.reps).map(s => [s.reps, s.time].filter(Boolean).join(' en ')).join('  '))}</div>` : last ? `<div class="gym-last"><span>Última vez</span> · ${escapeHtml(fmtD.format(new Date(last.date + 'T00:00:00')))}: ${escapeHtml(last.sets.filter(s => s.kg || s.reps).map(s => `${gymDispW(s.kg) || '?'}×${s.reps || '?'}${s.rir !== undefined && s.rir !== '' ? ' @' + s.rir : ''}`).join('  '))}</div>` : '';
+    const lastTxt = last && sportR ? `<div class="gym-last"><span>Última vez</span> · ${escapeHtml(fmtD.format(new Date(last.date + 'T00:00:00')))}: ${escapeHtml(last.sets.filter(s => s.time || s.reps).map(s => [s.reps, s.time].filter(Boolean).join(' en ')).join('  '))}</div>` : last ? `<div class="gym-last"><span>Última vez</span> · ${escapeHtml(fmtD.format(new Date(last.date + 'T00:00:00')))}: ${escapeHtml(last.sets.filter(s => s.kg || s.reps).map(s => `${gymDispW(s.kg, U) || '?'}×${s.reps || '?'}${s.rir !== undefined && s.rir !== '' ? ' @' + s.rir : ''}${s.tempo ? ' · ' + s.tempo : ''}`).join('  '))} ${U}</div>` : '';
     return `<div class="gym-ex open${complete ? ' complete' : ''}" data-g="${gymExGroup(ex)}" data-ex-card="${ex.id}">${head}${hero}
       ${extra ? `<div class="gym-chips">${extra}</div>` : ''}
       ${tempoEd === exOrig.id ? '<div class="gym-tempo-hint">Segundos al bajar · pausa · al subir. Ej. 3-1-2. Vacío para quitarlo.</div>' : ''}
       ${ex.notes ? `<div class="gym-ex-notes">${escapeHtml(ex.notes)}</div>` : ''}
-      ${!sw && exOrig.loads && exOrig.loads.length ? `<div class="gym-rec"><b>Carga recomendada</b>${r.assigned && r.assigned.by ? ` <span translate="no">· ${escapeHtml(r.assigned.by)}</span>` : ''}<span class="gym-rec-v" translate="no">${Array.from({ length: n }, (_, i) => escapeHtml(gymDispW(rec(i)))).join(' · ')} ${U}</span></div>` : ''}
+      ${!sw && exOrig.loads && exOrig.loads.length ? `<div class="gym-rec"><b>Carga recomendada</b>${r.assigned && r.assigned.by ? ` <span translate="no">· ${escapeHtml(r.assigned.by)}</span>` : ''}<span class="gym-rec-v" translate="no">${Array.from({ length: n }, (_, i) => escapeHtml(gymDispW(rec(i), U))).join(' · ')} ${U}</span></div>` : ''}
       ${advHtml}
       ${lastTxt}
-      <div class="gym-sets"><div class="gym-set gym-set-h">${sportR ? '<div>Serie</div><div>Tiempo</div><div>Dist./reps</div><div translate="no">RPE</div><div>Hecho</div>' : `<div>Serie</div><div translate="no">${U}</div><div>Reps</div><div translate="no">RIR</div><div>Hecho</div>`}</div>${rows}</div>
+      <div class="gym-sets"><div class="gym-set gym-set-h">${sportR ? '<div>Serie</div><div>Tiempo</div><div>Dist./reps</div><div translate="no">RPE</div><div>Hecho</div>' : `<div>Serie</div><div translate="no">${U}</div><div>Reps</div><div translate="no">RIR</div><div>Tempo</div><div>Hecho</div>`}</div>${rows}</div>
       <div class="gym-setbtns"><button class="gym-addset" data-gym-addset="${ex.id}">+ Agregar serie</button>${cur.length > base ? `<button class="gym-addset rm" data-gym-rmset="${ex.id}">Quitar serie</button>` : ''}</div>
       ${sportR ? '<div class="gym-set-hint">Toca el número de una serie para dejarle un comentario.</div>' : ''}
       ${(lg.exNote || {})[ex.id] || exNoteEd === ex.id
@@ -15247,7 +15253,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
     }).join('');
     const sb = document.getElementById('sheet-body');
     const keepScroll = sb ? sb.scrollTop : 0;
-    sb.innerHTML = `<div class="gym-wo">
+    sb.innerHTML = `<div class="gym-wo${sportR ? ' gym-sport' : ''}">
       <div class="gym-wo-bar">
         ${r.exercises.length ? `<div class="gym-wo-prog"><div class="gym-prog"><div style="width:${Math.min(100, Math.round(doneSets / Math.max(1, totalSets) * 100))}%"></div></div>
           <span><b>${doneSets}</b>/${totalSets} <span>series</span></span></div>` : ''}
@@ -15256,7 +15262,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
       </div>
       <div class="gym-wo-top">
         <div class="gym-wo-head"><div class="gym-wo-date">${escapeHtml(dLabel)}${m.musculos ? ' · ' + escapeHtml(m.musculos) : ''}</div>
-          ${sportR || !r.exercises.length ? '' : `<div class="gym-unit" translate="no"><button data-gym-unit="kg" class="${U === 'kg' ? 'on' : ''}">kg</button><button data-gym-unit="lb" class="${U === 'lb' ? 'on' : ''}">lb</button></div>`}</div>
+</div>
         <div class="gym-chips">${freq ? chip('Frecuencia', freq + '×/sem') : ''}${sportR || !r.exercises.length ? '' : chip('Descanso', '2–3 min')}${sportR ? '' : chip('Tempo', r.tempo)}</div>
         ${info ? `<details class="gym-info"><summary>Indicaciones del coach</summary>${info}</details>` : ''}
       </div>
@@ -15282,10 +15288,13 @@ function openGymWorkout(routineId, dateKey, focusId) {
 
   const persist = () => { const all = gymLogs(); lg.ts = Date.now(); all[dateKey] = lg; saveGymLogs(all); };
   let tagOpen = null, painAsk = null, painNext, cvPick = null;
+  const unitFor = exId => gymUnitOf(r.exercises.find(x => x.id === exId) || { id: exId }, lg);
   const setVal = (exId, i, f, v) => {
     const arr = lg.ex[exId] || (lg.ex[exId] = []);
     while (arr.length <= i) arr.push({});
     arr[i][f] = v;
+    // Se recuerda en qué unidad se anotó este ejercicio (para verlo igual después)
+    if (!sportR) (lg.exU || (lg.exU = {}))[exId] = unitFor(exId);
     persist();
   };
   const bind = (sb) => {
@@ -15397,9 +15406,19 @@ function openGymWorkout(routineId, dateKey, focusId) {
       // RIR y RPE van de 0 a 10: un 12 se corrige a 10 al momento
       let ef = null;
       if (inp.dataset.f === 'rir' || inp.dataset.f === 'rpe') { ef = v.replace(/[^0-9]/g, '').slice(0, 2); if (ef !== '' && +ef > 10) ef = '10'; if (inp.value !== ef) inp.value = ef; }
-      setVal(row.dataset.ex, +row.dataset.i, inp.dataset.f, inp.dataset.f === 'kg' ? gymStoreW(v) : ef != null ? ef : inp.dataset.f === 'time' ? inp.value.replace(/[^0-9:.]/g, '').slice(0, 8) : v);
+      setVal(row.dataset.ex, +row.dataset.i, inp.dataset.f, inp.dataset.f === 'kg' ? gymStoreW(v, unitFor(row.dataset.ex)) : ef != null ? ef : inp.dataset.f === 'time' ? inp.value.replace(/[^0-9:.]/g, '').slice(0, 8) : inp.dataset.f === 'tempo' ? gymTempoClean(inp.value) : v);
     }));
-    sb.querySelectorAll('[data-gym-unit]').forEach(b => b.addEventListener('click', () => { S.set('gym_unit', b.dataset.gymUnit); draw(); }));
+    sb.querySelectorAll('.gym-set[data-ex] .gym-in.tempo').forEach(inp => inp.addEventListener('blur', () => { const c = gymTempoClean(inp.value); if (inp.value !== c) inp.value = c; }));
+    // kg o lb de cada ejercicio: queda en la rutina para las próximas veces y en el registro de hoy
+    sb.querySelectorAll('[data-gym-exunit]').forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation();
+      const id = b.dataset.gymExunit, u = b.dataset.u === 'lb' ? 'lb' : 'kg', ex = r.exercises.find(x => x.id === id);
+      if (!ex) return;
+      ex.unit = u; (lg.exU || (lg.exU = {}))[id] = u; persist();
+      const rs = gymRoutines(), rr = rs.find(x => x.id === r.id), re = rr && (rr.exercises || []).find(x => x.id === id);
+      if (re) { re.unit = u; saveGymRoutines(rs); }
+      openId = id; draw();
+    }));
     sb.querySelectorAll('[data-ex-note-open]').forEach(b => b.addEventListener('click', () => {
       exNoteEd = b.dataset.exNoteOpen; draw();
       const ta = sb.querySelector(`[data-ex-note="${exNoteEd}"]`); if (ta) ta.focus();
@@ -15442,7 +15461,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
       const was = !!((lg.ex[exId] || [])[i] || {}).done;
       if (!was) {
         // Sin datos: usar lo de la última vez (placeholder)
-        row.querySelectorAll('.gym-in').forEach(inp => { if (!inp.value && inp.placeholder && !/^(kg|lb|reps)$/.test(inp.placeholder)) { inp.value = inp.placeholder; setVal(exId, i, inp.dataset.f, inp.dataset.f === 'kg' ? gymStoreW(inp.value) : inp.value); } });
+        row.querySelectorAll('.gym-in').forEach(inp => { if (!inp.value && inp.placeholder && !/^(kg|lb|reps|tempo)$/.test(inp.placeholder)) { inp.value = inp.placeholder; setVal(exId, i, inp.dataset.f, inp.dataset.f === 'kg' ? gymStoreW(inp.value, unitFor(exId)) : inp.dataset.f === 'tempo' ? gymTempoClean(inp.value) : inp.value); } });
       }
       setVal(exId, i, 'done', !was);
       // Dolor: se pregunta en la primera serie hecha de cada ejercicio; en las siguientes, solo si ya hubo dolor
@@ -15618,7 +15637,7 @@ function gymLiveQueue(r, lg, dk) {
   const groups = [];
   r.exercises.forEach(ex => { const g = groups[groups.length - 1]; if (g && ex.circuit != null && g.circuit === ex.circuit) g.items.push(ex); else groups.push({ circuit: ex.circuit, items: [ex] }); });
   const m = r.meta || {}, restDef = Math.min(GYM_REST_MAX, Math.max(GYM_REST_MIN, gymRestSeconds(m.descanso) || 150));
-  const sport = gymIsSport(r), U = gymUnit(), q = [], tot = ex => Math.max(1, gymTotalSets(ex), ((lg.ex || {})[ex.id] || []).length);
+  const sport = gymIsSport(r), q = [], tot = ex => Math.max(1, gymTotalSets(ex), ((lg.ex || {})[ex.id] || []).length);
   const cvq = kind => cvItems(r, kind, lg).forEach(it => { if (!((lg.cv || {})[it.id] || {}).done) q.push({ ex: 'cv:' + it.id, i: 0, n: cvName(it), s: _tt(CV_KIND[kind]), t: cvText(it, it.t), r: 0 }); });
   cvq('warmup');
   groups.forEach(g => {
@@ -15626,7 +15645,7 @@ function gymLiveQueue(r, lg, dk) {
     for (let k = 0; k < rounds; k++) g.items.forEach(ex => {
       if (k >= tot(ex) || (((lg.ex || {})[ex.id] || [])[k] || {}).done) return;
       const sw = lg.swap && lg.swap[ex.id], f = gymLiveFill(r, lg, ex, k, dk), tr = k < gymTotalSets(ex) ? gymSetRepsForIndex(ex, k) : '';
-      const tgt = sport ? [tr] : [f.kg ? `${gymDispW(f.kg)} ${U} × ${f.reps || tr || '?'}` : (tr ? `${tr} reps` : ''), ex.rir ? 'RIR ' + ex.rir : ''];
+      const U = gymUnitOf(ex, lg), tgt = sport ? [tr] : [f.kg ? `${gymDispW(f.kg, U)} ${U} × ${f.reps || tr || '?'}` : (tr ? `${tr} reps` : ''), ex.rir ? 'RIR ' + ex.rir : ''];
       const it = { ex: ex.id, i: k, n: sw ? sw.name : ex.name, s: `${_tt('Serie')} ${k + 1}/${tot(ex)}`, t: tgt.filter(Boolean).join(' · '), r: gymRestSeconds(ex.rest) || restDef };
       if (sport) it.sp = true;
       else {
@@ -15997,7 +16016,8 @@ function gymShareLoads(r, dateKey) {
     any = true;
     const sw = lg.swap && lg.swap[ex.id];
     const nm = sw ? `${sw.name} (${t('en lugar de')} ${ex.name})` : ex.name;
-    lines.push(`${nm}: ${sets.map(s => `${gymDispW(s.kg) || '?'} ${gymUnit()} × ${s.reps || '?'}${s.pain > 0 ? ` (${t('dolor') || 'dolor'} ${s.pain}/10)` : ''}`).join(', ')}`);
+    const u = gymLogUnit(lg, ex.id);
+    lines.push(`${nm}: ${sets.map(s => `${gymDispW(s.kg, u) || '?'} ${u} × ${s.reps || '?'}${s.tempo ? ` (tempo ${s.tempo})` : ''}${s.pain > 0 ? ` (${t('dolor') || 'dolor'} ${s.pain}/10)` : ''}`).join(', ')}`);
   });
   cvAll(r, lg).forEach(([kind, it]) => { const v = lg && lg.cv && lg.cv[it.id]; if (v && v.done) { any = true; lines.push(`${t(CV_KIND[kind])} · ${cvName(it)}: ${cvText(it, v)}`); } });
   if (!any) { alert(t('Todavía no registras cargas en este entrenamiento.')); return; }
@@ -16128,22 +16148,31 @@ function gymRound(kg, step) { step = step || 0.5; return Math.round(kg / step) *
 // Unidad de las cargas del gym: los registros se guardan siempre en kg y se muestran en kg o lb
 const GYM_LB = 2.2046226218;
 function gymUnit() { return S.get('gym_unit', 'kg') === 'lb' ? 'lb' : 'kg'; }
+// Cada ejercicio puede ir en kg o lb (ex.unit); si no dice, usa la unidad general. El registro guarda en
+// lg.exU la unidad con que se anotó cada ejercicio, para mostrarlo igual en el historial y al especialista.
+function gymUnitOf(ex, lg) {
+  const u = (lg && lg.exU && ex && lg.exU[ex.id]) || (ex && ex.unit);
+  return u === 'lb' || u === 'kg' ? u : gymUnit();
+}
+function gymLogUnit(lg, exId) { const u = lg && lg.exU && lg.exU[exId]; return u === 'lb' || u === 'kg' ? u : gymUnit(); }
 function gymVolU(kg) { return gymUnit() === 'lb' ? kg * GYM_LB : kg; }
-function gymDispW(kg) {
+function gymDispW(kg, u) {
   if (kg == null || kg === '') return '';
-  if (gymUnit() === 'kg') return String(kg);
+  if ((u || gymUnit()) === 'kg') return String(kg);
   const n = gymNum(kg); return isNaN(n) ? String(kg) : String(Math.round(n * GYM_LB * 10) / 10);
 }
-function gymStoreW(v) {
-  if (gymUnit() === 'kg') return v;
+function gymStoreW(v, u) {
+  if ((u || gymUnit()) === 'kg') return v;
   const n = gymNum(v); return isNaN(n) ? v : String(Math.round(n / GYM_LB * 100) / 100);
 }
+// Tempo escrito a mano: «3 1 2», «3/1/2» o «3–1–2» quedan como 3-1-2
+function gymTempoClean(v) { return String(v || '').replace(/\s*[–—/,:]\s*|\s+/g, '-').replace(/[^0-9xX-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 12); }
 function gymFmtKg(kg) { return (Math.round(gymVolU(kg) * 10) / 10).toLocaleString(_loc()); }
 // Cargas recomendadas por serie (ex.loads, en kg). Si hay menos cargas que series, la última se repite.
 function gymRecLoad(ex, i) { const l = (ex && ex.loads) || []; return l.length ? l[Math.min(i, l.length - 1)] : null; }
-function gymLoadsText(ex) { return ((ex && ex.loads) || []).map(k => gymDispW(k)).join(', '); }
-function gymParseLoads(txt) {
-  return String(txt || '').split(/[,;\/\s]+/).map(x => gymNum(x)).filter(n => n > 0 && n < 2000).slice(0, 20).map(n => gymStoreW(String(n)));
+function gymLoadsText(ex, u) { u = u || gymUnitOf(ex); return ((ex && ex.loads) || []).map(k => gymDispW(k, u)).join(', '); }
+function gymParseLoads(txt, u) {
+  return String(txt || '').split(/[,;\/\s]+/).map(x => gymNum(x)).filter(n => n > 0 && n < 2000).slice(0, 20).map(n => gymStoreW(String(n), u));
 }
 // Peso corporal: se guarda en kg y se muestra en kg o lb (clave body_unit)
 function bwUnit() { return S.get('body_unit', 'kg') === 'lb' ? 'lb' : 'kg'; }
@@ -16151,8 +16180,8 @@ function bwDisp(kg) { const n = +kg; if (!isFinite(n)) return ''; return String(
 function bwDiff(kg) { const v = Math.round((bwUnit() === 'lb' ? kg * GYM_LB : kg) * 10) / 10; return (v > 0 ? '+' : '') + v; }
 function bwStore(v) { const n = parseFloat(String(v).replace(',', '.')); if (!isFinite(n)) return NaN; return bwUnit() === 'lb' ? Math.round(n / GYM_LB * 100) / 100 : Math.round(n * 10) / 10; }
 // Carga sugerida, redondeada a discos reales (0.5 kg o 2.5 lb)
-function gymFmtLoad(kg) {
-  return gymUnit() === 'lb' ? (Math.round(kg * GYM_LB / 2.5) * 2.5).toLocaleString(_loc()) : (Math.round(gymRound(kg) * 10) / 10).toLocaleString(_loc());
+function gymFmtLoad(kg, u) {
+  return (u || gymUnit()) === 'lb' ? (Math.round(kg * GYM_LB / 2.5) * 2.5).toLocaleString(_loc()) : (Math.round(gymRound(kg) * 10) / 10).toLocaleString(_loc());
 }
 
 // Historial de un ejercicio (sin días en que se reemplazó por otro)
@@ -16183,12 +16212,12 @@ function gymTopRepsFor(ex, i) { const r = gymRange(gymSetRepsForIndex(ex, i)); r
 
 // ¿Progresar, mantener o regresar? Devuelve { kind, title, text }
 function gymAdvice(r, ex, dateKey) {
-  const hist = gymExHistory(ex.id, dateKey);
+  const hist = gymExHistory(ex.id, dateKey), U = gymUnitOf(ex);
   if (!hist.length) return { kind: 'new', title: 'Primera vez', text: 'Elige una carga con la que llegues al RIR indicado y regístrala.' };
   const last = hist[hist.length - 1];
   const prev = hist.length > 1 ? hist[hist.length - 2] : null;
   const pain = last.pain != null ? last.pain : last.sessPain;
-  if (pain != null && pain >= 4) return { kind: 'down', title: 'Regresar', text: `Dolor ${pain}/10 la última vez: baja ~10% la carga (≈ ${gymFmtLoad(last.maxKg * 0.9)} ${gymUnit()}) o quita 1 serie. Cambia solo una cosa.` };
+  if (pain != null && pain >= 4) return { kind: 'down', title: 'Regresar', text: `Dolor ${pain}/10 la última vez: baja ~10% la carga (≈ ${gymFmtLoad(last.maxKg * 0.9, U)} ${U}) o quita 1 serie. Cambia solo una cosa.` };
   if (prev && pain != null && prev.pain != null && pain - prev.pain >= 2) return { kind: 'down', title: 'Regresar', text: `El dolor subió de ${prev.pain} a ${pain}/10: baja ~10% la carga o el volumen.` };
   const since = ex.changedAt || r.createdAt || 0;
   const weeks = Math.floor((Date.now() - since) / (7 * 864e5));
@@ -16200,7 +16229,7 @@ function gymAdvice(r, ex, dateKey) {
   const rpeOk = last.rpe == null || !rpeT || last.rpe <= rpeT[1];
   if (top && rpeOk && (pain == null || pain <= 2)) {
     const inc = last.maxKg >= 20 ? 2.5 : 1;
-    return { kind: 'up', title: 'Progresar', text: `Cumpliste el tope de reps: sube solo 1 variable, ej. +${gymUnit() === 'lb' ? (inc >= 2.5 ? '5' : '2.5') : gymFmtKg(inc)} ${gymUnit()} (≈ ${gymFmtLoad(last.maxKg + inc)} ${gymUnit()}).` };
+    return { kind: 'up', title: 'Progresar', text: `Cumpliste el tope de reps: sube solo 1 variable, ej. +${U === 'lb' ? (inc >= 2.5 ? '5' : '2.5') : (Math.round(inc * 10) / 10).toLocaleString(_loc())} ${U} (≈ ${gymFmtLoad(last.maxKg + inc, U)} ${U}).` };
   }
   const rr = gymRepRange(ex);
   return { kind: 'hold', title: 'Mantener', text: rr ? `Mantén la carga hasta llegar a ${rr[1]} reps en todas las series.` : 'Mantén la carga.' };
@@ -16565,7 +16594,10 @@ function gymEditorSync() {
     ex.rir = g('rir').trim(); ex.rpe = g('rpe').trim(); ex.tempo = g('tempo').trim(); ex.rest = g('rest').trim(); ex.notes = g('notes').trim();
     ex.pct1rm = g('pct1rm').trim();
     const tc = Array.from(row.querySelectorAll('[data-ge-tech].on')).map(b => b.dataset.geTech); if (tc.length) ex.tech = tc; else delete ex.tech;
-    const ld = gymParseLoads(g('loads')); if (ld.length) ex.loads = ld; else delete ex.loads;
+    // Las cargas escritas están en la unidad que tenía el ejercicio; después se aplica la unidad elegida
+    // (si el texto no cambió, se dejan las cargas tal cual para no acumular redondeos al cambiar de unidad)
+    if (g('loads').trim() !== gymLoadsText(ex)) { const ld = gymParseLoads(g('loads'), gymUnitOf(ex)); if (ld.length) ex.loads = ld; else delete ex.loads; }
+    const un = row.querySelector('[data-f="unit"]'); if (un && (un.value === 'kg' || un.value === 'lb')) ex.unit = un.value;
   });
 }
 function gymDrawEditor(isNew) {
@@ -16577,7 +16609,7 @@ function gymDrawEditor(isNew) {
       ${gymMediaHtml(ex, 40)}
       <div class="ge-mini-body">
         <div class="ge-mini-name">${ex.circuit != null ? `<span class="ge-circ">${ex.circuit}</span>` : ''}${escapeHtml(ex.name || '—')}</div>
-        <div class="ge-mini-meta">${escapeHtml(gymSetsText(ex.sets) || '—')}${(ex.tech || []).length ? ' · ' + escapeHtml(gymTechText(ex.tech)) : ''}${ex.rir ? ' · RIR ' + escapeHtml(ex.rir) : ''}${ex.rpe ? ' · RPE ' + escapeHtml(ex.rpe) : ''}${ex.loads && ex.loads.length ? ' · ' + escapeHtml(gymLoadsText(ex)) + ' ' + gymUnit() : ''}</div>
+        <div class="ge-mini-meta">${escapeHtml(gymSetsText(ex.sets) || '—')}${(ex.tech || []).length ? ' · ' + escapeHtml(gymTechText(ex.tech)) : ''}${ex.rir ? ' · RIR ' + escapeHtml(ex.rir) : ''}${ex.rpe ? ' · RPE ' + escapeHtml(ex.rpe) : ''}${ex.loads && ex.loads.length ? ' · ' + escapeHtml(gymLoadsText(ex)) + ' ' + gymUnitOf(ex) : ''}</div>
       </div>
       <div class="gym-routine-chev">›</div>
     </div>` : `
@@ -16594,7 +16626,8 @@ function gymDrawEditor(isNew) {
         <label><span>%1RM</span><input class="field-input" data-f="pct1rm" inputmode="numeric" value="${escapeHtml(ex.pct1rm || '')}" placeholder="70-75"></label>
         <label><span>Tempo</span><input class="field-input" data-f="tempo" value="${escapeHtml(ex.tempo || '')}" placeholder="${escapeHtml(e.tempo || '3-1-2')}"></label>
         <label><span>Descanso</span><input class="field-input" data-f="rest" value="${escapeHtml(ex.rest || '')}" placeholder="90 s"></label>
-        <label class="ge-full"><span>Carga recomendada por serie</span><input class="field-input" data-f="loads" value="${escapeHtml(gymLoadsText(ex))}" placeholder="${gymUnit() === 'lb' ? '135, 135, 145' : '60, 60, 62.5'} (${gymUnit()})"></label>
+        <label><span>Unidad</span><select class="field-input" data-f="unit" data-ge-unit="${ex.id}"><option value="kg"${gymUnitOf(ex) === 'kg' ? ' selected' : ''}>kg</option><option value="lb"${gymUnitOf(ex) === 'lb' ? ' selected' : ''}>lb</option></select></label>
+        <label class="ge-full"><span>Carga recomendada por serie</span><input class="field-input" data-f="loads" value="${escapeHtml(gymLoadsText(ex))}" placeholder="${gymUnitOf(ex) === 'lb' ? '135, 135, 145' : '60, 60, 62.5'} (${gymUnitOf(ex)})"></label>
         <label class="ge-full"><span>Notas</span><input class="field-input" data-f="notes" value="${escapeHtml(ex.notes || '')}"></label>
         <div class="ge-full"><span class="ge-lbl">Técnicas</span><div class="ge-tech">${GYM_TECH.map(([id, n]) => `<button type="button" class="tech-chip${(ex.tech || []).includes(id) ? ' on' : ''}" data-ge-tech="${id}">${gymTechIcon(id, 13)}<span>${n}</span></button>`).join('')}</div></div>
       </div>
@@ -16688,6 +16721,8 @@ function gymDrawEditor(isNew) {
     if (el) el.scrollIntoView({ block: 'nearest' });
   }));
   sb.querySelectorAll('[data-ge-tech]').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')));
+  // Al cambiar kg/lb, las cargas recomendadas se vuelven a mostrar convertidas
+  sb.querySelectorAll('[data-ge-unit]').forEach(sel => sel.addEventListener('change', () => { gymEditorSync(); gymDrawEditor(isNew); }));
   sb.querySelectorAll('[data-ge-close]').forEach(b => b.addEventListener('click', () => {
     gymEditorSync(); _gymEdit._open = null; gymDrawEditor(isNew);
   }));

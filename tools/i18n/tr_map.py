@@ -1641,6 +1641,8 @@ MAP = [
 ("Agregar rutina: plantillas, importar PDF o nueva", "Add routine: templates, import PDF or new", "Adicionar rotina: modelos, importar PDF ou nova", "Ajouter une routine : modèles, importer un PDF ou nouvelle"),
 ("Tu día: comida, pasos y cardio", "Your day: food, steps and cardio", "Seu dia: comida, passos e cardio", "Votre journée : repas, pas et cardio"),
 ("Pendientes: check-in y mensajes", "To do: check-in and messages", "Pendências: check-in e mensagens", "À faire : bilan et messages"),
+("Unidad de este ejercicio", "Unit for this exercise", "Unidade deste exercício", "Unité de cet exercice"),
+("Tempo de la serie", "Set tempo", "Tempo da série", "Tempo de la série"),
 # --- Acceso / inicio de sesión ---
 ("Perfil de atleta", "Athlete profile", "Perfil de atleta", "Profil d'athlète"),
 ("Tus deportes, nivel y marcas", "Your sports, level and personal bests", "Seus esportes, nível e marcas", "Vos sports, niveau et records"),

@@ -21,7 +21,7 @@ with sync_playwright() as p:
     print('2 serie 1 (de la última vez):',pg.evaluate("JSON.stringify(gymLogs()[keyDate()].ex.x1)"),'| descanso',pg.inner_text('#gym-rest').replace('\n',' ')[:40])
     pg.click('#gym-rest-x'); pg.wait_for_timeout(200)
     # cambiar a lb
-    pg.click('[data-gym-unit="lb"]'); pg.wait_for_timeout(300)
+    pg.click('[data-gym-exunit="x1"][data-u="lb"]'); pg.wait_for_timeout(300)
     print('3 en lb:',pg.evaluate("[...document.querySelectorAll('.gym-set[data-ex=\"x1\"] .gym-in[data-f=kg]')].map(i=>i.value+'|'+i.placeholder).join(' , ')"),'| encabezado',pg.inner_text('.gym-set-h').replace('\n',' '),'|',pg.inner_text('.gym-ex.open .gym-chips').replace('\n',' ')[:80],'|',pg.inner_text('.gym-ex.open .gym-last')[:60],'|',pg.inner_text('.gym-ex.open .gym-adv')[:120])
     pg.fill('.gym-set[data-ex="x1"][data-i="1"] .gym-in[data-f=kg]','135'); pg.fill('.gym-set[data-ex="x1"][data-i="1"] .gym-in[data-f=reps]','9'); pg.click('.gym-set[data-ex="x1"][data-i="1"] .gym-check'); pg.wait_for_timeout(300)
     print('4 guardado en kg:',pg.evaluate("JSON.stringify(gymLogs()[keyDate()].ex.x1[1])"),'| se muestra',pg.input_value('.gym-set[data-ex="x1"][data-i="1"] .gym-in[data-f=kg]'))
