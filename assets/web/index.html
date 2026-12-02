@@ -1465,6 +1465,9 @@
   /* Portion editor */
   .portion-header { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
   .portion-img { width: 64px; height: 64px; border-radius: 12px; background: var(--surface-2); object-fit: cover; flex-shrink: 0; }
+  .fthumb { position: relative; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; color: var(--text-3); background: var(--surface-2); flex-shrink: 0; }
+  .fthumb > svg { width: 56%; height: 56%; } .fthumb > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; }
+  .meal-item-img { width: 34px; height: 34px; border-radius: 8px; margin-right: 10px; }
   .portion-title { font-size: 16px; font-weight: 600; color: var(--text-1); }
   .portion-brand { font-size: 12px; color: var(--text-3); margin-top: 2px; }
   .portion-form { display: flex; flex-direction: column; gap: 12px; }
@@ -14895,6 +14898,7 @@ function renderComida() {
       }
       li.innerHTML = `
         <span class="meal-grip" aria-hidden="true"><svg viewBox="0 0 10 16" width="8" height="14"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></svg></span>
+        ${foodThumbHtml(it, 'meal-item-img')}
         <div class="meal-item-info">
           <div class="meal-item-name">${escapeHtml(it.name || 'Alimento')}</div>
           <div class="meal-item-meta">${it.portion ? escapeHtml(it.portion) : it.grams + 'g'}${it.brand ? ' · ' + escapeHtml(it.brand) : ''} · P${mm.protein} C${mm.carbs} G${mm.fat}</div>
@@ -18238,7 +18242,7 @@ function offMxItem(i) {
   if (r[10] != null) per100g.transFat = r[10];
   if (r[11] != null) per100g.fiber = r[11];
   if (r[12] != null) per100g.sodium = r[12];
-  return { barcode: r[0], name: r[1], brand: r[2] || '', image: '', per100g, nutriscore: r[13] || '', nova: r[14] || null,
+  return { barcode: r[0], name: r[1], brand: r[2] || '', image: offImgUrl(r[0], r[16]), per100g, nutriscore: r[13] || '', nova: r[14] || null,
     cats: (r[3] || []).map(c => _offMx.d.cats[c]), liquid: !!r[15], serving_size: '', source: 'off', mx: true };
 }
 // Carga el catálogo: de IndexedDB si existe; lo descarga si falta o tiene más de una semana.
@@ -18427,6 +18431,35 @@ function customFoodAsResult(f) {
   };
 }
 // Imagen segura para mostrar: https remota o dataURL local (fotos MÍO)
+// Foto del producto (Open Food Facts) o, si no hay, un ícono de su categoría en línea, sin color
+const FOOD_CAT_ICON = {
+  huevo: '<path d="M12 3c-3.6 0-6.5 5.4-6.5 10a6.5 6.5 0 0 0 13 0C18.5 8.4 15.6 3 12 3z"/>',
+  carne: '<path d="M14.5 3a6.5 6.5 0 0 0-5.6 9.8l-3 3a2.2 2.2 0 1 0-1.6 3.3 2.2 2.2 0 1 0 3.3-1.6l3-3A6.5 6.5 0 1 0 14.5 3z"/>',
+  pescado: '<path d="M3 12c3-4.5 9-6 14-2l4-3v10l-4-3c-5 4-11 2.5-14-2z"/><circle cx="8" cy="11" r=".8"/>',
+  lacteo: '<path d="M8 3h8v3l2 3v12H6V9l2-3z"/><path d="M6 12h12"/>',
+  protveg: '<path d="M12 21V11"/><path d="M12 11C12 6 8 4 4 4c0 4 2 7 8 7z"/><path d="M12 14c0-4 3-6 8-6 0 4-3 6-8 6z"/>',
+  cereal: '<path d="M12 21V8"/><path d="M12 8c-2-1-3-3-3-5 2 0 3 1.5 3 5zm0 0c2-1 3-3 3-5-2 0-3 1.5-3 5z"/><path d="M12 13c-2-1-4-1-5-3 2-1 4 0 5 3zm0 0c2-1 4-1 5-3-2-1-4 0-5 3zm0 5c-2-1-4-1-5-3 2-1 4 0 5 3zm0 0c2-1 4-1 5-3-2-1-4 0-5 3z"/>',
+  legumbre: '<path d="M5 15c-1.5-4 2-9 7-10 4-1 7 2 6.5 5-.5 2.5-3 3-5 4-2 1-2.5 3.5-5 3.5-1.5 0-3-1-3.5-2.5z"/>',
+  verdura: '<path d="M14 7 5 20l1 1 13-9a4 4 0 0 0-5-5z"/><path d="M15 6c0-2 1-3 3-3m-2 4c1-1.5 3-2 5-1.5M9 14l2 2m1-5 2 2"/>',
+  fruta: '<path d="M12 7c-2-1.5-6-1.5-7 2.5S6 19 9 20c1.5.5 2-.5 3-.5s1.5 1 3 .5c3-1 5-6.5 4-10.5S14 5.5 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/>',
+  frutoseco: '<path d="M12 3c-4 0-6 3.5-6 7.5S8.5 21 12 21s6-6.5 6-10.5S16 3 12 3z"/><path d="M12 6v12"/>',
+  grasa: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  dulce: '<path d="M7 11h10l-1.5 9h-7z"/><path d="M6.5 11a5.5 5.5 0 0 1 11 0"/><path d="M12 5.5V4"/>',
+  bebida: '<path d="M6 4h12l-1.5 17h-9z"/><path d="M6.5 9h11"/>',
+  platillo: '<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-1.5 1-2 1-3m3 3c0-1.5 1-2 1-3m3 3c0-1.5 1-2 1-3"/>',
+};
+function foodCatIcon(cat) { const d = FOOD_CAT_ICON[cat] || FOOD_CAT_ICON.platillo; return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`; }
+function foodThumbHtml(item, cls) {
+  const img = safeFoodImage(item && item.image);
+  return `<span class="${cls || ''} fthumb">${foodCatIcon(foodCatOf(item || {}))}${img ? `<img src="${escapeHtml(img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>`;
+}
+// Imagen de Open Food Facts a partir del código de barras y la referencia «idioma.revisión» del catálogo
+function offImgUrl(code, ref) {
+  const c = String(code || ''), m = /^([a-z]{2})\.(\d+)$/.exec(String(ref || ''));
+  if (!m || !/^\d{8,}$/.test(c)) return '';
+  const path = c.length > 8 ? c.padStart(13, '0').replace(/^(\d{3})(\d{3})(\d{3})(\d+)$/, '$1/$2/$3/$4') : c;
+  return `https://images.openfoodfacts.org/images/products/${path}/front_${m[1]}.${m[2]}.200.jpg`;
+}
 function safeFoodImage(src) {
   return (src && (/^https:\/\//.test(src) || /^data:image\//.test(src))) ? src : '';
 }
@@ -18631,7 +18664,7 @@ function openMyFoodsList() {
   const rows = foods.length ? foods.map(f => {
     const tint = foodTint({ name: f.n, cat: f.cat, per100g: f.per100g }, 0.14);
     return `<div class="food-result-item" data-cfid="${f.id}" ${tint ? `style="background-image:${tint.bg};border-left:3px solid ${tint.border};"` : ''}>
-      ${f.img ? `<img class="food-result-img" src="${f.img}" alt=""/>` : ''}
+      ${foodThumbHtml({ image: f.img, name: f.n, cat: f.cat }, 'food-result-img')}
       <div class="food-result-info">
         <div class="food-result-name">${escapeHtml(f.n)} <span class="food-source-badge mine">MÍO</span></div>
         <div class="food-result-brand">${escapeHtml(f.brand || (f.cat && FOOD_CATS[f.cat] ? FOOD_CATS[f.cat].label : '—'))}</div>
@@ -18724,7 +18757,7 @@ function openFoodSearch(mealId) {
             : `<span class="food-source-badge off" title="Open Food Facts">${p.mx ? 'OFF·MX' : 'OFF'}</span>`));
       const img = safeFoodImage(p.image);
       el.innerHTML = `
-        ${img ? `<img class="food-result-img" src="${escapeHtml(img)}" alt="" onerror="this.style.display='none'"/>` : '<div class="food-result-img"></div>'}
+        ${foodThumbHtml(p, 'food-result-img')}
         <div class="food-result-info">
           <div class="food-result-name">${escapeHtml(p.name)} ${srcBadge}</div>
           <div class="food-result-brand">${escapeHtml(p.brand || '—')}</div>
@@ -19298,7 +19331,7 @@ function openPortionEditor(item, mealId, index) {
   const hasPhoto = !!safeFoodImage(item.image);
   const body = `
     <div class="portion-header"${ptint ? ` style="background-image:${ptint.bg};border-left:3px solid ${ptint.border};border-radius:12px;padding:10px;"` : ''}>
-      ${hasPhoto ? `<img class="portion-img" src="${escapeHtml(item.image)}" alt="" onerror="this.style.display='none'"/>` : '<div class="portion-img"></div>'}
+      ${foodThumbHtml(item, 'portion-img')}
       <div style="flex:1;min-width:0;">
         ${hasPhoto
           ? `<div class="portion-title">${escapeHtml(item.name)}</div>`

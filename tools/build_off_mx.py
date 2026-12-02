@@ -10,7 +10,9 @@ Uso (lo corre .github/workflows/off-catalog.yml):
 Formato de salida (compacto, lo lee assets/web/index.html → offMxIndex):
   { v, built, source, license, n, cats: [tag…],
     p: [[code, name, brand, [catIdx…], kcal, prot, carbs, sugars, fat, sat, trans,
-         fiber, sodium_g, nutriscore, nova, liquid], …] }
+         fiber, sodium_g, nutriscore, nova, liquid, img], …] }
+  img = foto de frente como «idioma.revisión» (p. ej. "es.12"), o "" si no hay; la app arma la URL
+  https://images.openfoodfacts.org/images/products/<código en grupos>/front_<idioma>.<rev>.200.jpg
 Datos: © colaboradores de Open Food Facts, licencia ODbL 1.0.
 """
 import sys, json, time
@@ -39,6 +41,29 @@ def nutrients_100(p):
         if k.endswith('_100g') and v not in (None, ''):
             out.setdefault(k, v)
     return out
+
+def front_ref(p):
+    """Referencia «idioma.revisión» de la foto de frente. Soporta el esquema clásico
+    (images.front_es = {rev}) y el nuevo (images.selected.front.es = {rev})."""
+    imgs = p.get('images') or {}
+    if not isinstance(imgs, dict):
+        return ''
+    langs = ['es', 'en', 'fr', 'pt']
+    sel = ((imgs.get('selected') or {}).get('front') or {}) if isinstance(imgs.get('selected'), dict) else {}
+    cands = {}
+    if isinstance(sel, dict):
+        for lg, v in sel.items():
+            if isinstance(v, dict) and v.get('rev') is not None:
+                cands[lg] = v.get('rev')
+    for k, v in imgs.items():
+        if isinstance(k, str) and k.startswith('front_') and isinstance(v, dict) and v.get('rev') is not None:
+            cands.setdefault(k[6:], v.get('rev'))
+    order = [lg for lg in langs if lg in cands] + sorted(lg for lg in cands if lg not in langs)
+    for lg in order:
+        rev = str(cands[lg])
+        if len(lg) == 2 and lg.isalpha() and rev.isdigit():
+            return lg + '.' + rev
+    return ''
 
 def main():
     cats, cat_idx, rows, seen = [], {}, [], set()
@@ -103,7 +128,7 @@ def main():
             scans = 0
         rows.append((scans, [code, name, brand, idxs, int(kcal), prot, carbs, num(n, 'sugars_100g'), fat,
                              num(n, 'saturated-fat_100g'), num(n, 'trans-fat_100g'), num(n, 'fiber_100g'),
-                             num(n, 'sodium_100g', 3), ns, nova, liquid]))
+                             num(n, 'sodium_100g', 3), ns, nova, liquid, front_ref(p)]))
     # Primero los códigos mexicanos (prefijo GS1 750) y, dentro de cada grupo, los más escaneados
     rows.sort(key=lambda r: (not r[1][0].startswith('750'), -r[0]))
     out = {
