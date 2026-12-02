@@ -649,6 +649,7 @@ const LOCAL_FOODS = [
   { g:'dulce', n:'Ate de guayaba', en:'guava paste', a:['ate de guayaba','ate','guava paste'], k:305, p:0.4, c:78, f:0.1, fb:3.5, s:65, na:0.03 },
   { g:'dulce', n:'Paleta de caramelo', en:'lollipop', a:['paleta de caramelo','paleta de dulce','lollipop'], k:394, p:0, c:98, f:0.2, fb:0, s:63, na:0.02 },
   { g:'dulce', n:'Gansito', en:'chocolate snack cake', a:['gansito','gansitos'], k:404, p:4.5, c:56, f:18, fb:1.5, s:38, na:0.23 },
+  { g:'dulce', n:'Pan de plátano (banana bread)', en:'banana bread', a:['pan de platano','panque de platano','pan de banana','banana bread','panque de banana'], k:326, p:4.3, c:54.6, f:10.5, fb:1.1, s:30, na:0.302 },
   { g:'dulce', n:'Pan de muerto', en:'day of the dead sweet bread', a:['pan de muerto'], k:380, p:8, c:58, f:12.5, fb:1.9, s:16, na:0.3 },
   { g:'bebida', n:'Agua de tamarindo', en:'tamarind water', a:['agua de tamarindo','tamarind water'], k:38, p:0.1, c:9.8, f:0, fb:0.2, s:9.2, na:0.003 },
   { g:'bebida', n:'Agua de limón con chía', en:'limeade with chia', a:['agua de limon con chia','limon con chia','agua de limon'], k:35, p:0.3, c:8.2, f:0.5, fb:0.8, s:7, na:0.002 },

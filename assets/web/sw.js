@@ -1,6 +1,6 @@
 // Service worker de Rutinal (PWA): app shell offline-first.
 // Sube la versión del caché en cada release para forzar actualización.
-const CACHE = 'rutinal-v2.2.0';
+const CACHE = 'rutinal-v2.2.1';
 const SHELL = [
   './',
   './index.html',
