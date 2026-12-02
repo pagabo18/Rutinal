@@ -199,16 +199,21 @@ class SB(FakeSB):
                 if not any(l['spec']==myid and l['client']==myid and l['role']==r and l['status']=='active' for l in s.links):
                     s.links.append({'id':'self-'+r+'-'+str(len(s.links)),'spec':myid,'client':myid,'role':r,'status':'active','code':None}); n+=1
             return J({'ok':True,'created':n})
+        if fn=='rutinal_set_own_routines':
+            n=0
+            for l in s.links:
+                if l['spec']==myid and l['client']==body['p_client'] and l['status']=='active': l['own']=bool(body['p_allow']); n+=1
+            return J({'ok':True,'allow':body['p_allow']} if n else {'ok':False,'error':'not_found'})
         if fn=='rutinal_my_links':
             def summ(l):
                 d=[(k,v) for k,v in s.docs.items() if k[0]==l['client'] and k[1] in ROLE_KEYS[l['role']]]
                 o={'id':l['id'],'role':l['role'],'status':l['status'],'code':l['code'],'client_id':l['client'],'name':s.name(l['client']) if l['client'] else None,'username':next((k for k,v in s.users.items() if v['id']==l['client']),None),
-                   'last_activity':'2026-11-19T10:00:00+00:00' if d else None,'meals7':None,'workouts7':None,'pain7':None}
+                   'last_activity':'2026-11-19T10:00:00+00:00' if d else None,'meals7':None,'workouts7':None,'pain7':None,'own_routines':bool(l.get('own'))}
                 if l['role']=='nutriologo': o['meals7']=sum(1 for k,v in d if k[1]=='meal_log' and v['value'])
                 else:
                     g=[v['value'] for k,v in d if k[1]=='gym_logs' and v['value']]; o['workouts7']=sum(1 for x in g if x.get('done')); ps=[x['feel']['pain'] for x in g if x.get('feel') and isinstance(x['feel'].get('pain'),(int,float))]; o['pain7']=max(ps) if ps else None
                 return o
-            return J({'ok':True,'as_client':[{'id':l['id'],'role':l['role'],'name':s.name(l['spec']),'username':next((k for k,v in s.users.items() if v['id']==l['spec']),None),'keys':ROLE_KEYS[l['role']]} for l in s.links if l['client']==myid and l['status']=='active'],
+            return J({'ok':True,'as_client':[{'id':l['id'],'role':l['role'],'name':s.name(l['spec']),'username':next((k for k,v in s.users.items() if v['id']==l['spec']),None),'keys':ROLE_KEYS[l['role']],'own_routines':bool(l.get('own')),'self':l['spec']==myid} for l in s.links if l['client']==myid and l['status']=='active'],
                       'as_specialist':[summ(l) for l in s.links if l['spec']==myid and l['status'] in('pending','active')]})
 sb=SB(); sb.add('ana','secreta1',name='Ana López'); sb.add('carlos-coach','secreta2',specs=['coach'],name='Carlos'); sb.add('nora','secreta3',specs=['nutriologo','fisioterapeuta'],name='Nora')
 SEED="""localStorage.setItem('rutinal_lang','%s');

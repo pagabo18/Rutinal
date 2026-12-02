@@ -51,6 +51,7 @@ with sync_playwright() as p:
     print('records:', pg.inner_text('.rec-card').replace('\n',' | ')[:400])
     # 4) catálogo del especialista con otros deportes
     pg.evaluate("closeSheet(); openRoutinePlans({spec:true, forClient:null})"); pg.wait_for_timeout(500)
+    pg.click('[data-rp-g="cat"] [data-v="deporte"]'); pg.wait_for_timeout(400)
     pg.evaluate("document.querySelector('[data-rp-sport]').scrollIntoView({block:'center'})"); shot(pg,'5_catalogo_coach')
     print('otros deportes:', pg.locator('[data-rp-sport]').count())
     print('errs',pg.errs)

@@ -2812,6 +2812,21 @@
   button.spf-tile { cursor: pointer; }
   .spf-tile span { font-size: 12px; color: var(--text-3); } .spf-tile b { font-size: 21px; letter-spacing: -0.01em; } .spf-tile small { font-size: 12px; color: var(--text-3); }
   .spf-tile small.warn, .spf-tile small.bad { color: #C2410C; } .spf-tile small.good { color: #15803D; }
+  .spf-th { display: inline-flex; gap: 3px; flex: none; } .spf-th > * { width: 26px !important; height: 26px !important; border-radius: 6px; overflow: hidden; }
+  .spf-dw-add { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 1.5px dashed var(--border-strong); color: var(--text-3); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
+  .spf-days .spf-dw .sp-chev { display: none; }
+  .pl-week { width: 100%; margin: -2px 0 12px; }
+  .spf-own { padding: 12px 14px; } .spf-own-r { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+  .spf-own-r b { display: block; font-size: 14px; } .spf-own-r small { display: block; font-size: 12px; color: var(--text-3); margin-top: 2px; }
+  input.sw { appearance: none; -webkit-appearance: none; width: 44px; height: 26px; flex: none; border-radius: 999px; background: var(--border-strong); position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+  input.sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  input.sw:checked { background: var(--text); } input.sw:checked::after { transform: translateX(18px); }
+  .spf-cur { border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; background: var(--surface); }
+  .spf-cur-h { font-size: 13px; color: var(--text-2); } .spf-cur-h b { color: var(--text); font-size: 15px; }
+  .spf-cur-b { display: flex; gap: 8px; margin-top: 8px; } .spf-cur-b .btn-secondary { flex: 1; padding: 8px; font-size: 13px; }
+  .spf-pick-new { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 4px; } .spf-pick-new .btn-secondary { padding: 9px; font-size: 13px; }
+  .spf-pick .spf-pick-b { flex: 1; min-width: 0; } .spf-pick .spf-pick-b b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pkg-pick { display: block; width: 100%; text-align: left; font: inherit; color: var(--text); cursor: pointer; }
   .spf-days .spf-dw, .spf-weeks .spf-wrow { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 2px; border: 0; border-top: 1px solid var(--border); background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; }
   .spf-days .spf-dw:first-of-type, .spf-weeks .spf-wrow:first-of-type { border-top: 0; }
   .spf-dw-d { width: 38px; flex: none; font-size: 13px; font-weight: 700; color: var(--text-2); }
@@ -2825,7 +2840,8 @@
   .spf-wrow-n { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; } .spf-wrow-n.warn { color: #B45309; }
   .spf-wrow-l { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--text-2); } .spf-wrow-l i { font-style: normal; color: var(--text-3); margin-right: 2px; } .spf-wrow-l .none { color: var(--text-3); }
   .spf-pick { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 11px 12px; margin-bottom: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font: inherit; color: var(--text); text-align: left; cursor: pointer; }
-  .spf-pick span { display: flex; flex-direction: column; gap: 2px; } .spf-pick small { font-size: 11px; color: var(--text-3); }
+  .spf-pick > span.spf-pick-b, .spf-pick > span:first-child { display: flex; flex-direction: column; gap: 2px; }
+  .spf-own .auth-msg:empty { display: none; } .spf-pick small { font-size: 11px; color: var(--text-3); }
   .spf-pick i { width: 18px; height: 18px; flex: none; border-radius: 50%; border: 2px solid var(--border-strong); }
   .spf-pick.on { border-color: var(--text); } .spf-pick.on i { border: 6px solid var(--text); }
   .pkg-sec { margin: 4px 0 14px; }
@@ -3127,6 +3143,8 @@
   .gym-set[data-ex] .gym-in.tempo { font-size: 13px; font-weight: 600; padding-left: 2px; padding-right: 2px; letter-spacing: -0.02em; }
   .gym-sport .gym-set[data-ex], .gym-sport .gym-set-h { grid-template-columns: 54px 1fr 1fr 46px 44px; gap: 6px; }
   .gym-exunit button { padding: 4px 10px; font-size: 11px; }
+  .spf-swap { font-size: 11.5px; color: #B45309; font-weight: 500; margin-left: 4px; }
+  .gym-lock-note { font-size: 12.5px; color: var(--text-2); margin: -4px 0 10px; }
   /* Series por tiempo: segundos + temporizador */
   .gym-set.timed[data-ex], .gym-set-h.timed { grid-template-columns: 44px 0.8fr 1.6fr 36px; }
   .gym-set-h.timed .tm { font-weight: 500; text-transform: none; letter-spacing: 0; }
@@ -11264,6 +11282,8 @@ async function asgRefresh(force) {
   if (!s || !s.refresh || !s.uid || navigator.onLine === false) return;
   if (!force && Date.now() - _asgLast < 120000) return;
   _asgLast = Date.now();
+  // ¿Puede crear sus propias rutinas? Lo decide su especialista; si cambió, se repinta Gym
+  try { if (gymOwnSet(await linkRpc('rutinal_my_links'))) { try { renderGym(); } catch (e) {} } } catch (e) {}
   let rows;
   try { rows = await sbRest('assignments?select=id,kind,name,payload,note,author_name,role,created_at,expires_at&client_id=eq.' + encodeURIComponent(s.uid) + '&status=eq.active&order=created_at.desc'); }
   catch (e) { return; }
@@ -11945,7 +11965,11 @@ async function spOpenClient(l, fresh) {
       <span hidden>${a.kind === 'routine' ? `<button data-asg-loads="${a.id}"></button><button data-asg-rt="${a.id}"></button>` : ''}${a.kind === 'diet' ? `<button data-asg-diet="${a.id}"></button>` : ''}${a.kind === 'goal' ? `<button data-asg-goal="${a.id}"></button>` : ''}${a.kind === 'phase' ? `<button data-asg-phase="${a.id}"></button>` : ''}<button data-asg-end="${a.id}"></button></span>`; };
   const groups = PL_GROUPS.concat(Object.keys(ASG_KINDS).filter(k => !PL_GROUPS.some(g => g[0] === k)).map(k => [k, ASG_KINDS[k]]))
     .map(([k, n]) => { const its = asg.filter(a => a.kind === k); return its.length ? `<div class="sp-box"><div class="sp-box-h"><b>${t(n)}</b><small translate="no">${its.length}</small></div>${its.map(plRow).join('')}</div>` : ''; }).join('');
-  const plans = `<button class="btn-primary pl-assign" id="sp-assign">Asignar</button>
+  const gymPl = gymR && typeof spfDaysHtml === 'function', ownOk = !l.self && linkRoles(l).some(r => r === 'coach' || r === 'fisioterapeuta');
+  const plans = `${gymPl ? `${spfDaysHtml(D, asg)}<button class="btn-secondary pl-week" id="sp-week-pkg">Asignar semana completa</button>` : ''}
+    ${ownOk && typeof spfOwnHtml === 'function' ? spfOwnHtml(l) : ''}
+    <div class="sp-h" style="margin-top:16px;">Todo lo asignado</div>
+    <button class="btn-primary pl-assign" id="sp-assign">Asignar desde la biblioteca</button>
     <div class="pl-more"><button class="sp-act" id="sp-goal-new">Poner objetivo</button>${linkRoles(l).some(r => r !== 'fisioterapeuta') ? '<button class="sp-act" id="sp-phase-edit">Fases del plan</button>' : ''}</div>
     ${groups || '<div class="sp-empty">Nada asignado todavía.</div>'}${asg.length ? '<div class="pl-hint">Toca una fila para editarla, ver sus cargas o quitarla.</div>' : ''}`;
   // --- Resumen: lo pendiente arriba, la semana en tres números, el peso por semana y la fase ---
@@ -11967,7 +11991,7 @@ async function spOpenClient(l, fresh) {
   // --- Entrenos (todo lo del gimnasio junto) ---
   const sessions = gymR && typeof spfSessions === 'function' ? spfSessions(D) : [];
   if (_sp.wkOff == null || _sp.wkFor !== l.client_id) { _sp.wkOff = 0; _sp.wkFor = l.client_id; }
-  const entrenos = () => `${typeof spfDaysHtml === 'function' ? spfDaysHtml(D, asg) : ''}<div id="spf-wk">${spfWeekHtml(D, sessions, _sp.wkOff)}</div>${typeof spfWeeksHtml === 'function' ? spfWeeksHtml(D, sessions) : ''}${spfVolumeHtml(sessions)}${typeof spRecordsHtml === 'function' ? spRecordsHtml(D) : ''}
+  const entrenos = () => `<div id="spf-wk">${spfWeekHtml(D, sessions, _sp.wkOff)}</div>${typeof spfWeeksHtml === 'function' ? spfWeeksHtml(D, sessions) : ''}${spfVolumeHtml(sessions)}${typeof spRecordsHtml === 'function' ? spRecordsHtml(D) : ''}
     ${typeof exLogIndex === 'function' && exLogIndex(D).length ? '<button class="sp-box sp-line exl-open" id="sp-exlog"><span class="sp-row-b"><span class="sp-row-n">Progreso por ejercicio</span><span class="sp-row-d">Peso, reps y RIR de cada ejercicio en el tiempo</span></span><span class="sp-chev">›</span></button>' : ''}
     <button class="sp-box sp-line" id="sp-gymcal"><span class="sp-row-b"><span class="sp-row-n">Calendario de entrenos</span><span class="sp-row-d">Todos sus registros por día</span></span><span class="sp-chev">›</span></button>
     ${typeof cardioClientHtml === 'function' ? cardioClientHtml(D) : ''}${typeof actClientHtml === 'function' ? actClientHtml(D) : ''}`;
@@ -12021,7 +12045,10 @@ async function spOpenClient(l, fresh) {
     };
     wkWire();
     // Rutina de cada día: tocar un día para cambiarla
-    el.querySelectorAll('[data-spf-dw]').forEach(b => b.addEventListener('click', () => spfPickDay(l, asg, D, +b.dataset.spfDw, () => { _sp.tab = 'entrenos'; spOpenClient(l); })));
+    el.querySelectorAll('[data-spf-dw]').forEach(b => b.addEventListener('click', () => spfPickDay(l, asg, D, +b.dataset.spfDw, () => { _sp.tab = 'plan'; spOpenClient(l); },
+      { edit: a => editRt(a), loads: a => openAsgLoads(a, l, () => { _sp.tab = 'plan'; spOpenClient(l); }) })));
+    const wkp = document.getElementById('sp-week-pkg'); if (wkp) wkp.addEventListener('click', () => spfPickWeek(l));
+    if (typeof spfOwnWire === 'function') spfOwnWire(l);
     // Rutinas por semana: abre esa semana arriba
     el.querySelectorAll('[data-spf-wkoff]').forEach(b => b.addEventListener('click', () => {
       const box = document.getElementById('spf-wk'); if (!box) return;
@@ -14912,6 +14939,21 @@ const GYM_IMG_CDN = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/
 // gym_routines guarda también lo borrado que tiene historial (rutina.archived / ejercicio.gone; ver pro.js).
 function gymRoutinesRaw() { const r = S.get('gym_routines', []); return Array.isArray(r) ? r : []; } // todo, para el historial
 function gymRoutines() { return gymActiveOf(gymRoutinesRaw()); }                                     // lo vigente
+// Permiso de crear rutinas: lo decide su especialista (coach o fisioterapeuta). Sin especialista, o con uno mismo, se puede.
+// __own guarda lo último que dijo el servidor: { lock: bool, by: 'Nombre' }. Mientras no se sabe, se puede.
+function gymLock() {
+  if (!authLogged()) return null;
+  try { const o = JSON.parse(localStorage.getItem('__own') || 'null'); return o && o.lock ? o : null; } catch (e) { return null; }
+}
+function gymOwnSet(r) {
+  if (!r || !r.ok) return false;
+  const gl = (r.as_client || []).filter(l => !l.self && (l.role === 'coach' || l.role === 'fisioterapeuta')), no = gl.filter(l => !l.own_routines);
+  const v = JSON.stringify(no.length ? { lock: true, by: [...new Set(no.map(l => l.name || l.username || ''))].filter(Boolean).join(', ') } : { lock: false });
+  const before = localStorage.getItem('__own'); try { localStorage.setItem('__own', v); } catch (e) {}
+  return before !== v;
+}
+// Rutinas que se ven y se pueden entrenar: con el permiso apagado, solo las asignadas (las suyas quedan guardadas)
+function gymShownRoutines() { const rs = gymRoutines(); return gymLock() ? rs.filter(r => r.assigned) : rs; }
 function saveGymRoutines(r) { S.set('gym_routines', gymArchiveMerge(gymRoutinesRaw(), r, gymLogs())); }
 function gymRoutineHist(id) { return gymRoutinesRaw().find(r => r && r.id === id) || null; }          // para leer registros viejos
 function gymSchedule() { return S.get('gym_schedule', {}); }
@@ -14920,7 +14962,7 @@ function saveGymSchedule(s) { if (!S.get('gym_sched_since', '')) S.set('gym_sche
 function gymMissed() {
   if (!S.get('gym_sched_since', '') && Object.keys(gymSchedule()).length) S.set('gym_sched_since', keyDate());
   if (typeof gymMissedFrom !== 'function') return [];
-  return gymMissedFrom(gymSchedule(), gymLogs(), gymRoutines(), keyDate(), { since: S.get('gym_sched_since', ''), skip: S.get('gym_missed_skip', {}) });
+  return gymMissedFrom(gymSchedule(), gymLogs(), gymShownRoutines(), keyDate(), { since: S.get('gym_sched_since', ''), skip: S.get('gym_missed_skip', {}) });
 }
 function gymMissedHtml() {
   const list = gymMissed();
@@ -14946,13 +14988,14 @@ function gymMissedBind(root, rerender) {
     S.set('gym_missed_skip', sk); rerender();
   }));
 }
+function gymLockToast() { const l = gymLock(); showToast(`${t('Tus rutinas te las asigna')} ${(l && l.by) || t('tu especialista')}.`); }
 function gymLogs() { return S.get('gym_logs', {}); }
 function saveGymLogs(l) { S.set('gym_logs', l); }
 function gymRoutineById(id) { return gymRoutines().find(r => r.id === id) || null; }
 function gymTodayRoutine(dateKey) {
   const d = dateKey ? new Date(dateKey + 'T00:00:00') : new Date();
-  const id = gymSchedule()[String(d.getDay())];
-  return id ? gymRoutineById(id) : null;
+  const id = gymSchedule()[String(d.getDay())], r = id ? gymRoutineById(id) : null;
+  return r && gymLock() && !r.assigned ? null : r;
 }
 
 let _gymDbPromise = null;
@@ -15414,7 +15457,8 @@ const GYM_DOW = () => _dn(['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']);
 function renderGym() {
   const el = document.getElementById('gym-content');
   if (!el) return;
-  const routines = gymRoutines();
+  const lock = gymLock();
+  const routines = gymShownRoutines();
   const sched = gymSchedule();
   const todayKey = keyDate();
   const today = gymTodayRoutine();
@@ -15454,9 +15498,9 @@ function renderGym() {
   } else {
     todayCard = `<div class="gym-today rest">
       <div class="gym-today-k">Hoy</div>
-      <div class="gym-today-name">${routines.length ? 'Descanso' : 'Empieza aquí'}</div>
-      <div class="gym-today-meta">${routines.length ? 'No tienes rutina asignada para hoy.' : 'Importa el PDF de tu coach o arma tu rutina.'}</div>
-      ${routines.length
+      <div class="gym-today-name">${routines.length ? 'Descanso' : lock ? 'Todavía sin rutinas' : 'Empieza aquí'}</div>
+      <div class="gym-today-meta">${routines.length ? 'No tienes rutina asignada para hoy.' : lock ? `<span>Tus rutinas te las asigna</span> <b translate="no">${escapeHtml(lock.by || t('tu especialista'))}</b><span>. En cuanto te mande una, aparece aquí.</span>` : 'Importa el PDF de tu coach o arma tu rutina.'}</div>
+      ${lock && !routines.length ? '' : routines.length
         ? '<button class="btn-secondary" id="gym-pick-today" style="margin-top:14px;">Entrenar otra rutina hoy</button>'
         : '<div class="gym-actions" style="margin-top:14px;"><button class="btn-primary" id="gym-import-big" style="flex:1">Importar PDF</button><button class="btn-secondary" id="gym-new-big" style="flex:1">+ Nueva rutina</button></div><button class="btn-secondary" id="gym-sport-big" style="width:100%;margin-top:8px;">Plantillas y asistente</button>'}
     </div>`;
@@ -15464,7 +15508,8 @@ function renderGym() {
 
   // ---- Semana ----
   const week = order.map(d => {
-    const r = sched[String(d)] ? gymRoutineById(sched[String(d)]) : null;
+    let r = sched[String(d)] ? gymRoutineById(sched[String(d)]) : null;
+    if (r && lock && !r.assigned) r = null;
     return `<div class="gym-day${d === todayDow ? ' today' : ''}${r ? ' has' : ''}" data-gym-dow="${d}">
       <div class="gym-day-k">${escapeHtml(dows[d])}</div>
       <div class="gym-day-v">${r ? escapeHtml(r.name.split(' · ')[0]) : '—'}</div>
@@ -15483,7 +15528,7 @@ function renderGym() {
         <div class="gym-routine-meta">${r.exercises.length} ejercicios${days ? ' · ' + escapeHtml(days) : ''}${r.assigned && !oneBy ? ` · <span translate="no">${escapeHtml(r.assigned.by || '')}</span>` : ''}</div>
         ${r.assigned && r.assigned.until ? `<div class="gym-routine-meta asg-until">${asgUntilText(r.assigned.until)}</div>` : ''}
       </div>
-      <button class="gym-icon-btn" data-gym-edit="${r.id}" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+      ${lock ? '' : `<button class="gym-icon-btn" data-gym-edit="${r.id}" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>`}
     </div>`;
   }).join('');
 
@@ -15491,11 +15536,12 @@ function renderGym() {
     ${gymMissedHtml()}
     ${todayCard}
     ${routines.length ? `
-    <h2>Semana <span class="gym-h2-hint">toca un día para cambiarlo</span></h2>
+    <h2>Semana ${lock ? '' : '<span class="gym-h2-hint">toca un día para cambiarlo</span>'}</h2>
     <div class="gym-week">${week}</div>
     <h2>Mis rutinas${oneBy ? ` <span class="gym-h2-by"><span>de</span> <span translate="no">${escapeHtml(oneBy)}</span></span>` : ''}
-      <span class="gym-h2-btns"><button class="h2-btn gym-add" id="gym-sport" aria-label="Agregar rutina: plantillas, importar PDF o nueva"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="gym-import" hidden></button><button id="gym-new" hidden></button></span>
+      ${lock ? '' : `<span class="gym-h2-btns"><button class="h2-btn gym-add" id="gym-sport" aria-label="Agregar rutina: plantillas, importar PDF o nueva"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="gym-import" hidden></button><button id="gym-new" hidden></button></span>`}
     </h2>
+    ${lock && !oneBy ? `<div class="gym-lock-note"><span>Tus rutinas te las asigna</span> <b translate="no">${escapeHtml(lock.by || t('tu especialista'))}</b>.</div>` : ''}
     ${list}
     <h2>Historial <span class="gym-h2-btns"><button class="h2-btn" id="gym-progress">Progreso</button></span></h2>
     ${gymHistoryHtml(3)}` : ''}
@@ -15517,7 +15563,7 @@ function renderGym() {
   on('gym-hist-more', () => openGymHistory());
   on('gym-new', () => openGymEditor(null)); on('gym-new-big', () => openGymEditor(null));
   inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.value = ''; if (f) gymImportPdf(f); });
-  el.querySelectorAll('[data-gym-dow]').forEach(d => d.addEventListener('click', () => {
+  if (!lock) el.querySelectorAll('[data-gym-dow]').forEach(d => d.addEventListener('click', () => {
     const dow = d.dataset.gymDow;
     gymPickRoutine(`${GYM_DOW()[dow]}: ¿qué rutina toca?`, id => {
       const s = gymSchedule();
@@ -15579,7 +15625,7 @@ function openGymHistory() {
 }
 
 function gymPickRoutine(title, cb, allowRest) {
-  const rs = gymRoutines();
+  const rs = gymShownRoutines();
   const body = `<div class="gym-pick">
     ${allowRest ? '<div class="gym-pick-item" data-pick=""><b>Descanso</b></div>' : ''}
     ${rs.map(r => `<div class="gym-pick-item" data-pick="${r.id}"><b>${escapeHtml(r.name)}</b><span>${r.exercises.length} ejercicios${r.meta && r.meta.musculos ? ' · ' + escapeHtml(r.meta.musculos) : ''}</span></div>`).join('')}
@@ -15761,7 +15807,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
       </button>` : ''}
       <div class="gym-wo-btns">
         <button class="btn-secondary" id="gym-share">Compartir resumen</button>
-        <button class="btn-secondary" id="gym-edit">Editar rutina</button>
+        ${gymLock() ? '' : '<button class="btn-secondary" id="gym-edit">Editar rutina</button>'}
       </div>
       ${dateKey === keyDate() && !lg.end && gymPipAvailable() ? `<button class="gym-pip-btn" id="gym-pip"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/></svg><span>Ventana flotante</span><small>${lg.start ? 'Ve el ejercicio que sigue sobre otras apps' : 'Disponible al marcar tu primera serie'}</small></button>` : ''}
       <div class="gym-cta-wrap"><button class="btn-primary gym-cta" id="gym-finish">${lg.done ? '✓ Entrenamiento terminado · editar cómo me sentí' : 'Terminar entrenamiento'}</button></div>
@@ -16029,7 +16075,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
       if (lg.swap) delete lg.swap[b.dataset.gymUnswap];
       persist(); draw();
     }));
-    sb.querySelector('#gym-edit').addEventListener('click', () => openGymEditor(r.id));
+    const ged = sb.querySelector('#gym-edit'); if (ged) ged.addEventListener('click', () => openGymEditor(r.id));
     const gsh = sb.querySelector('#gym-share'); if (gsh) gsh.addEventListener('click', () => openDaySummary(dateKey, { mode: 'gym', back: () => openGymWorkout(r.id, dateKey) }));
     const gpp = sb.querySelector('#gym-pip'); if (gpp) gpp.addEventListener('click', () => { if (!lg.start) { lg.start = Date.now(); persist(); } gymPipOpen(); });
     sb.querySelector('#gym-finish').addEventListener('click', () => {
@@ -17096,6 +17142,7 @@ function openRoutineEditorFor(routine, target) {
   gymDrawEditor(!routine);
 }
 function openGymEditor(routineId, draft) {
+  if (gymLock()) { gymLockToast(); return; }
   _gymEditTarget = null;
   const existing = routineId ? gymRoutineById(routineId) : null;
   if (draft) _gymEdit = draft;
@@ -17339,6 +17386,7 @@ function loadPdfJs() {
 }
 
 async function gymImportPdf(file, ctx) {
+  if (!(ctx && ctx.spec) && gymLock()) { gymLockToast(); return; }
   const t = s => (window.i18n && window.i18n.t) ? window.i18n.t(s) : s;
   openSheet('Importar PDF', '<div class="food-loader">Leyendo el PDF…</div>');
   try {

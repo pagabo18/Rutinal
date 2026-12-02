@@ -9156,6 +9156,141 @@ window.__I18N_EXTRA = {
    "pt-BR": "Semana atribuída",
    "fr": "Semaine assignée"
   },
+  "Su semana": {
+   "en": "Their week",
+   "pt-BR": "Semana dele",
+   "fr": "Sa semaine"
+  },
+  "Asignar semana completa": {
+   "en": "Assign full week",
+   "pt-BR": "Atribuir semana completa",
+   "fr": "Assigner la semaine complète"
+  },
+  "Todo lo asignado": {
+   "en": "Everything assigned",
+   "pt-BR": "Tudo o que foi atribuído",
+   "fr": "Tout ce qui est assigné"
+  },
+  "Asignar desde la biblioteca": {
+   "en": "Assign from the library",
+   "pt-BR": "Atribuir da biblioteca",
+   "fr": "Assigner depuis la bibliothèque"
+  },
+  "Buscar rutina…": {
+   "en": "Search routine…",
+   "pt-BR": "Buscar rotina…",
+   "fr": "Chercher une routine…"
+  },
+  "+ Crear desde cero": {
+   "en": "+ Create from scratch",
+   "pt-BR": "+ Criar do zero",
+   "fr": "+ Créer de zéro"
+  },
+  "Prehechas": {
+   "en": "Ready-made",
+   "pt-BR": "Prontas",
+   "fr": "Prêtes à l'emploi"
+  },
+  "Ya asignadas a": {
+   "en": "Already assigned to",
+   "pt-BR": "Já atribuídas a",
+   "fr": "Déjà assignées à"
+  },
+  "De tu biblioteca": {
+   "en": "From your library",
+   "pt-BR": "Da sua biblioteca",
+   "fr": "De votre bibliothèque"
+  },
+  "Nada con ese nombre.": {
+   "en": "Nothing with that name.",
+   "pt-BR": "Nada com esse nome.",
+   "fr": "Rien avec ce nom."
+  },
+  "Tu biblioteca no tiene rutinas todavía.": {
+   "en": "Your library has no routines yet.",
+   "pt-BR": "Sua biblioteca ainda não tem rotinas.",
+   "fr": "Votre bibliothèque n'a pas encore de routines."
+  },
+  "Tiene": {
+   "en": "Has",
+   "pt-BR": "Tem",
+   "fr": "A"
+  },
+  "Editar ejercicios": {
+   "en": "Edit exercises",
+   "pt-BR": "Editar exercícios",
+   "fr": "Modifier les exercices"
+  },
+  "Cargas": {
+   "en": "Loads",
+   "pt-BR": "Cargas",
+   "fr": "Charges"
+  },
+  "también queda en tu biblioteca": {
+   "en": "also saved in your library",
+   "pt-BR": "também fica na sua biblioteca",
+   "fr": "reste aussi dans votre bibliothèque"
+  },
+  "Elige una semana: cada rutina queda en sus días.": {
+   "en": "Pick a week: each routine goes on its days.",
+   "pt-BR": "Escolha uma semana: cada rotina fica nos seus dias.",
+   "fr": "Choisissez une semaine : chaque routine va sur ses jours."
+  },
+  "Todavía no tienes semanas armadas.": {
+   "en": "You don't have any weeks built yet.",
+   "pt-BR": "Você ainda não montou semanas.",
+   "fr": "Vous n'avez pas encore de semaines."
+  },
+  "+ Armar una semana nueva": {
+   "en": "+ Build a new week",
+   "pt-BR": "+ Montar uma semana nova",
+   "fr": "+ Créer une nouvelle semaine"
+  },
+  "Puede crear sus propias rutinas": {
+   "en": "Can create their own routines",
+   "pt-BR": "Pode criar as próprias rotinas",
+   "fr": "Peut créer ses propres routines"
+  },
+  "Puede armar, importar y editar rutinas por su cuenta.": {
+   "en": "Can build, import and edit routines on their own.",
+   "pt-BR": "Pode montar, importar e editar rotinas por conta própria.",
+   "fr": "Peut créer, importer et modifier des routines seul."
+  },
+  "Solo entrena lo que tú le asignas.": {
+   "en": "Only trains what you assign.",
+   "pt-BR": "Só treina o que você atribui.",
+   "fr": "S'entraîne uniquement avec ce que vous assignez."
+  },
+  "Ya puedes crear tus propias rutinas.": {
+   "en": "You can now create your own routines.",
+   "pt-BR": "Agora você pode criar suas próprias rotinas.",
+   "fr": "Tu peux maintenant créer tes propres routines."
+  },
+  "Desde ahora tus rutinas te las asigno yo.": {
+   "en": "From now on I'll assign your routines.",
+   "pt-BR": "A partir de agora eu atribuo suas rotinas.",
+   "fr": "Désormais, c'est moi qui t'assigne tes routines."
+  },
+  "Tus rutinas te las asigna": {
+   "en": "Your routines are assigned by",
+   "pt-BR": "Suas rotinas são atribuídas por",
+   "fr": "Tes routines sont assignées par"
+  },
+  "tu especialista": {
+   "en": "your specialist",
+   "pt-BR": "seu especialista",
+   "fr": "ton spécialiste"
+  },
+  "Todavía sin rutinas": {
+   "en": "No routines yet",
+   "pt-BR": "Ainda sem rotinas",
+   "fr": "Pas encore de routines"
+  },
+  ". En cuanto te mande una, aparece aquí.": {
+   "en": ". As soon as they send one, it shows up here.",
+   "pt-BR": ". Assim que enviar uma, ela aparece aqui.",
+   "fr": ". Dès qu'il en envoie une, elle apparaît ici."
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

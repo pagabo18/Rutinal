@@ -201,6 +201,11 @@ Si la serie se mide en segundos (`30-45 s`, `40 s`, `1 min`) o el ejercicio es i
 ### Paquetes de semana
 En Plantillas, «Paquetes de semana» (`pkgSectionHtml`, pro.js) junta varias rutinas con sus días. «+ Nuevo» (`openPkgEditor`) pide el nombre y la rutina de cada día; guarda una plantilla por rutina con `payload.pkg` y `payload.dows`. «Asignar semana» (`openPkgAssign`) crea una asignación por rutina con sus días, opcionalmente termina las rutinas que ya le habías asignado (o les quita los días que chocan) y avisa por el chat. Las rutinas prehechas que guarda el especialista quedan como paquete. Al crear un atleta, los paquetes aparecen como programas con sus días. Sin cambios en la base de datos. Prueba: `tests/pkg_test.py`.
 
+### Plan del atleta y permiso de crear rutinas
+La pestaña Plan de la ficha empieza con «Su semana» (`spfDaysHtml`): lunes a domingo con la rutina de cada día, sus ejercicios y miniaturas. Tocar un día (`spfPickDay`) abre una hoja con la rutina que tiene (editar ejercicios, cargas), las ya asignadas, la biblioteca con buscador, «Crear desde cero» (queda en ese día y en la biblioteca), «Prehechas» y descanso; un toque la deja puesta y avisa por el chat. «Asignar semana completa» (`spfPickWeek`) elige un paquete de semana. La asignación nueva guarda `payload.src` con la plantilla de origen.
+
+«Puede crear sus propias rutinas» (`spfOwnHtml`) guarda `links.can_own_routines` con `rutinal_set_own_routines` (migración `supabase/rutinal_own_routines.sql`; `rutinal_my_links` lo devuelve como `own_routines`). Apagado por defecto. La app del atleta lo lee al refrescar asignaciones (`gymOwnSet` → `__own`) y, si algún coach o fisioterapeuta lo tiene apagado (`gymLock`), Gym oculta agregar, importar, editar y mover días; sus rutinas propias quedan guardadas pero fuera de su semana (`gymShownRoutines`). Puede reemplazar un ejercicio en el entreno y el especialista lo ve como «⇄ en lugar de». Pruebas: `tests/spdays_test.py`, `tests/lock_test.py`.
+
 ## Comida (rediseño)
 **Escanear y arrastrar.** «Añadir alimento» incluye «Escanear código de barras» (lo escaneado va a la comida desde la que se abrió). Los alimentos se mueven entre desayuno, comida, cena y snack arrastrándolos: en el teléfono desde los puntitos o manteniendo presionado; con mouse, arrastrando (`foodDnD`, `foodMoveItem`). Prueba: `tests/food_dnd_test.py`.
 

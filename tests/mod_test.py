@@ -54,6 +54,7 @@ with sync_playwright() as p:
     N.click('#dp-use'); N.wait_for_timeout(500); N.screenshot(path='/tmp/shots/x8_esp_equivalentes.png'); N.evaluate("closeSheet()"); N.wait_for_timeout(300)
     N.evaluate("_sp.tab='plans'"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(700)
     # entrenado
+    for l in sb.links: l['own']=True  # su coach le deja usar sus propias rutinas
     A.evaluate("asgRefresh(true); msgRefresh(true); antHoyRefresh(true)"); A.wait_for_timeout(1300)
     A.click('nav button[data-tab="mas"]'); A.wait_for_timeout(400); A.click('[data-mas="ajustes"]'); A.wait_for_timeout(600)
     A.evaluate("document.getElementById('mods-box').scrollIntoView({block:'start'});window.scrollBy(0,-90)"); A.wait_for_timeout(300); A.screenshot(path='/tmp/t/mod1.png')

@@ -1362,6 +1362,7 @@ function openRoutineAssistant(ctx) {
 }
 // Entrada única desde Gym: plantillas, asistente y por deporte.
 function openRoutineHub(ctx) {
+  if (!(ctx && ctx.spec) && typeof gymLock === 'function' && gymLock()) { gymLockToast(); return; }
   openSheet(ctx && ctx.spec ? 'Plantillas de rutina' : 'Nueva rutina', `<div class="goal-types" style="grid-template-columns:1fr;">
     <button data-hub="ai"><b>Asistente</b><span>Dime tu objetivo, días, equipo y tiempo, y te armo la semana con ejercicios, series, RIR y descansos.</span></button>
     <button data-hub="tpl"><b>Plantillas prehechas</b><span>AB torso/pierna, Push Pull Legs, cuerpo completo, Arnold, Weider, PHUL, 5×5 y glúteo.</span></button>
@@ -3898,7 +3899,7 @@ function spfSessions(D) {
       sets.forEach(x => { vol += (N(x.kg) || 0) * (N(x.reps) || 0); const pv = x.pain == null || x.pain === '' ? NaN : +x.pain; if (pv >= 0 && (pmax == null || pv > pmax.v)) pmax = { v: pv, ex: name }; });
       const ef = feelNum(lg.exFeel && lg.exFeel[exId]);
       if (ef.pain != null && (pmax == null || ef.pain > pmax.v)) pmax = { v: ef.pain, ex: name };
-      ex.push({ id: exId, name, unit, sets, max, prev: lastMax[key] != null ? lastMax[key] : null, note: String((lg.exNote && lg.exNote[exId]) || '').trim(),
+      ex.push({ id: exId, name, unit, sets, max, swapOf: sw && e.name && e.name !== name ? e.name : '', prev: lastMax[key] != null ? lastMax[key] : null, note: String((lg.exNote && lg.exNote[exId]) || '').trim(),
         plan: e.sets ? { sets: (e.sets || []).reduce((a, s) => a + (+s.count || 1), 0), reps: (e.sets[0] || {}).reps || '', rir: e.rir || '', tempo: e.tempo || rt.tempo || '' } : null });
       if (max > 0) lastMax[key] = max;
     });
@@ -3921,7 +3922,7 @@ function spfSetsLine(x) {
   const w = x.sets.map(s => spfFmtW(s.kg, x.unit)), same = w.every(v => v === w[0]);
   const reps = x.sets.map(s => s.reps || s.time || '?').join(', ');
   const tp = x.sets.map(s => s.tempo).filter(Boolean), tps = tp.length ? (tp.every(v => v === tp[0]) ? tp[0] : tp.join(' / ')) : '';
-  return `<b>${escapeHtml(x.name)}</b> <span translate="no">${+x.max ? (same ? `${escapeHtml(w[0])} ${x.unit} × ${escapeHtml(reps)}` : x.sets.map(s => `${escapeHtml(spfFmtW(s.kg, x.unit))}×${escapeHtml(String(s.reps || '?'))}`).join(', ') + ' ' + x.unit) : `${escapeHtml(reps)} reps`}${tps ? ` · tempo ${escapeHtml(tps)}` : ''}</span> ${spfChange(x)}`;
+  return `<b>${escapeHtml(x.name)}</b>${x.swapOf ? ` <span class="spf-swap">⇄ <span>en lugar de</span> <span translate="no">${escapeHtml(x.swapOf)}</span></span>` : ''} <span translate="no">${+x.max ? (same ? `${escapeHtml(w[0])} ${x.unit} × ${escapeHtml(reps)}` : x.sets.map(s => `${escapeHtml(spfFmtW(s.kg, x.unit))}×${escapeHtml(String(s.reps || '?'))}`).join(', ') + ' ' + x.unit) : `${escapeHtml(reps)} reps`}${tps ? ` · tempo ${escapeHtml(tps)}` : ''}</span> ${spfChange(x)}`;
 }
 function spfSessionCard(s, i) {
   const top = s.ex.slice().sort((a, b) => (b.max || 0) - (a.max || 0)).slice(0, 2), more = s.ex.length - top.length;
@@ -3932,7 +3933,7 @@ function spfSessionCard(s, i) {
 }
 // Detalle de una sesión: cada ejercicio con sus series (peso, reps, RIR, tempo), el plan y el cambio contra la vez pasada
 function spfOpenSession(s, l, onAdjust) {
-  const rows = s.ex.map(x => `<div class="spf-ex"><div class="spf-ex-h"><b translate="no">${escapeHtml(x.name)}</b><span class="spf-u" translate="no">${x.unit}</span><span class="spf-ex-c">${spfChange(x) || ''}</span></div>
+  const rows = s.ex.map(x => `<div class="spf-ex"><div class="spf-ex-h"><b translate="no">${escapeHtml(x.name)}</b>${x.swapOf ? `<span class="spf-swap">⇄ <span>en lugar de</span> <span translate="no">${escapeHtml(x.swapOf)}</span></span>` : ''}<span class="spf-u" translate="no">${x.unit}</span><span class="spf-ex-c">${spfChange(x) || ''}</span></div>
     <div class="spf-st spf-st-h"><span></span><span>Peso</span><span>Reps</span><span>RIR</span><span>Tempo</span></div>
     ${x.sets.map((st, i) => `<div class="spf-st"><span>${i + 1}</span><b translate="no">${st.kg !== '' && st.kg != null && +gymNum(st.kg) ? escapeHtml(spfFmtW(st.kg, x.unit)) + ' ' + x.unit : '—'}</b><span translate="no">${escapeHtml(String(st.reps || st.time || '—'))}</span><span translate="no">${st.rir == null || st.rir === '' ? '—' : escapeHtml(String(st.rir))}</span><span translate="no">${escapeHtml(String(st.tempo || '—'))}</span>${st.pain > 0 ? `<i class="pain-n p${typeof gymPainLvl === 'function' ? gymPainLvl(+st.pain) : 1}" title="Dolor">${+st.pain}</i>` : ''}</div>${st.note && String(st.note).trim() ? `<div class="spf-note" translate="no">“${escapeHtml(String(st.note).trim().slice(0, 200))}”</div>` : ''}`).join('')}
     ${x.plan ? `<div class="spf-plan"><span>Plan:</span> <span translate="no">${x.plan.sets} × ${escapeHtml(String(x.plan.reps || '?'))}${x.plan.rir ? ' · RIR ' + escapeHtml(String(x.plan.rir)) : ''}${x.plan.tempo ? ' · tempo ' + escapeHtml(String(x.plan.tempo)) : ''}</span>${x.plan.sets !== x.sets.length ? ` · <span class="warn"><span translate="no">${x.sets.length}</span> <span>de</span> <span translate="no">${x.plan.sets}</span> <span>series</span></span>` : ''}</div>` : ''}
@@ -3965,46 +3966,125 @@ function spfDayMap(D, asg) {
     return { wd, a: null, name: '', kind: 'rest', pending: false };
   });
 }
-function spfDaysHtml(D, asg) {
-  const rows = spfDayMap(D, asg), today = new Date().getDay();
-  const tag = r => r.pending ? '<small class="pend">Se acomoda cuando abra la app</small>' : r.kind === 'own' ? '<small>Rutina suya</small>' : r.kind === 'other' ? '<small>De otro especialista</small>' : r.kind === 'mine' ? '<small>Asignada por ti</small>' : '';
-  return `<div class="sp-card spf-days"><div class="sp-card-top"><div class="sp-card-n">Rutinas por día</div><span class="sp-card-d" style="margin:0;">toca un día para cambiarla</span></div>
-    ${rows.map(r => `<button class="spf-dw${r.kind === 'rest' ? ' rest' : ''}${r.wd === today ? ' today' : ''}" data-spf-dw="${r.wd}"><span class="spf-dw-d">${escapeHtml(dowName(r.wd))}</span><span class="spf-dw-b">${r.name ? `<b translate="no">${escapeHtml(r.name)}</b>` : '<b>Descanso</b>'}${tag(r)}</span><span class="sp-chev">›</span></button>`).join('')}</div>`;
+// Miniaturas de los primeros ejercicios de una rutina (payload con exercises)
+function spfThumbs(p, n) {
+  const exs = ((p || {}).exercises || []).filter(e => e && e.name);
+  if (!exs.length || typeof gymMediaHtml !== 'function') return '';
+  return `<span class="spf-th">${exs.slice(0, n || 3).map(e => gymMediaHtml(e, 26)).join('')}</span>`;
 }
-// Elegir la rutina de un día: una de las que le asignaste, descanso o asignar una nueva
-function spfPickDay(l, asg, D, wd, done) {
+// Su semana (Plan del atleta): de lunes a domingo, la rutina de cada día; tocar un día abre su hoja
+function spfDaysHtml(D, asg) {
+  const rows = spfDayMap(D, asg), today = new Date().getDay(), routines = Array.isArray(D.gym_routines) ? D.gym_routines : [], sched = D.gym_schedule || {};
+  const payOf = r => r.a ? r.a.payload || {} : (routines.find(x => x.id === (sched[r.wd] != null ? sched[r.wd] : sched[String(r.wd)])) || {});
+  const tag = r => r.pending ? '<small class="pend">Se acomoda cuando abra la app</small>' : r.kind === 'own' ? '<small>Rutina suya</small>' : r.kind === 'other' ? '<small>De otro especialista</small>' : '';
+  return `<div class="sp-card spf-days"><div class="sp-card-top"><div class="sp-card-n">Su semana</div><span class="sp-card-d" style="margin:0;">toca un día para cambiarlo</span></div>
+    ${rows.map(r => { const p = payOf(r), n = (p.exercises || []).length; return `<button class="spf-dw${r.kind === 'rest' ? ' rest' : ''}${r.wd === today ? ' today' : ''}" data-spf-dw="${r.wd}"><span class="spf-dw-d">${escapeHtml(dowName(r.wd))}</span><span class="spf-dw-b">${r.name ? `<b translate="no">${escapeHtml(r.name)}</b>` : '<b>Descanso</b>'}${r.name && n ? `<small><span translate="no">${n}</span> <span>${n === 1 ? 'ejercicio' : 'ejercicios'}</span></small>` : ''}${tag(r)}</span>${r.name ? spfThumbs(p) : '<span class="spf-dw-add">+</span>'}</button>`; }).join('')}</div>`;
+}
+// Hoja de un día: la rutina que tiene (editar, cargas, quitar) y con qué cambiarla — las ya asignadas,
+// tu biblioteca, descanso o una nueva. Un toque la deja puesta.
+async function spfPickDay(l, asg, D, wd, done, acts) {
+  acts = acts || {};
   const rows = spfDayMap(D, asg), cur = rows.find(r => r.wd === wd), mine = (asg || []).filter(a => a.kind === 'routine');
   const sched = D.gym_schedule || {}, daysOf = a => Array.isArray((a.payload || {}).dows) ? a.payload.dows.map(Number) : DOW_ORDER.filter(d => (sched[d] != null ? sched[d] : sched[String(d)]) === 'asg_' + a.id);
-  const opt = (v, name, sub, on) => `<button class="spf-pick${on ? ' on' : ''}" data-pick="${v}"><span><b translate="no">${name}</b>${sub ? `<small>${sub}</small>` : ''}</span><i></i></button>`;
-  openSheet(dowName(wd, 'long'), `<div class="sp-sub" style="margin:0 0 10px;">Elige qué rutina le toca este día. Se acomoda en su semana de Gym en cuanto abra la app.</div>
-    ${mine.length ? mine.map(a => { const ds = daysOf(a); return opt(a.id, escapeHtml(a.name || ''), ds.length ? escapeHtml(dowText(ds)) : escapeHtml(t('Sin días fijos')), cur.a && cur.a.id === a.id); }).join('') : '<div class="sp-empty">Todavía no le asignas rutinas.</div>'}
-    ${opt('rest', escapeHtml(t('Descanso')), '', cur.kind === 'rest')}
-    ${cur.kind === 'own' || cur.kind === 'other' ? `<div class="fit-note" style="margin:8px 0 0;"><span>Ese día tiene</span> <b translate="no">${escapeHtml(cur.name)}</b> <span>${cur.kind === 'own' ? '(rutina suya). Si eliges una tuya, la tuya queda ese día.' : '(de otro especialista). Si eliges una tuya, la tuya queda ese día.'}</span></div>` : ''}
-    <div class="auth-msg" id="spf-pick-msg"></div>
-    <button class="btn-secondary" id="spf-pick-new" style="width:100%;margin-top:10px;">+ Asignar otra rutina</button>`);
-  document.getElementById('spf-pick-new').addEventListener('click', () => openTemplates(l));
-  document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', async () => {
-    const v = b.dataset.pick, to = v === 'rest' ? null : mine.find(a => String(a.id) === v), msg = document.getElementById('spf-pick-msg');
-    if (to && cur.a && cur.a.id === to.id && !cur.pending) { closeSheet(); return; }
-    if (!to && cur.kind !== 'mine') { if (cur.kind === 'rest') { closeSheet(); return; } msg.textContent = t('Esa rutina es suya: solo él o ella puede quitarla de ese día.'); return; }
-    const ch = [];
-    mine.forEach(a => {
-      const ds = daysOf(a), has = ds.includes(wd);
-      if (to && a.id === to.id && !has) ch.push([a, ds.concat(wd)]);
-      else if ((!to || a.id !== to.id) && has) ch.push([a, ds.filter(d => d !== wd)]);
-      else if (to && a.id === to.id && !Array.isArray((a.payload || {}).dows)) ch.push([a, ds]);
-    });
+  const title = dowName(wd, 'long');
+  let lib = Array.isArray(typeof _tpls !== 'undefined' ? _tpls : null) && _tpls.length ? _tpls.filter(tp => tp.kind === 'routine') : null, q = '';
+  const row = (attr, name, sub, p, on) => `<button class="spf-pick${on ? ' on' : ''}" ${attr}><span class="spf-pick-b"><b translate="no">${name}</b>${sub ? `<small>${sub}</small>` : ''}</span>${spfThumbs(p)}<i></i></button>`;
+  const paint = () => {
+    const nq = normalizeFoodQuery(q), m = x => !nq || normalizeFoodQuery(x).includes(nq);
+    const libRows = (lib || []).filter(tp => m(tp.name)).slice(0, 40);
+    const sb = document.getElementById('sheet-body'); if (!sb) return; const keep = sb.scrollTop;
+    sb.innerHTML = `${cur.a ? `<div class="spf-cur"><div class="spf-cur-h"><span>Tiene</span> <b translate="no">${escapeHtml(cur.a.name || '')}</b></div>
+        <div class="spf-cur-b">${acts.edit ? '<button class="btn-secondary" id="spf-c-edit">Editar ejercicios</button>' : ''}${acts.loads ? '<button class="btn-secondary" id="spf-c-loads">Cargas</button>' : ''}</div></div>` : ''}
+      <input class="sp-search" id="spf-q" type="search" placeholder="${escapeHtml(t('Buscar rutina…'))}" value="${escapeHtml(q)}" autocomplete="off">
+      <div class="spf-pick-new"><button class="btn-secondary" id="spf-pick-blank">+ Crear desde cero</button><button class="btn-secondary" id="spf-pick-rx">Prehechas</button></div>
+      ${mine.filter(a => m(a.name)).length ? `<div class="lk-h">Ya asignadas a <span translate="no">${escapeHtml(l.name || '')}</span></div>${mine.filter(a => m(a.name)).map(a => { const ds = daysOf(a); return row(`data-pick="a:${escapeHtml(String(a.id))}"`, escapeHtml(a.name || ''), ds.length ? escapeHtml(dowText(ds)) : escapeHtml(t('Sin días fijos')), a.payload, cur.a && cur.a.id === a.id); }).join('')}` : ''}
+      <div class="lk-h">De tu biblioteca</div>
+      ${lib == null ? '<div class="skel" aria-busy="true"><i></i><i class="s"></i></div>' : libRows.length ? libRows.map(tp => row(`data-pick="t:${escapeHtml(String(tp.id))}"`, escapeHtml(tp.name || ''), (n => `<span translate="no">${n}</span> <span>${n === 1 ? 'ejercicio' : 'ejercicios'}</span>`)(((tp.payload || {}).exercises || []).length), tp.payload, false)).join('') : `<div class="sp-empty">${q ? escapeHtml(t('Nada con ese nombre.')) : escapeHtml(t('Tu biblioteca no tiene rutinas todavía.'))}</div>`}
+      <div class="lk-h">O</div>
+      ${row('data-pick="rest"', escapeHtml(t('Descanso')), '', null, cur.kind === 'rest')}
+      ${cur.kind === 'own' || cur.kind === 'other' ? `<div class="fit-note" style="margin:8px 0 0;"><span>Ese día tiene</span> <b translate="no">${escapeHtml(cur.name)}</b> <span>${cur.kind === 'own' ? '(rutina suya). Si eliges una tuya, la tuya queda ese día.' : '(de otro especialista). Si eliges una tuya, la tuya queda ese día.'}</span></div>` : ''}
+      <div class="auth-msg" id="spf-pick-msg"></div>`;
+    sb.scrollTop = keep;
+    const qi = document.getElementById('spf-q'); qi.addEventListener('input', () => { q = qi.value; const pos = qi.selectionStart; paint(); const n = document.getElementById('spf-q'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} });
+    const ce = document.getElementById('spf-c-edit'); if (ce) ce.addEventListener('click', () => acts.edit(cur.a));
+    const cl = document.getElementById('spf-c-loads'); if (cl) cl.addEventListener('click', () => acts.loads(cur.a));
+    document.getElementById('spf-pick-rx').addEventListener('click', () => openRoutinePlans({ spec: true, forClient: l }));
+    document.getElementById('spf-pick-blank').addEventListener('click', () => openRoutineEditorFor(null, {
+      title: t('Nueva rutina'), sub: `<span>Para</span> <b translate="no">${escapeHtml(l.name || '')}</b> · <span>${escapeHtml(title)}</span> · <span>también queda en tu biblioteca</span>`,
+      onSave: async r => {
+        let tp = null;
+        try { const rr = await sbRest('templates?select=id,kind,name,payload', { method: 'POST', body: { kind: 'routine', name: r.name, payload: r }, headers: { Prefer: 'return=representation' } }); tp = (rr || [])[0] || null; } catch (e) {}
+        if (tp && typeof _tpls !== 'undefined' && Array.isArray(_tpls)) _tpls.unshift(tp);
+        await put({ tp: tp || { kind: 'routine', name: r.name, payload: r } });
+      } }));
+    document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+      const v = b.dataset.pick;
+      if (v === 'rest') return put({ rest: true });
+      if (v.startsWith('a:')) return put({ a: mine.find(a => String(a.id) === v.slice(2)) });
+      const tp = (lib || []).find(x => String(x.id) === v.slice(2)); if (tp) put({ tp });
+    }));
+  };
+  // Dejarla puesta: la elegida gana ese día y las demás tuyas lo dejan libre
+  const put = async ({ a, tp, rest }) => {
+    const msg = document.getElementById('spf-pick-msg');
+    if (a && cur.a && cur.a.id === a.id && !cur.pending) { closeSheet(); return; }
+    if (rest && cur.kind !== 'mine') { if (cur.kind === 'rest') { closeSheet(); return; } if (msg) msg.textContent = t('Esa rutina es suya: solo él o ella puede quitarla de ese día.'); return; }
     document.querySelectorAll('[data-pick]').forEach(x => { x.disabled = true; });
+    let name = a ? a.name : tp ? tp.name : '';
     try {
-      for (const [a, ds] of ch) {
-        const pl = Object.assign({}, a.payload || {}, { dows: ds });
-        await sbRest('assignments?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', body: { payload: pl }, headers: { Prefer: 'return=minimal' } });
-        a.payload = pl;
+      for (const b of mine) {
+        const ds = daysOf(b), has = ds.includes(wd), pick = a && b.id === a.id;
+        let nd = null;
+        if (pick && (!has || !Array.isArray((b.payload || {}).dows))) nd = has ? ds : ds.concat(wd);
+        else if (!pick && has) nd = ds.filter(d => d !== wd);
+        if (nd) { const pl = Object.assign({}, b.payload || {}, { dows: nd }); await sbRest('assignments?id=eq.' + encodeURIComponent(b.id), { method: 'PATCH', body: { payload: pl }, headers: { Prefer: 'return=minimal' } }); b.payload = pl; }
       }
-    } catch (e) { msg.textContent = authErr(e.code); document.querySelectorAll('[data-pick]').forEach(x => { x.disabled = false; }); return; }
-    try { if (l && l.id && !l.self) await ntPost(l.id, to ? `${t('Cambié tu rutina del')} ${dowName(wd, 'long').toLowerCase()}: ${to.name}.` : `${t('Ahora el')} ${dowName(wd, 'long').toLowerCase()} ${t('es de descanso.')}`, { t: 'asg', kind: 'routine', name: to ? to.name : '' }); } catch (e) {}
+      if (tp) {
+        const pl = Object.assign({}, JSON.parse(JSON.stringify(tp.payload || {})), { dows: [wd] }); if (tp.id) pl.src = tp.id; delete pl.pkg;
+        await asgInsert(Object.assign({}, tp, { kind: 'routine', payload: pl }), [l], null, null);
+      }
+    } catch (e) { if (msg) msg.textContent = authErr(e.code); document.querySelectorAll('[data-pick]').forEach(x => { x.disabled = false; }); return; }
+    try { if (l && l.id && !l.self) await ntPost(l.id, rest ? `${t('Ahora el')} ${title.toLowerCase()} ${t('es de descanso.')}` : `${t('Cambié tu rutina del')} ${title.toLowerCase()}: ${name}.`, { t: 'asg', kind: 'routine', name: name || '' }); } catch (e) {}
+    showToast(rest ? `${title}: ${t('Descanso')}` : `${title}: ${name}`);
     closeSheet(); if (done) done();
-  }));
+  };
+  openSheet(title, '<div></div>');
+  paint();
+  if (lib == null) {
+    try { const all = await sbRest('templates?select=id,kind,name,payload,updated_at&order=updated_at.desc') || []; if (typeof _tpls !== 'undefined') _tpls = all; lib = all.filter(tp => tp.kind === 'routine'); } catch (e) { lib = []; }
+    if (document.getElementById('spf-q')) paint();
+  }
+}
+// «Asignar semana completa» desde su Plan: elige un paquete (o crea uno) y lo asigna a este atleta
+async function spfPickWeek(l) {
+  openSheet(t('Asignar semana completa'), '<div class="skel" aria-busy="true"><i class="a"></i><i></i><i class="s"></i></div>');
+  let all = [];
+  try { all = await sbRest('templates?select=id,kind,name,payload,updated_at&order=updated_at.desc') || []; if (typeof _tpls !== 'undefined') _tpls = all; } catch (e) { openSheet(t('Asignar semana completa'), `<p class="auth-msg">${escapeHtml(authErr(e.code))}</p>`); return; }
+  const pk = tplPackages(all);
+  openSheet(t('Asignar semana completa'), `<div class="sp-sub" style="margin:0 0 10px;">Elige una semana: cada rutina queda en sus días.</div>
+    ${pk.map(p => `<button class="pkg-card pkg-pick" data-pkg-pick="${escapeHtml(p.name)}"><div class="pkg-h"><b translate="no">${escapeHtml(p.name)}</b><small><span translate="no">${p.items.length}</span> <span>${p.items.length === 1 ? 'rutina' : 'rutinas'}</span></small></div>${pkgDaysHtml(p)}</button>`).join('') || '<div class="sp-empty">Todavía no tienes semanas armadas.</div>'}
+    <button class="btn-secondary" id="spf-wk-new" style="width:100%;margin-top:6px;">+ Armar una semana nueva</button>`);
+  document.querySelectorAll('[data-pkg-pick]').forEach(b => b.addEventListener('click', () => { const p = pk.find(x => x.name === b.dataset.pkgPick); if (p) openPkgAssign(p, l); }));
+  document.getElementById('spf-wk-new').addEventListener('click', () => openPkgEditor(null, all, () => spfPickWeek(l)));
+}
+// Permiso del atleta: ¿puede crear sus propias rutinas?
+function spfOwnHtml(l) {
+  const on = !!l.own_routines;
+  return `<div class="sp-card spf-own"><label class="spf-own-r"><span><b>Puede crear sus propias rutinas</b><small>${on ? 'Puede armar, importar y editar rutinas por su cuenta.' : 'Solo entrena lo que tú le asignas.'}</small></span>
+    <input type="checkbox" class="sw" id="spf-own"${on ? ' checked' : ''} aria-label="${escapeHtml(t('Puede crear sus propias rutinas'))}"></label><div class="auth-msg" id="spf-own-msg"></div></div>`;
+}
+async function spfOwnWire(l) {
+  const sw = document.getElementById('spf-own'); if (!sw) return;
+  sw.addEventListener('change', async () => {
+    const allow = sw.checked, msg = document.getElementById('spf-own-msg'); sw.disabled = true; msg.textContent = '';
+    const r = await linkRpc('rutinal_set_own_routines', { p_client: l.client_id, p_allow: allow });
+    sw.disabled = false;
+    if (!r || !r.ok) { sw.checked = !allow; msg.textContent = linkErr((r && r.error) || 'network'); return; }
+    l.own_routines = allow;
+    try { ((_sp.links || {}).as_specialist || []).forEach(x => { if (x.client_id === l.client_id) x.own_routines = allow; }); } catch (e) {}
+    const sm = sw.closest('.spf-own-r').querySelector('small'); if (sm) sm.textContent = t(allow ? 'Puede armar, importar y editar rutinas por su cuenta.' : 'Solo entrena lo que tú le asignas.');
+    try { if (l.id && !l.self) await ntPost(l.id, allow ? t('Ya puedes crear tus propias rutinas.') : t('Desde ahora tus rutinas te las asigno yo.'), null); } catch (e) {}
+  });
 }
 // Qué rutinas registró cada semana (las últimas 8); tocar una la abre arriba
 function spfWeeksHtml(D, sessions) {

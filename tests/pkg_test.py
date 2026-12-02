@@ -64,7 +64,7 @@ with sync_playwright() as p:
     check('Laura queda con la semana del paquete', act == [('Semana fuerza · A', [1, 5]), ('Semana fuerza · Pierna A', [3])], act)
     check('sus rutinas anteriores se terminan', all(a['status'] == 'ended' for a in TB['assignments'] if a['id'] in ('a1', 'a2')))
     # Se ve en su ficha, día por día
-    pg.evaluate("(()=>{const l=spClients(_sp.links).find(x=>x.username==='lau'); _sp.tab='entrenos'; spOpenClient(l,true);})()"); pg.wait_for_timeout(1800)
+    pg.evaluate("(()=>{const l=spClients(_sp.links).find(x=>x.username==='lau'); _sp.tab='plan'; spOpenClient(l,true);})()"); pg.wait_for_timeout(1800)
     r = pg.evaluate("[...document.querySelectorAll('.spf-days .spf-dw')].map(b=>b.querySelector('.spf-dw-b b').textContent)")
     check('ficha: lun A, mié Pierna A, vie A', r[0] == 'Semana fuerza · A' and r[2] == 'Semana fuerza · Pierna A' and r[4] == 'Semana fuerza · A' and r[3] == 'Descanso', r)
     # Sin reemplazar: otra semana solo libera los días que choca
