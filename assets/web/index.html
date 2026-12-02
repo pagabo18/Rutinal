@@ -3186,6 +3186,7 @@
   .cv-card-h { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin-bottom: 4px; }
   .cv-n { font-variant-numeric: tabular-nums; letter-spacing: 0; }
   .cv-it { padding: 10px 0; border-top: 1px solid var(--border); } .cv-card-h + .cv-it { border-top: 0; }
+  .cv-media { flex: 0 0 auto; } .cv-media .gym-media { border-radius: 10px; display: block; }
   .cv-it-h { display: flex; gap: 10px; align-items: center; } .cv-it-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .cv-it-b b { font-size: 15px; } .cv-it-b small { font-size: 12px; color: var(--text-3); } .cv-note { font-style: italic; }
   .cv-check { width: 34px; flex: 0 0 34px; }
@@ -3221,7 +3222,7 @@
   .cv-pick-tpl { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
   .cv-pick-tpl b { display: block; font-size: 14px; } .cv-pick-tpl small { display: block; font-size: 12px; color: var(--text-3); margin-top: 2px; }
   .cvw-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-  .cvw-it { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  .cvw-it { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
   .cvw-n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--surface-2, var(--border)); color: var(--text-2); font-size: 12px; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
   .cvw-b { min-width: 0; } .cvw-t { font-size: 14px; font-weight: 600; } .cvw-b small { display: block; font-size: 12px; color: var(--text-3); margin-top: 2px; line-height: 1.35; }
   .cv-more { width: 100%; margin-top: 6px; padding: 10px; border: 1px dashed var(--border-strong); border-radius: 12px; background: transparent; color: var(--text-2); font: inherit; font-size: 14px; cursor: pointer; }
@@ -14853,7 +14854,7 @@ function gymAutoFill() {
   _gymAutoWait = true;
   loadGymDb().then(() => {
     document.querySelectorAll('.gym-media-empty[data-auto]').forEach(el => {
-      const size = parseInt(el.style.width, 10) || 44, html = gymMediaHtml({ name: el.dataset.auto }, size);
+      const size = parseInt(el.style.width, 10) || 44, html = gymMediaHtml({ name: el.dataset.auto || '', dbId: el.dataset.autoId || null }, size);
       if (html.indexOf('gym-media-empty') < 0) el.outerHTML = html;
     });
     document.querySelectorAll('.tpl-exs[data-auto-wait]').forEach(el => { el.removeAttribute('data-auto-wait'); });
@@ -14892,7 +14893,7 @@ function gymMediaHtml(ex, size, sport) {
   const id = sport ? ex.dbId : gymAutoDbId(ex), fr = id ? gymDbFrames(id) : [];
   if (fr.length) return `<img class="gym-media gym-anim"${G} src="${fr[0]}" data-frames="${fr.join('|')}" style="${st}" alt="" loading="lazy" onerror="this.classList.add('gym-media-err')">`;
   // Sin base todavía: queda marcada para completarse cuando cargue
-  if (!sport && !ex.dbId && ex.name && !window.GYM_DB) { gymAutoFill(); return `<div class="gym-media gym-media-empty"${G} data-auto="${escapeHtml(ex.name)}" style="${st}"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></div>`; }
+  if (!sport && !window.GYM_DB && (ex.dbId || ex.name)) { gymAutoFill(); return `<div class="gym-media gym-media-empty"${G} data-auto="${escapeHtml(ex.name || '')}" data-auto-id="${escapeHtml(ex.dbId || '')}" style="${st}"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></div>`; }
   if (sport) return `<div class="gym-media gym-media-empty"${G} style="${st}"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M12 2.5v3.5"/></svg></div>`;
   return `<div class="gym-media gym-media-empty"${G} style="${st}"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></div>`;
 }

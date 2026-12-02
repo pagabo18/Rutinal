@@ -1391,6 +1391,25 @@ const CV_MACHINES = [
 const CV_BY = {}; CV_MACHINES.forEach(m => { CV_BY[m.id] = m; });
 const CV_KIND = { warmup: 'Calentamiento', cardio: 'Cardio' };
 function cvM(it) { return CV_BY[it && it.m] || CV_BY.libre; }
+// Animación de cada máquina y de los ejercicios de las plantillas de calentamiento (ids de la base de ejercicios).
+// Los demás ejercicios libres se buscan por nombre (gymAutoDbId).
+const CV_GIF_M = { cinta: 'Walking_Treadmill', eliptica: 'Elliptical_Trainer', bici: 'Bicycling_Stationary', escaladora: 'Stairmaster', remo: 'Rowing_Stationary',
+  airbike: 'Bicycling_Stationary', cuerda: 'Rope_Jumping', caminata: 'Trail_Running_Walking' };
+const CV_GIF_N = { 'almeja con banda': 'Hip_Circles_prone', 'aperturas con banda': 'Band_Pull_Apart', 'balanceos de pierna': 'Hip_Circles_prone', 'caminata lateral con banda': 'Monster_Walk',
+  'colgarse de la barra': 'Scapular_Pull-Up', 'círculos de brazos': 'Arm_Circles', 'gato-camello': 'Cat_Stretch', 'jalón con banda': 'Straight-Arm_Pulldown', 'lagartijas escapulares': 'Pushups',
+  'lagartijas inclinadas': 'Incline_Push-Up', 'movilidad de cadera 90/90': 'Kneeling_Hip_Flexor', 'movilidad de tobillo contra la pared': 'Ankle_Circles', 'puente de glúteo': 'Butt_Lift_Bridge',
+  'retracción escapular colgado': 'Scapular_Pull-Up', 'rotaciones de tronco': 'Torso_Rotation', 'rotación externa de hombro con banda': 'External_Rotation_with_Band',
+  'rotación torácica en cuatro puntos': 'Spinal_Stretch', 'sentadilla sin peso': 'Bodyweight_Squat', 'zancada con giro': 'Bodyweight_Walking_Lunge' };
+function cvGifEx(it) {
+  const m = cvM(it), nm = it && it.name && String(it.name).trim() ? String(it.name).trim() : '';
+  if (!m.free && CV_GIF_M[m.id] && !nm) return { dbId: CV_GIF_M[m.id], name: m.n };
+  const k = nm.toLowerCase();
+  if (CV_GIF_N[k]) return { dbId: CV_GIF_N[k], name: nm };
+  if (!m.free && CV_GIF_M[m.id]) return { dbId: CV_GIF_M[m.id], name: nm || m.n };
+  if (!nm || /aproximaci[oó]n/i.test(nm)) return null;
+  return { name: nm };
+}
+function cvMediaHtml(it, size) { const e = cvGifEx(it); return e && typeof gymMediaHtml === 'function' ? gymMediaHtml(e, size || 44) : ''; }
 function cvName(it) { const m = cvM(it); return it && it.name && String(it.name).trim() ? String(it.name).trim() : m.n; }
 function cvUnit(it, f) {
   const m = cvM(it);
@@ -1486,7 +1505,7 @@ function cvWorkoutHtml(r, lg, kind, pick) {
     ${list.map(it => {
       const v = L[it.id] || {}, m = cvM(it), tgt = cvText(it, it.t, true), extra = !!it.kind;
       return `<div class="cv-it${v.done ? ' done' : ''}" data-cv-it="${_cvE(it.id)}">
-        <div class="cv-it-h"><div class="cv-it-b"><b translate="no">${_cvE(cvName(it))}</b>${tgt ? `<small translate="no">${tgt}</small>` : ''}${it.note ? `<small class="cv-note">${_cvE(it.note)}</small>` : ''}</div>
+        <div class="cv-it-h">${cvMediaHtml(it, 44) ? `<span class="cv-media">${cvMediaHtml(it, 44)}</span>` : ''}<div class="cv-it-b"><b translate="no">${_cvE(cvName(it))}</b>${tgt ? `<small translate="no">${tgt}</small>` : ''}${it.note ? `<small class="cv-note">${_cvE(it.note)}</small>` : ''}</div>
           <button class="gym-check cv-check" data-cv-done="${_cvE(it.id)}" aria-label="Hecho">✓</button></div>
         ${extra && m.free && !it.tpl ? `<input class="field-input cv-x-name" data-cv-name="${_cvE(it.id)}" value="${_cvE(it.name || '')}" placeholder="¿Qué ejercicio? Ej. movilidad de cadera">` : ''}
         <div class="cv-it-f">${m.f.map(f => `<label><span>${_cvE(cvLabel(it, f))}</span><span class="cv-inw"><input class="gym-in" data-cv-in="${_cvE(it.id)}" data-f="${f}" inputmode="decimal" value="${_cvE(v[f] || '')}" placeholder="${_cvE((it.t || {})[f] || '–')}">${cvUnit(it, f) ? `<i translate="no">${_cvE(cvUnit(it, f))}</i>` : ''}</span></label>`).join('')}</div>
@@ -1618,7 +1637,7 @@ function openWarmupTemplates(o) {
   const detail = i => {
     const w = CV_WARMUPS[i];
     openSheet(w.n, `<div class="lk-d" style="margin:0 0 10px;">${E(w.d)}</div>
-      <div class="cvw-list">${w.it.map(([m, name, tg, note], j) => `<div class="cvw-it"><b class="cvw-n" translate="no">${j + 1}</b><div class="cvw-b"><div class="cvw-t">${E(name || CV_BY[m].n)}</div>
+      <div class="cvw-list">${w.it.map(([m, name, tg, note], j) => `<div class="cvw-it"><b class="cvw-n" translate="no">${j + 1}</b>${cvMediaHtml({ m, name }, 44) ? `<span class="cv-media">${cvMediaHtml({ m, name }, 44)}</span>` : ''}<div class="cvw-b"><div class="cvw-t">${E(name || CV_BY[m].n)}</div>
         <small><span translate="no">${cvText({ m }, tg, true)}</span>${note ? ` · <span>${E(note)}</span>` : ''}</small></div></div>`).join('')}</div>
       <button class="btn-primary ds-btn" id="cvw-use">${o.has ? 'Reemplazar mi calentamiento' : 'Usar este calentamiento'}</button>
       ${o.has ? '<button class="btn-secondary ds-btn" id="cvw-add">Agregar al que ya tengo</button>' : ''}
