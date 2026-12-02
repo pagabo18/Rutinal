@@ -4337,7 +4337,9 @@ function spfSrcNewer(a) {
   if (!p.src) return null;
   const tp = list.find(x => x.id === p.src);
   if (!tp || !tp.updated_at) return null;
-  return !p.srcAt || String(tp.updated_at) > String(p.srcAt) ? tp : null;
+  // Sin versión guardada (asignaciones de antes): se compara con la fecha en que se asignó
+  const ref = p.srcAt || a.updated_at || a.created_at;
+  return ref && String(tp.updated_at) > String(ref) ? tp : null;
 }
 // Marca en el Plan las rutinas cuya plantilla tiene cambios
 async function spfSrcMark(asg, root) {
