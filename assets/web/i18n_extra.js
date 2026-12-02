@@ -8431,6 +8431,451 @@ window.__I18N_EXTRA = {
    "pt-BR": "Tirei os dias fixos da sua rotina",
    "fr": "J'ai retiré les jours fixes de ta routine"
   },
+  "Dos días de torso y pierna y tres de empuje, tracción y pierna.": {
+   "en": "Two upper/lower days and three push, pull and legs days.",
+   "pt-BR": "Dois dias de superior/inferior e três de empurrar, puxar e pernas.",
+   "fr": "Deux jours haut/bas et trois jours poussée, tirage et jambes."
+  },
+  "Básicos de 3 a 5 repeticiones al inicio y accesorios después.": {
+   "en": "Main lifts for 3 to 5 reps first, accessories after.",
+   "pt-BR": "Básicos de 3 a 5 repetições primeiro e acessórios depois.",
+   "fr": "Mouvements de base de 3 à 5 répétitions d'abord, accessoires ensuite."
+  },
+  "Sentadilla, peso muerto, banca y press con descansos largos.": {
+   "en": "Squat, deadlift, bench and press with long rests.",
+   "pt-BR": "Agachamento, levantamento terra, supino e desenvolvimento com descansos longos.",
+   "fr": "Squat, soulevé de terre, développé couché et militaire avec de longs repos."
+  },
+  "Básicos para mantener el músculo, aislados en biseries y cardio al final.": {
+   "en": "Main lifts to keep muscle, supersets for isolation work and cardio at the end.",
+   "pt-BR": "Básicos para manter o músculo, isolados em bi-séries e cardio no final.",
+   "fr": "Mouvements de base pour garder le muscle, isolation en supersets et cardio à la fin."
+  },
+  "Más frecuencia para gastar más con descansos cortos.": {
+   "en": "More frequency to burn more, with short rests.",
+   "pt-BR": "Mais frequência para gastar mais, com descansos curtos.",
+   "fr": "Plus de fréquence pour dépenser plus, avec des repos courts."
+  },
+  "Circuitos por tiempo: kettlebell, saltos, cargas y máquina de cardio.": {
+   "en": "Timed circuits: kettlebell, jumps, carries and cardio machine.",
+   "pt-BR": "Circuitos por tempo: kettlebell, saltos, cargas e máquina de cardio.",
+   "fr": "Circuits chronométrés : kettlebell, sauts, portés et machine cardio."
+  },
+  "Dos sesiones cortas para sumar a tu rutina de fuerza.": {
+   "en": "Two short sessions to add to your strength routine.",
+   "pt-BR": "Duas sessões curtas para somar à sua rotina de força.",
+   "fr": "Deux séances courtes à ajouter à votre routine de force."
+  },
+  "Circuitos sin aparatos: saltos, escaladores, sentadillas y lagartijas.": {
+   "en": "No-equipment circuits: jumps, mountain climbers, squats and push-ups.",
+   "pt-BR": "Circuitos sem aparelhos: saltos, escaladores, agachamentos e flexões.",
+   "fr": "Circuits sans matériel : sauts, mountain climbers, squats et pompes."
+  },
+  "Dos días de fuerza en torso y pierna y dos de circuitos.": {
+   "en": "Two upper/lower strength days and two circuit days.",
+   "pt-BR": "Dois dias de força superior/inferior e dois de circuitos.",
+   "fr": "Deux jours de force haut/bas et deux jours de circuits."
+  },
+  "Series de 15 a 20 repeticiones con poco descanso.": {
+   "en": "Sets of 15 to 20 reps with little rest.",
+   "pt-BR": "Séries de 15 a 20 repetições com pouco descanso.",
+   "fr": "Séries de 15 à 20 répétitions avec peu de repos."
+  },
+  "Saltos y movimientos olímpicos al inicio, fuerza después.": {
+   "en": "Jumps and Olympic lifts first, strength after.",
+   "pt-BR": "Saltos e levantamentos olímpicos primeiro, força depois.",
+   "fr": "Sauts et mouvements olympiques d'abord, force ensuite."
+  },
+  "Para sumar a tu deporte: saltos, cargadas y básicos.": {
+   "en": "To add to your sport: jumps, cleans and main lifts.",
+   "pt-BR": "Para somar ao seu esporte: saltos, arremessos e básicos.",
+   "fr": "À ajouter à votre sport : sauts, épaulés et mouvements de base."
+  },
+  "Mitad de series y más reserva para recuperar. Úsala cada 4 a 8 semanas.": {
+   "en": "Half the sets and more reps in reserve to recover. Use it every 4 to 8 weeks.",
+   "pt-BR": "Metade das séries e mais reserva para recuperar. Use a cada 4 a 8 semanas.",
+   "fr": "Moitié des séries et plus de réserve pour récupérer. À faire toutes les 4 à 8 semaines."
+  },
+  "La misma división, con menos volumen e intensidad.": {
+   "en": "The same split, with less volume and intensity.",
+   "pt-BR": "A mesma divisão, com menos volume e intensidade.",
+   "fr": "La même répartition, avec moins de volume et d'intensité."
+  },
+  "Para quien entrena PPL: misma estructura, la mitad de trabajo.": {
+   "en": "For PPL trainees: same structure, half the work.",
+   "pt-BR": "Para quem treina PPL: mesma estrutura, metade do trabalho.",
+   "fr": "Pour ceux qui font PPL : même structure, moitié du travail."
+  },
+  "Sin cargas pesadas: movilidad, core y cardio ligero.": {
+   "en": "No heavy loads: mobility, core and light cardio.",
+   "pt-BR": "Sem cargas pesadas: mobilidade, core e cardio leve.",
+   "fr": "Sans charges lourdes : mobilité, gainage et cardio léger."
+  },
+  "Cadera, columna y hombro para moverte mejor y recuperar.": {
+   "en": "Hips, spine and shoulders to move better and recover.",
+   "pt-BR": "Quadril, coluna e ombro para se mover melhor e recuperar.",
+   "fr": "Hanches, colonne et épaules pour mieux bouger et récupérer."
+  },
+  "Tres días de tren inferior con glúteo como prioridad y uno de torso.": {
+   "en": "Three lower-body days with glutes first and one upper-body day.",
+   "pt-BR": "Três dias de inferiores com glúteo como prioridade e um de superiores.",
+   "fr": "Trois jours bas du corps axés fessiers et un jour haut du corps."
+  },
+  "Todo con mancuernas: para casa o gimnasios pequeños.": {
+   "en": "All with dumbbells: for home or small gyms.",
+   "pt-BR": "Tudo com halteres: para casa ou academias pequenas.",
+   "fr": "Tout aux haltères : pour la maison ou les petites salles."
+  },
+  "Peso corporal con barra de dominadas y paralelas.": {
+   "en": "Bodyweight with a pull-up bar and dip bars.",
+   "pt-BR": "Peso corporal com barra fixa e paralelas.",
+   "fr": "Poids du corps avec barre de traction et barres parallèles."
+  },
+  "Más volumen de dominadas, fondos y pierna a una pierna.": {
+   "en": "More pull-ups, dips and single-leg work.",
+   "pt-BR": "Mais volume de barras, mergulhos e trabalho unilateral de pernas.",
+   "fr": "Plus de tractions, dips et travail unilatéral des jambes."
+  },
+  "Cuatro ejercicios por sesión, lo esencial.": {
+   "en": "Four exercises per session, just the essentials.",
+   "pt-BR": "Quatro exercícios por sessão, o essencial.",
+   "fr": "Quatre exercices par séance, l'essentiel."
+  },
+  "Sesiones cortas para días ocupados.": {
+   "en": "Short sessions for busy days.",
+   "pt-BR": "Sessões curtas para dias ocupados.",
+   "fr": "Séances courtes pour les jours chargés."
+  },
+  "Para volver o empezar: técnica, cargas ligeras y mucha reserva.": {
+   "en": "To start or come back: technique, light loads and plenty in reserve.",
+   "pt-BR": "Para começar ou voltar: técnica, cargas leves e bastante reserva.",
+   "fr": "Pour débuter ou reprendre : technique, charges légères et beaucoup de réserve."
+  },
+  "Fuerza suave cuidando rodilla y espalda baja. Buena opción para adultos mayores.": {
+   "en": "Gentle strength that protects knees and lower back. A good option for older adults.",
+   "pt-BR": "Força suave cuidando do joelho e da lombar. Boa opção para idosos.",
+   "fr": "Force douce qui ménage genoux et bas du dos. Bonne option pour les seniors."
+  },
+  "Intermedio a avanzado": {
+   "en": "Intermediate to advanced",
+   "pt-BR": "Intermediário a avançado",
+   "fr": "Intermédiaire à avancé"
+  },
+  "Hipertrofia": {
+   "en": "Hypertrophy",
+   "pt-BR": "Hipertrofia",
+   "fr": "Hypertrophie"
+  },
+  "Potencia": {
+   "en": "Power",
+   "pt-BR": "Potência",
+   "fr": "Puissance"
+  },
+  "Casa y calistenia": {
+   "en": "Home and calisthenics",
+   "pt-BR": "Casa e calistenia",
+   "fr": "Maison et callisthénie"
+  },
+  "Exprés 30 min": {
+   "en": "Express 30 min",
+   "pt-BR": "Expresso 30 min",
+   "fr": "Express 30 min"
+  },
+  "Principiantes": {
+   "en": "Beginners",
+   "pt-BR": "Iniciantes",
+   "fr": "Débutants"
+  },
+  "Deportes": {
+   "en": "Sports",
+   "pt-BR": "Esportes",
+   "fr": "Sports"
+  },
+  "Cualquier número de días": {
+   "en": "Any number of days",
+   "pt-BR": "Qualquer número de dias",
+   "fr": "N'importe quel nombre de jours"
+  },
+  "Elige el tipo de entrenamiento, revisa los ejercicios y quedan en": {
+   "en": "Pick the type of training, review the exercises and they go to",
+   "pt-BR": "Escolha o tipo de treino, revise os exercícios e eles ficam em",
+   "fr": "Choisissez le type d'entraînement, vérifiez les exercices et ils vont dans"
+  },
+  "Nada con ese filtro.": {
+   "en": "Nothing matches that filter.",
+   "pt-BR": "Nada com esse filtro.",
+   "fr": "Rien ne correspond à ce filtre."
+  },
+  "Ver rutinas por deporte": {
+   "en": "See routines by sport",
+   "pt-BR": "Ver rotinas por esporte",
+   "fr": "Voir les routines par sport"
+  },
+  "Resistencia muscular": {
+   "en": "Muscular endurance",
+   "pt-BR": "Resistência muscular",
+   "fr": "Endurance musculaire"
+  },
+  "Movilidad y recuperación": {
+   "en": "Mobility and recovery",
+   "pt-BR": "Mobilidade e recuperação",
+   "fr": "Mobilité et récupération"
+  },
+  "Fuerza y acondicionamiento": {
+   "en": "Strength and conditioning",
+   "pt-BR": "Força e condicionamento",
+   "fr": "Force et conditionnement"
+  },
+  "Circuito: un ejercicio tras otro (40 s de trabajo y 20 s de pausa). Al terminar la vuelta descansa 1–2 min. Haz 3 o 4 vueltas.": {
+   "en": "Circuit: one exercise after another (40 s work, 20 s pause). Rest 1–2 min after each round. Do 3 or 4 rounds.",
+   "pt-BR": "Circuito: um exercício após o outro (40 s de trabalho e 20 s de pausa). Ao terminar a volta, descanse 1–2 min. Faça 3 ou 4 voltas.",
+   "fr": "Circuit : un exercice après l'autre (40 s d'effort, 20 s de pause). Reposez-vous 1–2 min après chaque tour. Faites 3 ou 4 tours."
+  },
+  "Semana de descarga: la mitad de series y deja 3 o 4 repeticiones en reserva. Úsala cada 4 a 8 semanas o cuando notes mucho cansancio.": {
+   "en": "Deload week: half the sets, leaving 3 or 4 reps in reserve. Use it every 4 to 8 weeks or when you feel very tired.",
+   "pt-BR": "Semana de descarga: metade das séries, deixando 3 ou 4 repetições em reserva. Use a cada 4 a 8 semanas ou quando sentir muito cansaço.",
+   "fr": "Semaine de décharge : moitié des séries, en gardant 3 ou 4 répétitions en réserve. À faire toutes les 4 à 8 semaines ou en cas de grande fatigue."
+  },
+  "Muévete sin dolor y respira lento. Termina con el cardio suave.": {
+   "en": "Move without pain and breathe slowly. Finish with light cardio.",
+   "pt-BR": "Mova-se sem dor e respire devagar. Termine com cardio leve.",
+   "fr": "Bougez sans douleur et respirez lentement. Terminez par du cardio léger."
+  },
+  "Los saltos y cargadas van primero y rápidos, con descanso completo; para antes de perder velocidad.": {
+   "en": "Jumps and cleans go first and fast, with full rest; stop before you lose speed.",
+   "pt-BR": "Saltos e arremessos vêm primeiro e rápidos, com descanso completo; pare antes de perder velocidade.",
+   "fr": "Sauts et épaulés en premier et rapides, avec repos complet ; arrêtez avant de perdre en vitesse."
+  },
+  "Descansos cortos: busca terminar cada serie con 2 repeticiones en reserva.": {
+   "en": "Short rests: aim to finish each set with 2 reps in reserve.",
+   "pt-BR": "Descansos curtos: termine cada série com 2 repetições em reserva.",
+   "fr": "Repos courts : terminez chaque série avec 2 répétitions en réserve."
+  },
+  "Cuerpo completo · 3 días": {
+   "en": "Full body · 3 days",
+   "pt-BR": "Corpo inteiro · 3 dias",
+   "fr": "Corps complet · 3 jours"
+  },
+  "AB · Torso / Pierna · 4 días": {
+   "en": "AB · Upper / Lower · 4 days",
+   "pt-BR": "AB · Superior / Inferior · 4 dias",
+   "fr": "AB · Haut / Bas · 4 jours"
+  },
+  "Push Pull Legs · 3 días": {
+   "en": "Push Pull Legs · 3 days",
+   "pt-BR": "Push Pull Legs · 3 dias",
+   "fr": "Push Pull Legs · 3 jours"
+  },
+  "Push Pull Legs · 6 días": {
+   "en": "Push Pull Legs · 6 days",
+   "pt-BR": "Push Pull Legs · 6 dias",
+   "fr": "Push Pull Legs · 6 jours"
+  },
+  "Torso/Pierna + PPL · 5 días": {
+   "en": "Upper/Lower + PPL · 5 days",
+   "pt-BR": "Superior/Inferior + PPL · 5 dias",
+   "fr": "Haut/Bas + PPL · 5 jours"
+  },
+  "Arnold · 6 días": {
+   "en": "Arnold · 6 days",
+   "pt-BR": "Arnold · 6 dias",
+   "fr": "Arnold · 6 jours"
+  },
+  "Weider · 5 días": {
+   "en": "Weider · 5 days",
+   "pt-BR": "Weider · 5 dias",
+   "fr": "Weider · 5 jours"
+  },
+  "PHUL · 4 días": {
+   "en": "PHUL · 4 days",
+   "pt-BR": "PHUL · 4 dias",
+   "fr": "PHUL · 4 jours"
+  },
+  "Fuerza 5×5 · A/B": {
+   "en": "Strength 5×5 · A/B",
+   "pt-BR": "Força 5×5 · A/B",
+   "fr": "Force 5×5 · A/B"
+  },
+  "Fuerza · Cuerpo completo 3 días": {
+   "en": "Strength · Full body 3 days",
+   "pt-BR": "Força · Corpo inteiro 3 dias",
+   "fr": "Force · Corps complet 3 jours"
+  },
+  "Fuerza · Torso / Pierna 4 días": {
+   "en": "Strength · Upper / Lower 4 days",
+   "pt-BR": "Força · Superior / Inferior 4 dias",
+   "fr": "Force · Haut / Bas 4 jours"
+  },
+  "Definición · Cuerpo completo 3 días": {
+   "en": "Cut · Full body 3 days",
+   "pt-BR": "Definição · Corpo inteiro 3 dias",
+   "fr": "Sèche · Corps complet 3 jours"
+  },
+  "Definición · Torso / Pierna 4 días": {
+   "en": "Cut · Upper / Lower 4 days",
+   "pt-BR": "Definição · Superior / Inferior 4 dias",
+   "fr": "Sèche · Haut / Bas 4 jours"
+  },
+  "Acondicionamiento metabólico · 3 días": {
+   "en": "Metabolic conditioning · 3 days",
+   "pt-BR": "Condicionamento metabólico · 3 dias",
+   "fr": "Conditionnement métabolique · 3 jours"
+  },
+  "Intervalos (HIIT) · 2 días": {
+   "en": "Intervals (HIIT) · 2 days",
+   "pt-BR": "Intervalos (HIIT) · 2 dias",
+   "fr": "Intervalles (HIIT) · 2 jours"
+  },
+  "Acondicionamiento en casa · 3 días": {
+   "en": "Home conditioning · 3 days",
+   "pt-BR": "Condicionamento em casa · 3 dias",
+   "fr": "Conditionnement à la maison · 3 jours"
+  },
+  "Fuerza + acondicionamiento · 4 días": {
+   "en": "Strength + conditioning · 4 days",
+   "pt-BR": "Força + condicionamento · 4 dias",
+   "fr": "Force + conditionnement · 4 jours"
+  },
+  "Resistencia muscular · 3 días": {
+   "en": "Muscular endurance · 3 days",
+   "pt-BR": "Resistência muscular · 3 dias",
+   "fr": "Endurance musculaire · 3 jours"
+  },
+  "Potencia y atletismo · 3 días": {
+   "en": "Power and athleticism · 3 days",
+   "pt-BR": "Potência e atletismo · 3 dias",
+   "fr": "Puissance et athlétisme · 3 jours"
+  },
+  "Potencia para deportistas · 2 días": {
+   "en": "Power for athletes · 2 days",
+   "pt-BR": "Potência para atletas · 2 dias",
+   "fr": "Puissance pour sportifs · 2 jours"
+  },
+  "Semana de descarga · Cuerpo completo 3 días": {
+   "en": "Deload week · Full body 3 days",
+   "pt-BR": "Semana de descarga · Corpo inteiro 3 dias",
+   "fr": "Semaine de décharge · Corps complet 3 jours"
+  },
+  "Semana de descarga · Torso / Pierna 4 días": {
+   "en": "Deload week · Upper / Lower 4 days",
+   "pt-BR": "Semana de descarga · Superior / Inferior 4 dias",
+   "fr": "Semaine de décharge · Haut / Bas 4 jours"
+  },
+  "Semana de descarga · Push Pull Legs 3 días": {
+   "en": "Deload week · Push Pull Legs 3 days",
+   "pt-BR": "Semana de descarga · Push Pull Legs 3 dias",
+   "fr": "Semaine de décharge · Push Pull Legs 3 jours"
+  },
+  "Descarga activa · movilidad y cardio suave · 2 días": {
+   "en": "Active deload · mobility and light cardio · 2 days",
+   "pt-BR": "Descarga ativa · mobilidade e cardio leve · 2 dias",
+   "fr": "Décharge active · mobilité et cardio léger · 2 jours"
+  },
+  "Movilidad y recuperación · 2 días": {
+   "en": "Mobility and recovery · 2 days",
+   "pt-BR": "Mobilidade e recuperação · 2 dias",
+   "fr": "Mobilité et récupération · 2 jours"
+  },
+  "Glúteo y pierna · 3 días": {
+   "en": "Glutes and legs · 3 days",
+   "pt-BR": "Glúteo e perna · 3 dias",
+   "fr": "Fessiers et jambes · 3 jours"
+  },
+  "Glúteo y pierna · 4 días": {
+   "en": "Glutes and legs · 4 days",
+   "pt-BR": "Glúteo e perna · 4 dias",
+   "fr": "Fessiers et jambes · 4 jours"
+  },
+  "En casa sin equipo · 3 días": {
+   "en": "Home, no equipment · 3 days",
+   "pt-BR": "Em casa sem equipamento · 3 dias",
+   "fr": "Maison sans matériel · 3 jours"
+  },
+  "Mancuernas y banco · 3 días": {
+   "en": "Dumbbells and bench · 3 days",
+   "pt-BR": "Halteres e banco · 3 dias",
+   "fr": "Haltères et banc · 3 jours"
+  },
+  "Calistenia · 3 días": {
+   "en": "Calisthenics · 3 days",
+   "pt-BR": "Calistenia · 3 dias",
+   "fr": "Callisthénie · 3 jours"
+  },
+  "Calistenia · Torso / Pierna 4 días": {
+   "en": "Calisthenics · Upper / Lower 4 days",
+   "pt-BR": "Calistenia · Superior / Inferior 4 dias",
+   "fr": "Callisthénie · Haut / Bas 4 jours"
+  },
+  "Exprés 30 min · Cuerpo completo 3 días": {
+   "en": "Express 30 min · Full body 3 days",
+   "pt-BR": "Expresso 30 min · Corpo inteiro 3 dias",
+   "fr": "Express 30 min · Corps complet 3 jours"
+  },
+  "Exprés 30 min · Torso / Pierna 4 días": {
+   "en": "Express 30 min · Upper / Lower 4 days",
+   "pt-BR": "Expresso 30 min · Superior / Inferior 4 dias",
+   "fr": "Express 30 min · Haut / Bas 4 jours"
+  },
+  "Primeros pasos · 2 días": {
+   "en": "First steps · 2 days",
+   "pt-BR": "Primeiros passos · 2 dias",
+   "fr": "Premiers pas · 2 jours"
+  },
+  "Salud y movilidad · 3 días": {
+   "en": "Health and mobility · 3 days",
+   "pt-BR": "Saúde e mobilidade · 3 dias",
+   "fr": "Santé et mobilité · 3 jours"
+  },
+  "Prepárate": {
+   "en": "Get ready",
+   "pt-BR": "Prepare-se",
+   "fr": "Préparez-vous"
+  },
+  "Aguanta": {
+   "en": "Hold it",
+   "pt-BR": "Aguente",
+   "fr": "Tenez bon"
+  },
+  "Tiempo que falta": {
+   "en": "Time left",
+   "pt-BR": "Tempo restante",
+   "fr": "Temps restant"
+  },
+  "Segundos": {
+   "en": "Seconds",
+   "pt-BR": "Segundos",
+   "fr": "Secondes"
+  },
+  "5 s para acomodarte": {
+   "en": "5 s to get in position",
+   "pt-BR": "5 s para se posicionar",
+   "fr": "5 s pour vous placer"
+  },
+  "Terminar ya": {
+   "en": "Finish now",
+   "pt-BR": "Terminar agora",
+   "fr": "Terminer"
+  },
+  "La serie dura": {
+   "en": "The set lasts",
+   "pt-BR": "A série dura",
+   "fr": "La série dure"
+  },
+  "Temporizador de la serie": {
+   "en": "Set timer",
+   "pt-BR": "Temporizador da série",
+   "fr": "Minuteur de la série"
+  },
+  "Iniciar temporizador": {
+   "en": "Start timer",
+   "pt-BR": "Iniciar temporizador",
+   "fr": "Démarrer le minuteur"
+  },
+  "Segundos de la serie": {
+   "en": "Seconds for this set",
+   "pt-BR": "Segundos da série",
+   "fr": "Secondes de la série"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

@@ -189,6 +189,12 @@ En teléfono (menos de 640 px de ancho) las hojas que antes subían desde abajo 
 
 Cada ejercicio puede llevar `loads`: la carga recomendada de cada serie, en kg (si hay menos cargas que series, la última se repite). Se capturan en el editor de rutina ("Carga recomendada por serie") y, para un atleta concreto, desde su ficha en modo especialista: **Planes → Cargas por serie** en la rutina asignada. Eso cambia solo la copia de ese atleta (se guarda en la asignación) y su app actualiza las cargas en la siguiente consulta, sin tocar lo que ya registró. En el entrenamiento aparecen como "Carga recomendada" y como valor sugerido de cada serie.
 
+### Plantillas de entrenamiento por categoría
+`openRoutinePlans` (pro.js) muestra 35 plantillas (`RX_SPLITS`) filtrables por categoría (`RX_CATS`: hipertrofia, fuerza, definición, acondicionamiento, resistencia, potencia, descarga, movilidad, glúteo y pierna, casa y calistenia, exprés, principiantes y salud), por días a la semana y por equipo, más las rutinas por deporte. Las de descarga usan la mitad de series y RIR 4; las de acondicionamiento y resistencia guardan cada día como circuito por tiempo con sus indicaciones (`rxGoalNote`). Prueba: `tests/rxcat_test.py`.
+
+### Ejercicios por tiempo y temporizador de la serie
+Si la serie se mide en segundos (`30-45 s`, `40 s`, `1 min`) o el ejercicio es isométrico (plancha, hollow…), `gymIsTimed` cambia la fila: solo segundos y un botón de temporizador, sin kg/lb, reps, RIR ni tempo. `gymSetTimer` da 5 s para acomodarte, cuenta lo que falta de la serie y al terminar guarda los segundos (`sec`) y marca la serie (que arranca el descanso normal). Prueba: `tests/timed_test.py`.
+
 ## Comida (rediseño)
 
 La pestaña Comida abre con la tarjeta **Meta diaria** (calorías objetivo, lo que falta o lo que se pasó, y barras de proteína, carbos y grasa) en lugar de los anillos. Cada comida es una tarjeta con icono, calorías, alimentos, macros y botón para añadir; las que están vacías muestran *+ Registrar* y, si el nutriólogo asignó una dieta, el plan de esa comida con *Registrar el plan*. Al final hay una tarjeta de **Agua** que usa la misma cuenta que Hábitos.

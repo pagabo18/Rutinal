@@ -1057,9 +1057,20 @@ const RX_EX = {
   rear: [['Face pull', 'Face_Pull', 'G', ''], ['Pájaros con mancuernas', 'Reverse_Flyes', 'D', ''], ['Pájaros en polea', 'Cable_Rear_Delt_Fly', 'G', ''], ['Separación con banda', 'Band_Pull_Apart', 'K', '']],
   bi: [['Curl con barra', 'Barbell_Curl', 'G', ''], ['Curl con mancuernas', 'Dumbbell_Bicep_Curl', 'D', ''], ['Curl martillo', 'Hammer_Curls', 'D', ''], ['Curl predicador', 'Machine_Preacher_Curls', 'G', ''], ['Curl inclinado', 'Incline_Dumbbell_Curl', 'D', '']],
   tri: [['Extensión de tríceps en polea', 'Triceps_Pushdown_-_Rope_Attachment', 'G', ''], ['Extensión sobre la cabeza en polea', 'Cable_Rope_Overhead_Triceps_Extension', 'G', 'hombro'], ['Rompecráneos', 'EZ-Bar_Skullcrusher', 'G', ''], ['Extensión de tríceps con mancuerna', 'Standing_Dumbbell_Triceps_Extension', 'D', 'hombro'], ['Patada de tríceps', 'Tricep_Dumbbell_Kickback', 'D', ''], ['Fondos en banco', 'Bench_Dips', 'B', 'hombro'], ['Lagartijas cerradas', 'Pushups_Close_and_Wide_Hand_Positions', 'B', '']],
+  // Acondicionamiento, potencia y movilidad
+  plyo: [['Salto al cajón', 'Front_Box_Jump', 'G', 'rodilla'], ['Sentadilla con salto', 'Freehand_Jump_Squat', 'B', 'rodilla'], ['Zancada con salto', 'Split_Jump', 'B', 'rodilla'], ['Salto lateral al cajón', 'Lateral_Box_Jump', 'G', 'rodilla'], ['Jumping jacks', 'Star_Jump', 'B', '']],
+  swing: [['Kettlebell swing', 'One-Arm_Kettlebell_Swings', 'D', 'lumbar'], ['Thruster con kettlebell', 'Kettlebell_Thruster', 'D', 'hombro'], ['Puente de glúteo', 'Butt_Lift_Bridge', 'B', '']],
+  slam: [['Slam con balón medicinal', 'Overhead_Slam', 'G', 'hombro'], ['Pase de pecho con balón medicinal', 'Medicine_Ball_Chest_Pass', 'G', ''], ['Burpees', '', 'B', 'hombro rodilla'], ['Escaladores', 'Mountain_Climbers', 'B', '']],
+  carry: [['Caminata del granjero', 'Farmers_Walk', 'D', ''], ['Empuje de trineo', 'Sled_Push', 'G', ''], ['Cuerdas de batalla', 'Battling_Ropes', 'G', 'hombro'], ['Escaladores', 'Mountain_Climbers', 'B', '']],
+  oly: [['Power clean', 'Power_Clean', 'G', 'lumbar hombro'], ['Push press', 'Push_Press', 'G', 'hombro lumbar'], ['Cargada con mancuerna', 'Dumbbell_Clean', 'D', 'lumbar'], ['Push press con kettlebell', 'One-Arm_Kettlebell_Push_Press', 'D', 'hombro'], ['Kettlebell swing', 'One-Arm_Kettlebell_Swings', 'D', 'lumbar']],
+  cond: [['Remo (máquina)', 'Rowing_Stationary', 'G', ''], ['Bicicleta fija', 'Bicycling_Stationary', 'G', ''], ['Saltar la cuerda', 'Rope_Jumping', 'B', ''], ['Escaladores', 'Mountain_Climbers', 'B', ''], ['Jumping jacks', 'Star_Jump', 'B', '']],
+  mob: [['Zancada con rotación (world\'s greatest stretch)', 'Worlds_Greatest_Stretch', 'B', ''], ['Gato-camello', 'Cat_Stretch', 'B', ''], ['Flexor de cadera de rodillas', 'Kneeling_Hip_Flexor', 'B', ''], ['Rotación de tronco', 'Torso_Rotation', 'B', ''],
+    ['Círculos de cadera', 'Hip_Circles_prone', 'B', ''], ['Gusano (inchworm)', 'Inchworm', 'B', ''], ['Estiramiento de espalda', 'Spinal_Stretch', 'B', ''], ['Círculos de brazos', 'Arm_Circles', 'B', '']],
   core: [['Plancha', 'Plank', 'B', ''], ['Crunch en polea', 'Cable_Crunch', 'G', ''], ['Elevación de piernas colgado', 'Hanging_Leg_Raise', 'P', ''], ['Pallof press', 'Pallof_Press', 'G', ''], ['Dead bug', 'Dead_Bug', 'B', ''], ['Rueda abdominal', 'Ab_Roller', 'B', 'lumbar']],
 };
-const RX_COMPOUND = { squat: 1, hinge: 1, lunge: 1, glute: 1, hpush: 1, ipush: 1, vpush: 1, vpull: 1, hpull: 1 };
+const RX_COMPOUND = { squat: 1, hinge: 1, lunge: 1, glute: 1, hpush: 1, ipush: 1, vpush: 1, vpull: 1, hpull: 1, oly: 1 };
+// Ejercicios explosivos y de acondicionamiento (se dosifican aparte: pocas reps rápidas o por tiempo)
+const RX_POWER = { plyo: 1, oly: 1, slam: 1 }, RX_COND = { plyo: 1, swing: 1, slam: 1, carry: 1, cond: 1 };
 // Días tipo: patrones en orden de prioridad (si falta tiempo se cortan los últimos). "pat:2" = otra opción del mismo patrón.
 const RX_DAYS = {
   fullA: ['Cuerpo completo A', ['squat', 'hpush', 'hpull', 'hinge', 'vpush', 'core', 'bi', 'tri', 'calf']],
@@ -1086,20 +1097,68 @@ const RX_DAYS = {
   gluteA: ['Glúteo y pierna A', ['glute', 'squat', 'hinge', 'abduct', 'lunge', 'calf']],
   gluteB: ['Glúteo y pierna B', ['hinge', 'glute:2', 'lunge:2', 'ham', 'abduct:2', 'core']],
   upperG: ['Torso', ['hpush:2', 'vpull', 'hpull:2', 'vpush:2', 'lat', 'core']],
+  condA: ['Acondicionamiento A', ['swing', 'plyo', 'hpull:2', 'squat:4', 'cond', 'core']],
+  condB: ['Acondicionamiento B', ['carry', 'lunge', 'hpush:5', 'slam', 'cond:2', 'core:2']],
+  condC: ['Acondicionamiento C', ['slam:4', 'swing:2', 'cond:3', 'lunge:4', 'plyo:5', 'core:5']],
+  powerA: ['Potencia A', ['plyo', 'oly', 'squat', 'hpush', 'hpull', 'core']],
+  powerB: ['Potencia B', ['plyo:2', 'oly:2', 'hinge', 'vpull', 'vpush', 'core:2']],
+  mobA: ['Movilidad y recuperación', ['mob', 'mob:2', 'mob:3', 'mob:4', 'mob:5', 'mob:6', 'core:5', 'cond:2']],
+  mobB: ['Movilidad y recuperación B', ['mob:6', 'mob:7', 'mob:8', 'mob:3', 'mob:5', 'core', 'cond']],
 };
+// Catálogo de plantillas. cats: clasificaciones donde aparece (RX_CATS). mins: duración. equip: equipo fijo.
 const RX_SPLITS = [
-  { id: 'full3', short: 'Full body', name: 'Cuerpo completo · 3 días', desc: 'Ideal para empezar o con poco tiempo. Cada sesión toca todo el cuerpo.', level: 'Principiante', days: ['fullA', 'fullB', 'fullC'], dows: [1, 3, 5], goal: 'hip' },
-  { id: 'ab', short: 'AB', name: 'AB · Torso / Pierna · 4 días', desc: 'Alterna torso y pierna. Cada músculo dos veces por semana.', level: 'Intermedio', days: ['upperA', 'lowerA', 'upperB', 'lowerB'], dows: [1, 2, 4, 5], goal: 'hip' },
-  { id: 'ppl3', short: 'PPL', name: 'Push Pull Legs · 3 días', desc: 'Empuje, tracción y pierna. Una vez por semana cada día.', level: 'Principiante a intermedio', days: ['push', 'pull', 'legs'], dows: [1, 3, 5], goal: 'hip' },
-  { id: 'ppl6', short: 'PPL', name: 'Push Pull Legs · 6 días', desc: 'La versión de alto volumen: cada grupo dos veces por semana con variantes.', level: 'Avanzado', days: ['push', 'pull', 'legs', 'push2', 'pull2', 'legs2'], dows: [1, 2, 3, 4, 5, 6], goal: 'hip' },
-  { id: 'arnold', short: 'Arnold', name: 'Arnold · 6 días', desc: 'Pecho y espalda, hombro y brazo, pierna. Dos vueltas por semana.', level: 'Avanzado', days: ['chestBack', 'shArms', 'legs', 'chestBack', 'shArms', 'legs2'], dows: [1, 2, 3, 4, 5, 6], goal: 'hip' },
-  { id: 'weider', short: 'Weider', name: 'Weider · 5 días', desc: 'Un grupo muscular por día. Clásico de culturismo.', level: 'Intermedio', days: ['chest', 'back', 'legs', 'shoulders', 'arms'], dows: [1, 2, 3, 4, 5], goal: 'hip' },
-  { id: 'phul', short: 'PHUL', name: 'PHUL · 4 días', desc: 'Dos días de fuerza y dos de hipertrofia, torso y pierna.', level: 'Intermedio', days: ['upperA', 'lowerA', 'upperB', 'lowerB'], dows: [1, 2, 4, 5], goal: 'phul' },
-  { id: 'str5', short: '5×5', name: 'Fuerza 5×5 · A/B', desc: 'Básicos pesados alternando A y B, tres días por semana.', level: 'Principiante a intermedio', days: ['str5A', 'str5B', 'str5A'], dows: [1, 3, 5], goal: 'str5' },
-  { id: 'glute', short: 'Glúteo', name: 'Glúteo y pierna · 3 días', desc: 'Dos días con énfasis en glúteo y uno de torso.', level: 'Principiante a intermedio', days: ['gluteA', 'upperG', 'gluteB'], dows: [1, 3, 5], goal: 'hip' },
-  { id: 'home', short: 'Casa', name: 'En casa sin equipo · 3 días', desc: 'Con tu peso corporal y, si tienes, bandas.', level: 'Principiante', days: ['fullA', 'fullB', 'fullC'], dows: [1, 3, 5], goal: 'grasa', equip: 'home' },
+  // Hipertrofia
+  { id: 'full3', short: 'Full body', name: 'Cuerpo completo · 3 días', desc: 'Ideal para empezar o con poco tiempo. Cada sesión toca todo el cuerpo.', level: 'Principiante', days: ['fullA', 'fullB', 'fullC'], dows: [1, 3, 5], goal: 'hip', cats: ['hip', 'inicio'] },
+  { id: 'ab', short: 'AB', name: 'AB · Torso / Pierna · 4 días', desc: 'Alterna torso y pierna. Cada músculo dos veces por semana.', level: 'Intermedio', days: ['upperA', 'lowerA', 'upperB', 'lowerB'], dows: [1, 2, 4, 5], goal: 'hip', cats: ['hip'] },
+  { id: 'ppl3', short: 'PPL', name: 'Push Pull Legs · 3 días', desc: 'Empuje, tracción y pierna. Una vez por semana cada día.', level: 'Principiante a intermedio', days: ['push', 'pull', 'legs'], dows: [1, 3, 5], goal: 'hip', cats: ['hip'] },
+  { id: 'ppl6', short: 'PPL', name: 'Push Pull Legs · 6 días', desc: 'La versión de alto volumen: cada grupo dos veces por semana con variantes.', level: 'Avanzado', days: ['push', 'pull', 'legs', 'push2', 'pull2', 'legs2'], dows: [1, 2, 3, 4, 5, 6], goal: 'hip', cats: ['hip'] },
+  { id: 'ulppl', short: 'UL-PPL', name: 'Torso/Pierna + PPL · 5 días', desc: 'Dos días de torso y pierna y tres de empuje, tracción y pierna.', level: 'Intermedio a avanzado', days: ['upperA', 'lowerA', 'push', 'pull', 'legs'], dows: [1, 2, 3, 5, 6], goal: 'hip', cats: ['hip'] },
+  { id: 'arnold', short: 'Arnold', name: 'Arnold · 6 días', desc: 'Pecho y espalda, hombro y brazo, pierna. Dos vueltas por semana.', level: 'Avanzado', days: ['chestBack', 'shArms', 'legs', 'chestBack', 'shArms', 'legs2'], dows: [1, 2, 3, 4, 5, 6], goal: 'hip', cats: ['hip'] },
+  { id: 'weider', short: 'Weider', name: 'Weider · 5 días', desc: 'Un grupo muscular por día. Clásico de culturismo.', level: 'Intermedio', days: ['chest', 'back', 'legs', 'shoulders', 'arms'], dows: [1, 2, 3, 4, 5], goal: 'hip', cats: ['hip'] },
+  // Fuerza
+  { id: 'phul', short: 'PHUL', name: 'PHUL · 4 días', desc: 'Dos días de fuerza y dos de hipertrofia, torso y pierna.', level: 'Intermedio', days: ['upperA', 'lowerA', 'upperB', 'lowerB'], dows: [1, 2, 4, 5], goal: 'phul', cats: ['fuerza', 'hip'] },
+  { id: 'str5', short: '5×5', name: 'Fuerza 5×5 · A/B', desc: 'Básicos pesados alternando A y B, tres días por semana.', level: 'Principiante a intermedio', days: ['str5A', 'str5B', 'str5A'], dows: [1, 3, 5], goal: 'str5', cats: ['fuerza', 'inicio'] },
+  { id: 'strFull', short: 'Fuerza', name: 'Fuerza · Cuerpo completo 3 días', desc: 'Básicos de 3 a 5 repeticiones al inicio y accesorios después.', level: 'Intermedio', days: ['fullA', 'fullB', 'fullC'], dows: [1, 3, 5], goal: 'fuerza', cats: ['fuerza'] },
+  { id: 'strAB', short: 'Fuerza', name: 'Fuerza · Torso / Pierna 4 días', desc: 'Sentadilla, peso muerto, banca y press con descansos largos.', level: 'Intermedio a avanzado', days: ['upperA', 'lowerA', 'upperB', 'lowerB'], dows: [1, 2, 4, 5], goal: 'fuerza', cats: ['fuerza'] },
+  // Definición y pérdida de grasa
+  { id: 'def3', short: 'Definición', name: 'Definición · Cuerpo completo 3 días', desc: 'Básicos para mantener el músculo, aislados en biseries y cardio al final.', level: 'Principiante a intermedio', days: ['fullA', 'fullB', 'fullC'], dows: [1, 3, 5], goal: 'grasa', cats: ['grasa'] },
+  { id: 'def4', short: 'Definición', name: 'Definición · Torso / Pierna 4 días', desc: 'Más frecuencia para gastar más con descansos cortos.', level: 'Intermedio', days: ['upperA', 'lowerA', 'upperB', 'lowerB'], dows: [1, 2, 4, 5], goal: 'grasa', cats: ['grasa'] },
+  // Acondicionamiento
+  { id: 'cond3', short: 'Metabólico', name: 'Acondicionamiento metabólico · 3 días', desc: 'Circuitos por tiempo: kettlebell, saltos, cargas y máquina de cardio.', level: 'Intermedio', days: ['condA', 'condB', 'condC'], dows: [1, 3, 5], goal: 'cond', mins: 45, cats: ['cond', 'grasa'] },
+  { id: 'cond2', short: 'HIIT', name: 'Intervalos (HIIT) · 2 días', desc: 'Dos sesiones cortas para sumar a tu rutina de fuerza.', level: 'Principiante a intermedio', days: ['condA', 'condB'], dows: [2, 4], goal: 'cond', mins: 30, cats: ['cond', 'express'] },
+  { id: 'condHome', short: 'Metabólico', name: 'Acondicionamiento en casa · 3 días', desc: 'Circuitos sin aparatos: saltos, escaladores, sentadillas y lagartijas.', level: 'Principiante a intermedio', days: ['condA', 'condB', 'condC'], dows: [1, 3, 5], goal: 'cond', mins: 30, equip: 'home', cats: ['cond', 'casa'] },
+  { id: 'hyb', short: 'Híbrido', name: 'Fuerza + acondicionamiento · 4 días', desc: 'Dos días de fuerza en torso y pierna y dos de circuitos.', level: 'Intermedio', days: ['upperA', 'condA', 'lowerA', 'condB'], dows: [1, 2, 4, 5], goal: 'mix', cats: ['cond', 'fuerza'] },
+  { id: 'res3', short: 'Resistencia', name: 'Resistencia muscular · 3 días', desc: 'Series de 15 a 20 repeticiones con poco descanso.', level: 'Principiante a intermedio', days: ['fullA', 'fullB', 'fullC'], dows: [1, 3, 5], goal: 'resist', cats: ['resist', 'cond'] },
+  // Potencia
+  { id: 'pow3', short: 'Potencia', name: 'Potencia y atletismo · 3 días', desc: 'Saltos y movimientos olímpicos al inicio, fuerza después.', level: 'Intermedio a avanzado', days: ['powerA', 'powerB', 'powerA'], dows: [1, 3, 5], goal: 'power', cats: ['power'] },
+  { id: 'pow2', short: 'Potencia', name: 'Potencia para deportistas · 2 días', desc: 'Para sumar a tu deporte: saltos, cargadas y básicos.', level: 'Intermedio', days: ['powerA', 'powerB'], dows: [2, 5], goal: 'power', mins: 45, cats: ['power'] },
+  // Descarga
+  { id: 'delFull', short: 'Descarga', name: 'Semana de descarga · Cuerpo completo 3 días', desc: 'Mitad de series y más reserva para recuperar. Úsala cada 4 a 8 semanas.', level: 'Todos', days: ['fullA', 'fullB', 'fullC'], dows: [1, 3, 5], goal: 'deload', cats: ['deload'] },
+  { id: 'delAB', short: 'Descarga', name: 'Semana de descarga · Torso / Pierna 4 días', desc: 'La misma división, con menos volumen e intensidad.', level: 'Todos', days: ['upperA', 'lowerA', 'upperB', 'lowerB'], dows: [1, 2, 4, 5], goal: 'deload', cats: ['deload'] },
+  { id: 'delPPL', short: 'Descarga', name: 'Semana de descarga · Push Pull Legs 3 días', desc: 'Para quien entrena PPL: misma estructura, la mitad de trabajo.', level: 'Todos', days: ['push', 'pull', 'legs'], dows: [1, 3, 5], goal: 'deload', cats: ['deload'] },
+  { id: 'delAct', short: 'Descarga', name: 'Descarga activa · movilidad y cardio suave · 2 días', desc: 'Sin cargas pesadas: movilidad, core y cardio ligero.', level: 'Todos', days: ['mobA', 'mobB'], dows: [2, 5], goal: 'mob', mins: 30, equip: 'home', cats: ['deload', 'mob'] },
+  // Movilidad
+  { id: 'mob2', short: 'Movilidad', name: 'Movilidad y recuperación · 2 días', desc: 'Cadera, columna y hombro para moverte mejor y recuperar.', level: 'Todos', days: ['mobA', 'mobB'], dows: [3, 6], goal: 'mob', mins: 30, equip: 'home', cats: ['mob', 'salud'] },
+  // Glúteo
+  { id: 'glute', short: 'Glúteo', name: 'Glúteo y pierna · 3 días', desc: 'Dos días con énfasis en glúteo y uno de torso.', level: 'Principiante a intermedio', days: ['gluteA', 'upperG', 'gluteB'], dows: [1, 3, 5], goal: 'hip', cats: ['glute'] },
+  { id: 'glute4', short: 'Glúteo', name: 'Glúteo y pierna · 4 días', desc: 'Tres días de tren inferior con glúteo como prioridad y uno de torso.', level: 'Intermedio', days: ['gluteA', 'upperG', 'gluteB', 'lowerB'], dows: [1, 2, 4, 5], goal: 'hip', focus: 'glute', cats: ['glute'] },
+  // Casa y calistenia
+  { id: 'home', short: 'Casa', name: 'En casa sin equipo · 3 días', desc: 'Con tu peso corporal y, si tienes, bandas.', level: 'Principiante', days: ['fullA', 'fullB', 'fullC'], dows: [1, 3, 5], goal: 'grasa', equip: 'home', cats: ['casa', 'inicio'] },
+  { id: 'db3', short: 'Mancuernas', name: 'Mancuernas y banco · 3 días', desc: 'Todo con mancuernas: para casa o gimnasios pequeños.', level: 'Principiante a intermedio', days: ['fullA', 'fullB', 'fullC'], dows: [1, 3, 5], goal: 'hip', equip: 'db', cats: ['casa'] },
+  { id: 'calis3', short: 'Calistenia', name: 'Calistenia · 3 días', desc: 'Peso corporal con barra de dominadas y paralelas.', level: 'Principiante a intermedio', days: ['fullA', 'fullB', 'fullC'], dows: [1, 3, 5], goal: 'hip', equip: 'bar', cats: ['casa'] },
+  { id: 'calisAB', short: 'Calistenia', name: 'Calistenia · Torso / Pierna 4 días', desc: 'Más volumen de dominadas, fondos y pierna a una pierna.', level: 'Intermedio', days: ['upperA', 'lowerA', 'upperB', 'lowerB'], dows: [1, 2, 4, 5], goal: 'hip', equip: 'bar', cats: ['casa'] },
+  // Exprés
+  { id: 'exp3', short: 'Exprés', name: 'Exprés 30 min · Cuerpo completo 3 días', desc: 'Cuatro ejercicios por sesión, lo esencial.', level: 'Todos', days: ['fullA', 'fullB', 'fullC'], dows: [1, 3, 5], goal: 'hip', mins: 30, cats: ['express'] },
+  { id: 'expAB', short: 'Exprés', name: 'Exprés 30 min · Torso / Pierna 4 días', desc: 'Sesiones cortas para días ocupados.', level: 'Intermedio', days: ['upperA', 'lowerA', 'upperB', 'lowerB'], dows: [1, 2, 4, 5], goal: 'hip', mins: 30, cats: ['express'] },
+  // Salud y principiantes
+  { id: 'start2', short: 'Inicio', name: 'Primeros pasos · 2 días', desc: 'Para volver o empezar: técnica, cargas ligeras y mucha reserva.', level: 'Principiante', days: ['fullA', 'fullB'], dows: [1, 4], goal: 'salud', mins: 45, cats: ['inicio', 'salud'] },
+  { id: 'salud3', short: 'Salud', name: 'Salud y movilidad · 3 días', desc: 'Fuerza suave cuidando rodilla y espalda baja. Buena opción para adultos mayores.', level: 'Principiante', days: ['fullA', 'fullB', 'fullC'], dows: [1, 3, 5], goal: 'salud', mins: 45, care: ['rodilla', 'lumbar'], cats: ['salud'] },
 ];
+const RX_CATS = [['hip', 'Hipertrofia'], ['fuerza', 'Fuerza'], ['grasa', 'Definición'], ['cond', 'Acondicionamiento'], ['resist', 'Resistencia'], ['power', 'Potencia'],
+  ['deload', 'Descarga'], ['mob', 'Movilidad'], ['glute', 'Glúteo y pierna'], ['casa', 'Casa y calistenia'], ['express', 'Exprés 30 min'], ['inicio', 'Principiantes'], ['salud', 'Salud']];
 const RX_GOALS = [['hip', 'Ganar músculo'], ['fuerza', 'Fuerza'], ['grasa', 'Perder grasa'], ['salud', 'Salud y condición']];
+// Objetivos que solo salen de las plantillas (no del asistente)
+const RX_GOALS_X = { cond: 'Acondicionamiento', resist: 'Resistencia muscular', power: 'Potencia', deload: 'Descarga', mob: 'Movilidad y recuperación', mix: 'Fuerza y acondicionamiento', phul: 'Fuerza e hipertrofia', str5: 'Fuerza' };
 const RX_EQUIP = [['gym', 'Gimnasio completo', 'GDBKP'], ['db', 'Mancuernas y banco', 'DBK'], ['bar', 'Casa con barra de dominadas', 'BKP'], ['home', 'Casa sin equipo', 'BK']];
 const RX_FOCUS = [['', 'Equilibrado'], ['glute', 'Glúteo y pierna'], ['arms', 'Brazos'], ['shoulders', 'Hombro'], ['back', 'Espalda'], ['chest', 'Pecho']];
 const RX_CARE = [['hombro', 'Hombro'], ['rodilla', 'Rodilla'], ['lumbar', 'Espalda baja']];
@@ -1112,7 +1171,16 @@ function rxOptions(pat, cfg) {
 function rxDose(cfg, pat, rank, dayKey) {
   const comp = !!RX_COMPOUND[pat], g = cfg.goal, lvl = cfg.level;
   let d;
-  if (g === 'str5') d = rank < 3 && comp ? { sets: pat === 'hinge' ? 1 : 5, reps: '5', rir: '2', rest: '3 min' } : { sets: 3, reps: '8-12', rir: '2', rest: '90 s' };
+  const cnd = !!RX_COND[pat], pow = !!RX_POWER[pat];
+  if (pat === 'mob') return { sets: 2, reps: '8-10', rir: '', rest: '30 s' };
+  if (g === 'mob') return pat === 'cond' ? { sets: 1, reps: '10 min', rir: '', rest: '' } : { sets: 2, reps: '10-12', rir: '3', rest: '45 s' };
+  // Acondicionamiento: circuito por tiempo (trabajo 40 s, pausa 20 s) y la máquina de cardio en intervalos
+  if (g === 'cond' || (g === 'mix' && /^cond/.test(dayKey || ''))) return pat === 'cond' ? { sets: 6, reps: '30 s', rir: '', rest: '30 s' } : pat === 'carry' ? { sets: 4, reps: '30 m', rir: '', rest: '20 s' } : { sets: 4, reps: '40 s', rir: '', rest: '20 s' };
+  if (g === 'power') { if (pow) return { sets: 4, reps: pat === 'plyo' ? '3-5' : '3', rir: '3', rest: '2 min' }; if (comp && rank < 2) return { sets: 4, reps: '4-6', rir: '2', rest: '2-3 min' }; return { sets: 2, reps: '8-10', rir: '2', rest: '90 s' }; }
+  if (g === 'resist') return cnd ? { sets: 3, reps: '30 s', rir: '', rest: '30 s' } : { sets: 3, reps: '15-20', rir: '2', rest: '45 s' };
+  if (g === 'deload') { const b = comp ? { sets: 3, reps: '6-10', rir: '2', rest: '2 min' } : { sets: 3, reps: '10-15', rir: '1', rest: '90 s' }; return { sets: Math.max(1, Math.ceil(b.sets / 2)), reps: b.reps, rir: '4', rest: b.rest }; }
+  if (g === 'mix') d = comp && rank < 2 ? { sets: 4, reps: '4-6', rir: '2', rest: '2-3 min' } : comp ? { sets: 3, reps: '6-10', rir: '2', rest: '2 min' } : { sets: 2, reps: '10-12', rir: '2', rest: '90 s' };
+  else if (g === 'str5') d = rank < 3 && comp ? { sets: pat === 'hinge' ? 1 : 5, reps: '5', rir: '2', rest: '3 min' } : { sets: 3, reps: '8-12', rir: '2', rest: '90 s' };
   else if (g === 'phul') { const power = /A$/.test(dayKey); d = power ? (comp ? { sets: 4, reps: '3-5', rir: '2', rest: '3 min' } : { sets: 3, reps: '6-10', rir: '2', rest: '2 min' }) : (comp ? { sets: 3, reps: '8-12', rir: '2', rest: '2 min' } : { sets: 3, reps: '12-15', rir: '1', rest: '90 s' }); }
   else if (g === 'fuerza') d = comp && rank < 2 ? { sets: 5, reps: '3-5', rir: '2', rest: '3 min' } : comp ? { sets: 3, reps: '6-8', rir: '2', rest: '2 min' } : { sets: 2, reps: '10-12', rir: '2', rest: '90 s' };
   else if (g === 'grasa') d = comp ? { sets: 3, reps: '8-12', rir: '2', rest: '90 s' } : { sets: 3, reps: '12-15', rir: '1', rest: '60 s' };
@@ -1138,7 +1206,9 @@ function rxBuildDay(dayKey, cfg, shift) {
     used.add(o[1]); items.push({ pat, opt: o });
   }
   let rank = 0;
-  items.forEach(it => { it.dose = rxDose(cfg, it.pat, RX_COMPOUND[it.pat] ? rank++ : 9, dayKey); });
+  items.forEach(it => { it.dose = rxDose(cfg, it.pat, RX_COMPOUND[it.pat] ? rank++ : 9, dayKey);
+    // Isométricos (plancha, hollow) van por tiempo, no por repeticiones
+    if (/plancha|hollow/i.test(it.opt[0]) && !/ s$/.test(it.dose.reps)) it.dose = Object.assign({}, it.dose, { reps: '30-45 s', rir: '', tempo: '' }); });
   return { key: dayKey, name: def[0], items };
 }
 function rxBuildPlan(cfg) {
@@ -1155,20 +1225,31 @@ function rxSplitFor(cfg) {
   if (n === 5) return { days: ['upperA', 'lowerA', 'push', 'pull', 'legs'], dows: [1, 2, 3, 5, 6] };
   return { days: ['push', 'pull', 'legs', 'push2', 'pull2', 'legs2'], dows: [1, 2, 3, 4, 5, 6] };
 }
-function rxGoalName(g) { return (RX_GOALS.find(x => x[0] === g) || [0, g === 'phul' ? 'Fuerza e hipertrofia' : g === 'str5' ? 'Fuerza' : 'Ganar músculo'])[1]; }
+function rxGoalName(g) { return (RX_GOALS.find(x => x[0] === g) || [0, RX_GOALS_X[g] || 'Ganar músculo'])[1]; }
+// Indicaciones según el tipo de plantilla
+function rxGoalNote(g, dayKey) {
+  if (g === 'cond' || (g === 'mix' && /^cond/.test(dayKey || ''))) return t('Circuito: un ejercicio tras otro (40 s de trabajo y 20 s de pausa). Al terminar la vuelta descansa 1–2 min. Haz 3 o 4 vueltas.');
+  if (g === 'deload') return t('Semana de descarga: la mitad de series y deja 3 o 4 repeticiones en reserva. Úsala cada 4 a 8 semanas o cuando notes mucho cansancio.');
+  if (g === 'mob') return t('Muévete sin dolor y respira lento. Termina con el cardio suave.');
+  if (g === 'power') return t('Los saltos y cargadas van primero y rápidos, con descanso completo; para antes de perder velocidad.');
+  if (g === 'resist') return t('Descansos cortos: busca terminar cada serie con 2 repeticiones en reserva.');
+  return '';
+}
 function rxToRoutines(plan, cfg, title) {
   const tag = title ? title + ' · ' : '';
   return plan.map(d => {
     // perder grasa: los aislados seguidos van en biseries para ahorrar tiempo
     let circ = 0; const cs = d.items.map(() => null);
-    if (cfg.goal === 'grasa') for (let j = 0; j < d.items.length - 1; j++) { if (!RX_COMPOUND[d.items[j].pat] && !RX_COMPOUND[d.items[j + 1].pat] && cs[j] == null) { cs[j] = cs[j + 1] = ++circ; j++; } }
+    const circuit = cfg.goal === 'cond' || cfg.goal === 'resist' || (cfg.goal === 'mix' && /^cond/.test(d.key));
+    if (circuit) d.items.forEach((it, j) => { cs[j] = 1; });
+    else if (cfg.goal === 'grasa') for (let j = 0; j < d.items.length - 1; j++) { if (!RX_COMPOUND[d.items[j].pat] && !RX_COMPOUND[d.items[j + 1].pat] && cs[j] == null) { cs[j] = cs[j + 1] = ++circ; j++; } }
     const exs = d.items.map((it, j) => {
       const c = cs[j];
       return { id: uid(), name: it.opt[0], dbId: !it.opt[1] || (typeof gymDbById === 'function' && window.GYM_DB && !gymDbById(it.opt[1])) ? null : it.opt[1], circuit: c,
         sets: [{ count: it.dose.sets, reps: it.dose.reps, note: '' }], rir: it.dose.rir, rpe: '', tempo: '', rest: it.dose.rest, notes: '' };
     });
     return { id: uid(), name: tag + d.name, tempo: '', source: 'plan', createdAt: Date.now(), _dow: d.dow,
-      meta: { objetivo: rxGoalName(cfg.goal), descanso: '', notas: (cfg.goal === 'grasa' ? t('Suma 20–30 min de cardio moderado o 8–10 mil pasos al día.') + ' ' : '') + t('Ajusta el peso para terminar cada serie con el RIR indicado.') + ((cfg.care || []).length ? ' ' + t('Se evitaron ejercicios que suelen molestar en las zonas que marcaste; si hay dolor, consulta a tu fisioterapeuta.') : '') },
+      meta: { objetivo: rxGoalName(cfg.goal), descanso: '', notas: (rxGoalNote(cfg.goal, d.key) ? rxGoalNote(cfg.goal, d.key) + ' ' : '') + (cfg.goal === 'grasa' ? t('Suma 20–30 min de cardio moderado o 8–10 mil pasos al día.') + ' ' : '') + t('Ajusta el peso para terminar cada serie con el RIR indicado.') + ((cfg.care || []).length ? ' ' + t('Se evitaron ejercicios que suelen molestar en las zonas que marcaste; si hay dolor, consulta a tu fisioterapeuta.') : '') },
       exercises: exs,
       // Calentamiento según el día (plantillas de calentamiento); con objetivo de perder grasa, cardio al final
       warmup: cvWarmupItems(rxWarmupFor(d.key, cfg.equip)),
@@ -1177,7 +1258,7 @@ function rxToRoutines(plan, cfg, title) {
 }
 function rxPreviewHtml(plan) {
   return plan.map((d, i) => `<div class="rx-day"><div class="rx-day-h"><b>${d.name}</b>${d.dow != null ? `<span>${RX_DOW_N[d.dow]}</span>` : ''}</div>
-    ${d.items.map((it, j) => `<div class="rx-ex"><div class="rx-ex-n">${escapeHtml(it.opt[0])}</div><div class="rx-ex-d" translate="no">${it.dose.sets}×${escapeHtml(it.dose.reps)} · RIR ${escapeHtml(it.dose.rir)} · ${escapeHtml(it.dose.rest)}</div>
+    ${d.items.map((it, j) => `<div class="rx-ex"><div class="rx-ex-n">${escapeHtml(it.opt[0])}</div><div class="rx-ex-d" translate="no">${[`${it.dose.sets}×${escapeHtml(it.dose.reps)}`, it.dose.rir ? 'RIR ' + escapeHtml(it.dose.rir) : '', it.dose.rest ? escapeHtml(it.dose.rest) : ''].filter(Boolean).join(' · ')}</div>
       <button class="rx-swap" data-rx-swap="${i}:${j}" aria-label="Cambiar ejercicio">⇄</button></div>`).join('')}</div>`).join('');
 }
 // Vista previa común (plantilla o asistente). ctx.spec: guardar como plantillas del especialista.
@@ -1216,25 +1297,42 @@ function rxOpenPreview(title, cfg, ctx) {
   if (!window.GYM_DB && typeof loadGymDb === 'function') loadGymDb().catch(() => {});
   paint();
 }
-// Catálogo de plantillas prehechas.
+// Catálogo de plantillas prehechas, clasificado (hipertrofia, fuerza, definición, acondicionamiento, descarga…)
+let _rpF = { cat: '', days: 0 };
 function openRoutinePlans(ctx) {
-  openSheet('Plantillas de rutina', `<div class="lk-d" style="margin:0 0 10px;">Divisiones clásicas listas para usar. Eliges tu equipo, revisas los ejercicios y quedan en ${ctx && ctx.spec ? 'tus plantillas para asignarlas' : 'Mis rutinas, programadas en tu semana'}. Después puedes editar todo.</div>
-    <label class="auth-field"><span>Equipo</span><select class="auth-in" id="rp-eq">${RX_EQUIP.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label>
-    ${RX_SPLITS.map((sp, i) => `<button class="rx-card" data-rp="${i}"><b>${sp.name}</b><span>${sp.desc}</span><small><span>${sp.level}</span> · <span translate="no">${sp.dows.map(d => t(RX_DOW_N[d])).join(' ')}</span></small></button>`).join('')}
-    ${ctx && ctx.spec ? `<div class="setting-label" style="margin-top:14px;">Otros deportes</div>${SPORT_ROUTINES.map((r, i) => `<button class="rx-card" data-rp-sport="${i}"><b>${r.name}</b><span>${r.ex.map(e => e[0]).join(' · ')}</span></button>`).join('')}` : '<button class="btn-secondary" id="rp-sport" style="width:100%;margin-top:6px;">Rutinas por deporte</button>'}`);
-  document.querySelectorAll('[data-rp-sport]').forEach(b => b.addEventListener('click', async () => {
-    const r = SPORT_ROUTINES[+b.dataset.rpSport], payload = { name: r.name, meta: { sport: r.sport }, tempo: '', notes: r.note || '', exercises: r.ex.map(e => ({ id: uid(), name: e[0], sets: gymParseSetsText(e[1] + 'x' + e[2]).length ? gymParseSetsText(e[1] + 'x' + e[2]) : [{ count: e[1], reps: e[2], note: '' }] })) };
-    let row = null;
-    try { row = await sbRest('templates?select=id,kind,name,payload', { method: 'POST', body: { kind: 'routine', name: r.name, payload }, headers: { Prefer: 'return=representation' } }); } catch (e) { alert(authErr(e.code)); return; }
-    if (typeof tplSaved === 'function') return tplSaved(row, ctx.forClient, () => openTemplates(ctx.forClient));
-    if (typeof openTemplates === 'function') openTemplates(ctx.forClient);
-  }));
-  document.querySelectorAll('[data-rp]').forEach(b => b.addEventListener('click', () => {
-    const sp = RX_SPLITS[+b.dataset.rp], eq = sp.equip || document.getElementById('rp-eq').value;
-    const goal = sp.goal === 'hip' && eq === 'home' ? 'grasa' : sp.goal;
-    rxOpenPreview(sp.name, { goal, level: /Avanzado/.test(sp.level) ? 'adv' : /^Principiante$/.test(sp.level) ? 'beg' : 'int', equip: eq, mins: 60, focus: '', care: [], days: sp.days, dows: sp.dows }, Object.assign({ prefix: sp.short }, ctx || {}));
-  }));
-  const sb2 = document.getElementById('rp-sport'); if (sb2) sb2.addEventListener('click', () => openSportRoutines());
+  const spec = !!(ctx && ctx.spec), sc = () => { const sb = document.getElementById('sheet-body'); return sb ? sb.scrollTop : 0; };
+  const catN = k => (RX_CATS.find(c => c[0] === k) || [k, k])[1];
+  const paint = keep => {
+    const eqSel = document.getElementById('rp-eq'), eq = eqSel ? eqSel.value : (_rpF.eq || 'gym'), top = keep ? sc() : 0;
+    _rpF.eq = eq;
+    const list = RX_SPLITS.filter(sp => (!_rpF.cat || sp.cats.includes(_rpF.cat)) && (!_rpF.days || sp.days.length === _rpF.days));
+    const dayNs = [...new Set(RX_SPLITS.filter(sp => !_rpF.cat || sp.cats.includes(_rpF.cat)).map(sp => sp.days.length))].sort((x, y) => x - y);
+    const eqName = k => (RX_EQUIP.find(x => x[0] === k) || [0, ''])[1];
+    openSheet('Plantillas de rutina', `<div class="lk-d" style="margin:0 0 10px;">Elige el tipo de entrenamiento, revisa los ejercicios y quedan en ${spec ? 'tus plantillas para asignarlas' : 'Mis rutinas, programadas en tu semana'}. Después puedes editar todo.</div>
+      <div class="pl-chips rp-cats" data-rp-g="cat"><button class="${!_rpF.cat ? 'on' : ''}" data-v="">Todas <small translate="no">${RX_SPLITS.length}</small></button>${RX_CATS.filter(([k]) => RX_SPLITS.some(sp => sp.cats.includes(k))).map(([k, n]) => `<button class="${_rpF.cat === k ? 'on' : ''}" data-v="${k}">${n} <small translate="no">${RX_SPLITS.filter(sp => sp.cats.includes(k)).length}</small></button>`).join('')}<button class="${_rpF.cat === 'deporte' ? 'on' : ''}" data-v="deporte">Deportes <small translate="no">${SPORT_ROUTINES.length}</small></button></div>
+      ${_rpF.cat === 'deporte' ? '' : `${dayNs.length > 1 ? `<div class="pl-chips sub" data-rp-g="days"><button class="${!_rpF.days ? 'on' : ''}" data-v="0">Cualquier número de días</button>${dayNs.map(n => `<button class="${_rpF.days === n ? 'on' : ''}" data-v="${n}" translate="no">${n} ${n === 1 ? t('día') : t('días')}</button>`).join('')}</div>` : ''}
+      <label class="auth-field"><span>Equipo</span><select class="auth-in" id="rp-eq">${RX_EQUIP.map(([k, n]) => `<option value="${k}"${k === eq ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+      ${list.map(sp => `<button class="rx-card" data-rp="${RX_SPLITS.indexOf(sp)}"><span class="rx-cat">${sp.cats.map(catN).slice(0, 2).join(' · ')}</span><b>${sp.name}</b><span>${sp.desc}</span>
+        <small><span>${sp.level}</span> · <span translate="no">${sp.days.length}</span> <span>${sp.days.length === 1 ? 'día' : 'días'}</span> · <span translate="no">${sp.mins || 60} min</span>${sp.equip ? ` · <span>${eqName(sp.equip)}</span>` : ''} · <span translate="no">${sp.dows.map(d => t(RX_DOW_N[d])).join(' ')}</span></small></button>`).join('') || '<div class="sp-empty">Nada con ese filtro.</div>'}`}
+      ${_rpF.cat === 'deporte' ? (spec ? SPORT_ROUTINES.map((r, i) => `<button class="rx-card" data-rp-sport="${i}"><span class="rx-cat">Deportes</span><b>${r.name}</b><span>${r.ex.map(e => e[0]).join(' · ')}</span></button>`).join('') : '<button class="btn-secondary" id="rp-sport" style="width:100%;margin-top:6px;">Ver rutinas por deporte</button>') : ''}`);
+    const body = document.getElementById('sheet-body'); if (body && keep) body.scrollTop = top;
+    document.querySelectorAll('[data-rp-g] button').forEach(x => x.addEventListener('click', () => { const g = x.closest('[data-rp-g]').dataset.rpG; if (g === 'cat') { _rpF.cat = x.dataset.v; _rpF.days = 0; } else _rpF.days = +x.dataset.v; paint(true); }));
+    const es = document.getElementById('rp-eq'); if (es) es.addEventListener('change', () => { _rpF.eq = es.value; });
+    document.querySelectorAll('[data-rp-sport]').forEach(b => b.addEventListener('click', async () => {
+      const r = SPORT_ROUTINES[+b.dataset.rpSport], payload = { name: r.name, meta: { sport: r.sport }, tempo: '', notes: r.note || '', exercises: r.ex.map(e => ({ id: uid(), name: e[0], sets: gymParseSetsText(e[1] + 'x' + e[2]).length ? gymParseSetsText(e[1] + 'x' + e[2]) : [{ count: e[1], reps: e[2], note: '' }] })) };
+      let row = null;
+      try { row = await sbRest('templates?select=id,kind,name,payload', { method: 'POST', body: { kind: 'routine', name: r.name, payload }, headers: { Prefer: 'return=representation' } }); } catch (e) { alert(authErr(e.code)); return; }
+      if (typeof tplSaved === 'function') return tplSaved(row, ctx.forClient, () => openTemplates(ctx.forClient));
+      if (typeof openTemplates === 'function') openTemplates(ctx.forClient);
+    }));
+    document.querySelectorAll('[data-rp]').forEach(b => b.addEventListener('click', () => {
+      const sp = RX_SPLITS[+b.dataset.rp], eqv = sp.equip || (document.getElementById('rp-eq') || {}).value || 'gym';
+      const goal = sp.goal === 'hip' && eqv === 'home' ? 'grasa' : sp.goal;
+      rxOpenPreview(sp.name, { goal, level: /Avanzado/.test(sp.level) ? 'adv' : /^Principiante$/.test(sp.level) ? 'beg' : 'int', equip: eqv, mins: sp.mins || 60, focus: sp.focus || '', care: sp.care || [], days: sp.days, dows: sp.dows }, Object.assign({ prefix: sp.short }, ctx || {}));
+    }));
+    const sb2 = document.getElementById('rp-sport'); if (sb2) sb2.addEventListener('click', () => openSportRoutines());
+  };
+  paint(false);
 }
 // Asistente: preguntas cortas y arma la semana.
 function openRoutineAssistant(ctx) {
@@ -1624,7 +1722,9 @@ function cvWarmupItems(id, o) {
 }
 // Qué calentamiento le toca a un día armado por las plantillas o el asistente de rutinas
 function rxWarmupFor(dayKey, equip) {
+  if (/^mob/.test(dayKey)) return null;
   if (equip && equip !== 'gym') return 'home';
+  if (/^(cond|power)/.test(dayKey)) return 'full';
   if (/^glute/.test(dayKey)) return 'glute';
   if (/^(lower|legs)/.test(dayKey)) return 'lower';
   if (/^(push|chest$|shoulders|shArms)/.test(dayKey)) return 'push';
@@ -1889,9 +1989,11 @@ function exGrp(dbId, name) { try { return typeof gymExGroup === 'function' ? gym
 function exGrpCol(g) { return (typeof GYM_GROUP_HEX !== 'undefined' && GYM_GROUP_HEX[g]) || EX_GRP_HEX[g] || EX_GRP_HEX.otro; }
 // Series válidas: se descartan las vacías (0×0) y el RIR fuera de 0–10
 function exCleanSets(sets, N) {
-  return sets.filter(x => x && x.done && ((N(x.kg) || 0) > 0 || (N(x.reps) || 0) > 0 || x.time)).map(x => {
+  // Series por tiempo (plancha…): los segundos se muestran como el tiempo de la serie
+  const secT = v => { v = Math.round(N(v) || 0); return v <= 0 ? '' : v >= 60 ? Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0') : v + ' s'; };
+  return sets.filter(x => x && x.done && ((N(x.kg) || 0) > 0 || (N(x.reps) || 0) > 0 || x.time || (N(x.sec) || 0) > 0)).map(x => {
     const r = x.rir === '' || x.rir == null ? null : N(x.rir);
-    return Object.assign({}, x, { rir: r != null && !isNaN(r) && r >= 0 && r <= 10 ? r : null });
+    return Object.assign({}, x, { rir: r != null && !isNaN(r) && r >= 0 && r <= 10 ? r : null }, !x.time && secT(x.sec) ? { time: secT(x.sec) } : {});
   });
 }
 // Sensaciones (ánimo 1–5, dolor y RPE 0–10) como números. En la vista del especialista estos datos
