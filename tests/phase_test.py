@@ -29,7 +29,7 @@ with sync_playwright() as p:
     A.click('nav button[data-tab="comida"]'); shot(A,'comida')
     A.evaluate("syncNow()"); A.wait_for_timeout(2500); print('sync',sorted(set(k[1] for k in sb.docs.keys() if k[1] in ('goals','phases'))))
     # coach
-    N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]'); N.wait_for_timeout(1000)
+    N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#sp-list [data-sp-open]'); N.wait_for_timeout(1000)
     N.evaluate("_sp.tab='progress';spOpenClient(_sp.client)"); N.wait_for_timeout(1200); shot(N,'coach_progreso')
     N.evaluate("_sp.tab='plans';spOpenClient(_sp.client)"); N.wait_for_timeout(1200)
     N.click('#sp-goal-new'); N.wait_for_timeout(300); N.click('[data-gt="pr"]'); N.wait_for_timeout(300); shot(N,'coach_obj'); N.fill('#gl-target','120'); N.click('#sheet-save'); N.wait_for_timeout(1500)
@@ -51,6 +51,6 @@ with sync_playwright() as p:
     A.evaluate("asgRefresh(true)"); A.wait_for_timeout(1200); print('A goals tras quitar',A.evaluate("goalsAll().length"))
     print('card',A.evaluate("document.querySelectorAll('#asg-card .asg-item').length"))
     A.evaluate("syncNow()"); A.wait_for_timeout(2500)
-    N.evaluate("_sp.tab='progress';spOpenClient(_sp.client)"); N.wait_for_timeout(1500); print('coach ve', N.evaluate("[...document.querySelectorAll('#sp-report .sp-card-n')].map(x=>x.innerText)"))
-    N.evaluate("document.querySelector('#sp-report .ph-tl').scrollIntoView({block:'start'})"); N.evaluate("window.scrollBy(0,-90)"); shot(N,'coach_prog2')
+    N.evaluate("_sp.tab='resumen';spOpenClient(_sp.client)"); N.wait_for_timeout(1500); print('coach ve', N.evaluate("[...document.querySelectorAll('#sp-tabbody .sp-card-n')].map(x=>x.innerText)"))
+    N.evaluate("document.querySelector('#sp-tabbody .ph-tl').scrollIntoView({block:'start'})"); N.evaluate("window.scrollBy(0,-90)"); shot(N,'coach_prog2')
     print('errs',A.errs,N.errs)

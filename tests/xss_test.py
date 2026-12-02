@@ -42,10 +42,14 @@ with sync_playwright() as p:
     chk="({xss: window.__xss||0, imgs: document.querySelectorAll('#sheet-body img[onerror], #tab-sp-clients img[onerror]').length})"
     A.evaluate(f"openDaySummary('{last}',{{mode:'gym'}})"); A.wait_for_timeout(900); print('atleta resumen:', A.evaluate(chk))
     N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(1200)
-    N.click('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]'); N.wait_for_timeout(1800)
+    N.click('#sp-list [data-sp-open]'); N.wait_for_timeout(1800)
     print('coach ficha:', N.evaluate(chk))
-    for tab in ['progress','logs']:
+    for tab in ['resumen','entrenos','cuerpo','plan','comidas']:
         if N.locator(f'[data-sp-t="{tab}"]').count(): N.click(f'[data-sp-t="{tab}"]'); N.wait_for_timeout(800); print('coach', tab, N.evaluate(chk))
+    if not N.locator('#sp-logs').count():
+        N.click('[data-sp-t="entrenos"]'); N.wait_for_timeout(600)
+        if N.locator('.spf-ses').count(): N.click('.spf-ses'); N.wait_for_timeout(500); print('coach sesión', N.evaluate(chk)); N.evaluate("closeSheet()"); N.wait_for_timeout(300)
+        N.click('#sp-gymcal'); N.wait_for_timeout(800)
     N.evaluate(f"(()=>{{const i=document.querySelector('#sp-logs input[data-lg-pick]'); i.value='{last}'; i.dispatchEvent(new Event('change'))}})()"); N.wait_for_timeout(400)
     print('registro (día manipulado):', N.inner_text('#sp-logs .lg-day').replace('\n',' | ')[:260], N.evaluate(chk))
     link=N.evaluate("spOthers(spClients(_sp.links))[0]")

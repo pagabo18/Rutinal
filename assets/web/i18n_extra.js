@@ -8126,6 +8126,281 @@ window.__I18N_EXTRA = {
    "pt-BR": "Tempo da série",
    "fr": "Tempo de la série"
   },
+  "Por atender": {
+   "en": "Needs attention",
+   "pt-BR": "Para atender",
+   "fr": "À traiter"
+  },
+  "Todo al día": {
+   "en": "All caught up",
+   "pt-BR": "Tudo em dia",
+   "fr": "Tout est à jour"
+  },
+  "Nadie tiene check-ins sin responder, días sin registrar ni dolor alto.": {
+   "en": "No unanswered check-ins, missed logging days or high pain.",
+   "pt-BR": "Ninguém tem check-ins sem resposta, dias sem registro nem dor alta.",
+   "fr": "Aucun bilan sans réponse, jour sans saisie ni douleur élevée."
+  },
+  "Agrega a tu primer atleta con el botón +.": {
+   "en": "Add your first athlete with the + button.",
+   "pt-BR": "Adicione seu primeiro atleta com o botão +.",
+   "fr": "Ajoutez votre premier athlète avec le bouton +."
+  },
+  "1 mensaje sin leer": {
+   "en": "1 unread message",
+   "pt-BR": "1 mensagem não lida",
+   "fr": "1 message non lu"
+  },
+  "mensajes sin leer": {
+   "en": "unread messages",
+   "pt-BR": "mensagens não lidas",
+   "fr": "messages non lus"
+  },
+  "check-ins sin responder": {
+   "en": "unanswered check-ins",
+   "pt-BR": "check-ins sem resposta",
+   "fr": "bilans sans réponse"
+  },
+  "Check-in sin responder": {
+   "en": "Unanswered check-in",
+   "pt-BR": "Check-in sem resposta",
+   "fr": "Bilan sans réponse"
+  },
+  "Mensaje sin leer": {
+   "en": "Unread message",
+   "pt-BR": "Mensagem não lida",
+   "fr": "Message non lu"
+  },
+  "Sin registros desde hace": {
+   "en": "No logs for",
+   "pt-BR": "Sem registros há",
+   "fr": "Aucune saisie depuis"
+  },
+  "Registró ayer": {
+   "en": "Logged yesterday",
+   "pt-BR": "Registrou ontem",
+   "fr": "Saisi hier"
+  },
+  "Último registro hace": {
+   "en": "Last log",
+   "pt-BR": "Último registro há",
+   "fr": "Dernière saisie il y a"
+  },
+  "entreno": {
+   "en": "workout",
+   "pt-BR": "treino",
+   "fr": "séance"
+  },
+  "entrenos": {
+   "en": "workouts",
+   "pt-BR": "treinos",
+   "fr": "séances"
+  },
+  "en 7 días": {
+   "en": "in 7 days",
+   "pt-BR": "em 7 dias",
+   "fr": "sur 7 jours"
+  },
+  "entreno en 7 días": {
+   "en": "workout in 7 days",
+   "pt-BR": "treino em 7 dias",
+   "fr": "séance sur 7 jours"
+  },
+  "entrenos en 7 días": {
+   "en": "workouts in 7 days",
+   "pt-BR": "treinos em 7 dias",
+   "fr": "séances sur 7 jours"
+  },
+  "Tú como atleta": {
+   "en": "You as an athlete",
+   "pt-BR": "Você como atleta",
+   "fr": "Vous en tant qu'athlète"
+  },
+  "Ponte rutinas, dietas, objetivos y fases a ti mismo": {
+   "en": "Give yourself routines, diets, goals and phases",
+   "pt-BR": "Defina rotinas, dietas, objetivos e fases para você",
+   "fr": "Attribuez-vous routines, régimes, objectifs et phases"
+  },
+  "Entrenos": {
+   "en": "Workouts",
+   "pt-BR": "Treinos",
+   "fr": "Séances"
+  },
+  "Cuerpo": {
+   "en": "Body",
+   "pt-BR": "Corpo",
+   "fr": "Corps"
+  },
+  "Peso por semana": {
+   "en": "Weight by week",
+   "pt-BR": "Peso por semana",
+   "fr": "Poids par semaine"
+  },
+  "promedio de cada semana": {
+   "en": "average of each week",
+   "pt-BR": "média de cada semana",
+   "fr": "moyenne de chaque semaine"
+  },
+  "En": {
+   "en": "In",
+   "pt-BR": "Em",
+   "fr": "En"
+  },
+  "peso × reps": {
+   "en": "weight × reps",
+   "pt-BR": "peso × reps",
+   "fr": "poids × reps"
+  },
+  "Sin entrenos esta semana.": {
+   "en": "No workouts this week.",
+   "pt-BR": "Sem treinos nesta semana.",
+   "fr": "Aucune séance cette semaine."
+  },
+  "Aún no registra entrenamientos.": {
+   "en": "No workouts logged yet.",
+   "pt-BR": "Ainda não registrou treinos.",
+   "fr": "Aucune séance enregistrée pour l'instant."
+  },
+  "hechos": {
+   "en": "done",
+   "pt-BR": "feitos",
+   "fr": "faites"
+  },
+  "volumen": {
+   "en": "volume",
+   "pt-BR": "volume",
+   "fr": "volume"
+  },
+  "Peso, reps y RIR de cada ejercicio en el tiempo": {
+   "en": "Weight, reps and RIR of each exercise over time",
+   "pt-BR": "Peso, reps e RIR de cada exercício ao longo do tempo",
+   "fr": "Poids, reps et RIR de chaque exercice dans le temps"
+  },
+  "Calendario de entrenos": {
+   "en": "Workout calendar",
+   "pt-BR": "Calendário de treinos",
+   "fr": "Calendrier des séances"
+  },
+  "Todos sus registros por día": {
+   "en": "All their logs by day",
+   "pt-BR": "Todos os registros por dia",
+   "fr": "Toutes ses saisies par jour"
+  },
+  "Toca una fila para editarla, ver sus cargas o quitarla.": {
+   "en": "Tap a row to edit it, see its loads or remove it.",
+   "pt-BR": "Toque em uma linha para editá-la, ver as cargas ou removê-la.",
+   "fr": "Touchez une ligne pour la modifier, voir ses charges ou la retirer."
+  },
+  "Editar fases": {
+   "en": "Edit phases",
+   "pt-BR": "Editar fases",
+   "fr": "Modifier les phases"
+  },
+  "Agendar cita": {
+   "en": "Schedule appointment",
+   "pt-BR": "Agendar consulta",
+   "fr": "Planifier un rendez-vous"
+  },
+  "Copiar resumen de la semana": {
+   "en": "Copy weekly summary",
+   "pt-BR": "Copiar resumo da semana",
+   "fr": "Copier le résumé de la semaine"
+  },
+  "Guardar PDF del resumen": {
+   "en": "Save summary as PDF",
+   "pt-BR": "Salvar PDF do resumo",
+   "fr": "Enregistrer le résumé en PDF"
+  },
+  "Ajustar rutina": {
+   "en": "Adjust routine",
+   "pt-BR": "Ajustar rotina",
+   "fr": "Ajuster la routine"
+  },
+  "Comentar": {
+   "en": "Comment",
+   "pt-BR": "Comentar",
+   "fr": "Commenter"
+  },
+  "Plan:": {
+   "en": "Plan:",
+   "pt-BR": "Plano:",
+   "fr": "Plan :"
+  },
+  "Todos los cálculos": {
+   "en": "All calculations",
+   "pt-BR": "Todos os cálculos",
+   "fr": "Tous les calculs"
+  },
+  "IMC, % de grasa por fórmula, somatotipo, gasto energético, pliegues y perímetros": {
+   "en": "BMI, body fat % by formula, somatotype, energy expenditure, skinfolds and girths",
+   "pt-BR": "IMC, % de gordura por fórmula, somatotipo, gasto energético, dobras e perímetros",
+   "fr": "IMC, % de graisse par formule, somatotype, dépense énergétique, plis et périmètres"
+  },
+  "Última evaluación": {
+   "en": "Latest assessment",
+   "pt-BR": "Última avaliação",
+   "fr": "Dernière évaluation"
+  },
+  "sin hacer": {
+   "en": "missed",
+   "pt-BR": "não feitos",
+   "fr": "manquées"
+  },
+  "Tu progreso · peso por semana": {
+   "en": "Your progress · weight by week",
+   "pt-BR": "Seu progresso · peso por semana",
+   "fr": "Vos progrès · poids par semaine"
+  },
+  "Registra tu peso varios días para ver cómo va cada semana": {
+   "en": "Log your weight on several days to see each week",
+   "pt-BR": "Registre seu peso em vários dias para ver cada semana",
+   "fr": "Notez votre poids plusieurs jours pour voir chaque semaine"
+  },
+  "Lo que reporta cada semana y tus respuestas": {
+   "en": "What they report each week and your replies",
+   "pt-BR": "O que ele relata a cada semana e suas respostas",
+   "fr": "Ce qu'il signale chaque semaine et vos réponses"
+  },
+  "igual que la vez pasada": {
+   "en": "same as last time",
+   "pt-BR": "igual à última vez",
+   "fr": "comme la dernière fois"
+  },
+  "Más opciones": {
+   "en": "More options",
+   "pt-BR": "Mais opções",
+   "fr": "Plus d'options"
+  },
+  "Sin series registradas.": {
+   "en": "No sets logged.",
+   "pt-BR": "Sem séries registradas.",
+   "fr": "Aucune série enregistrée."
+  },
+  "sin registros todavía": {
+   "en": "no logs yet",
+   "pt-BR": "sem registros ainda",
+   "fr": "aucune saisie pour l'instant"
+  },
+  "registró hoy": {
+   "en": "logged today",
+   "pt-BR": "registrou hoje",
+   "fr": "a saisi aujourd'hui"
+  },
+  "registró ayer": {
+   "en": "logged yesterday",
+   "pt-BR": "registrou ontem",
+   "fr": "a saisi hier"
+  },
+  "último registro hace": {
+   "en": "last log",
+   "pt-BR": "último registro há",
+   "fr": "dernière saisie il y a"
+  },
+  "ejercicio": {
+   "en": "exercise",
+   "pt-BR": "exercício",
+   "fr": "exercice"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

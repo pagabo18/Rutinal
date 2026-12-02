@@ -31,8 +31,8 @@ with sync_playwright() as p:
     shot(N,'esp_editor_dieta'); N.click('#sheet-save'); N.wait_for_timeout(900)
     for i in range(2):
         N.locator('#tab-sp-templates [data-tp-assign]').nth(i).click(); N.wait_for_timeout(600); N.check('[data-as-c="0"]'); N.fill('#as-note','Empieza ligero esta semana' if i==0 else 'Tu plan de esta etapa'); N.click('#sheet-save'); N.wait_for_timeout(900)
-    N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]'); N.wait_for_timeout(900)
-    N.click('#sp-c-appt'); N.wait_for_timeout(600); N.fill('#ap-title','Revisión mensual'); N.fill('#ap-time','23:55'); N.click('#sheet-save'); N.wait_for_timeout(1200); N.evaluate("closeSheet()")
+    N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#sp-list [data-sp-open]'); N.wait_for_timeout(900)
+    N.click('#sp-c-more'); N.wait_for_timeout(300); N.click('[data-more="appt"]'); N.wait_for_timeout(600); N.fill('#ap-title','Revisión mensual'); N.fill('#ap-time','23:55'); N.click('#sheet-save'); N.wait_for_timeout(1200); N.evaluate("closeSheet()")
     N.evaluate("_sp.tab='assess'"); N.evaluate("spOpenClient(_sp.client)"); N.wait_for_timeout(1200)
     def antfill(vals,date):
         N.click('#ant-new'); N.wait_for_timeout(500)
@@ -67,7 +67,7 @@ with sync_playwright() as p:
     A.evaluate("document.getElementById('sheet-body').scrollTop=430"); A.wait_for_timeout(200); A.screenshot(path='/tmp/t/ck_form2.png')
     A.click('#sheet-save'); A.wait_for_timeout(1800); A.screenshot(path='/tmp/t/ck_mine.png'); A.evaluate("closeSheet()"); A.wait_for_timeout(400)
     N.evaluate("_sp.ckPend=null"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(500); N.click('nav button[data-tab="sp-home"]'); N.wait_for_timeout(1500); N.screenshot(path='/tmp/t/ck_sp_home.png')
-    N.click('[data-sp-ck]'); N.wait_for_timeout(1500); N.evaluate("document.getElementById('sp-ck').scrollIntoView()"); N.wait_for_timeout(300); N.screenshot(path='/tmp/t/ck_sp1.png')
+    N.click('.sp-at-row[data-sp-at="ck"]'); N.wait_for_timeout(2500); N.evaluate("document.getElementById('sp-ck').scrollIntoView()"); N.wait_for_timeout(300); N.screenshot(path='/tmp/t/ck_sp1.png')
     N.evaluate("window.scrollBy(0,700)"); N.wait_for_timeout(300); N.click('[data-ck-q]'); N.fill('#ck-reply','Muy buena semana. Sí, cambia el arroz por papa: 1 equivalente = media papa. Seguimos igual.'); N.screenshot(path='/tmp/t/ck_sp2.png')
     N.click('#ck-send'); N.wait_for_timeout(1500)
     A.evaluate("ckRefresh(true)"); A.wait_for_timeout(1200); A.evaluate("window.scrollTo(0,0)"); A.screenshot(path='/tmp/t/ck_hoy2.png'); A.evaluate("window.scrollTo(0,640)"); A.wait_for_timeout(300); A.screenshot(path='/tmp/t/ck_hoy3.png')

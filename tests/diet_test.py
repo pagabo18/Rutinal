@@ -29,8 +29,8 @@ with sync_playwright() as p:
     N.click('#tab-sp-templates [data-tp-assign]'); N.wait_for_timeout(600); N.locator('[data-as-c]').last.check(); N.click('#sheet-save'); N.wait_for_timeout(900)
     A.evaluate("asgRefresh(true)"); A.wait_for_timeout(900); A.click('nav button[data-tab="comida"]'); A.wait_for_timeout(500); print('9 ana ve plan:',A.evaluate("[...document.querySelectorAll('.mc-plan')].map(x=>x.innerText.replace(/\\n+/g,' | ')).join(' || ')")[:260])
     # editar la copia de ana
-    N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]'); N.wait_for_timeout(900)
-    N.click('[data-asg-diet]'); N.wait_for_timeout(400); print('10 editar copia:',N.inner_text('#sheet-title'),'|',body(N)[:90]); N.fill('[data-de-g="lunch:0"]','250'); N.click('#sheet-save'); N.wait_for_timeout(900)
+    N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#sp-list [data-sp-open]'); N.wait_for_timeout(900)
+    N.click('[data-sp-t="plan"]'); N.wait_for_timeout(300); N.click('[data-pl-open]:has(+ span [data-asg-diet])'); N.wait_for_timeout(300); N.click('[data-pl-act="asg-diet"]'); N.wait_for_timeout(400); print('10 editar copia:',N.inner_text('#sheet-title'),'|',body(N)[:90]); N.fill('[data-de-g="lunch:0"]','250'); N.click('#sheet-save'); N.wait_for_timeout(900)
     A.evaluate("asgRefresh(true); msgRefresh(true)"); A.wait_for_timeout(900); A.click('nav button[data-tab="hoy"]'); A.click('nav button[data-tab="comida"]'); A.wait_for_timeout(500)
     print('11 ana tras cambio:',A.evaluate("[...document.querySelectorAll('.mc-plan-l')].map(x=>x.innerText.replace(/\\n+/g,' | ')).join(' || ')")[:200],'| chat:',A.evaluate("JSON.stringify(Object.values(msgCache().last).map(x=>x.body))"))
     print('  plantilla intacta:',N.evaluate("(async()=>{const r=await sbRest('templates?select=payload');return r[0].payload.meals.lunch[0].grams})()"))

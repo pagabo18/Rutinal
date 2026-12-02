@@ -28,8 +28,8 @@ with sync_playwright() as p:
     shot(N,'esp_editor_dieta'); N.click('#sheet-save'); N.wait_for_timeout(900)
     for i in range(2):
         N.locator('#tab-sp-templates [data-tp-assign]').nth(i).click(); N.wait_for_timeout(600); N.check('[data-as-c="0"]'); N.fill('#as-note','Empieza ligero esta semana' if i==0 else 'Tu plan de esta etapa'); N.click('#sheet-save'); N.wait_for_timeout(900)
-    N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]'); N.wait_for_timeout(900)
-    N.click('#sp-c-appt'); N.wait_for_timeout(600); N.fill('#ap-title','Revisión mensual'); N.fill('#ap-time','23:55'); N.click('#sheet-save'); N.wait_for_timeout(1200); N.evaluate("closeSheet()")
+    N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#sp-list [data-sp-open]'); N.wait_for_timeout(900)
+    N.click('#sp-c-more'); N.wait_for_timeout(300); N.click('[data-more="appt"]'); N.wait_for_timeout(600); N.fill('#ap-title','Revisión mensual'); N.fill('#ap-time','23:55'); N.click('#sheet-save'); N.wait_for_timeout(1200); N.evaluate("closeSheet()")
     N.evaluate("_sp.tab='assess'"); N.evaluate("spOpenClient(_sp.client)"); N.wait_for_timeout(1200)
     def antfill(vals,date):
         N.click('#ant-new'); N.wait_for_timeout(500)
@@ -58,5 +58,5 @@ with sync_playwright() as p:
     A.evaluate("(()=>{const w=S.get('weight_log',{})||{};[[1,78.6],[2,78.9],[3,79.0],[5,79.3],[8,79.6],[9,79.9],[11,80.1],[12,80.0]].forEach(([d,v])=>{w[keyDate(new Date(Date.now()-d*864e5))]=v});w[keyDate()]=78.4;S.set('weight_log',w)})()")
     A.click('nav button[data-tab="hoy"]'); A.wait_for_timeout(800); A.evaluate("renderHoyDash();document.querySelector('.hd-prog').scrollIntoView({block:'center'})"); A.wait_for_timeout(400); A.screenshot(path='/tmp/t/body1.png')
     A.click('.hd-prog [data-hd-weight]'); A.wait_for_timeout(600); A.screenshot(path='/tmp/t/body2.png'); A.evaluate("closeSheet()"); A.wait_for_timeout(300)
-    A.click('.hd-prog .hd-prog-m'); A.wait_for_timeout(1500); A.screenshot(path='/tmp/t/body3.png')
+    A.click('.hd-prog .hd-k > span'); A.wait_for_timeout(1500); A.screenshot(path='/tmp/t/body3.png')
     print('errs',A.errs); b.close()

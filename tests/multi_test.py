@@ -20,10 +20,10 @@ with sync_playwright() as p:
     A.evaluate("openLinks()"); A.wait_for_timeout(500); A.fill('#lk-code',code); A.click('#lk-go'); A.wait_for_timeout(500); print('3 vista previa:',body(A)[:230]); A.click('#lk-accept'); A.wait_for_timeout(900)
     print('4 mis especialistas:',body(A)[:230],'| filas',A.locator('[data-lk-notes]').count()); A.evaluate("closeSheet()"); A.wait_for_timeout(500)
     A.evaluate("msgRefresh(true)"); A.wait_for_timeout(700); print('5 Hoy mensajes: botón',A.locator('#hd-chat').count())
-    N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); print('6 lista:',sec(N,'sp-clients')[:200],'| filas',N.locator('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]').count())
-    N.click('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]'); N.wait_for_timeout(1000); print('7 ficha:',sec(N,'sp-clients')[:140])
-    N.click('[data-sp-t="progress"]'); N.wait_for_timeout(500); t=N.inner_text('#sp-tabbody').replace('\n',' | '); print('8 progreso tiene nutri y gym:','DÍAS CON COMIDAS' in t.upper(), 'ENTRENAMIENTOS' in t.upper())
-    N.click('#sp-c-assign'); N.wait_for_timeout(600); print('9 tipos asignables:',N.evaluate("[...document.querySelectorAll('[data-tp-new]')].map(b=>b.dataset.tpNew).join(',')")); N.evaluate("closeSheet()")
+    N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); print('6 lista:',sec(N,'sp-clients')[:200],'| filas',N.locator('#sp-list [data-sp-open]').count())
+    N.click('#sp-list [data-sp-open]'); N.wait_for_timeout(1000); print('7 ficha:',sec(N,'sp-clients')[:140])
+    N.click('[data-sp-t="entrenos"]'); N.wait_for_timeout(500); t=N.inner_text('#sp-tabbody').replace('\n',' | '); print('8 progreso tiene nutri y gym:','DÍAS CON COMIDAS' in t.upper(), 'ENTRENAMIENTOS' in t.upper())
+    N.click('#sp-c-more'); N.wait_for_timeout(300); N.click('[data-more="assign"]'); N.wait_for_timeout(600); print('9 tipos asignables:',N.evaluate("[...document.querySelectorAll('[data-tp-new]')].map(b=>b.dataset.tpNew).join(',')")); N.evaluate("closeSheet()")
     # plantilla de rutina (coach) y metas (nutri) al mismo entrenado
     N.click('nav button[data-tab="sp-templates"]'); N.wait_for_timeout(600); N.click('#tab-sp-templates [data-tp-new="targets"]'); N.wait_for_timeout(300); N.fill('#te-name','Metas'); N.fill('#te-kcal','2100'); N.fill('#te-p','150'); N.click('#sheet-save'); N.wait_for_timeout(800); (N.click('#ts-done') if N.locator('#ts-done').count() else None); N.wait_for_timeout(300)
     N.click('#tab-sp-templates [data-tp-new="routine"]'); N.wait_for_timeout(300); N.click('#sheet-save'); N.wait_for_timeout(800); (N.click('#ts-done') if N.locator('#ts-done').count() else None); N.wait_for_timeout(300)
@@ -39,7 +39,7 @@ with sync_playwright() as p:
     A.evaluate("openLinks()"); A.wait_for_timeout(600); A.click('[data-lk-stop]'); A.wait_for_timeout(500); print('14 elegir servicio:',body(A)[:200]); A.click('[data-end-role="nutriologo"]'); A.wait_for_timeout(1200)
     print('15 quitó solo nutriólogo:',sorted((l['role'],l['status']) for l in sb.links),'|',body(A)[:90],'| metas asignadas terminadas',[r['status'] for r in sb.tables['assignments'] if r['kind']=='targets'])
     A.evaluate("closeSheet()"); A.wait_for_timeout(300)
-    N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]'); N.wait_for_timeout(900); N.click('#sp-c-end'); N.wait_for_timeout(900); print('16 con un servicio termina directo:',sorted((l['role'],l['status']) for l in sb.links))
+    N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#sp-list [data-sp-open]'); N.wait_for_timeout(900); N.click('#sp-c-more'); N.wait_for_timeout(300); N.click('[data-more="end"]'); N.wait_for_timeout(900); print('16 con un servicio termina directo:',sorted((l['role'],l['status']) for l in sb.links))
     # peso en lb en perfil y tendencias
     A.evaluate("S.set('body_unit','lb'); openNutriTrends()"); A.wait_for_timeout(600); print('17 tendencias lb:',A.get_attribute('#trend-weight','placeholder')); A.fill('#trend-weight','171'); A.click('#trend-weight-save'); A.wait_for_timeout(500); print('   guardado kg:',A.evaluate("S.get('weight_log',{})[keyDate()]"),'perfil',A.evaluate("nutriProfile().weightKg"))
     print('errors',N.errs,A.errs); b.close()

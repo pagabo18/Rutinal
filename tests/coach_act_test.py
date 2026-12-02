@@ -28,8 +28,8 @@ with sync_playwright() as p:
     shot(N,'esp_editor_dieta'); N.click('#sheet-save'); N.wait_for_timeout(900)
     for i in range(2):
         N.locator('#tab-sp-templates [data-tp-assign]').nth(i).click(); N.wait_for_timeout(600); N.check('[data-as-c="0"]'); N.fill('#as-note','Empieza ligero esta semana' if i==0 else 'Tu plan de esta etapa'); N.click('#sheet-save'); N.wait_for_timeout(900)
-    N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]'); N.wait_for_timeout(900)
-    N.click('#sp-c-appt'); N.wait_for_timeout(600); N.fill('#ap-title','Revisión mensual'); N.fill('#ap-time','23:55'); N.click('#sheet-save'); N.wait_for_timeout(1200); N.evaluate("closeSheet()")
+    N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#sp-list [data-sp-open]'); N.wait_for_timeout(900)
+    N.click('#sp-c-more'); N.wait_for_timeout(300); N.click('[data-more="appt"]'); N.wait_for_timeout(600); N.fill('#ap-title','Revisión mensual'); N.fill('#ap-time','23:55'); N.click('#sheet-save'); N.wait_for_timeout(1200); N.evaluate("closeSheet()")
     N.evaluate("_sp.tab='assess'"); N.evaluate("spOpenClient(_sp.client)"); N.wait_for_timeout(1200)
     def antfill(vals,date):
         N.click('#ant-new'); N.wait_for_timeout(500)
@@ -58,8 +58,8 @@ with sync_playwright() as p:
     A.evaluate("S.set('athlete_profile',{sports:['fuerza','running','hyrox'],level:'Intermedio',days:5,goal:'Bajar de 50 min en 10 km',marks:{running:{k10:'52:30',k5:'24:50'},fuerza:{sq:'120'}}});S.set('act_log',{[keyDate()]:[{id:'a1',sport:'running',type:'Tempo',dist_km:10,time:3150,hr:158,rpe:7}],[keyDate(new Date(Date.now()-2*864e5))]:[{id:'a2',sport:'hyrox',type:'Media simulación',time:2900,rpe:9,notes:'Sled pesado'}]})")
     A.evaluate("syncNow()"); A.wait_for_timeout(2500)
     synced=[k for k in sb.docs.keys() if k[1] in ('act_log','athlete_profile')]
-    N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(500); N.evaluate("_sp.tab='progress'; spOpenClient(_sp.client||spClients(_sp.links)[0])"); N.wait_for_timeout(2000)
-    N.evaluate("(document.querySelector('#sp-report .sp-card:last-child')||document.body).scrollIntoView({block:'end'})"); N.wait_for_timeout(400); N.screenshot(path='/tmp/t/co1.png')
-    has=N.evaluate("document.getElementById('sp-report').innerText.includes('Perfil de atleta')+','+document.getElementById('sp-report').innerText.includes('Cardio y otros deportes')")
+    N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(500); N.evaluate("_sp.tab='entrenos'; spOpenClient(_sp.client||spClients(_sp.links)[0])"); N.wait_for_timeout(2000)
+    N.evaluate("(document.querySelector('#sp-tabbody .sp-card:last-child')||document.body).scrollIntoView({block:'end'})"); N.wait_for_timeout(400); N.screenshot(path='/tmp/t/co1.png')
+    has=N.evaluate("document.getElementById('sp-tabbody').innerText.includes('Perfil de atleta')+','+document.getElementById('sp-tabbody').innerText.includes('Cardio y otros deportes')")
     A.click('nav button[data-tab="gym"]'); A.wait_for_timeout(700); A.evaluate("document.querySelector('.gym-hist-v')&&document.querySelector('.gym-hist-v').scrollIntoView({block:'center'})"); A.wait_for_timeout(300); A.screenshot(path='/tmp/t/co2.png')
     print('errs',A.errs,N.errs,'synced',synced,'coach sees',has); b.close()

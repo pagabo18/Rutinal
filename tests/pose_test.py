@@ -34,8 +34,8 @@ with sync_playwright() as p:
     A.evaluate("openPhotos()"); A.wait_for_timeout(1500); shot(A,'comparar',900)
     A.select_option('[data-cmp="a"]','1'); A.wait_for_timeout(500); print('poses comparables',A.locator('[data-cmp-pose]').count())
     # coach
-    N.evaluate("closeSheet()"); N.wait_for_timeout(300); N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]'); N.wait_for_timeout(1000)
+    N.evaluate("closeSheet()"); N.wait_for_timeout(300); N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(900); N.click('#sp-list [data-sp-open]'); N.wait_for_timeout(1000)
     N.evaluate("_sp.tab='checkins';spOpenClient(_sp.client)"); N.wait_for_timeout(2200); print('coach pares',N.locator('#sp-ck .ph-cmp').count(), N.locator('#sp-ck .ph-cmp figure').count())
     N.evaluate("document.querySelector('#sp-ck .ph-cmp').scrollIntoView({block:'center'})"); shot(N,'coach_ck',900)
-    N.evaluate("_sp.tab='progress';spOpenClient(_sp.client)"); N.wait_for_timeout(2200); N.evaluate("document.getElementById('sp-photos').scrollIntoView({block:'start'})"); N.evaluate("window.scrollBy(0,-80)"); shot(N,'coach_fotos',900)
+    N.evaluate("_sp.tab='assess';spOpenClient(_sp.client)"); N.wait_for_timeout(2200); N.evaluate("document.getElementById('sp-photos').scrollIntoView({block:'start'})"); N.evaluate("window.scrollBy(0,-80)"); shot(N,'coach_fotos',900)
     print('errs',A.errs,N.errs)

@@ -25,7 +25,7 @@ def link(S,A,user,pw):
     if S.locator('#sheet-save').is_visible() and not S.locator('.lk-code').count(): S.click('#sheet-save'); S.wait_for_timeout(600)
     code=S.inner_text('.lk-code'); S.evaluate("closeSheet()")
     A.evaluate("openLinks()"); A.wait_for_timeout(500); A.fill('#lk-code',code); A.click('#lk-go'); A.wait_for_timeout(500); A.click('#lk-accept'); A.wait_for_timeout(700); A.evaluate("closeSheet()")
-    S.evaluate("_sp.at=0"); S.click('nav button[data-tab="sp-clients"]'); S.wait_for_timeout(900); S.click('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]'); S.wait_for_timeout(1000); S.click('[data-sp-t="progress"]'); S.wait_for_timeout(400)
+    S.evaluate("_sp.at=0"); S.click('nav button[data-tab="sp-clients"]'); S.wait_for_timeout(900); S.click('#sp-list [data-sp-open]'); S.wait_for_timeout(1000); S.click('[data-sp-t="entrenos"]'); S.wait_for_timeout(400)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     A=ctx2(b,SEEDA); login(A,'ana','secreta1',True); A.wait_for_timeout(800)
@@ -33,7 +33,7 @@ with sync_playwright() as p:
     I.wait_for_timeout(300)
     print('TARJETA:', I.inner_text('#sp-cardio').replace('\n',' | ') if I.locator('#sp-cardio').count() else None)
     print('svg:', I.locator('#sp-cardio svg polyline').count(), 'tira ok:', I.locator('#sp-cardio .cd-wd.ok').count())
-    I.context.grant_permissions(['clipboard-read','clipboard-write']); I.click('#sp-rep-copy'); I.wait_for_timeout(300); print('COPIA:',[l for l in I.evaluate("navigator.clipboard.readText()").split('\n') if 'aso' in l or 'ardio' in l])
+    I.context.grant_permissions(['clipboard-read','clipboard-write']); I.click('#sp-c-more'); I.wait_for_timeout(300); I.click('[data-more="copy"]'); I.wait_for_timeout(300); print('COPIA:',[l for l in I.evaluate("navigator.clipboard.readText()").split('\n') if 'aso' in l or 'ardio' in l])
     I.locator('#sp-cardio').scroll_into_view_if_needed(); I.wait_for_timeout(200); I.locator('#sp-cardio').screenshot(path='/tmp/g/sp_cardio.png')
     N=ctx2(b,"localStorage.setItem('rutinal_lang','%s');"%lang); link(N,A,'nora','secreta3')
     print('NUTRI ve tarjeta:', N.locator('#sp-cardio').count(), '| líneas pasos:', len([1 for x in N.locator('.sp-sum-l').all_inner_texts() if 'asos' in x]))

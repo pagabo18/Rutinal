@@ -46,8 +46,8 @@ with sync_playwright() as p:
     A.evaluate("openGymExerciseInfo('rd','a')"); A.wait_for_timeout(800); print('botón en ficha:', A.locator('#gym-prog').count())
     # especialista
     N.evaluate("_sp.at=0"); N.click('nav button[data-tab="sp-clients"]'); N.wait_for_timeout(1200)
-    N.click('#tab-sp-clients .sp-row:not(.sp-self)[data-sp-open]'); N.wait_for_timeout(1800)
-    N.click('[data-sp-t="progress"]'); N.wait_for_timeout(800)
+    N.click('#sp-list [data-sp-open]'); N.wait_for_timeout(1800)
+    N.click('[data-sp-t="entrenos"]'); N.wait_for_timeout(800)
     print('vol coach líneas:', N.locator('#sp-tabbody .vgc').count(), N.locator('#sp-tabbody .vgc-leg').inner_text().replace('\n',' ') if N.locator('#sp-tabbody .vgc-leg').count() else '')
     if N.locator('#sp-tabbody .vgc').count(): N.locator('#sp-tabbody .vgc').first.scroll_into_view_if_needed(); N.wait_for_timeout(300); shot(N,'p6_coach_vol')
     print('botón coach:', N.locator('#sp-exlog').count(), '| filas récord clicables:', N.locator('[data-rec-key]').count())

@@ -2769,6 +2769,79 @@
   .gym-hist-more { width: 100%; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; padding: 12px 0; cursor: pointer; text-align: left; }
   .act-one { display: flex; align-items: center; gap: 12px; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; font: inherit; color: var(--text); text-align: left; cursor: pointer; }
   .act-one > span:first-child { flex: 1; display: grid; gap: 2px; } .act-one b { font-size: 15px; } .act-one small { font-size: 12.5px; color: var(--text-3); }
+  /* Especialista: Inicio, Atletas y ficha más simples */
+  .sp-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .sp-top .sp-hello { margin: 0; }
+  .sp-round { position: relative; width: 44px; height: 44px; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .sp-round.has-dot::after { content: ''; position: absolute; top: 8px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: #DC2626; border: 2px solid var(--surface); }
+  .sp-box { display: block; width: 100%; box-sizing: border-box; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 4px 14px; margin-bottom: 10px; text-align: left; font: inherit; color: inherit; }
+  .sp-box-h { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0 4px; }
+  .sp-box-h b { font-size: 15px; } .sp-box-h small { color: var(--text-3); font-size: 13px; }
+  .sp-box.sp-ok { padding: 14px; } .sp-box.sp-ok b { display: block; font-size: 15px; } .sp-box.sp-ok span { display: block; color: var(--text-3); font-size: 13px; margin-top: 3px; }
+  .sp-at-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 0; border: 0; border-top: 1px solid var(--border); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 52px; }
+  .sp-box-h + .sp-at-row, .sp-list .sp-at-row:first-child { border-top: 0; }
+  .sp-at-row .sp-row-b, .sp-line .sp-row-b, .pl-row .sp-row-b, .spf-ck .sp-row-b { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+  .sp-row-n { font-weight: 600; font-size: 15px; } .sp-row-d { font-size: 13px; color: var(--text-3); white-space: normal; } .sp-row-d .warn { color: #C2410C; }
+  .sp-row-r { font-size: 12px; color: var(--text-3); }
+  .sp-pill { flex: 0 0 auto; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; background: var(--surface-2); color: var(--text); }
+  .sp-pill.dark { background: var(--text); color: var(--surface); }
+  .sp-line { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; min-height: 56px; }
+  .sp-date { width: 40px; text-align: center; flex: 0 0 auto; } .sp-date b { display: block; font-size: 18px; } .sp-date small { font-size: 11px; color: var(--text-3); text-transform: uppercase; }
+  .sp-dot { width: 10px; height: 10px; border-radius: 50%; background: #DC2626; flex: 0 0 auto; }
+  .sp-ok-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #16A34A; margin-right: 6px; vertical-align: 1px; }
+  .sp-slots { font-size: 13px; color: var(--text-3); padding: 0 4px 12px; }
+  .sp-lf { margin: 0 0 10px; }
+  .spf-head { display: flex; align-items: center; gap: 12px; margin: 6px 0 4px; }
+  .spf-head .sp-av.big { width: 48px; height: 48px; font-size: 19px; margin: 0; flex: 0 0 auto; }
+  .spf-hn { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .spf-hn b { font-size: 20px; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .spf-hn small { font-size: 13px; color: var(--text-3); }
+  .spf-tabs { overflow-x: auto; scrollbar-width: none; } .spf-tabs button { flex: 1 0 auto; padding: 10px 6px; font-size: 13.5px; }
+  .spf-ck { display: flex; align-items: center; gap: 12px; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .spf-ck.on { border-left: 4px solid var(--text); }
+  .spf-ck-list { margin-top: 10px; }
+  .spf-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; } .spf-tiles.two { grid-template-columns: 1fr 1fr; }
+  .spf-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 11px 12px; text-align: left; font: inherit; color: inherit; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  button.spf-tile { cursor: pointer; }
+  .spf-tile span { font-size: 12px; color: var(--text-3); } .spf-tile b { font-size: 21px; letter-spacing: -0.01em; } .spf-tile small { font-size: 12px; color: var(--text-3); }
+  .spf-tile small.warn, .spf-tile small.bad { color: #C2410C; } .spf-tile small.good { color: #15803D; }
+  .spf-wk-nav { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px; }
+  .spf-wk-nav button { width: 40px; height: 36px; border: 0; background: none; font-size: 22px; color: var(--text-2); cursor: pointer; } .spf-wk-nav button:disabled { opacity: 0.3; }
+  .spf-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .spf-day { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px; border-radius: 13px; border: 1px solid var(--border); background: var(--surface); font: inherit; color: var(--text); min-height: 72px; cursor: pointer; }
+  .spf-day:disabled { cursor: default; opacity: 1; }
+  .spf-day > span { font-size: 12px; font-weight: 600; text-transform: capitalize; } .spf-day small { font-size: 9.5px; line-height: 1.2; text-align: center; color: var(--text-2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; }
+  .spf-day i { width: 8px; height: 8px; border-radius: 50%; margin-top: auto; }
+  .spf-day.ok { background: var(--surface-2); } .spf-day.ok i { background: #16A34A; } .spf-day.miss i { background: #EA580C; } .spf-day.plan i { background: var(--border-strong, #C9C8C5); } .spf-day.rest i { border: 1.5px dashed var(--border-strong, #C9C8C5); }
+  .spf-day.today { border: 1.5px solid var(--text); }
+  .spf-sum { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--text-3); margin: 10px 2px 4px; } .spf-sum b { color: var(--text); }
+  .spf-alert { display: flex; align-items: center; gap: 10px; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 11px 14px; margin-top: 8px; font: inherit; font-size: 14px; color: inherit; text-align: left; cursor: pointer; }
+  .spf-alert > i { width: 9px; height: 9px; border-radius: 50%; background: #DC2626; flex: 0 0 auto; } .spf-alert > span:nth-child(2) { flex: 1; }
+  div.spf-alert { cursor: default; margin: 0 0 10px; }
+  .spf-ses { display: block; width: 100%; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid #0D9488; border-radius: 16px; padding: 12px 14px; margin-bottom: 8px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .spf-ses-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .spf-ses-h b { font-size: 15px; } .spf-ses-h small { font-size: 12.5px; color: var(--text-3); white-space: nowrap; }
+  .spf-ses-m { display: block; font-size: 12.5px; color: var(--text-3); margin-top: 2px; } .spf-ses-m .warn { color: #C2410C; }
+  .spf-ses-l { display: block; font-size: 13px; line-height: 1.55; margin-top: 7px; } .spf-more { color: var(--text-3); }
+  .spf-up { color: #15803D; font-weight: 600; font-size: 12px; } .spf-down { color: #B42318; font-weight: 600; font-size: 12px; } .spf-eq { color: var(--text-3); font-size: 12px; }
+  .spf-ex { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin-bottom: 8px; }
+  .spf-ex-h { display: flex; align-items: center; gap: 6px; } .spf-ex-h b { font-size: 15px; } .spf-ex-c { margin-left: auto; }
+  .spf-u { font-size: 11px; font-weight: 700; background: var(--surface-2); padding: 2px 8px; border-radius: 999px; }
+  .spf-st { position: relative; display: grid; grid-template-columns: 22px 1.3fr 0.8fr 0.7fr 1fr; align-items: center; font-size: 14px; padding: 7px 0; border-top: 1px solid var(--border); }
+  .spf-st span { color: var(--text-2); } .spf-st > span:first-child { color: var(--text-3); }
+  .spf-st-h { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border-top: 0; padding: 8px 0 2px; } .spf-st-h span { color: var(--text-3); }
+  .spf-st .pain-n { position: absolute; right: 0; }
+  .spf-plan { font-size: 12px; color: var(--text-3); margin-top: 6px; } .spf-plan .warn { color: #C2410C; }
+  .spf-note { font-size: 12.5px; color: var(--text-2); font-style: italic; margin: 2px 0 4px 22px; }
+  .spf-quote { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; margin-bottom: 8px; font-size: 14px; }
+  .spf-acts { display: flex; gap: 8px; margin-top: 12px; } .spf-acts button { flex: 1; padding: 13px; }
+  .pl-assign { width: 100%; padding: 13px; margin: 2px 0 8px; }
+  .pl-more { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; } .pl-more .sp-act { margin: 0; }
+  .pl-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 0; border: 0; border-top: 1px solid var(--border); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 52px; }
+  .sp-box-h + .pl-row { border-top: 0; }
+  .pl-hint { font-size: 12.5px; color: var(--text-3); text-align: center; margin: 4px 0 10px; }
+  .pl-acts-sh { display: flex; flex-direction: column; gap: 8px; } .pl-acts-sh button { width: 100%; padding: 13px; }
+  .aev-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 4px 0 8px; }
+  .aev-chips button { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--text-2); cursor: pointer; }
+  .aev-chips button.on { background: var(--mc); border-color: var(--mc); color: #fff; }
   /* Agregar atleta (especialista) y bienvenida del atleta */
   .ca-slots { font-size: 12px; color: var(--text-3); margin: 0 0 10px; }
   .ca-cred { background: var(--surface-2); border-radius: 14px; padding: 10px 12px; margin: 4px 0 12px; display: grid; gap: 6px; } .ca-cred label { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-3); }
@@ -3009,6 +3082,11 @@
   .gym-set[data-ex] .gym-in.tempo { font-size: 13px; font-weight: 600; padding-left: 2px; padding-right: 2px; letter-spacing: -0.02em; }
   .gym-sport .gym-set[data-ex], .gym-sport .gym-set-h { grid-template-columns: 54px 1fr 1fr 46px 44px; gap: 6px; }
   .gym-exunit button { padding: 4px 10px; font-size: 11px; }
+  /* Gráficas con números: los tres datos para comparar al pie */
+  .num-foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; padding-top: 9px; border-top: 1px solid var(--border); }
+  .num-foot small { display: block; font-size: 11.5px; color: var(--text-3); }
+  .num-foot b { display: block; font-size: 15px; font-weight: 700; margin-top: 1px; }
+  .num-foot b.good { color: #15803D; } .num-foot b.bad { color: #B42318; }
   .gym-chips .gym-exunit { margin-right: 2px; }
   button.gym-set-target { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
   .set-tech { display: flex; gap: 2px; margin-top: 2px; color: var(--text); } .set-tech.add { font-size: 9px; color: var(--text-3); font-weight: 600; white-space: nowrap; }
@@ -11388,56 +11466,104 @@ async function spInviteCode() {
   const sv = document.getElementById('sheet-save'); if (sv) sv.textContent = t('Crear código');
 }
 // ---- Inicio ----
+// Lo que pide atención de cada atleta, en palabras: check-ins sin responder, días sin registrar, dolor alto, mensajes
+function spAttention(l, ckCount) {
+  if (l.self) return [];
+  const out = [], ago = linkAgo(l.last_activity), c = msgCache();
+  if (ckCount) out.push({ k: 'ck', t: ckCount > 1 ? `${ckCount} ${t('check-ins sin responder')}` : t('Check-in sin responder') });
+  if (linkIds(l).some(id => ntIsUnread(id, c.last[id]))) out.push({ k: 'msg', t: t('Mensaje sin leer') });
+  if (l.pain7 != null && l.pain7 >= 6) out.push({ k: 'pain', t: `${t('Dolor')} ${l.pain7}/10 ${t('esta semana')}`, warn: true });
+  if (ago == null) out.push({ k: 'quiet', t: t('Sin registros todavía'), warn: true });
+  else if (ago >= 3) out.push({ k: 'quiet', t: `${t('Sin registros desde hace')} ${ago} ${t('días')}`, warn: true });
+  return out;
+}
+async function spCkPending() {
+  if (!_sp.ckPend || Date.now() - (_sp.ckPendAt || 0) > 15000) { try { _sp.ckPend = await ckPendingForSpecialist(); } catch (e) { _sp.ckPend = _sp.ckPend || []; } _sp.ckPendAt = Date.now(); }
+  const by = {}; (_sp.ckPend || []).forEach(c => { by[c.client_id] = (by[c.client_id] || 0) + 1; });
+  return by;
+}
+const SP_PLUS = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+function spAttnRow(l, i, at) {
+  const ck = at.find(x => x.k === 'ck');
+  return `<button class="sp-at-row" data-sp-open="${i}" data-sp-at="${ck ? 'ck' : ''}"><span class="sp-av">${escapeHtml((l.name || '?').slice(0, 1))}</span>
+    <span class="sp-row-b"><span class="sp-row-n" translate="no">${escapeHtml(l.name || '')}</span><span class="sp-row-d">${at.map(x => `<span class="${x.warn ? 'warn' : ''}">${escapeHtml(x.t)}</span>`).join(' · ')}</span></span>
+    ${ck ? '<span class="sp-pill">Responder</span>' : '<span class="sp-chev">›</span>'}</button>`;
+}
 tabRenderers['sp-home'] = async function () {
   const el = document.getElementById('tab-sp-home'), s = authGet() || {};
   if (!el.innerHTML) el.innerHTML = '<div class="skel" aria-busy="true"><i class="a"></i><i></i><i></i><i class="s"></i></div>';
-  const r = await spLoad(false), cs = spClients(r), others = spOthers(cs), pend = (r.as_specialist || []).filter(l => l.status === 'pending');
-  const quiet = others.filter(l => { const a = linkAgo(l.last_activity); return a == null || a >= 3; });
-  const pain = others.filter(l => l.pain7 != null && l.pain7 >= 6);
-  if (!_sp.ckPend || Date.now() - (_sp.ckPendAt || 0) > 15000) { _sp.ckPend = await ckPendingForSpecialist(); _sp.ckPendAt = Date.now(); }
-  const ckp = (_sp.ckPend || []).map(c => ({ c, l: cs.find(x => x.client_id === c.client_id) })).filter(x => x.l);
-  const recent = cs.filter(l => l.last_activity).sort((a, b) => Date.parse(b.last_activity) - Date.parse(a.last_activity)).slice(0, 5);
-  el.innerHTML = `<div class="sp-hello"><span>Hola</span>, <span translate="no">${escapeHtml(s.name || s.user || '')}</span></div><div class="sp-sub">Tu resumen de hoy</div>
-    <div class="sp-stats"><div class="sp-stat" data-sp-tab="sp-clients"><div class="sp-stat-k">Atletas activos</div><div class="sp-stat-v">${others.length}</div></div>
-      <div class="sp-stat" data-sp-tab="sp-clients"><div class="sp-stat-k">Invitaciones pendientes</div><div class="sp-stat-v">${pend.length}</div></div></div>
-    ${ckp.length ? `<div class="sp-h">Check-ins por revisar <small>${ckp.length}</small></div>${ckp.slice(0, 6).map(x => `<div class="sp-row" data-sp-ck="${cs.indexOf(x.l)}"><span class="sp-av">${escapeHtml((x.l.name || '?').slice(0, 1))}</span><div class="sp-row-b"><div class="sp-row-n" translate="no">${escapeHtml(x.l.name || '')}</div><div class="sp-row-d"><span>Semana del</span> <span translate="no">${escapeHtml(ckWeekLabel(x.c.week_of))}</span></div></div><span class="mas-chev">›</span></div>`).join('')}` : ''}
-    <div class="sp-h">Avisos</div>
-    ${quiet.length ? `<div class="sp-alert"><div class="sp-alert-t"><span>Sin registrar:</span> ${quiet.length}</div><div class="sp-alert-d" translate="no">${quiet.map(l => escapeHtml(l.name || '')).join(', ')}</div></div>` : ''}
-    ${pain.length ? `<div class="sp-alert"><div class="sp-alert-t"><span>Dolor alto esta semana:</span> ${pain.length}</div><div class="sp-alert-d" translate="no">${pain.map(l => escapeHtml(l.name || '') + ' (' + l.pain7 + '/10)').join(', ')}</div></div>` : ''}
-    ${!quiet.length && !pain.length ? `<div class="sp-alert ok"><div class="sp-alert-t">${others.length ? 'Todo en orden' : 'Aún no tienes atletas'}</div><div class="sp-alert-d">${cs.length ? 'Nadie lleva más de 2 días sin registrar ni reportó dolor alto.' : 'Invita a tu primer atleta con un código.'}</div></div>` : ''}
-    <div class="sp-h">Próximas citas</div>
-    ${apptUpcoming().slice(0, 4).map(a => `<div class="sp-row" data-sp-agenda="1"><div class="sp-row-b"><div class="sp-row-n" translate="no">${escapeHtml(a.title || '')}</div><div class="sp-row-d" translate="no">${escapeHtml(apptName(a.link_id))} · ${escapeHtml(apptWhen(a.starts_at))}</div></div><span class="sp-chev">›</span></div>`).join('') || '<div class="sp-alert ok"><div class="sp-alert-d">No tienes citas próximas.</div></div>'}
-    <button class="sp-act" data-sp-agenda="1" style="width:100%;margin-bottom:6px;">Abrir agenda</button>
-    ${recent.length ? `<div class="sp-h">Actividad reciente</div>${recent.map(l => spRowHtml(l, cs.indexOf(l))).join('')}` : ''}
-    <div class="sp-actions"><button class="sp-act primary" id="sp-invite">Agregar atleta</button><button class="sp-act" data-sp-tab="sp-templates">Mis plantillas</button></div>`;
+  const r = await spLoad(false), cs = spClients(r), others = spOthers(cs), ckBy = await spCkPending();
+  const att = others.map(l => ({ l, at: spAttention(l, ckBy[l.client_id] || 0) })).filter(x => x.at.length)
+    .sort((a, b) => (b.at.some(x => x.k === 'ck') - a.at.some(x => x.k === 'ck')) || (b.at.length - a.at.length));
+  const next = apptUpcoming()[0], c = msgCache(), unread = (c.spec || []).filter(id => ntIsUnread(id, c.last[id]));
+  const today = new Date().toLocaleDateString(_loc(), { weekday: 'long', day: 'numeric', month: 'long' });
+  el.innerHTML = `<div class="sp-top"><div><div class="sp-hello"><span>Hola</span>, <span translate="no">${escapeHtml(s.name || s.user || '')}</span></div><div class="sp-sub" style="margin:0;">${escapeHtml(today.charAt(0).toUpperCase() + today.slice(1))}</div></div>
+      <button class="sp-round" id="sp-invite" aria-label="Agregar atleta" title="Agregar atleta">${SP_PLUS}</button></div>
+    ${att.length ? `<div class="sp-box"><div class="sp-box-h"><b>Por atender</b><small translate="no">${att.length}</small></div>${att.map(x => spAttnRow(x.l, cs.indexOf(x.l), x.at)).join('')}</div>`
+      : `<div class="sp-box sp-ok"><b>${others.length ? 'Todo al día' : 'Aún no tienes atletas'}</b><span>${others.length ? 'Nadie tiene check-ins sin responder, días sin registrar ni dolor alto.' : 'Agrega a tu primer atleta con el botón +.'}</span></div>`}
+    ${next ? `<button class="sp-box sp-line" data-sp-agenda="1"><span class="sp-date"><b translate="no">${new Date(next.starts_at).getDate()}</b><small translate="no">${escapeHtml(new Date(next.starts_at).toLocaleDateString(_loc(), { weekday: 'short' }))}</small></span><span class="sp-row-b"><span class="sp-row-n" translate="no">${escapeHtml(apptName(next.link_id))} · ${escapeHtml(new Date(next.starts_at).toLocaleTimeString(_loc(), { hour: '2-digit', minute: '2-digit' }))}</span><span class="sp-row-d"><span>Próxima cita</span>${next.title ? ` · <span translate="no">${escapeHtml(next.title)}</span>` : ''}</span></span><span class="sp-chev">›</span></button>` : ''}
+    ${unread.length ? `<button class="sp-box sp-line" data-sp-tab="sp-notes"><i class="sp-dot"></i><span class="sp-row-b"><span class="sp-row-n">${unread.length === 1 ? '<span>1 mensaje sin leer</span>' : `<span translate="no">${unread.length}</span> <span>mensajes sin leer</span>`}</span>${unread.length === 1 && c.last[unread[0]] ? `<span class="sp-row-d" translate="no">${escapeHtml(apptName(unread[0]))}: «${escapeHtml(String(c.last[unread[0]].body || '').slice(0, 60))}»</span>` : ''}</span><span class="sp-chev">›</span></button>` : ''}`;
   el.querySelectorAll('[data-sp-tab]').forEach(x => x.addEventListener('click', () => spGo(x.dataset.spTab)));
-  el.querySelectorAll('[data-sp-open]').forEach(x => x.addEventListener('click', () => { spGo('sp-clients'); spOpenClient(cs[+x.dataset.spOpen], true); }));
-  el.querySelectorAll('[data-sp-ck]').forEach(x => x.addEventListener('click', () => { _sp.tab = 'checkins'; spGo('sp-clients'); spOpenClient(cs[+x.dataset.spCk], true); }));
+  el.querySelectorAll('[data-sp-open]').forEach(x => x.addEventListener('click', () => { _sp.tab = x.dataset.spAt === 'ck' ? 'checkins' : 'resumen'; spGo('sp-clients'); spOpenClient(cs[+x.dataset.spOpen], true); }));
   document.getElementById('sp-invite').addEventListener('click', spInvite);
   el.querySelectorAll('[data-sp-agenda]').forEach(x => x.addEventListener('click', () => openAgenda()));
 };
 // ---- Atletas (lista y ficha) ----
+// Estado de cada atleta en una línea y en palabras
+function spStatusWords(l) {
+  const ago = linkAgo(l.last_activity);
+  if (ago == null) return '<span class="warn">Sin registros todavía</span>';
+  if (ago >= 3) return `<span class="warn"><span>Sin registros desde hace</span> <span translate="no">${ago}</span> <span>días</span></span>`;
+  return `<span class="sp-ok-dot"></span>${ago === 0 ? '<span>Registró hoy</span>' : ago === 1 ? '<span>Registró ayer</span>' : `<span>Último registro hace</span> <span translate="no">${ago}</span> <span>días</span>`}${l.workouts7 ? ` · <span translate="no">${l.workouts7}</span> <span>${l.workouts7 === 1 ? 'entreno' : 'entrenos'} en 7 días</span>` : ''}${l.pain7 != null && l.pain7 >= 6 ? ` · <span class="warn"><span>Dolor</span> ${l.pain7}/10</span>` : ''}`;
+}
 tabRenderers['sp-clients'] = async function () {
   const el = document.getElementById('tab-sp-clients');
   if (_sp.client) return spOpenClient(_sp.client);
   if (!el.innerHTML) el.innerHTML = '<div class="skel" aria-busy="true"><i class="a"></i><i></i><i></i><i class="s"></i></div>';
   const r = await spLoad(false), cs = spClients(r), pend = linkGroup((r.as_specialist || []).filter(l => l.status === 'pending'), l => l.code || l.id);
+  const ckBy = await spCkPending();
   if (_sp.client) return;
-  const q = normalizeFoodQuery(_sp.q || '');
-  const shown = cs.filter(l => !q || normalizeFoodQuery((l.name || '') + ' ' + (l.username || '')).includes(q));
-  el.innerHTML = `<div class="sp-hello">Atletas</div><div class="sp-sub">Las personas que acompañas</div>
+  const q = normalizeFoodQuery(_sp.q || ''), others = spOthers(cs), self = cs.find(l => l.self);
+  const attn = l => spAttention(l, ckBy[l.client_id] || 0).length > 0, nAttn = others.filter(attn).length;
+  if (_sp.lf === 'att' && !nAttn) _sp.lf = '';
+  const shown = others.filter(l => (!q || normalizeFoodQuery((l.name || '') + ' ' + (l.username || '')).includes(q)) && (_sp.lf !== 'att' || attn(l)));
+  const row = l => `<button class="sp-at-row" data-sp-open="${cs.indexOf(l)}"><span class="sp-av">${escapeHtml((l.name || '?').slice(0, 1))}</span>
+    <span class="sp-row-b"><span class="sp-row-n"><span translate="no">${escapeHtml(l.name || '')}</span>${spAt(l)}</span><span class="sp-row-d">${spStatusWords(l)}</span><span class="sp-row-r">${escapeHtml(rolesText(l))}${l.principal ? ` · <span>${t('Principal')}</span>` : ''}</span></span><span class="sp-chev">›</span></button>`;
+  el.innerHTML = `<div class="sp-top"><div class="sp-hello">Atletas</div><button class="sp-round" id="sp-invite2" aria-label="Agregar atleta" title="Agregar atleta">${SP_PLUS}</button></div>
     <input class="sp-search" id="sp-q" type="search" placeholder="Buscar por nombre…" value="${escapeHtml(_sp.q || '')}">
-    <div class="sp-h" style="margin-top:0;"><span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);">Atletas</span><small id="sp-slots"><span>${spOthers(cs).length}</span> <span>${spOthers(cs).length === 1 ? 'activo' : 'activos'}</span></small></div>
-    <div id="sp-list">${shown.map(l => spRowHtml(l, cs.indexOf(l))).join('') || `<div class="sp-empty">${cs.length ? 'Nadie coincide con la búsqueda.' : 'Aún no tienes atletas. Invita al primero con un código.'}</div>`}</div>
+    ${others.length ? `<div class="pl-chips sp-lf"><button data-lf="" class="${_sp.lf !== 'att' ? 'on' : ''}"><span>Todos</span> <small translate="no">${others.length}</small></button>${nAttn ? `<button data-lf="att" class="${_sp.lf === 'att' ? 'on' : ''}"><span>Por atender</span> <small translate="no">${nAttn}</small></button>` : ''}</div>` : ''}
+    <div class="sp-box sp-list" id="sp-list">${shown.map(row).join('') || `<div class="sp-empty">${others.length ? 'Nadie coincide con la búsqueda.' : 'Aún no tienes atletas. Agrega al primero con el botón +.'}</div>`}</div>
+    <div class="sp-slots" id="sp-slots"></div>
     ${pend.length ? `<div class="sp-h"><span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);">Invitaciones sin usar</span></div>${pend.map(l => `<div class="sp-row" style="cursor:default;"><div class="sp-row-b"><div class="sp-row-n" translate="no"${l.client_id ? '' : ' style="letter-spacing:.08em;"'}>${escapeHtml(l.client_id ? (l.name || l.username || '') : (l.code || ''))}</div>${l.client_id ? '<div class="sp-row-d"><span>Cuenta creada · esperando que acepte</span></div>' : ''}<div class="sp-row-d">${linkRoles(l).map(x => `<span>${escapeHtml(AUTH_SPECS[x] || x)}</span>`).join(' · ')}</div></div><button class="btn-secondary" data-sp-cancel="${linkIds(l).join(',')}" style="padding:8px 12px;width:auto;">Cancelar</button></div>`).join('')}` : ''}
-    <div class="sp-actions" style="grid-template-columns:1fr;"><button class="sp-act primary" id="sp-invite2">Agregar atleta</button></div>`;
+    ${self ? `<button class="sp-box sp-line" data-sp-open="${cs.indexOf(self)}"><span class="sp-av">${escapeHtml((self.name || '?').slice(0, 1))}</span><span class="sp-row-b"><span class="sp-row-n">Tú como atleta</span><span class="sp-row-d">Ponte rutinas, dietas, objetivos y fases a ti mismo</span></span><span class="sp-chev">›</span></button>` : ''}`;
   spSlots().then(sl => { const e2 = document.getElementById('sp-slots'); if (e2 && sl) { e2.innerHTML = spSlotsText(sl); try { i18n.apply && i18n.apply(e2); } catch (x) {} } });
   const inp = document.getElementById('sp-q');
   inp.addEventListener('input', () => { _sp.q = inp.value; const pos = inp.selectionStart; tabRenderers['sp-clients']().then(() => { const n = document.getElementById('sp-q'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }); });
+  el.querySelectorAll('[data-lf]').forEach(x => x.addEventListener('click', () => { _sp.lf = x.dataset.lf; tabRenderers['sp-clients'](); }));
   el.querySelectorAll('[data-sp-open]').forEach(x => x.addEventListener('click', () => spOpenClient(cs[+x.dataset.spOpen], true)));
   el.querySelectorAll('[data-sp-cancel]').forEach(x => x.addEventListener('click', async () => { for (const id of x.dataset.spCancel.split(',')) await linkRpc('rutinal_link_end', { p_id: id }); _sp.at = 0; tabRenderers['sp-clients'](); }));
   document.getElementById('sp-invite2').addEventListener('click', spInvite);
 };
+// ---- Gráficas por semana con números (peso del atleta, volumen, etc.) ----
+function wkMonday(k) { const d = parseKey(k); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return keyDate(d); }
+// Promedio de cada semana (lunes a domingo) de un registro { 'YYYY-MM-DD': número }; las últimas n semanas con datos
+function weeklyAvg(log, n) {
+  const by = {}; Object.keys(log || {}).forEach(k => { const v = +log[k]; if (!isFinite(v) || v <= 0) return; const w = wkMonday(k); (by[w] = by[w] || []).push(v); });
+  return Object.keys(by).sort().slice(-(n || 8)).map(w => ({ k: w, v: by[w].reduce((a, b) => a + b, 0) / by[w].length }));
+}
+function wkLabel(k, i) { const d = parseKey(k); return i === 0 || d.getDate() <= 7 ? d.toLocaleDateString(_loc(), { day: 'numeric', month: 'short' }) : String(d.getDate()); }
+// ¿Bajar de peso es bueno? Según el objetivo de nutrición: definir → sí, subir → no, si no se sabe → sin color
+function weightGoodDown(np) { const g = np && np.goal; return g === 'cut' ? true : g === 'gain_lean' || g === 'gain_fast' ? false : null; }
+// Peso por semana: línea con el valor de cada semana, el cambio contra la anterior y tres números al pie
+function weightWeeksHtml(wl, np, n) {
+  const ws = weeklyAvg(wl, n || 8); if (ws.length < 2) return '';
+  const vals = ws.map(w => +bwDisp(w.v)), lo = Math.min(...vals), hi = Math.max(...vals), pad = Math.max((hi - lo) * 0.25, 0.4), gd = weightGoodDown(np), U = bwUnit();
+  const svg = gymLineSvg([{ color: MET_COL.peso, pts: vals.map((v, i) => ({ x: i / (vals.length - 1), y: v })) }], { min: Math.floor((lo - pad) * 2) / 2, max: Math.ceil((hi + pad) * 2) / 2, h: 112, num: { goodDown: gd },
+    labels: ws.map((w, i) => ({ x: i / (ws.length - 1), t: wkLabel(w.k, i) })) });
+  const a = vals[vals.length - 1], b = vals[vals.length - 2], tot = Math.round((a - vals[0]) * 10) / 10;
+  const cls = d => !d || gd == null ? '' : (gd ? d < 0 : d > 0) ? 'good' : 'bad', f = v => (Math.round(v * 10) / 10).toLocaleString(_loc(), { maximumFractionDigits: 1 });
+  return svg + numFootHtml([[t('Esta semana'), `${f(a)} ${U}`], [t('Semana pasada'), `${f(b)} ${U}`], [`<span>En</span> <span translate="no">${ws.length}</span> <span>semanas</span>`, `${tot > 0 ? '+' : tot < 0 ? '−' : '±'}${f(Math.abs(tot))} ${U}`, cls(tot)]]);
+}
 function spWeightChart(wl) {
   const ks = Object.keys(wl || {}).sort();
   if (ks.length < 2) return '';
@@ -11618,7 +11744,7 @@ async function spOpenClient(l, fresh) {
   rows.forEach(x => { if (x.value === null) return; if (x.sub) (D[x.key] = D[x.key] || {})[x.sub] = x.value; else D[x.key] = x.value; });
   const nutri = linkRoles(l).includes('nutriologo'), gymR = linkRoles(l).some(r => r !== 'nutriologo'), d7 = keyDate(new Date(Date.now() - 6 * 864e5));
   // --- Registros (calendario: spLogsPaint) ---
-  const kpis = [], logCtx = { l, D, nutri, gymR: false, meals: {}, gym: {} };
+  const kpis = [], wk7 = {}, logCtx = { l, D, nutri, gymR: false, meals: {}, gym: {} };
   if (nutri) {
     let tg = null;
     try { if (D.nutri_profile && D.nutri_profile.heightCm) tg = calcNutriTargets(D.nutri_profile, true); } catch (e) {}
@@ -11634,6 +11760,7 @@ async function spOpenClient(l, fresh) {
       if (d >= d7) { n7++; k7 += k; }
       logCtx.meals[d] = { k, p, c, f, meals };
     });
+    wk7.meals = n7; wk7.kcal = n7 ? Math.round(k7 / n7) : 0;
     kpis.push(`<div class="sp-kpi"><span>Días con comidas (7)</span><b class="${n7 < 4 ? 'warn' : ''}">${n7}/7</b></div>`);
     kpis.push(`<div class="sp-kpi"><span>Promedio diario</span><b>${n7 ? Math.round(k7 / n7) : 0} kcal</b></div>`);
   }
@@ -11658,95 +11785,126 @@ async function spOpenClient(l, fresh) {
       logCtx.gym[d] = { name: rt.name || '', feel, note: fl.note || '', pain: fl.pain, rpe: fl.rpe, min: lg.start && lg.end ? Math.round((lg.end - lg.start) / 60000) : null, lines };
     });
     logCtx.gymR = true;
+    wk7.gym = n7;
     kpis.push(`<div class="sp-kpi"><span>Entrenamientos (7 días)</span><b>${n7}</b></div>`);
     try {
       const lk = Object.keys(D.gym_logs || {}).sort()[0] || '';
       const miss = gymMissedFrom(D.gym_schedule || {}, D.gym_logs || {}, gymActiveOf(D.gym_routines || []), keyDate(), { days: 7, since: D.gym_sched_since || lk, skip: D.gym_missed_skip || {} });
       const nm = miss.reduce((a, x) => a + x.times, 0);
+      wk7.miss = nm;
       kpis.push(`<div class="sp-kpi"><span>Sin hacer (7 días)</span><b class="${nm ? 'warn' : ''}">${nm}</b>${nm ? `<small translate="no">${miss.map(x => escapeHtml(x.name)).join(', ')}</small>` : ''}</div>`);
     } catch (e) {}
+    wk7.pain = pmax;
     kpis.push(`<div class="sp-kpi"><span>Dolor máximo (7 días)</span><b class="${pmax >= 6 ? 'warn' : ''}">${pmax == null ? '—' : pmax + '/10'}</b></div>`);
-  }
-  // --- Progreso ---
-  let weight = '';
-  const ws = Object.keys(D.weight_log || {}).sort();
-  if (ws.length) {
-    const first = +D.weight_log[ws[0]], last = +D.weight_log[ws[ws.length - 1]], diff = last - first;
-    weight = `<div class="sp-card"><div class="sp-card-top"><div class="sp-card-n"><span>Peso</span>: <span translate="no">${bwDisp(last)} ${bwUnit()}</span></div><span class="cd-num" translate="no">${bwDiff(diff)} ${bwUnit()}</span></div>
-      <div class="sp-card-d">${escapeHtml(cdFmtDay(ws[0]))} → ${escapeHtml(cdFmtDay(ws[ws.length - 1]))}</div>${spWeightChart(D.weight_log)}</div>`;
   }
   // Días de la semana en que el atleta tiene cada rutina asignada (gym_schedule: getDay → 'asg_<id>')
   const asgDays = {}; Object.entries(D.gym_schedule || {}).forEach(([wd, rid]) => { const m = /^asg_(.+)$/.exec(String(rid || '')); if (m) (asgDays[m[1]] = asgDays[m[1]] || []).push(+wd); });
-  const WD = [1, 2, 3, 4, 5, 6, 0], wdName = d => { const x = new Date(2024, 0, 7 + d).toLocaleDateString(_loc(), { weekday: 'short' }); return x.charAt(0).toUpperCase() + x.slice(1); };
-  const planCards = asg.map(a => { const dd = (asgDays[a.id] || []).sort((x, y) => WD.indexOf(x) - WD.indexOf(y));
-    return `<div class="sp-card pl-card" data-pl-k="${a.kind}" data-pl-days="${dd.join(',')}" data-pl-n="${escapeHtml(String(a.name || '').toLowerCase())}" data-pl-t="${escapeHtml(String(a.created_at || ''))}"><div class="sp-card-top"><div class="sp-card-n">${escapeHtml(a.name)}</div><span class="usr-badge pl-k-${a.kind}">${ASG_KINDS[a.kind] || a.kind}</span></div>
-      ${dd.length ? `<div class="pl-days">${WD.map(d => `<span class="${dd.includes(d) ? 'on' : ''}" translate="no">${wdName(d).slice(0, 2)}</span>`).join('')}</div>` : ''}
-      <div class="sp-card-d"><span>Asignado</span>: ${escapeHtml(cdFmtDay(String(a.created_at).slice(0, 10)))}${a.expires_at ? ` · ${asgUntilText(a.expires_at)}` : ` · <span>Permanente</span>`}</div><div class="sp-card-btns">${a.kind === 'routine' ? `<button class="btn-secondary" data-asg-loads="${a.id}">Cargas por serie</button><button class="btn-secondary" data-asg-rt="${a.id}">Editar</button>` : ''}${a.kind === 'diet' ? `<button class="btn-secondary" data-asg-diet="${a.id}">Editar</button>` : ''}${a.kind === 'goal' ? `<button class="btn-secondary" data-asg-goal="${a.id}">Editar</button>` : ''}${a.kind === 'phase' ? `<button class="btn-secondary" data-asg-phase="${a.id}">Editar</button>` : ''}<button class="btn-secondary" data-asg-end="${a.id}">Quitar</button></div></div>`; });
-  const kindsHere = Object.keys(ASG_KINDS).filter(k => asg.some(a => a.kind === k)), anyDays = Object.keys(asgDays).length > 0;
-  const plans = `<div class="pl-acts"><button class="sp-act primary" id="sp-assign">Asignar plantilla</button><div class="sp-actions"><button class="sp-act" id="sp-goal-new">Poner objetivo</button>${linkRoles(l).some(r => r !== 'fisioterapeuta') ? '<button class="sp-act" id="sp-phase-edit">Fases del plan</button>' : ''}</div></div>
-    ${asg.length > 1 ? `<div class="pl-f" id="sp-pl-f">
-      <div class="pl-chips" data-pl-g="k"><button class="on" data-v="">Todo <small translate="no">${asg.length}</small></button>${kindsHere.map(k => `<button data-v="${k}">${ASG_KINDS[k]} <small translate="no">${asg.filter(a => a.kind === k).length}</small></button>`).join('')}</div>
-      ${anyDays ? `<div class="pl-chips days" data-pl-g="d"><button class="on" data-v="">Cualquier día</button>${WD.map(d => `<button data-v="${d}" translate="no">${wdName(d)}</button>`).join('')}</div>` : ''}
-      <label class="pl-sort"><span>Ordenar</span><select id="sp-pl-sort"><option value="new">Más recientes</option><option value="old">Más antiguos</option><option value="name">Nombre</option><option value="kind">Tipo</option><option value="day">Día de la semana</option></select></label></div>` : ''}
-    <div id="sp-pl-list">${planCards.join('') || '<div class="sp-empty">Nada asignado todavía.</div>'}</div><div class="sp-empty" id="sp-pl-none" hidden>Nada coincide con el filtro.</div>`;
-  // --- Resumen de la semana y gráficas (8 semanas) ---
-  const rep = spClientReport(D, l, asg);
-  const tabs = { plans,
-    progress: `<div class="sp-rep-btns"><button class="sp-act" id="sp-rep-copy">Copiar resumen</button><button class="sp-act" id="sp-rep-pdf">Guardar PDF</button></div>
-      <div id="sp-report"><div class="sp-kpis">${kpis.join('')}</div>${typeof phaseClientHtml === 'function' ? phaseClientHtml(D) : ''}${typeof goalsClientHtml === 'function' ? goalsClientHtml(D) : ''}${rep}${typeof spRecordsHtml === 'function' ? spRecordsHtml(D) : ''}${gymR && typeof exLogIndex === 'function' && exLogIndex(D).length ? '<button class="sp-act exl-open" id="sp-exlog" style="width:100%;margin:2px 0 12px;">Progreso por ejercicio · gráficas de peso, reps y RIR</button>' : ''}${weight || (linkRoles(l).every(r => r === 'fisioterapeuta') ? '' : '<div class="sp-empty">Sin registros de peso en este periodo.</div>')}${typeof cardioClientHtml === 'function' ? cardioClientHtml(D) : ''}${typeof actClientHtml === 'function' ? actClientHtml(D) : ''}</div><div id="sp-photos"></div>`,
-    checkins: '<div id="sp-ck"></div>',
-    assess: '<div id="sp-assess"></div>',
-    logs: '<div id="sp-logs"></div>' };
-  if (!tabs[_sp.tab]) _sp.tab = 'plans';
+  const WD = [1, 2, 3, 4, 5, 6, 0], wdName = d => { const x = new Date(2024, 0, 7 + d).toLocaleDateString(_loc(), { weekday: 'long' }); return x.charAt(0).toUpperCase() + x.slice(1); };
+  // --- Plan: un solo «Asignar» y lo asignado agrupado; cada fila abre sus opciones ---
+  const PL_GROUPS = [['routine', 'Entrenamiento'], ['diet', 'Alimentación'], ['goal', 'Objetivos'], ['phase', 'Fases del plan']];
+  const plRow = a => { const dd = (asgDays[a.id] || []).sort((x, y) => WD.indexOf(x) - WD.indexOf(y)), p = a.payload || {};
+    const what = a.kind === 'routine' ? `${(p.exercises || []).length} ${(p.exercises || []).length === 1 ? 'ejercicio' : 'ejercicios'}` : a.kind === 'diet' && p.kcal ? `${Math.round(+p.kcal).toLocaleString(_loc())} kcal` : '';
+    const sub = [dd.length ? dd.map(wdName).join(', ') : '', what, a.expires_at ? asgUntilText(a.expires_at) : ''].filter(Boolean).join(' · ') || `${t('Asignado')}: ${cdFmtDay(String(a.created_at).slice(0, 10))}`;
+    return `<button class="pl-row" data-pl-open="${a.id}"><span class="sp-row-b"><span class="sp-row-n" translate="no">${escapeHtml(a.name)}</span><span class="sp-row-d">${sub}</span></span><span class="sp-chev">›</span></button>
+      <span hidden>${a.kind === 'routine' ? `<button data-asg-loads="${a.id}"></button><button data-asg-rt="${a.id}"></button>` : ''}${a.kind === 'diet' ? `<button data-asg-diet="${a.id}"></button>` : ''}${a.kind === 'goal' ? `<button data-asg-goal="${a.id}"></button>` : ''}${a.kind === 'phase' ? `<button data-asg-phase="${a.id}"></button>` : ''}<button data-asg-end="${a.id}"></button></span>`; };
+  const groups = PL_GROUPS.concat(Object.keys(ASG_KINDS).filter(k => !PL_GROUPS.some(g => g[0] === k)).map(k => [k, ASG_KINDS[k]]))
+    .map(([k, n]) => { const its = asg.filter(a => a.kind === k); return its.length ? `<div class="sp-box"><div class="sp-box-h"><b>${t(n)}</b><small translate="no">${its.length}</small></div>${its.map(plRow).join('')}</div>` : ''; }).join('');
+  const plans = `<button class="btn-primary pl-assign" id="sp-assign">Asignar</button>
+    <div class="pl-more"><button class="sp-act" id="sp-goal-new">Poner objetivo</button>${linkRoles(l).some(r => r !== 'fisioterapeuta') ? '<button class="sp-act" id="sp-phase-edit">Fases del plan</button>' : ''}</div>
+    ${groups || '<div class="sp-empty">Nada asignado todavía.</div>'}${asg.length ? '<div class="pl-hint">Toca una fila para editarla, ver sus cargas o quitarla.</div>' : ''}`;
+  // --- Resumen: lo pendiente arriba, la semana en tres números, el peso por semana y la fase ---
+  if (_sp.tab === 'checkins') _sp.ckOpen = true; else if (_sp.ckFor !== l.client_id) _sp.ckOpen = false;
+  _sp.ckFor = l.client_id;
+  const ckN = (_sp.ckPend || []).filter(c => c.client_id === l.client_id), ckLast = ckN[0];
+  const wl = D.weight_log || {}, wks = weeklyAvg(wl, 2), wDiff = wks.length > 1 ? wks[1].v - wks[0].v : null, wLast = Object.keys(wl).sort().pop();
+  const tile = (k, v, s, cls, go) => `<button class="spf-tile"${go ? ` data-sp-go="${go}"` : ''}><span>${k}</span><b translate="no">${v}</b><small class="${cls || ''}">${s}</small></button>`;
+  const tiles = [gymR ? tile(t('Entrenos'), `${wk7.gym || 0}`, wk7.miss ? `${wk7.miss} ${t('sin hacer')}` : t('en 7 días'), wk7.miss ? 'warn' : '', 'entrenos') : '',
+    nutri ? tile(t('Comidas'), `${wk7.meals || 0}/7`, wk7.kcal ? `${wk7.kcal.toLocaleString(_loc())} kcal` : t('días con registro'), (wk7.meals || 0) < 4 ? 'warn' : '', 'comidas') : '',
+    wLast ? tile(t('Peso'), `${bwDisp(+wl[wLast])}`, wDiff != null ? `${wDiff > 0 ? '+' : wDiff < 0 ? '−' : '±'}${bwDisp(Math.abs(wDiff))} ${bwUnit()}` : bwUnit(), '', 'cuerpo') : '',
+    !nutri && gymR ? tile(t('Dolor máximo'), wk7.pain == null ? '—' : `${wk7.pain}/10`, t('en 7 días'), wk7.pain >= 6 ? 'warn' : '', 'entrenos') : ''].filter(Boolean).slice(0, 3);
+  const wChart = typeof weightWeeksHtml === 'function' ? weightWeeksHtml(wl, D.nutri_profile, 8) : '';
+  const resumen = `${l.self ? '' : `<button class="spf-ck${ckLast ? ' on' : ''}" id="sp-ck-open"><span class="sp-row-b"><span class="sp-row-n">${ckLast ? (ckN.length > 1 ? `<span translate="no">${ckN.length}</span> <span>check-ins sin responder</span>` : '<span>Check-in sin responder</span>') : '<span>Check-ins</span>'}</span><span class="sp-row-d">${ckLast ? `<span>Semana del</span> <span translate="no">${escapeHtml(ckWeekLabel(ckLast.week_of))}</span>` : '<span>Lo que reporta cada semana y tus respuestas</span>'}</span></span>${ckLast ? '<span class="sp-pill dark">Responder</span>' : '<span class="sp-chev">›</span>'}</button><div id="sp-ck" class="spf-ck-list"${_sp.ckOpen ? '' : ' hidden'}></div>`}
+    <div class="sp-h" style="margin-top:14px;"><span>Últimos 7 días</span></div>
+    <div class="spf-tiles">${tiles.join('')}</div>
+    ${wChart ? `<div class="sp-card"><div class="sp-card-top"><div class="sp-card-n">Peso por semana</div><span class="sp-card-d" style="margin:0;">promedio de cada semana</span></div>${wChart}</div>` : ''}
+    ${typeof phaseClientHtml === 'function' ? phaseClientHtml(D) : ''}${typeof goalsClientHtml === 'function' ? goalsClientHtml(D) : ''}`;
+  // --- Entrenos (todo lo del gimnasio junto) ---
+  const sessions = gymR && typeof spfSessions === 'function' ? spfSessions(D) : [];
+  if (_sp.wkOff == null || _sp.wkFor !== l.client_id) { _sp.wkOff = 0; _sp.wkFor = l.client_id; }
+  const entrenos = () => `<div id="spf-wk">${spfWeekHtml(D, sessions, _sp.wkOff)}</div>${spfVolumeHtml(sessions)}${typeof spRecordsHtml === 'function' ? spRecordsHtml(D) : ''}
+    ${typeof exLogIndex === 'function' && exLogIndex(D).length ? '<button class="sp-box sp-line exl-open" id="sp-exlog"><span class="sp-row-b"><span class="sp-row-n">Progreso por ejercicio</span><span class="sp-row-d">Peso, reps y RIR de cada ejercicio en el tiempo</span></span><span class="sp-chev">›</span></button>' : ''}
+    <button class="sp-box sp-line" id="sp-gymcal"><span class="sp-row-b"><span class="sp-row-n">Calendario de entrenos</span><span class="sp-row-d">Todos sus registros por día</span></span><span class="sp-chev">›</span></button>
+    ${typeof cardioClientHtml === 'function' ? cardioClientHtml(D) : ''}${typeof actClientHtml === 'function' ? actClientHtml(D) : ''}`;
+  const T = [['resumen', 'Resumen'], gymR ? ['entrenos', 'Entrenos'] : null, nutri ? ['comidas', 'Comidas'] : null, ['cuerpo', 'Cuerpo'], ['plan', 'Plan']].filter(Boolean);
+  const tabs = { resumen, entrenos, comidas: '<div id="sp-logs"></div>', cuerpo: '<div id="sp-assess"></div><div id="sp-photos"></div>', plan: plans };
+  // Nombres viejos de pestañas (desde Inicio, notificaciones o pruebas)
+  _sp.tab = { plans: 'plan', progress: 'resumen', checkins: 'resumen', assess: 'cuerpo', logs: nutri ? 'comidas' : 'entrenos' }[_sp.tab] || _sp.tab;
+  if (!T.some(x => x[0] === _sp.tab)) _sp.tab = 'resumen';
+  const body = k => typeof tabs[k] === 'function' ? tabs[k]() : tabs[k];
+  const c0 = msgCache(), unread = linkIds(l).some(id => ntIsUnread(id, c0.last[id])), ago = linkAgo(l.last_activity);
+  const sub = [l.self ? t('Tú') : rolesText(l), ago == null ? t('sin registros todavía') : ago === 0 ? t('registró hoy') : ago === 1 ? t('registró ayer') : `${t('último registro hace')} ${ago} ${t('días')}`].join(' · ');
   el.innerHTML = `<button class="sp-back" id="sp-back">‹ <span>Atletas</span></button>
-    <div class="sp-center"><div class="sp-av big">${escapeHtml((l.name || '?').slice(0, 1))}</div><div class="sp-name"><span translate="no">${escapeHtml(l.name || '')}</span>${spAt(l)}</div>${l.principal && !l.self ? '<div class="sp-princ">Eres su especialista principal</div>' : ''}
-      <div class="sp-sub" style="margin-bottom:0;">${l.self ? '<span class="usr-badge on">Tú</span>' : rolesBadges(l)} · ${spStatusLine(l)}</div></div>
-    ${l.self ? `<div class="sp-self-note">Eres tu propio atleta: lo que te asignes aquí te aparece en tu modo Atleta. No ocupa lugar en tu límite.</div><div class="sp-actions" style="grid-template-columns:1fr;"><button class="sp-act" id="sp-c-assign">Asignarme</button></div>`
-      : `<div class="sp-actions"><button class="sp-act" id="sp-c-notes">Mensajes</button><button class="sp-act" id="sp-c-appt">Cita</button><button class="sp-act" id="sp-c-assign">Asignar</button></div>`}
-    <div class="sp-tabs"><button data-sp-t="plans" class="${_sp.tab === 'plans' ? 'on' : ''}">Planes</button><button data-sp-t="progress" class="${_sp.tab === 'progress' ? 'on' : ''}">Progreso</button><button data-sp-t="checkins" class="${_sp.tab === 'checkins' ? 'on' : ''}">Check-ins</button><button data-sp-t="assess" class="${_sp.tab === 'assess' ? 'on' : ''}">Evaluación</button><button data-sp-t="logs" class="${_sp.tab === 'logs' ? 'on' : ''}">Registros</button></div>
-    <div id="sp-tabbody">${tabs[_sp.tab]}</div>
-    ${l.self ? '' : '<button class="btn-secondary" id="sp-c-end" style="width:100%;margin-top:22px;">Terminar vínculo</button>'}`;
+    <div class="spf-head"><span class="sp-av big">${escapeHtml((l.name || '?').slice(0, 1))}</span><span class="spf-hn"><b><span translate="no">${escapeHtml(l.name || '')}</span>${spAt(l)}</b><small>${escapeHtml(sub)}${l.principal && !l.self ? ` · <span>${t('Principal')}</span>` : ''}</small></span>
+      ${l.self ? '' : `<button class="sp-round${unread ? ' has-dot' : ''}" id="sp-c-notes" aria-label="Mensajes" title="Mensajes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></button>`}
+      <button class="sp-round" id="sp-c-more" aria-label="Más opciones" title="Más opciones"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
+    ${l.self ? '<div class="sp-self-note">Eres tu propio atleta: lo que te asignes aquí te aparece en tu modo Atleta. No ocupa lugar en tu límite.</div>' : ''}
+    <div class="sp-tabs spf-tabs">${T.map(([k, n]) => `<button data-sp-t="${k}" class="${_sp.tab === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div id="sp-tabbody">${body(_sp.tab)}</div>`;
+  const editRt = a => openRoutineEditorFor(Object.assign({}, a.payload || {}, { name: a.name }), {
+    title: 'Editar rutina',
+    sub: `<span>Rutina de</span> <b translate="no">${escapeHtml(l.name || '')}</b> · <span>los cambios solo aplican a esta persona</span>`,
+    onSave: async (r) => {
+      try {
+        await sbRest('assignments?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', body: { name: r.name, payload: r }, headers: { Prefer: 'return=minimal' } });
+        try { await ntPost(l.id, t('Actualicé tu rutina.'), { t: 'asg', kind: 'routine', name: r.name }); } catch (e) {}
+      } catch (e) { alert(authErr(e.code)); }
+      closeSheet(); spOpenClient(l);
+    }
+  });
+  // «Ajustar rutina» desde una sesión: si esa rutina se la asignaste tú, abre su editor
+  const adjustFor = s => { const m = /^asg_(.+)$/.exec(String((s.lg || {}).routineId || '')), a = m && asg.find(x => String(x.id) === m[1] && x.kind === 'routine'); return a ? () => editRt(a) : null; };
   const wire = () => {
     const as = document.getElementById('sp-assign'); if (as) as.addEventListener('click', () => openTemplates(l));
-    if (document.getElementById('sp-pl-f')) spPlanFilter();
     if (typeof proWireClient === 'function') proWireClient(l, asg, D);
     if (document.getElementById('sp-photos')) spClientPhotos(l);
-    if (document.getElementById('sp-logs')) spLogsPaint(logCtx);
-    if (document.getElementById('sp-ck')) ckRenderFor(l, document.getElementById('sp-ck'));
-    if (document.getElementById('sp-assess')) antRender(l.client_id, l.name, document.getElementById('sp-assess'), { D, link: l, onSaved: () => { closeSheet(); _sp.tab = 'assess'; spOpenClient(l); } });
-    const tt = x => (window.i18n && window.i18n.t) ? window.i18n.t(x) : x;
-    const rc = document.getElementById('sp-rep-copy');
-    if (rc) rc.addEventListener('click', async () => {
-      const sm = document.getElementById('sp-sum');
-      const text = `${tt('Resumen de la semana')} · ${l.name || ''}\n` + (sm ? [...sm.querySelectorAll('.sp-sum-l')].map(x => '• ' + x.innerText.replace(/\s+/g, ' ').trim()).join('\n') : '');
-      let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
-      if (ok) { rc.textContent = tt('Copiado'); setTimeout(() => { rc.textContent = tt('Copiar resumen'); }, 1600); } else prompt(tt('Copia el texto:'), text);
-    });
-    const rp = document.getElementById('sp-rep-pdf');
-    if (rp) rp.addEventListener('click', () => {
-      const body = document.getElementById('sp-report');
-      const title = `Rutinal - ${l.name || ''} - ${keyDate()}`;
-      spPrintReport(title, `<h1>${escapeHtml(l.name || '')}</h1> <div class="sub">${escapeHtml(rolesText(l))} · ${escapeHtml(new Date().toLocaleDateString(_loc(), { day: 'numeric', month: 'long', year: 'numeric' }))} · Rutinal</div>${body ? body.innerHTML : ''}`);
-    });
+    if (document.getElementById('sp-logs')) spLogsPaint(Object.assign({}, logCtx, { gymR: false, gym: {} })); // Comidas: solo comidas
+    if (document.getElementById('sp-assess')) antRender(l.client_id, l.name, document.getElementById('sp-assess'), { D, link: l, onSaved: () => { closeSheet(); _sp.tab = 'cuerpo'; spOpenClient(l); } });
+    const ck = document.getElementById('sp-ck-open');
+    // Check-ins: se despliegan ahí mismo (cada tarjeta abre su detalle como antes)
+    const ckBox = document.getElementById('sp-ck');
+    if (ckBox && _sp.ckOpen) ckRenderFor(l, ckBox);
+    if (ck) ck.addEventListener('click', () => { _sp.ckOpen = ckBox.hidden; ckBox.hidden = !_sp.ckOpen; if (_sp.ckOpen) { ckRenderFor(l, ckBox); setTimeout(() => ck.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); } });
+    el.querySelectorAll('[data-sp-go]').forEach(b => b.addEventListener('click', () => { const tb = el.querySelector(`[data-sp-t="${b.dataset.spGo}"]`); if (tb) tb.click(); }));
+    // Entrenos: semana anterior/siguiente, sesiones y calendario completo
+    const wkWire = () => {
+      const box = document.getElementById('spf-wk'); if (!box) return;
+      box.querySelectorAll('[data-spf-ses]').forEach(b => b.addEventListener('click', () => { const s = sessions[+b.dataset.spfSes]; if (s) spfOpenSession(s, l, adjustFor(s)); }));
+      const mv = d => { _sp.wkOff = Math.min(0, (_sp.wkOff || 0) + d); box.innerHTML = spfWeekHtml(D, sessions, _sp.wkOff); wkWire(); };
+      const pv = document.getElementById('spf-prev'), nx = document.getElementById('spf-next');
+      if (pv) pv.addEventListener('click', () => mv(-1)); if (nx) nx.addEventListener('click', () => mv(1));
+    };
+    wkWire();
+    const gc = document.getElementById('sp-gymcal');
+    if (gc) gc.addEventListener('click', () => { openSheet('Calendario de entrenos', '<div id="sp-logs-gym"></div>'); const lc = Object.assign({}, logCtx, { nutri: false, gymR: true, meals: {}, mp: [] }); const box = document.getElementById('sp-logs-gym'); box.id = 'sp-logs'; spLogsPaint(lc); });
+    el.querySelectorAll('[data-pl-open]').forEach(b => b.addEventListener('click', () => {
+      const a = asg.find(x => String(x.id) === b.dataset.plOpen); if (!a) return;
+      const acts = [a.kind === 'routine' ? ['asg-rt', 'Editar rutina'] : null, a.kind === 'routine' ? ['asg-loads', 'Cargas por serie'] : null, a.kind === 'diet' ? ['asg-diet', 'Editar'] : null,
+        a.kind === 'goal' ? ['asg-goal', 'Editar'] : null, a.kind === 'phase' ? ['asg-phase', 'Editar fases'] : null, ['asg-end', 'Quitar']].filter(Boolean);
+      const dd = (asgDays[a.id] || []).sort((x, y) => WD.indexOf(x) - WD.indexOf(y));
+      openSheet(a.name, `<div class="sp-sub" style="margin:0 0 12px;"><span>${ASG_KINDS[a.kind] || a.kind}</span>${dd.length ? ` · <span translate="no">${dd.map(wdName).join(', ')}</span>` : ''} · <span>Asignado</span>: ${escapeHtml(cdFmtDay(String(a.created_at).slice(0, 10)))}${a.expires_at ? ` · ${asgUntilText(a.expires_at)}` : ` · <span>Permanente</span>`}</div>
+        <div class="pl-acts-sh">${acts.map(([k, n]) => `<button class="${k === 'asg-end' ? 'btn-danger' : 'btn-secondary'}" data-pl-act="${k}">${n}</button>`).join('')}</div>`);
+      document.querySelectorAll('[data-pl-act]').forEach(x => x.addEventListener('click', () => {
+        // La acción abre su propia hoja en lugar de esta (cerrar y abrir otra seguido descuadra el historial del botón Atrás)
+        const hb = el.querySelector(`[data-${x.dataset.plAct}="${a.id}"]`);
+        if (x.dataset.plAct === 'asg-end' || !hb) closeSheet();
+        if (hb) hb.click();
+      }));
+    }));
     el.querySelectorAll('[data-asg-loads]').forEach(b => b.addEventListener('click', () => {
       const a = asg.find(x => String(x.id) === b.dataset.asgLoads);
       if (a) openAsgLoads(a, l, () => spOpenClient(l));
     }));
-    el.querySelectorAll('[data-asg-rt]').forEach(b => b.addEventListener('click', () => {
-      const a = asg.find(x => String(x.id) === b.dataset.asgRt);
-      if (!a) return;
-      openRoutineEditorFor(Object.assign({}, a.payload || {}, { name: a.name }), {
-        title: 'Editar rutina',
-        sub: `<span>Rutina de</span> <b translate="no">${escapeHtml(l.name || '')}</b> · <span>los cambios solo aplican a esta persona</span>`,
-        onSave: async (r) => {
-          try {
-            await sbRest('assignments?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', body: { name: r.name, payload: r }, headers: { Prefer: 'return=minimal' } });
-            try { await ntPost(l.id, t('Actualicé tu rutina.'), { t: 'asg', kind: 'routine', name: r.name }); } catch (e) {}
-          } catch (e) { alert(authErr(e.code)); }
-          closeSheet(); spOpenClient(l);
-        }
-      });
-    }));
+    el.querySelectorAll('[data-asg-rt]').forEach(b => b.addEventListener('click', () => { const a = asg.find(x => String(x.id) === b.dataset.asgRt); if (a) editRt(a); }));
     el.querySelectorAll('[data-asg-diet]').forEach(b => b.addEventListener('click', () => {
       const a = asg.find(x => String(x.id) === b.dataset.asgDiet);
       if (a && eqIsPlan(a.payload)) openEqEditor({ asg: a, link: l }, null);
@@ -11760,22 +11918,44 @@ async function spOpenClient(l, fresh) {
   };
   wire();
   document.getElementById('sp-back').addEventListener('click', () => { _sp.client = null; tabRenderers['sp-clients'](); });
-  // Registro de cada ejercicio (desde Récords o el botón de Progreso)
+  // Registro de cada ejercicio (desde Récords o el botón de Progreso por ejercicio)
   const tbEl = document.getElementById('sp-tabbody');
   if (tbEl) tbEl.addEventListener('click', ev => {
     const rk = ev.target.closest('[data-rec-key]'), ob = ev.target.closest('#sp-exlog');
     if (rk) openExLog(D, rk.dataset.recKey, { who: l.name });
     else if (ob) openExLogList(D, { who: l.name });
   });
-  el.querySelectorAll('[data-sp-t]').forEach(b => b.addEventListener('click', () => { _sp.tab = b.dataset.spT; el.querySelectorAll('[data-sp-t]').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('sp-tabbody').innerHTML = tabs[_sp.tab]; wire(); }));
+  el.querySelectorAll('[data-sp-t]').forEach(b => b.addEventListener('click', () => { _sp.tab = b.dataset.spT; el.querySelectorAll('[data-sp-t]').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('sp-tabbody').innerHTML = body(_sp.tab); wire(); }));
   if (!l.self) document.getElementById('sp-c-notes').addEventListener('click', () => openNotes(l.id, l.name, null, { spec: true, link: l, ids: linkIds(l), roles: linkRoles(l) }));
-  document.getElementById('sp-c-assign').addEventListener('click', () => openTemplates(l));
-  if (!l.self) document.getElementById('sp-c-appt').addEventListener('click', async () => { await msgRefresh(false); openApptEditor(null, l); });
-  if (!l.self) document.getElementById('sp-c-end').addEventListener('click', () => openEndServices(l, false, async () => {
-    _sp.at = 0; const r = await spLoad(true), g = spClients(r).find(x => x.client_id === l.client_id);
-    _sp.client = null; if (g) spOpenClient(g); else tabRenderers['sp-clients']();
-    try { msgRefresh(true); } catch (e) {}
-  }));
+  // ⋯: cita, asignar, resumen de la semana (copiar o PDF) y terminar el vínculo
+  document.getElementById('sp-c-more').addEventListener('click', () => {
+    openSheet(l.name || '', `<div class="pl-acts-sh">${l.self ? '' : '<button class="btn-secondary" data-more="appt">Agendar cita</button>'}<button class="btn-secondary" data-more="assign">${l.self ? 'Asignarme' : 'Asignar plantilla'}</button>
+      <button class="btn-secondary" data-more="copy">Copiar resumen de la semana</button><button class="btn-secondary" data-more="pdf">Guardar PDF del resumen</button>
+      ${l.self ? '' : '<button class="btn-danger" data-more="end">Terminar vínculo</button>'}</div>`);
+    const tt = x => (window.i18n && window.i18n.t) ? window.i18n.t(x) : x;
+    const rep = () => { const box = document.createElement('div'); box.innerHTML = `<div class="sp-kpis">${kpis.join('')}</div>${spClientReport(D, l, asg)}${typeof spRecordsHtml === 'function' ? spRecordsHtml(D) : ''}`; return box; };
+    document.querySelectorAll('[data-more]').forEach(b => b.addEventListener('click', async () => {
+      const k = b.dataset.more;
+      if (k === 'appt') { await msgRefresh(false); openApptEditor(null, l); }
+      else if (k === 'assign') openTemplates(l);
+      else if (k === 'copy') {
+        const sm = rep().querySelector('#sp-sum');
+        const text = `${tt('Resumen de la semana')} · ${l.name || ''}\n` + (sm ? [...sm.querySelectorAll('.sp-sum-l')].map(x => '• ' + x.textContent.replace(/\s+/g, ' ').trim()).join('\n') : '');
+        let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+        if (ok) { b.textContent = tt('Copiado'); setTimeout(closeSheet, 900); } else prompt(tt('Copia el texto:'), text);
+      } else if (k === 'pdf') {
+        closeSheet();
+        spPrintReport(`Rutinal - ${l.name || ''} - ${keyDate()}`, `<h1>${escapeHtml(l.name || '')}</h1> <div class="sub">${escapeHtml(rolesText(l))} · ${escapeHtml(new Date().toLocaleDateString(_loc(), { day: 'numeric', month: 'long', year: 'numeric' }))} · Rutinal</div>${rep().innerHTML}`);
+      } else if (k === 'end') {
+        if (linkRoles(l).length < 2) closeSheet();
+        openEndServices(l, false, async () => {
+          _sp.at = 0; const r = await spLoad(true), g = spClients(r).find(x => x.client_id === l.client_id);
+          _sp.client = null; if (g) spOpenClient(g); else tabRenderers['sp-clients']();
+          try { msgRefresh(true); } catch (e) {}
+        });
+      }
+    }));
+  });
 }
 function tplDone(forClient) { closeSheet(); _sp.tpls = null; if (forClient && spCurrentTab() === 'sp-clients') spOpenClient(forClient); else spRender(); }
 // ---- Plantillas ----
@@ -12193,11 +12373,10 @@ function renderHoyDash() {
     if (!ks.length) prog = `<div class="hd-card hd-prog" data-hd-weight="1" style="cursor:pointer;"><div class="hd-k"><span>Tu progreso</span></div><div class="hd-d" style="margin-top:6px;">Toca para registrar tu peso.</div></div>`;
     else {
       const last = +wl[ks[ks.length - 1]], tr = typeof wtTrend === 'function' ? wtTrend(wl) : {}, first = +wl[ks.find(k => k >= keyDate(new Date(Date.now() - 90 * 864e5))) || ks[0]];
-      const pts = ks.slice(-30).map(k => +wl[k]), lo = Math.min(...pts), hi = Math.max(...pts), r = hi - lo || 1;
-      const spark = pts.length > 1 ? `<svg class="hd-spark" viewBox="0 0 110 44" aria-hidden="true"><polyline fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts.map((v, i) => `${(i / (pts.length - 1) * 104 + 3).toFixed(1)},${(40 - (v - lo) / r * 34).toFixed(1)}`).join(' ')}"/></svg>` : '';
+      const chart = weightWeeksHtml(wl, S.get('nutri_profile', {}), 6);
       const wkd = tr.diff != null ? tr.diff : null, tot = last - first;
-      prog = `<div class="hd-card hd-prog" data-hd-prog="1" style="cursor:pointer;"><div class="hd-k"><span>Tu progreso</span><button class="hd-prog-add" data-hd-weight="1">+ Peso</button></div><div class="hd-prog-m"><div class="hd-big" translate="no">${bwDisp(last)} <small>${bwUnit()}</small></div>${spark}</div>
-        <div class="hd-d">${wkd != null && Math.abs(wkd) >= 0.05 ? `<span translate="no">${wkd > 0 ? '▲' : '▼'} ${bwDisp(Math.abs(wkd))} ${bwUnit()}</span> <span>esta semana</span>` : '<span>Estable esta semana</span>'}${Math.abs(tot) >= 0.1 && ks.length > 7 ? ` · <span translate="no">${bwDiff(tot)} ${bwUnit()}</span> <span>en 3 meses</span>` : ''}</div></div>`;
+      prog = `<div class="hd-card hd-prog" data-hd-prog="1" style="cursor:pointer;"><div class="hd-k"><span>Tu progreso · peso por semana</span><button class="hd-prog-add" data-hd-weight="1">+ Peso</button></div>
+        ${chart || `<div class="hd-prog-m"><div class="hd-big" translate="no">${bwDisp(last)} <small>${bwUnit()}</small></div></div><div class="hd-d">${wkd != null && Math.abs(wkd) >= 0.05 ? `<span translate="no">${wkd > 0 ? '▲' : '▼'} ${bwDisp(Math.abs(wkd))} ${bwUnit()}</span> <span>esta semana</span>` : '<span>Registra tu peso varios días para ver cómo va cada semana</span>'}${Math.abs(tot) >= 0.1 && ks.length > 7 ? ` · <span translate="no">${bwDiff(tot)} ${bwUnit()}</span> <span>en 3 meses</span>` : ''}</div>`}</div>`;
     }
   } catch (e) {}
   // Tarjetas de Hoy en el orden que eligió la persona (Personalizar Hoy); las apagadas no se pintan
@@ -13514,13 +13693,10 @@ function openNutriTrends() {
   if (wkeys.length >= 2) {
     const ws = wkeys.map(k => wlog[k]);
     const wmin = Math.min(...ws) - 0.5, wmax = Math.max(...ws) + 0.5;
-    const pts = wkeys.map((k, i) => `${(i / (wkeys.length - 1) * 316 + 2).toFixed(1)},${(95 - (wlog[k] - wmin) / (wmax - wmin) * 85 + 5).toFixed(1)}`).join(' ');
-    weightChart = `<svg viewBox="0 0 320 110" style="width:100%;">
-      <polyline points="${pts}" fill="none" stroke="#A855F7" stroke-width="2" stroke-linejoin="round"/>
-      <text x="2" y="10" font-size="9" fill="var(--text-3)">${bwDisp(wmax)} ${bwUnit()}</text>
-      <text x="2" y="105" font-size="9" fill="var(--text-3)">${bwDisp(wmin)} ${bwUnit()}</text>
-      <text x="318" y="10" font-size="9" text-anchor="end" fill="#A855F7">${bwDisp(ws[ws.length-1])} ${bwUnit()}</text>
-    </svg>`;
+        // Con número en cada registro y el cambio contra el anterior (los más recientes, para que se lean)
+    const wk = wkeys.slice(-10), wv = wk.map(k => +bwDisp(wlog[k])), lo = Math.min(...wv), hi = Math.max(...wv), pd = Math.max((hi - lo) * 0.2, 0.4);
+    weightChart = gymLineSvg([{ color: MET_COL.peso, pts: wv.map((v, i) => ({ x: wk.length > 1 ? i / (wk.length - 1) : 0.5, y: v })) }], { min: Math.floor((lo - pd) * 2) / 2, max: Math.ceil((hi + pd) * 2) / 2, h: 110,
+      labels: wk.map((k, i) => ({ x: wk.length > 1 ? i / (wk.length - 1) : 0.5, t: parseKey(k).toLocaleDateString(_loc(), { day: 'numeric', month: 'short' }) })).filter((x, i) => i % 2 === 0 || i === wk.length - 1) });
   }
 
   const avgRow = (lbl, val, goal, unit) => `
@@ -16320,29 +16496,62 @@ function svgGrad(color, from, to) {
   return { id, def: `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${color};stop-opacity:${from}"/><stop offset="1" style="stop-color:${color};stop-opacity:${to}"/></linearGradient>` };
 }
 function gymLineSvg(series, opts) {
-  // series: [{ color, pts:[{x(0..1), y}] }], opts: { min, max, labels:[...], h }
-  const W = 320, H = opts.h || 120, pad = 18;
+  // series: [{ color, pts:[{x(0..1), y}] }], opts: { min, max, labels:[...], h, num }
+  // Con una sola serie cada punto lleva su valor encima y, debajo, el cambio contra el punto anterior
+  // (verde si va en la dirección buena —opts.num.goodDown—, rojo si no; gris si no se sabe). opts.num === false lo apaga.
+  const one = series.filter(s => s.pts.length).length === 1, nopt = opts.num === false ? null : Object.assign({}, opts.num || {});
+  const sp = one && nopt ? series.find(s => s.pts.length) : null, np = sp ? sp.pts.length : 0;
+  const showVals = sp && np <= 40, showDeltas = sp && np >= 2 && np <= 12 && nopt.deltas !== false;
+  const W = 320, padT = showVals ? 22 : 18, padB = 18 + (showDeltas ? 13 : 0), H = (opts.h || 120) + (showVals ? 6 : 0) + (showDeltas ? 13 : 0);
   const min = opts.min, max = opts.max;
-  const Y = v => H - pad - (v - min) / Math.max(1e-9, max - min) * (H - pad * 2);
+  const Y = v => H - padB - (v - min) / Math.max(1e-9, max - min) * (H - padT - padB);
+  const X = x => x * (W - 30) + 22;
   const defs = [];
+  const fmt = nopt && nopt.fmt ? nopt.fmt : v => { const r = Math.round(v * 10) / 10; return Math.abs(r) >= 1000 ? Math.round(r).toLocaleString(_loc()) : r.toLocaleString(_loc(), { maximumFractionDigits: 1 }); };
   const lines = series.map(s => {
     if (!s.pts.length) return '';
-    const p = s.pts.map(pt => `${(pt.x * (W - 30) + 22).toFixed(1)},${Y(pt.y).toFixed(1)}`);
+    const p = s.pts.map(pt => `${X(pt.x).toFixed(1)},${Y(pt.y).toFixed(1)}`);
     let area = '';
     if (s.pts.length > 1) {
       const g = svgGrad(s.color, series.length > 1 ? 0.16 : 0.28, 0); defs.push(g.def);
-      const x0 = (s.pts[0].x * (W - 30) + 22).toFixed(1), x1 = (s.pts[s.pts.length - 1].x * (W - 30) + 22).toFixed(1), yb = Y(min).toFixed(1);
+      const x0 = X(s.pts[0].x).toFixed(1), x1 = X(s.pts[s.pts.length - 1].x).toFixed(1), yb = Y(min).toFixed(1);
       area = `<polygon points="${x0},${yb} ${p.join(' ')} ${x1},${yb}" fill="url(#${g.id})"/>`;
     }
+    const last = s.pts.length - 1;
     return area + `<polyline points="${p.join(' ')}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`
-      + s.pts.map(pt => `<circle cx="${(pt.x * (W - 30) + 22).toFixed(1)}" cy="${Y(pt.y).toFixed(1)}" r="2.6" fill="${s.color}"/>`).join('');
+      + s.pts.map((pt, i) => s === sp ? `<circle cx="${X(pt.x).toFixed(1)}" cy="${Y(pt.y).toFixed(1)}" r="${i === last ? 4.2 : 2.8}" fill="${i === last ? s.color : 'var(--surface)'}" stroke="${s.color}" stroke-width="${i === last ? 2 : 1.8}"/>`
+        : `<circle cx="${X(pt.x).toFixed(1)}" cy="${Y(pt.y).toFixed(1)}" r="2.6" fill="${s.color}"/>`).join('');
   }).join('');
+  let nums = '';
+  if (sp) {
+    const pts = sp.pts, last = np - 1;
+    // Valores: del último hacia atrás, sin encimarse (si dos puntos quedan muy juntos se escribe solo el más reciente)
+    const anc = x => x < 34 ? 'start' : x > W - 26 ? 'end' : 'middle', ax = x => x < 34 ? x - 4 : x > W - 26 ? x + 4 : x;
+    let lastX = Infinity;
+    if (showVals) for (let i = last; i >= 0; i--) {
+      const pt = pts[i], x = X(pt.x), w = String(fmt(pt.y)).length * 5.2 + 6;
+      if (lastX - x < w) continue; lastX = x;
+      nums += `<text x="${ax(x).toFixed(1)}" y="${(Y(pt.y) - 7).toFixed(1)}" font-size="${i === last ? 9.5 : 8.5}" font-weight="${i === last ? 700 : 600}" text-anchor="${anc(x)}" fill="${i === last ? sp.color : 'var(--text-2)'}">${escapeHtml(fmt(pt.y))}</text>`;
+    }
+    pts.forEach((pt, i) => {
+      if (showDeltas && i > 0) {
+        const d = Math.round((pt.y - pts[i - 1].y) * 10) / 10;
+        const good = nopt.goodDown == null ? null : nopt.goodDown ? d < 0 : d > 0;
+        const col = !d || good == null ? 'var(--text-3)' : good ? '#15803D' : '#B42318';
+        nums += `<text x="${ax(X(pt.x)).toFixed(1)}" y="${(H - 15).toFixed(1)}" font-size="8" font-weight="700" text-anchor="${anc(X(pt.x))}" fill="${col}">${d > 0 ? '+' : d < 0 ? '−' : '±'}${escapeHtml(fmt(Math.abs(d)))}</text>`;
+      }
+    });
+  }
   const grid = (opts.ticks || [min, max]).map(v => `<line x1="20" x2="${W}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--border)" stroke-width="1"/>
-    <text x="0" y="${(Y(v) + 3).toFixed(1)}" font-size="9" fill="var(--text-3)">${v}</text>`).join('');
-  const labels = (opts.labels || []).map(l => `<text x="${(l.x * (W - 30) + 22).toFixed(1)}" y="${H - 2}" font-size="8" text-anchor="middle" fill="var(--text-3)">${escapeHtml(l.t)}</text>`).join('');
-  const vl = opts.vline != null && opts.vline >= 0 && opts.vline <= 1 ? `<line x1="${(opts.vline * (W - 30) + 22).toFixed(1)}" x2="${(opts.vline * (W - 30) + 22).toFixed(1)}" y1="${pad - 6}" y2="${H - pad}" stroke="var(--text-3)" stroke-width="1" stroke-dasharray="3 3"/>` : '';
-  const mk = opts.mark && opts.mark.y != null && isFinite(opts.mark.y) ? `<circle cx="${(opts.mark.x * (W - 30) + 22).toFixed(1)}" cy="${Y(opts.mark.y).toFixed(1)}" r="5.5" fill="var(--surface)" stroke="${opts.mark.color}" stroke-width="2.6"/>` : '';
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;"><defs>${defs.join('')}</defs>${grid}${vl}${lines}${mk}${labels}</svg>`;
+    ${sp ? '' : `<text x="0" y="${(Y(v) + 3).toFixed(1)}" font-size="9" fill="var(--text-3)">${v}</text>`}`).join('');
+  const labels = (opts.labels || []).map(l => { const x = X(l.x), a = sp ? (x < 34 ? 'start' : x > W - 26 ? 'end' : 'middle') : 'middle'; return `<text x="${(a === 'start' ? x - 4 : a === 'end' ? x + 4 : x).toFixed(1)}" y="${H - 2}" font-size="8" text-anchor="${a}" fill="var(--text-3)">${escapeHtml(l.t)}</text>`; }).join('');
+  const vl = opts.vline != null && opts.vline >= 0 && opts.vline <= 1 ? `<line x1="${X(opts.vline).toFixed(1)}" x2="${X(opts.vline).toFixed(1)}" y1="${padT - 6}" y2="${H - padB}" stroke="var(--text-3)" stroke-width="1" stroke-dasharray="3 3"/>` : '';
+  const mk = opts.mark && opts.mark.y != null && isFinite(opts.mark.y) ? `<circle cx="${X(opts.mark.x).toFixed(1)}" cy="${Y(opts.mark.y).toFixed(1)}" r="5.5" fill="var(--surface)" stroke="${opts.mark.color}" stroke-width="2.6"/>` : '';
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;"${sp ? ' class="num-line"' : ''}><defs>${defs.join('')}</defs>${grid}${vl}${lines}${mk}${nums}${labels}</svg>`;
+}
+// Tres números para comparar al pie de una gráfica: [[etiqueta, valor, clase opcional ('good'|'bad')], …]
+function numFootHtml(items) {
+  return `<div class="num-foot">${items.filter(Boolean).map(([k, v, c]) => `<span><small>${k}</small><b translate="no" class="${c || ''}">${v}</b></span>`).join('')}</div>`;
 }
 function gymBarsSvg(vals, labels, color, h) {
   const W = 320, H = h || 110, n = vals.length, max = Math.max(1, ...vals);

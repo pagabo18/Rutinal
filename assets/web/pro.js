@@ -248,9 +248,23 @@ async function antRender(clientId, name, el, ctx) {
   antPaint();
 }
 
+// Los cuatro números clave de la última evaluación, con el cambio contra la anterior
+function antKeyHtml(row, prev) {
+  const d = row.data || {}, c = antCalc(d), pc = prev ? antCalc(prev.data || {}) : {}, pd = prev ? (prev.data || {}) : {};
+  const lb = bwUnit() === 'lb', kg = v => v == null ? null : (lb ? v * GYM_LB : v), wu = bwUnit();
+  const it = [['Peso', kg(+d.weight || null), kg(+pd.weight || null), wu, null], ['% de grasa', c.pct, pc.pct, '%', true], ['Masa libre de grasa', kg(c.ffm), kg(pc.ffm), wu, false], ['Cintura', c.gi && c.gi.waist, pc.gi && pc.gi.waist, 'cm', true]]
+    .filter(x => x[1] != null && isFinite(x[1]));
+  if (!it.length) return '';
+  return `<div class="sp-h" style="margin-top:14px;"><span>Última evaluación</span><small translate="no">${escapeHtml(antDate(row.taken_on))}</small></div><div class="spf-tiles two">${it.map(([n, v, pv, u, gd]) => {
+    const dd = pv != null && isFinite(pv) ? Math.round((v - pv) * 10) / 10 : null, good = dd == null || !dd || gd == null ? '' : (gd ? dd < 0 : dd > 0) ? 'good' : 'bad';
+    return `<div class="spf-tile"><span>${n}</span><b translate="no">${antN(v, 1, u)}</b><small class="${good}" translate="no">${dd == null ? '' : `${dd > 0 ? '+' : dd < 0 ? '−' : '±'}${antN(Math.abs(dd), 1)}`}</small></div>`; }).join('')}</div>`;
+}
 function antCard(label, value, sub, delta) {
   return `<div class="ant-c"><span>${label}</span><b translate="no">${value}</b>${sub ? `<small>${sub}</small>` : ''}${delta || ''}</div>`;
 }
+// Hacia dónde es mejor que vaya cada medida (para pintar el cambio): true = bajar, false = subir, null = depende
+const ANT_GOOD_DOWN = { grasa: true, cintura: true, pliegues: true, visceral: true, ffm: false, musculo: false };
+function antGoodDownByCol(col) { const k = Object.keys(MET_COL).find(x => MET_COL[x] === col); return k && k in ANT_GOOD_DOWN ? ANT_GOOD_DOWN[k] : null; }
 function antTrend(title, unit, pts, dec, col) {
   pts = pts.filter(p => p.v != null && isFinite(p.v));
   if (pts.length < 2) return '';
@@ -259,7 +273,7 @@ function antTrend(title, unit, pts, dec, col) {
   const first = vals[0], last = vals[vals.length - 1], avg = vals.reduce((a, b) => a + b, 0) / vals.length;
   return `<div class="sp-card"><div class="sp-card-top"><div class="sp-card-n">${title}</div><span class="cd-num" translate="no">${antN(last, dec, unit)}</span></div>
     <div class="sp-card-d"><span>Al inicio</span> <span translate="no">${antN(first, dec)}</span> · <span>Promedio</span> <span translate="no">${antN(avg, dec)}</span> · <span>Cambio</span> <span translate="no">${(last - first > 0 ? '+' : '') + antN(last - first, dec)}</span></div>
-    ${gymLineSvg([{ color: col || '#52525B', pts: pts.map((p, i) => ({ x: i / nn, y: p.v })) }], { min: lo, max: hi, ticks: [lo, hi], h: 110,
+    ${gymLineSvg([{ color: col || '#52525B', pts: pts.map((p, i) => ({ x: i / nn, y: p.v })) }], { min: lo, max: hi, ticks: [lo, hi], h: 110, num: { goodDown: antGoodDownByCol(col) },
       labels: [0, nn].map(i => ({ x: i / nn, t: parseKey(pts[i].d).toLocaleDateString(_loc(), { day: 'numeric', month: 'short' }) })) })}</div>`;
 }
 
@@ -432,18 +446,22 @@ function antEvoPaint() {
       : cal.mode === 'month' ? [1, 8, 15, 22, parseKey(R.b).getDate()].map(d => ({ x: (d - 1) / Math.max(1, parseKey(R.b).getDate() - 1), t: String(d) }))
       : Array.from({ length: 12 }, (_, m) => ({ x: (new Date(parseKey(R.a).getFullYear(), m, 1, 12).getTime() - R.ta) / span, t: new Date(2000, m, 1).toLocaleDateString(L, { month: 'narrow' }) }));
     const fx = cal.focus >= R.a && cal.focus <= R.b ? X(cal.focus) : null, empty = [];
-    const cards = ser.map(x => {
+    // Una sola gráfica a la vez: se elige la medida con los botones de arriba
+    const withData = ser.filter(x => x.pts.some(p => p.d >= R.a && p.d <= R.b));
+    if (!withData.some(x => x.id === _ant.met)) _ant.met = withData[0] ? withData[0].id : null;
+    const chips = withData.length > 1 ? `<div class="aev-chips">${withData.map(x => `<button class="${x.id === _ant.met ? 'on' : ''}" style="--mc:${x.col}" data-aev-met="${x.id}">${x.n}</button>`).join('')}</div>` : '';
+    const cards = chips + ser.filter(x => x.id === _ant.met || !withData.length).map(x => {
       const pts = x.pts.filter(p => p.d >= R.a && p.d <= R.b); if (!pts.length) { empty.push(x.n); return ''; }
       const first = pts[0], last = pts[pts.length - 1], ch = Math.round((last.v - first.v) * 10) / 10, vs = pts.map(p => p.v);
       let lo = Math.min(...vs), hi = Math.max(...vs); const pad = Math.max((hi - lo) * .2, Math.abs(hi) * .01, .3); lo = Math.floor((lo - pad) * 2) / 2; hi = Math.ceil((hi + pad) * 2) / 2;
       if (pts.length === 1) { const pv = x.pts[x.pts.indexOf(last) - 1], dd = pv ? Math.round((last.v - pv.v) * 10) / 10 : null;
         return `<div class="aev-c one" style="--mc:${x.col}"><div class="aev-h"><span><i></i>${x.n}</span><b translate="no">${fmt(x, last.v)}</b></div>
           <div class="aev-s"><span translate="no">${escapeHtml(antDate(last.d))}</span>${pv ? ` · <span translate="no" class="aev-ch">${dd > 0 ? '+' : ''}${antN(dd, 1)}</span> <span>vs.</span> <span translate="no">${escapeHtml(antDate(pv.d))}</span>` : ''}</div></div>`; }
-      const svg = gymLineSvg([{ color: x.col, pts: pts.map(p => ({ x: X(p.d), y: p.v })) }], { min: lo, max: hi, ticks: [lo, hi], h: 112, labels, vline: fx });
+      const svg = gymLineSvg([{ color: x.col, pts: pts.map(p => ({ x: X(p.d), y: p.v })) }], { min: lo, max: hi, ticks: [lo, hi], h: 112, labels, vline: fx, num: { goodDown: x.id in ANT_GOOD_DOWN ? ANT_GOOD_DOWN[x.id] : null } });
       return `<div class="aev-c" style="--mc:${x.col}"><div class="aev-h"><span><i></i>${x.n}</span><b translate="no">${fmt(x, last.v)}</b></div>
         <div class="aev-s"><span>En el periodo</span> <span translate="no" class="aev-ch">${ch > 0 ? '+' : ''}${antN(ch, 1)}</span> · <span translate="no">${pts.length}</span> <span>registros</span></div>${svg}</div>`;
     }).join('');
-    body = (cards || '<div class="aev-note">Sin registros en este periodo.</div>') + (cards && empty.length ? `<div class="aev-note"><span>Sin datos en este periodo:</span> ${empty.join(', ')}</div>` : '');
+    body = withData.length ? cards : '<div class="aev-note">Sin registros en este periodo.</div>';
   }
   box.innerHTML = `<div class="aev">
     <div class="aev-top"><h3 class="ant-sub" style="margin:0;">Evolución</h3><button class="aev-today" data-aec-today="1">Hoy</button></div>
@@ -453,6 +471,7 @@ function antEvoPaint() {
     ${body}</div>`;
   const set = (o) => { Object.assign(cal, o); try { localStorage.setItem('__antcal', JSON.stringify({ mode: cal.mode })); } catch (e) {} antEvoPaint(); };
   box.querySelectorAll('[data-aec-mode]').forEach(b => b.addEventListener('click', () => set({ mode: b.dataset.aecMode })));
+  box.querySelectorAll('[data-aev-met]').forEach(b => b.addEventListener('click', () => { _ant.met = b.dataset.aevMet; antEvoPaint(); }));
   box.querySelectorAll('[data-aec-go]').forEach(b => b.addEventListener('click', () => set({ focus: antEvoShift(cal.mode, cal.focus, +b.dataset.aecGo) })));
   box.querySelectorAll('[data-aec-day]').forEach(b => b.addEventListener('click', () => set({ focus: b.dataset.aecDay, mode: 'day' })));
   box.querySelectorAll('[data-aec-month]').forEach(b => b.addEventListener('click', () => set({ focus: b.dataset.aecMonth, mode: 'month' })));
@@ -467,10 +486,12 @@ function antPaint() {
   if (_ant.sel == null || !rows.find(r => r.id === _ant.sel)) _ant.sel = rows[0] ? rows[0].id : null;
   const idx = rows.findIndex(r => r.id === _ant.sel), row = rows[idx], prev = rows[idx + 1] || null;
   el.innerHTML = `<div class="sp-rep-btns"><button class="sp-act primary" id="ant-new">Nueva evaluación</button>${row ? '<button class="sp-act" id="ant-pdf">Guardar PDF</button>' : ''}</div>
-    ${row ? `<div id="ant-evo"></div><div id="ant-report">${antReportHtml(row, prev, rows)}</div>` : `<div class="sp-empty">Aún no hay evaluaciones. Registra peso, talla, pliegues y perímetros; la app calcula IMC, % de grasa, masa libre de grasa, índices y gasto energético.</div>`}
+    ${row ? `<div id="ant-evo"></div>${antKeyHtml(row, prev)}<button class="sp-box sp-line" id="ant-all"><span class="sp-row-b"><span class="sp-row-n">Todos los cálculos</span><span class="sp-row-d">IMC, % de grasa por fórmula, somatotipo, gasto energético, pliegues y perímetros</span></span><span class="sp-chev">›</span></button><div id="ant-report" hidden>${antReportHtml(row, prev, rows)}</div>` : `<div class="sp-empty">Aún no hay evaluaciones. Registra peso, talla, pliegues y perímetros; la app calcula IMC, % de grasa, masa libre de grasa, índices y gasto energético.</div>`}
     ${rows.length ? `<h3 class="ant-sub">Historial</h3>${rows.map(r => { const c = antCalc(r.data || {}); return `<div class="ant-row${r.id === _ant.sel ? ' on' : ''}" data-ant-sel="${r.id}"><div><b>${escapeHtml(antDate(r.taken_on))}</b><small translate="no">${antWeightOut(+(r.data || {}).weight || null)}${c.pct != null ? ' · ' + antN(c.pct, 1) + ' %' : ''}${c.bmi != null ? ' · IMC ' + antN(c.bmi, 1) : ''}</small></div>
       ${r.author_id === me ? `<span><button class="lk-mini" data-ant-edit="${r.id}">Editar</button><button class="lk-mini" data-ant-del="${r.id}">Eliminar</button></span>` : ''}</div>`; }).join('')}` : ''}`;
   el.querySelector('#ant-new').addEventListener('click', () => antOpenEditor(null));
+  const all = el.querySelector('#ant-all');
+  if (all) all.addEventListener('click', () => openSheet(t('Evaluación') + ' · ' + antDate(row.taken_on), `<div class="ant-sheet">${antReportHtml(row, prev, rows)}</div>`));
   if (row) antEvoPaint();
   const pdf = el.querySelector('#ant-pdf');
   if (pdf) pdf.addEventListener('click', () => {
@@ -2289,7 +2310,11 @@ function exRirCol(r) { return r == null || isNaN(r) ? '#A1A1AA' : r <= 0 ? '#DC2
 function exFmtD(d, long) { try { return new Intl.DateTimeFormat(_loc(), long ? { weekday: 'short', day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short' }).format(new Date(d + 'T00:00:00')); } catch (e) { return d; } }
 // Línea con varias series. pts: [{y, label?}] alineados a las fechas
 function exLineSvg(dates, series, o) {
-  o = o || {}; const W = 320, H = o.h || 150, L = 38, R = 10, T = 12, B = 24;
+  o = o || {};
+  // Una sola línea principal: cada punto con su valor y, debajo, el cambio contra el anterior (o.num === false lo apaga)
+  const mains = series.filter(s => !s.dash && !s.noPts), numS = o.num !== false && mains.length === 1 ? mains[0] : null;
+  const nD = (dates || o.labels || []).length, numDel = numS && nD >= 2 && nD <= 12;
+  const W = 320, H = (o.h || 150) + (numS ? 6 : 0) + (numDel ? 13 : 0), L = 38, R = 10, T = numS ? 20 : 12, B = 24 + (numDel ? 13 : 0);
   const labs = o.labels || (dates || []).map(d => exFmtD(d)); dates = labs;
   const all = series.flatMap(s => s.vals.filter(v => v != null));
   if (!all.length) return '';
@@ -2307,6 +2332,17 @@ function exLineSvg(dates, series, o) {
     if (p.length > 1) g += `<polyline fill="none" stroke="${s.col}" stroke-width="${s.w || 2.2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ` stroke-dasharray="${s.dash === true ? '5 4' : s.dash}"` : ''} points="${p.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}"/>`;
     if (!s.noPts) g += s.vals.map((v, i) => (v == null ? '' : `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${s.dash ? 2.4 : 3}" fill="${s.ptCol ? s.ptCol(v, i) : s.col}"/>`)).join('');
   });
+  if (numS) {
+    const vf = o.vfmt || (v => { const r = Math.round(v * 10) / 10; return r.toLocaleString(_loc(), { maximumFractionDigits: 1 }); });
+    const idx = numS.vals.map((v, i) => (v == null ? -1 : i)).filter(i => i >= 0), last = idx[idx.length - 1], every = idx.length <= 12 ? 1 : Math.ceil(idx.length / 10);
+    idx.forEach((i, k) => {
+      if (k % every === 0 || i === last) g += `<text x="${X(i).toFixed(1)}" y="${(o.invert ? Y(numS.vals[i]) + 13 : Y(numS.vals[i]) - 7).toFixed(1)}" text-anchor="middle" font-size="${i === last ? 9.5 : 8.5}" font-weight="${i === last ? 700 : 600}" fill="${i === last ? numS.col : 'var(--text-2)'}">${escapeHtml(vf(numS.vals[i]))}</text>`;
+      if (numDel && k > 0) {
+        const d = Math.round((numS.vals[i] - numS.vals[idx[k - 1]]) * 10) / 10, good = o.goodDown == null ? null : o.goodDown ? d < 0 : d > 0;
+        g += `<text x="${X(i).toFixed(1)}" y="${(H - 19).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="${!d || good == null ? 'var(--text-3)' : good ? '#15803D' : '#B42318'}">${d > 0 ? '+' : d < 0 ? '−' : '±'}${escapeHtml(vf(Math.abs(d)))}</text>`;
+      }
+    });
+  }
   return `<svg class="exc" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img">${g}</svg>`;
 }
 // Volumen de una sesión repartido por grupo muscular { pierna: kg·reps, ... }
@@ -2741,7 +2777,7 @@ function phaseClientHtml(D) {
 }
 // Botones del especialista en la ficha del atleta: poner objetivo, armar fases, editar lo ya asignado.
 function proWireClient(l, asg, D) {
-  const s = authGet() || {}, roles = linkRoles(l), back = () => { closeSheet(); _sp.tab = 'plans'; spOpenClient(l); };
+  const s = authGet() || {}, roles = linkRoles(l), back = () => { closeSheet(); _sp.tab = 'plan'; spOpenClient(l); };
   const post = (kind, name, payload) => sbRest('assignments', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: { client_id: l.client_id, role: roles.includes('coach') ? 'coach' : roles[0], kind, name: String(name || kind).slice(0, 80), payload, author_name: s.name || s.user } });
   const patch = (id, name, payload) => sbRest('assignments?id=eq.' + encodeURIComponent(id), { method: 'PATCH', body: { name: String(name).slice(0, 80), payload }, headers: { Prefer: 'return=minimal' } });
   const routines = Array.isArray(D.gym_routines) ? D.gym_routines : [];
@@ -2755,7 +2791,7 @@ function proWireClient(l, asg, D) {
       else { const r = await sbRest('assignments', { method: 'POST', headers: { Prefer: 'return=representation' }, body: { client_id: l.client_id, role: roles.includes('coach') ? 'coach' : 'nutriologo', kind: 'phase', name: 'Fases del plan', payload, author_name: s.name || s.user } }); ctx.id = r && r[0] && r[0].id; if (!ctx.id) { try { const q = await sbRest('assignments?select=id&client_id=eq.' + encodeURIComponent(l.client_id) + '&specialist_id=eq.' + encodeURIComponent(s.uid) + '&kind=eq.phase&status=eq.active&order=created_at.desc&limit=1'); ctx.id = q && q[0] && q[0].id; } catch (e) {} } if (l.id) { try { await ntPost(l.id, t('Te armé las fases de tu plan.'), { t: 'asg', kind: 'phase', name: 'Fases del plan' }); } catch (e) {} } }
       ctx.dirty = true; };
     openPhases(ctx);
-    const obs = setInterval(() => { if (!document.getElementById('sheet').classList.contains('show')) { clearInterval(obs); if (ctx.dirty) { _sp.tab = 'plans'; spOpenClient(l); } } }, 400); };
+    const obs = setInterval(() => { if (!document.getElementById('sheet').classList.contains('show')) { clearInterval(obs); if (ctx.dirty) { _sp.tab = 'plan'; spOpenClient(l); } } }, 400); };
   const pb = document.getElementById('sp-phase-edit'); if (pb) pb.addEventListener('click', openPh);
   document.querySelectorAll('[data-asg-phase]').forEach(b => b.addEventListener('click', openPh));
 }
@@ -3714,3 +3750,110 @@ function openDietKindPicker(forClient) {
 }
 
 if (typeof module !== 'undefined') module.exports = { passWeak, gymActiveOf, gymArchiveMerge, hoyLayout, HOY_BLOCKS, cardioWeek, cardioDay, cardioGoal, stepsNum, exLogIndex, dayData, dayCmpLine, dayExDelta, exCleanSets, feelNum, volByGroup, CV_WARMUPS, CV_BY, CV_F, cvWarmupMin, cvWarmupItems, rxWarmupFor, RX_DAYS_KEYS: Object.keys(RX_DAYS), gymMissedFrom, cvText, cvFill, cvMinutes, CV_MACHINES, rxBuildPlan, rxSplitFor, rxToRoutines, RX_SPLITS, RX_DAYS, RX_EX, handTotals, wtTrend, ckWeekOf, antCalc, antVal, antParseTakes, antAvg, eqGenerate, eqTotals, EQ_STYLES, EQ_GROUPS, EQ_FOODS };
+
+// ============================================================
+// FICHA DEL ATLETA · ENTRENOS
+// Todo lo del gimnasio de un atleta junto: la semana (qué tocaba y qué hizo), sus sesiones con las series
+// clave y cuánto cambió cada ejercicio, el volumen por semana con números, récords y progreso por ejercicio.
+// ============================================================
+// Sesiones registradas, de la más nueva a la más vieja, con lo necesario para pintarlas
+function spfSessions(D) {
+  const N = typeof gymNum === 'function' ? gymNum : (v => parseFloat(String(v).replace(',', '.')));
+  const routines = Array.isArray(D.gym_routines) ? D.gym_routines : [], logs = D.gym_logs || {}, lastMax = {};
+  const out = Object.keys(logs).sort().map(d => {
+    const lg = logs[d] || {}, rt = routines.find(x => x.id === lg.routineId) || { name: '', exercises: [] }, ex = [];
+    let vol = 0, pmax = null;
+    Object.keys(lg.ex || {}).forEach(exId => {
+      const sets = (lg.ex[exId] || []).filter(x => x && x.done);
+      if (!sets.length) return;
+      const e = (rt.exercises || []).find(x => x.id === exId) || {}, sw = lg.swap && lg.swap[exId], name = (sw && sw.name) || e.name || exId;
+      const unit = typeof gymLogUnit === 'function' ? gymLogUnit(lg, exId) : 'kg', key = goalNorm(name);
+      const max = Math.max(0, ...sets.map(x => N(x.kg) || 0));
+      sets.forEach(x => { vol += (N(x.kg) || 0) * (N(x.reps) || 0); const pv = x.pain == null || x.pain === '' ? NaN : +x.pain; if (pv >= 0 && (pmax == null || pv > pmax.v)) pmax = { v: pv, ex: name }; });
+      const ef = feelNum(lg.exFeel && lg.exFeel[exId]);
+      if (ef.pain != null && (pmax == null || ef.pain > pmax.v)) pmax = { v: ef.pain, ex: name };
+      ex.push({ id: exId, name, unit, sets, max, prev: lastMax[key] != null ? lastMax[key] : null, note: String((lg.exNote && lg.exNote[exId]) || '').trim(),
+        plan: e.sets ? { sets: (e.sets || []).reduce((a, s) => a + (+s.count || 1), 0), reps: (e.sets[0] || {}).reps || '', rir: e.rir || '', tempo: e.tempo || rt.tempo || '' } : null });
+      if (max > 0) lastMax[key] = max;
+    });
+    const fl = feelNum(lg.feel);
+    if (fl.pain != null && (pmax == null || fl.pain > pmax.v)) pmax = { v: fl.pain, ex: '' };
+    return { d, lg, rt, name: rt.name || '', ex, vol, pain: pmax, rpe: fl.rpe, mood: fl.mood, note: fl.note, done: !!lg.done || ex.length > 0,
+      min: lg.start && lg.end ? Math.round((lg.end - lg.start) / 60000) : null };
+  }).filter(s => s.done);
+  return out.reverse();
+}
+function spfFmtW(kg, u) { return typeof gymDispW === 'function' ? gymDispW(kg, u) : String(kg); }
+function spfDay(d, long) { try { return new Intl.DateTimeFormat(_loc(), long ? { weekday: 'long', day: 'numeric', month: 'long' } : { weekday: 'short', day: 'numeric', month: 'short' }).format(parseKey(d)); } catch (e) { return d; } }
+function spfChange(x) {
+  if (x.prev == null || !x.max) return '';
+  const d = Math.round((x.max - x.prev) * 100) / 100; if (Math.abs(d) < 0.05) return '<span class="spf-eq">igual que la vez pasada</span>';
+  const u = x.unit, dv = Math.abs(+spfFmtW(Math.abs(d), u));
+  return `<span class="${d > 0 ? 'spf-up' : 'spf-down'}" translate="no">${d > 0 ? '+' : '−'}${dv.toLocaleString(_loc(), { maximumFractionDigits: 1 })} ${u}</span>`;
+}
+function spfSetsLine(x) {
+  const w = x.sets.map(s => spfFmtW(s.kg, x.unit)), same = w.every(v => v === w[0]);
+  const reps = x.sets.map(s => s.reps || s.time || '?').join(', ');
+  const tp = x.sets.map(s => s.tempo).filter(Boolean), tps = tp.length ? (tp.every(v => v === tp[0]) ? tp[0] : tp.join(' / ')) : '';
+  return `<b>${escapeHtml(x.name)}</b> <span translate="no">${+x.max ? (same ? `${escapeHtml(w[0])} ${x.unit} × ${escapeHtml(reps)}` : x.sets.map(s => `${escapeHtml(spfFmtW(s.kg, x.unit))}×${escapeHtml(String(s.reps || '?'))}`).join(', ') + ' ' + x.unit) : `${escapeHtml(reps)} reps`}${tps ? ` · tempo ${escapeHtml(tps)}` : ''}</span> ${spfChange(x)}`;
+}
+function spfSessionCard(s, i) {
+  const top = s.ex.slice().sort((a, b) => (b.max || 0) - (a.max || 0)).slice(0, 2), more = s.ex.length - top.length;
+  const meta = [s.min ? `<span translate="no">${s.min} min</span>` : '', s.rpe != null ? `<span translate="no">RPE ${s.rpe}</span>` : '', s.pain && s.pain.v >= 4 ? `<span class="warn"><span>Dolor</span> <span translate="no">${s.pain.v}/10</span></span>` : ''].filter(Boolean).join(' · ');
+  return `<button class="spf-ses" data-spf-ses="${i}"><span class="spf-ses-h"><b translate="no">${escapeHtml(s.name || t('Entrenamiento'))}</b><small translate="no">${escapeHtml(spfDay(s.d))}</small></span>
+    ${meta || s.note ? `<span class="spf-ses-m">${meta}${s.note ? `${meta ? ' · ' : ''}<span translate="no">«${escapeHtml(s.note.slice(0, 80))}»</span>` : ''}</span>` : ''}
+    <span class="spf-ses-l">${top.map(spfSetsLine).join('<br>')}${more > 0 ? `<br><span class="spf-more">+${more} <span>${more === 1 ? 'ejercicio' : 'ejercicios'}</span></span>` : ''}</span></button>`;
+}
+// Detalle de una sesión: cada ejercicio con sus series (peso, reps, RIR, tempo), el plan y el cambio contra la vez pasada
+function spfOpenSession(s, l, onAdjust) {
+  const rows = s.ex.map(x => `<div class="spf-ex"><div class="spf-ex-h"><b translate="no">${escapeHtml(x.name)}</b><span class="spf-u" translate="no">${x.unit}</span><span class="spf-ex-c">${spfChange(x) || ''}</span></div>
+    <div class="spf-st spf-st-h"><span></span><span>Peso</span><span>Reps</span><span>RIR</span><span>Tempo</span></div>
+    ${x.sets.map((st, i) => `<div class="spf-st"><span>${i + 1}</span><b translate="no">${st.kg !== '' && st.kg != null && +gymNum(st.kg) ? escapeHtml(spfFmtW(st.kg, x.unit)) + ' ' + x.unit : '—'}</b><span translate="no">${escapeHtml(String(st.reps || st.time || '—'))}</span><span translate="no">${st.rir == null || st.rir === '' ? '—' : escapeHtml(String(st.rir))}</span><span translate="no">${escapeHtml(String(st.tempo || '—'))}</span>${st.pain > 0 ? `<i class="pain-n p${typeof gymPainLvl === 'function' ? gymPainLvl(+st.pain) : 1}" title="Dolor">${+st.pain}</i>` : ''}</div>${st.note && String(st.note).trim() ? `<div class="spf-note" translate="no">“${escapeHtml(String(st.note).trim().slice(0, 200))}”</div>` : ''}`).join('')}
+    ${x.plan ? `<div class="spf-plan"><span>Plan:</span> <span translate="no">${x.plan.sets} × ${escapeHtml(String(x.plan.reps || '?'))}${x.plan.rir ? ' · RIR ' + escapeHtml(String(x.plan.rir)) : ''}${x.plan.tempo ? ' · tempo ' + escapeHtml(String(x.plan.tempo)) : ''}</span>${x.plan.sets !== x.sets.length ? ` · <span class="warn"><span translate="no">${x.sets.length}</span> <span>de</span> <span translate="no">${x.plan.sets}</span> <span>series</span></span>` : ''}</div>` : ''}
+    ${x.note ? `<div class="spf-note" translate="no">“${escapeHtml(x.note.slice(0, 300))}”</div>` : ''}</div>`).join('');
+  const meta = [spfDay(s.d, true), s.min ? `${s.min} min` : '', s.rpe != null ? `RPE ${s.rpe}` : '', s.vol ? `${Math.round(typeof gymVolU === 'function' ? gymVolU(s.vol) : s.vol).toLocaleString(_loc())} ${typeof gymUnit === 'function' ? gymUnit() : 'kg'}` : ''].filter(Boolean).join(' · ');
+  openSheet(s.name || t('Entrenamiento'), `<div class="spf-sh"><div class="sp-sub" translate="no" style="margin:0 0 10px;">${escapeHtml(meta)}</div>
+    ${s.note ? `<div class="spf-quote" translate="no">«${escapeHtml(s.note.slice(0, 400))}»</div>` : ''}${s.pain && s.pain.v >= 4 ? `<div class="spf-alert"><span>Dolor</span> <b translate="no">${s.pain.v}/10</b>${s.pain.ex ? ` · <span translate="no">${escapeHtml(s.pain.ex)}</span>` : ''}</div>` : ''}
+    ${rows || '<div class="sp-empty">Sin series registradas.</div>'}
+    <div class="spf-acts">${onAdjust ? '<button class="btn-secondary" id="spf-adjust">Ajustar rutina</button>' : ''}${l && !l.self ? '<button class="btn-primary" id="spf-comment">Comentar</button>' : ''}</div></div>`);
+  const cm = document.getElementById('spf-comment');
+  if (cm) cm.addEventListener('click', () => openNotes(l.id, l.name, null, { spec: true, link: l, ids: linkIds(l), roles: linkRoles(l) }));
+  const aj = document.getElementById('spf-adjust'); if (aj) aj.addEventListener('click', () => onAdjust());
+}
+// Volumen (peso × reps) de cada semana: línea con números y los tres datos para comparar
+function spfVolumeHtml(sessions) {
+  const by = {}; sessions.forEach(s => { if (s.vol > 0) { const w = wkMonday(s.d); by[w] = (by[w] || 0) + s.vol; } });
+  const ks = Object.keys(by).sort().slice(-8); if (ks.length < 2) return '';
+  const U = typeof gymUnit === 'function' ? gymUnit() : 'kg', big = ks.some(k => gymVolU(by[k]) >= 10000), conv = v => big ? gymVolU(v) / 1000 : gymVolU(v), unit = big ? (U === 'lb' ? 'mil lb' : 't') : U;
+  const vals = ks.map(k => Math.round(conv(by[k]) * 10) / 10), lo = Math.min(...vals), hi = Math.max(...vals), pad = Math.max((hi - lo) * 0.25, hi * 0.05, 0.5);
+  const f = v => (big ? Math.round(v * 10) / 10 : Math.round(v)).toLocaleString(_loc(), { maximumFractionDigits: 1 });
+  const svg = gymLineSvg([{ color: MET_COL.entreno, pts: vals.map((v, i) => ({ x: i / (vals.length - 1), y: v })) }], { min: Math.max(0, lo - pad), max: hi + pad, h: 112, num: { goodDown: false, fmt: f },
+    labels: ks.map((k, i) => ({ x: i / (ks.length - 1), t: wkLabel(k, i) })) });
+  const a = vals[vals.length - 1], b = vals[vals.length - 2], d = a - b, pc = b ? Math.round(d / b * 100) : 0;
+  return `<div class="sp-card"><div class="sp-card-top"><div class="sp-card-n">Volumen por semana</div><span class="sp-card-d" style="margin:0;"><span translate="no">${unit}</span> · <span>peso × reps</span></span></div>${svg}
+    ${numFootHtml([[t('Esta semana'), `${f(a)} ${unit}`], [t('Semana pasada'), `${f(b)} ${unit}`], [t('Cambio'), `${d > 0 ? '+' : d < 0 ? '−' : '±'}${f(Math.abs(d))} ${unit}${pc ? ` · ${pc > 0 ? '+' : ''}${pc}%` : ''}`, d > 0 ? 'good' : d < 0 ? 'bad' : '']])}</div>`;
+}
+// La semana: qué rutina tocaba cada día y si la hizo; resumen, aviso de dolor y sus sesiones
+function spfWeekHtml(D, sessions, off) {
+  const today = keyDate(), mon = parseKey(wkMonday(today)); mon.setDate(mon.getDate() + 7 * (off || 0));
+  const days = Array.from({ length: 7 }, (_, i) => keyDate(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i, 12)));
+  const routines = Array.isArray(D.gym_routines) ? D.gym_routines : [], sched = D.gym_schedule || {}, byD = {};
+  sessions.forEach((s, i) => { if (s.d >= days[0] && s.d <= days[6] && !byD[s.d]) byD[s.d] = i; });
+  let planned = 0, done = 0, vol = 0, rpe = [], pain = null;
+  const cells = days.map(k => {
+    const wd = parseKey(k).getDay(), rid = sched[wd], rt = rid ? routines.find(x => x.id === rid) : null, si = byD[k], s = si != null ? sessions[si] : null;
+    if (rt) planned++;
+    if (s) { done++; vol += s.vol; if (s.rpe != null) rpe.push(s.rpe); if (s.pain && (pain == null || s.pain.v > pain.v)) pain = Object.assign({ d: k }, s.pain); }
+    const st = s ? 'ok' : rt && k < today ? 'miss' : rt ? 'plan' : 'rest', nm = s ? s.name : rt ? rt.name : '';
+    return `<button class="spf-day ${st}${k === today ? ' today' : ''}"${s ? ` data-spf-ses="${si}"` : ''}${s ? '' : ' disabled'}><span translate="no">${escapeHtml(parseKey(k).toLocaleDateString(_loc(), { weekday: 'short' }).replace('.', ''))}</span><small translate="no">${escapeHtml(nm || '—')}</small><i></i></button>`;
+  }).join('');
+  const label = `${parseKey(days[0]).toLocaleDateString(_loc(), { day: 'numeric', month: 'short' })} – ${parseKey(days[6]).toLocaleDateString(_loc(), { day: 'numeric', month: 'short' })}`;
+  const wkS = sessions.map((s, i) => [s, i]).filter(([s]) => s.d >= days[0] && s.d <= days[6]);
+  const U = typeof gymUnit === 'function' ? gymUnit() : 'kg';
+  return `<div class="spf-wk-nav"><button id="spf-prev" aria-label="Semana anterior">‹</button><b translate="no">${escapeHtml(label)}</b><button id="spf-next" aria-label="Semana siguiente"${(off || 0) >= 0 ? ' disabled' : ''}>›</button></div>
+    <div class="spf-week">${cells}</div>
+    <div class="spf-sum"><span><b translate="no">${done}${planned ? ' / ' + planned : ''}</b> <span>${planned ? 'hechos' : done === 1 ? 'entreno' : 'entrenos'}</span></span>${vol ? `<span><b translate="no">${Math.round(gymVolU(vol)).toLocaleString(_loc())} ${U}</b> <span>volumen</span></span>` : ''}${rpe.length ? `<span><span>RPE</span> <b translate="no">${(Math.round(rpe.reduce((a, b) => a + b, 0) / rpe.length * 10) / 10).toLocaleString(_loc())}</b></span>` : ''}</div>
+    ${pain && pain.v >= 6 ? `<button class="spf-alert" data-spf-ses="${byD[pain.d]}"><i></i><span><b><span>Dolor</span> <span translate="no">${pain.v}/10</span></b>${pain.ex ? ` · <span translate="no">${escapeHtml(pain.ex)}</span>` : ''} · <span translate="no">${escapeHtml(spfDay(pain.d))}</span></span><span class="sp-chev">›</span></button>` : ''}
+    <div class="sp-h" style="margin-top:14px;">Sesiones</div>
+    ${wkS.length ? wkS.map(([s, i]) => spfSessionCard(s, i)).join('') : `<div class="sp-empty">${sessions.length ? 'Sin entrenos esta semana.' : 'Aún no registra entrenamientos.'}</div>`}`;
+}
