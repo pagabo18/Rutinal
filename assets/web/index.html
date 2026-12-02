@@ -11322,8 +11322,6 @@ async function asgRefresh(force) {
   if (!s || !s.refresh || !s.uid || navigator.onLine === false) return;
   if (!force && Date.now() - _asgLast < 120000) return;
   _asgLast = Date.now();
-  // ¿Puede crear sus propias rutinas? Lo decide su especialista; si cambió, se repinta Gym
-  try { if (gymOwnSet(await linkRpc('rutinal_my_links'))) { try { renderGym(); } catch (e) {} } } catch (e) {}
   let rows;
   try { rows = await sbRest('assignments?select=id,kind,name,payload,note,author_name,role,created_at,expires_at&client_id=eq.' + encodeURIComponent(s.uid) + '&status=eq.active&order=created_at.desc'); }
   catch (e) { return; }
@@ -12018,9 +12016,8 @@ async function spOpenClient(l, fresh) {
       <span hidden>${a.kind === 'routine' ? `<button data-asg-loads="${a.id}"></button><button data-asg-rt="${a.id}"></button>` : ''}${a.kind === 'diet' ? `<button data-asg-diet="${a.id}"></button>` : ''}${a.kind === 'goal' ? `<button data-asg-goal="${a.id}"></button>` : ''}${a.kind === 'phase' ? `<button data-asg-phase="${a.id}"></button>` : ''}<button data-asg-end="${a.id}"></button></span>`; };
   const groups = PL_GROUPS.concat(Object.keys(ASG_KINDS).filter(k => !PL_GROUPS.some(g => g[0] === k)).map(k => [k, ASG_KINDS[k]]))
     .map(([k, n]) => { const its = asg.filter(a => a.kind === k); return its.length ? `<div class="sp-box"><div class="sp-box-h"><b>${t(n)}</b><small translate="no">${its.length}</small></div>${its.map(plRow).join('')}</div>` : ''; }).join('');
-  const gymPl = gymR && typeof spfDaysHtml === 'function', ownOk = !l.self && linkRoles(l).some(r => r === 'coach' || r === 'fisioterapeuta');
+  const gymPl = gymR && typeof spfDaysHtml === 'function';
   const plans = `${gymPl ? `${spfDaysHtml(D, asg)}<button class="btn-secondary pl-week" id="sp-week-pkg">Asignar semana completa</button>` : ''}
-    ${ownOk && typeof spfOwnHtml === 'function' ? spfOwnHtml(l) : ''}
     ${nutri && typeof spfFoodHtml === 'function' ? spfFoodHtml(asg) : ''}
     <div class="sp-h" style="margin-top:16px;">Todo lo asignado</div>
     <button class="btn-primary pl-assign" id="sp-assign">Asignar desde la biblioteca</button>
@@ -12108,7 +12105,6 @@ async function spOpenClient(l, fresh) {
       { edit: a => editRt(a), loads: a => openAsgLoads(a, l, () => { _sp.tab = 'plan'; spOpenClient(l); }) })));
     const wkp = document.getElementById('sp-week-pkg'); if (wkp) wkp.addEventListener('click', () => spfPickWeek(l));
     if (asg.some(a => (a.payload || {}).src)) spfSrcMark(asg, el);
-    if (typeof spfOwnWire === 'function') spfOwnWire(l);
     // Alimentación: cambiar, editar o poner metas / plan de comidas
     const back = () => { _sp.tab = 'plan'; spOpenClient(l); };
     const fch = document.getElementById('spf-food-change'); if (fch) fch.addEventListener('click', () => spfFoodPick(l, asg, back));
@@ -15011,19 +15007,10 @@ const GYM_IMG_CDN = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/
 // gym_routines guarda también lo borrado que tiene historial (rutina.archived / ejercicio.gone; ver pro.js).
 function gymRoutinesRaw() { const r = S.get('gym_routines', []); return Array.isArray(r) ? r : []; } // todo, para el historial
 function gymRoutines() { return gymActiveOf(gymRoutinesRaw()); }                                     // lo vigente
-// Permiso de crear rutinas: lo decide su especialista (coach o fisioterapeuta). Sin especialista, o con uno mismo, se puede.
-// __own guarda lo último que dijo el servidor: { lock: bool, by: 'Nombre' }. Mientras no se sabe, se puede.
-function gymLock() {
-  if (!authLogged()) return null;
-  try { const o = JSON.parse(localStorage.getItem('__own') || 'null'); return o && o.lock ? o : null; } catch (e) { return null; }
-}
-function gymOwnSet(r) {
-  if (!r || !r.ok) return false;
-  const gl = (r.as_client || []).filter(l => !l.self && (l.role === 'coach' || l.role === 'fisioterapeuta')), no = gl.filter(l => !l.own_routines);
-  const v = JSON.stringify(no.length ? { lock: true, by: [...new Set(no.map(l => l.name || l.username || ''))].filter(Boolean).join(', ') } : { lock: false });
-  const before = localStorage.getItem('__own'); try { localStorage.setItem('__own', v); } catch (e) {}
-  return before !== v;
-}
+// El atleta siempre puede crear, importar y editar sus rutinas (el permiso por especialista se retiró).
+// gymLock() queda en null para que el resto del código siga igual; se limpia lo que haya guardado antes.
+try { localStorage.removeItem('__own'); } catch (e) {}
+function gymLock() { return null; }
 // Rutinas que se ven y se pueden entrenar: con el permiso apagado, solo las asignadas (las suyas quedan guardadas)
 function gymShownRoutines() { const rs = gymRoutines(); return gymLock() ? rs.filter(r => r.assigned) : rs; }
 function saveGymRoutines(r) { S.set('gym_routines', gymArchiveMerge(gymRoutinesRaw(), r, gymLogs())); }

@@ -4067,25 +4067,6 @@ async function spfPickWeek(l) {
   document.querySelectorAll('[data-pkg-pick]').forEach(b => b.addEventListener('click', () => { const p = pk.find(x => x.name === b.dataset.pkgPick); if (p) openPkgAssign(p, l); }));
   document.getElementById('spf-wk-new').addEventListener('click', () => openPkgEditor(null, all, () => spfPickWeek(l)));
 }
-// Permiso del atleta: ¿puede crear sus propias rutinas?
-function spfOwnHtml(l) {
-  const on = !!l.own_routines;
-  return `<div class="sp-card spf-own"><label class="spf-own-r"><span><b>Puede crear sus propias rutinas</b><small>${on ? 'Puede armar, importar y editar rutinas por su cuenta.' : 'Solo entrena lo que tú le asignas.'}</small></span>
-    <input type="checkbox" class="sw" id="spf-own"${on ? ' checked' : ''} aria-label="${escapeHtml(t('Puede crear sus propias rutinas'))}"></label><div class="auth-msg" id="spf-own-msg"></div></div>`;
-}
-async function spfOwnWire(l) {
-  const sw = document.getElementById('spf-own'); if (!sw) return;
-  sw.addEventListener('change', async () => {
-    const allow = sw.checked, msg = document.getElementById('spf-own-msg'); sw.disabled = true; msg.textContent = '';
-    const r = await linkRpc('rutinal_set_own_routines', { p_client: l.client_id, p_allow: allow });
-    sw.disabled = false;
-    if (!r || !r.ok) { sw.checked = !allow; msg.textContent = linkErr((r && r.error) || 'network'); return; }
-    l.own_routines = allow;
-    try { ((_sp.links || {}).as_specialist || []).forEach(x => { if (x.client_id === l.client_id) x.own_routines = allow; }); } catch (e) {}
-    const sm = sw.closest('.spf-own-r').querySelector('small'); if (sm) sm.textContent = t(allow ? 'Puede armar, importar y editar rutinas por su cuenta.' : 'Solo entrena lo que tú le asignas.');
-    try { if (l.id && !l.self) await ntPost(l.id, allow ? t('Ya puedes crear tus propias rutinas.') : t('Desde ahora tus rutinas te las asigno yo.'), null); } catch (e) {}
-  });
-}
 // Qué rutinas registró cada semana (las últimas 8); tocar una la abre arriba
 function spfWeeksHtml(D, sessions) {
   if (!sessions.length) return '';

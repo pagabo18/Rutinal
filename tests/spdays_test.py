@@ -99,10 +99,7 @@ with sync_playwright() as p:
     check('queda asignada el viernes y recuerda su plantilla', len(nw) == 1 and nw[0]['payload'].get('dows') == [5] and nw[0]['payload'].get('src'), nw and nw[0]['payload'].get('dows'))
     check('viernes en su semana', rows()[4][1] == 'Full body · A', rows()[4])
     pg.screenshot(path='/tmp/t/spdays_plan.png', full_page=True)
-    # Permiso de crear rutinas
-    check('el permiso arranca apagado', pg.locator('#spf-own').count() == 1 and not pg.is_checked('#spf-own'))
-    pg.click('.spf-own-r'); pg.wait_for_timeout(1000)
-    check('se enciende y se guarda', all(l.get('own') for l in sb.links if l['client'] == U and l['spec'] == G), [l.get('own') for l in sb.links if l['client'] == U])
+    check('ya no hay permiso de crear rutinas en el Plan', pg.locator('#spf-own').count() == 0)
     check('sin errores', not errs, errs[:3])
     b.close()
 print('rutinas por día y semana:', sum(ok), '/', len(ok)); import sys; sys.exit(0 if all(ok) else 1)
