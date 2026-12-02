@@ -2812,6 +2812,22 @@
   button.spf-tile { cursor: pointer; }
   .spf-tile span { font-size: 12px; color: var(--text-3); } .spf-tile b { font-size: 21px; letter-spacing: -0.01em; } .spf-tile small { font-size: 12px; color: var(--text-3); }
   .spf-tile small.warn, .spf-tile small.bad { color: #C2410C; } .spf-tile small.good { color: #15803D; }
+  .spf-days .spf-dw, .spf-weeks .spf-wrow { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 2px; border: 0; border-top: 1px solid var(--border); background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; }
+  .spf-days .spf-dw:first-of-type, .spf-weeks .spf-wrow:first-of-type { border-top: 0; }
+  .spf-dw-d { width: 38px; flex: none; font-size: 13px; font-weight: 700; color: var(--text-2); }
+  .spf-dw.today .spf-dw-d { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  .spf-dw-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .spf-dw-b b { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .spf-dw.rest .spf-dw-b b { color: var(--text-3); font-weight: 500; }
+  .spf-dw-b small { font-size: 11px; color: var(--text-3); } .spf-dw-b small.pend { color: #B45309; }
+  .spf-wrow { flex-direction: column; align-items: stretch !important; gap: 4px !important; }
+  .spf-wrow-h { display: flex; align-items: baseline; gap: 6px; font-size: 13px; } .spf-wrow-h small { color: var(--text-3); font-size: 11px; }
+  .spf-wrow-n { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; } .spf-wrow-n.warn { color: #B45309; }
+  .spf-wrow-l { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--text-2); } .spf-wrow-l i { font-style: normal; color: var(--text-3); margin-right: 2px; } .spf-wrow-l .none { color: var(--text-3); }
+  .spf-pick { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 11px 12px; margin-bottom: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font: inherit; color: var(--text); text-align: left; cursor: pointer; }
+  .spf-pick span { display: flex; flex-direction: column; gap: 2px; } .spf-pick small { font-size: 11px; color: var(--text-3); }
+  .spf-pick i { width: 18px; height: 18px; flex: none; border-radius: 50%; border: 2px solid var(--border-strong); }
+  .spf-pick.on { border-color: var(--text); } .spf-pick.on i { border: 6px solid var(--text); }
   .spf-wk-nav { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px; }
   .spf-wk-nav button { width: 40px; height: 36px; border: 0; background: none; font-size: 22px; color: var(--text-2); cursor: pointer; } .spf-wk-nav button:disabled { opacity: 0.3; }
   .spf-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
@@ -11934,7 +11950,7 @@ async function spOpenClient(l, fresh) {
   // --- Entrenos (todo lo del gimnasio junto) ---
   const sessions = gymR && typeof spfSessions === 'function' ? spfSessions(D) : [];
   if (_sp.wkOff == null || _sp.wkFor !== l.client_id) { _sp.wkOff = 0; _sp.wkFor = l.client_id; }
-  const entrenos = () => `<div id="spf-wk">${spfWeekHtml(D, sessions, _sp.wkOff)}</div>${spfVolumeHtml(sessions)}${typeof spRecordsHtml === 'function' ? spRecordsHtml(D) : ''}
+  const entrenos = () => `${typeof spfDaysHtml === 'function' ? spfDaysHtml(D, asg) : ''}<div id="spf-wk">${spfWeekHtml(D, sessions, _sp.wkOff)}</div>${typeof spfWeeksHtml === 'function' ? spfWeeksHtml(D, sessions) : ''}${spfVolumeHtml(sessions)}${typeof spRecordsHtml === 'function' ? spRecordsHtml(D) : ''}
     ${typeof exLogIndex === 'function' && exLogIndex(D).length ? '<button class="sp-box sp-line exl-open" id="sp-exlog"><span class="sp-row-b"><span class="sp-row-n">Progreso por ejercicio</span><span class="sp-row-d">Peso, reps y RIR de cada ejercicio en el tiempo</span></span><span class="sp-chev">›</span></button>' : ''}
     <button class="sp-box sp-line" id="sp-gymcal"><span class="sp-row-b"><span class="sp-row-n">Calendario de entrenos</span><span class="sp-row-d">Todos sus registros por día</span></span><span class="sp-chev">›</span></button>
     ${typeof cardioClientHtml === 'function' ? cardioClientHtml(D) : ''}${typeof actClientHtml === 'function' ? actClientHtml(D) : ''}`;
@@ -11987,6 +12003,14 @@ async function spOpenClient(l, fresh) {
       if (pv) pv.addEventListener('click', () => mv(-1)); if (nx) nx.addEventListener('click', () => mv(1));
     };
     wkWire();
+    // Rutina de cada día: tocar un día para cambiarla
+    el.querySelectorAll('[data-spf-dw]').forEach(b => b.addEventListener('click', () => spfPickDay(l, asg, D, +b.dataset.spfDw, () => { _sp.tab = 'entrenos'; spOpenClient(l); })));
+    // Rutinas por semana: abre esa semana arriba
+    el.querySelectorAll('[data-spf-wkoff]').forEach(b => b.addEventListener('click', () => {
+      const box = document.getElementById('spf-wk'); if (!box) return;
+      _sp.wkOff = +b.dataset.spfWkoff; box.innerHTML = spfWeekHtml(D, sessions, _sp.wkOff); wkWire();
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
     const gc = document.getElementById('sp-gymcal');
     if (gc) gc.addEventListener('click', () => { openSheet('Calendario de entrenos', '<div id="sp-logs-gym"></div>'); const lc = Object.assign({}, logCtx, { nutri: false, gymR: true, meals: {}, mp: [] }); const box = document.getElementById('sp-logs-gym'); box.id = 'sp-logs'; spLogsPaint(lc); });
     el.querySelectorAll('[data-pl-open]').forEach(b => b.addEventListener('click', () => {

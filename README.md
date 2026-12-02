@@ -195,6 +195,9 @@ Cada ejercicio puede llevar `loads`: la carga recomendada de cada serie, en kg (
 ### Ejercicios por tiempo y temporizador de la serie
 Si la serie se mide en segundos (`30-45 s`, `40 s`, `1 min`) o el ejercicio es isométrico (plancha, hollow…), `gymIsTimed` cambia la fila: solo segundos y un botón de temporizador, sin kg/lb, reps, RIR ni tempo. `gymSetTimer` da 5 s para acomodarte, cuenta lo que falta de la serie y al terminar guarda los segundos (`sec`) y marca la serie (que arranca el descanso normal). Prueba: `tests/timed_test.py`.
 
+### Ficha del atleta → Entrenos: rutinas por día y por semana
+«Rutinas por día» (`spfDaysHtml`, `spfDayMap`) muestra de lunes a domingo qué rutina le toca: las tuyas (con los días de la asignación), las suyas y las de otro especialista. Al tocar un día (`spfPickDay`) eliges una de las rutinas que le asignaste o descanso; se guarda en `payload.dows` de las asignaciones y su semana de Gym se acomoda al abrir la app. «Rutinas por semana» (`spfWeeksHtml`) lista lo que registró en las últimas 8 semanas; tocar una la abre en la semana de arriba. Prueba: `tests/spdays_test.py`.
+
 ## Comida (rediseño)
 **Escanear y arrastrar.** «Añadir alimento» incluye «Escanear código de barras» (lo escaneado va a la comida desde la que se abrió). Los alimentos se mueven entre desayuno, comida, cena y snack arrastrándolos: en el teléfono desde los puntitos o manteniendo presionado; con mouse, arrastrando (`foodDnD`, `foodMoveItem`). Prueba: `tests/food_dnd_test.py`.
 

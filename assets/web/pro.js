@@ -3943,6 +3943,78 @@ function spfOpenSession(s, l, onAdjust) {
   if (cm) cm.addEventListener('click', () => openNotes(l.id, l.name, null, { spec: true, link: l, ids: linkIds(l), roles: linkRoles(l) }));
   const aj = document.getElementById('spf-adjust'); if (aj) aj.addEventListener('click', () => onAdjust());
 }
+// Rutina de cada día de la semana. Manda lo que el especialista eligió en sus asignaciones (payload.dows);
+// si no, lo que el atleta tiene en su semana de Gym. «pending»: ya lo cambiaste y se acomoda al abrir la app.
+function spfDayMap(D, asg) {
+  const routines = Array.isArray(D.gym_routines) ? D.gym_routines : [], sched = D.gym_schedule || {}, mine = (asg || []).filter(a => a.kind === 'routine');
+  return DOW_ORDER.map(wd => {
+    const a = mine.find(x => Array.isArray((x.payload || {}).dows) && x.payload.dows.map(Number).includes(wd));
+    const sid = sched[wd] != null ? sched[wd] : sched[String(wd)], rt = sid ? routines.find(x => x.id === sid) : null;
+    const byMe = !a && rt && /^asg_/.test(rt.id) ? mine.find(x => 'asg_' + x.id === rt.id) : null;
+    if (a) return { wd, a, name: a.name || '', kind: 'mine', pending: sid !== 'asg_' + a.id };
+    // Tu rutina ya no va ese día (le cambiaste los días): queda libre cuando abra la app
+    if (byMe && Array.isArray((byMe.payload || {}).dows)) return { wd, a: null, name: '', kind: 'rest', pending: true };
+    if (byMe) return { wd, a: byMe, name: byMe.name || rt.name || '', kind: 'mine', pending: false };
+    if (rt) return { wd, a: null, name: rt.name || '', kind: rt.assigned ? 'other' : 'own', pending: false };
+    return { wd, a: null, name: '', kind: 'rest', pending: false };
+  });
+}
+function spfDaysHtml(D, asg) {
+  const rows = spfDayMap(D, asg), today = new Date().getDay();
+  const tag = r => r.pending ? '<small class="pend">Se acomoda cuando abra la app</small>' : r.kind === 'own' ? '<small>Rutina suya</small>' : r.kind === 'other' ? '<small>De otro especialista</small>' : r.kind === 'mine' ? '<small>Asignada por ti</small>' : '';
+  return `<div class="sp-card spf-days"><div class="sp-card-top"><div class="sp-card-n">Rutinas por día</div><span class="sp-card-d" style="margin:0;">toca un día para cambiarla</span></div>
+    ${rows.map(r => `<button class="spf-dw${r.kind === 'rest' ? ' rest' : ''}${r.wd === today ? ' today' : ''}" data-spf-dw="${r.wd}"><span class="spf-dw-d">${escapeHtml(dowName(r.wd))}</span><span class="spf-dw-b">${r.name ? `<b translate="no">${escapeHtml(r.name)}</b>` : '<b>Descanso</b>'}${tag(r)}</span><span class="sp-chev">›</span></button>`).join('')}</div>`;
+}
+// Elegir la rutina de un día: una de las que le asignaste, descanso o asignar una nueva
+function spfPickDay(l, asg, D, wd, done) {
+  const rows = spfDayMap(D, asg), cur = rows.find(r => r.wd === wd), mine = (asg || []).filter(a => a.kind === 'routine');
+  const sched = D.gym_schedule || {}, daysOf = a => Array.isArray((a.payload || {}).dows) ? a.payload.dows.map(Number) : DOW_ORDER.filter(d => (sched[d] != null ? sched[d] : sched[String(d)]) === 'asg_' + a.id);
+  const opt = (v, name, sub, on) => `<button class="spf-pick${on ? ' on' : ''}" data-pick="${v}"><span><b translate="no">${name}</b>${sub ? `<small>${sub}</small>` : ''}</span><i></i></button>`;
+  openSheet(dowName(wd, 'long'), `<div class="sp-sub" style="margin:0 0 10px;">Elige qué rutina le toca este día. Se acomoda en su semana de Gym en cuanto abra la app.</div>
+    ${mine.length ? mine.map(a => { const ds = daysOf(a); return opt(a.id, escapeHtml(a.name || ''), ds.length ? escapeHtml(dowText(ds)) : escapeHtml(t('Sin días fijos')), cur.a && cur.a.id === a.id); }).join('') : '<div class="sp-empty">Todavía no le asignas rutinas.</div>'}
+    ${opt('rest', escapeHtml(t('Descanso')), '', cur.kind === 'rest')}
+    ${cur.kind === 'own' || cur.kind === 'other' ? `<div class="fit-note" style="margin:8px 0 0;"><span>Ese día tiene</span> <b translate="no">${escapeHtml(cur.name)}</b> <span>${cur.kind === 'own' ? '(rutina suya). Si eliges una tuya, la tuya queda ese día.' : '(de otro especialista). Si eliges una tuya, la tuya queda ese día.'}</span></div>` : ''}
+    <div class="auth-msg" id="spf-pick-msg"></div>
+    <button class="btn-secondary" id="spf-pick-new" style="width:100%;margin-top:10px;">+ Asignar otra rutina</button>`);
+  document.getElementById('spf-pick-new').addEventListener('click', () => openTemplates(l));
+  document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', async () => {
+    const v = b.dataset.pick, to = v === 'rest' ? null : mine.find(a => String(a.id) === v), msg = document.getElementById('spf-pick-msg');
+    if (to && cur.a && cur.a.id === to.id && !cur.pending) { closeSheet(); return; }
+    if (!to && cur.kind !== 'mine') { if (cur.kind === 'rest') { closeSheet(); return; } msg.textContent = t('Esa rutina es suya: solo él o ella puede quitarla de ese día.'); return; }
+    const ch = [];
+    mine.forEach(a => {
+      const ds = daysOf(a), has = ds.includes(wd);
+      if (to && a.id === to.id && !has) ch.push([a, ds.concat(wd)]);
+      else if ((!to || a.id !== to.id) && has) ch.push([a, ds.filter(d => d !== wd)]);
+      else if (to && a.id === to.id && !Array.isArray((a.payload || {}).dows)) ch.push([a, ds]);
+    });
+    document.querySelectorAll('[data-pick]').forEach(x => { x.disabled = true; });
+    try {
+      for (const [a, ds] of ch) {
+        const pl = Object.assign({}, a.payload || {}, { dows: ds });
+        await sbRest('assignments?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', body: { payload: pl }, headers: { Prefer: 'return=minimal' } });
+        a.payload = pl;
+      }
+    } catch (e) { msg.textContent = authErr(e.code); document.querySelectorAll('[data-pick]').forEach(x => { x.disabled = false; }); return; }
+    try { if (l && l.id && !l.self) await ntPost(l.id, to ? `${t('Cambié tu rutina del')} ${dowName(wd, 'long').toLowerCase()}: ${to.name}.` : `${t('Ahora el')} ${dowName(wd, 'long').toLowerCase()} ${t('es de descanso.')}`, { t: 'asg', kind: 'routine', name: to ? to.name : '' }); } catch (e) {}
+    closeSheet(); if (done) done();
+  }));
+}
+// Qué rutinas registró cada semana (las últimas 8); tocar una la abre arriba
+function spfWeeksHtml(D, sessions) {
+  if (!sessions.length) return '';
+  const cur = wkMonday(keyDate()), plan = spfDayMap(D, []).filter(r => r.kind !== 'rest').length, by = {};
+  sessions.forEach(s => { const w = wkMonday(s.d); (by[w] = by[w] || []).push(s); });
+  const rows = Array.from({ length: 8 }, (_, i) => { const m = parseKey(cur); m.setDate(m.getDate() - 7 * i); return keyDate(new Date(m.getFullYear(), m.getMonth(), m.getDate(), 12)); });
+  const first = Object.keys(by).sort()[0];
+  const list = rows.filter(w => w >= wkMonday(first)).map((w, i) => {
+    const ss = (by[w] || []).slice().sort((a, b) => a.d.localeCompare(b.d)), e = parseKey(w); e.setDate(e.getDate() + 6);
+    const lbl = `${parseKey(w).toLocaleDateString(_loc(), { day: 'numeric', month: 'short' })} – ${e.toLocaleDateString(_loc(), { day: 'numeric', month: 'short' })}`;
+    return `<button class="spf-wrow" data-spf-wkoff="${-i}"><span class="spf-wrow-h"><b translate="no">${escapeHtml(lbl)}</b>${i === 0 ? ' <small>esta semana</small>' : ''}<span class="spf-wrow-n${plan && ss.length < plan && i > 0 ? ' warn' : ''}" translate="no">${ss.length}${plan ? ' / ' + plan : ''}</span></span>
+      <span class="spf-wrow-l" translate="no">${ss.length ? ss.map(s => `<span><i>${escapeHtml(parseKey(s.d).toLocaleDateString(_loc(), { weekday: 'short' }).replace('.', ''))}</i> ${escapeHtml(s.name || t('Entrenamiento'))}</span>`).join('') : `<span class="none">${escapeHtml(t('Sin entrenos'))}</span>`}</span></button>`;
+  });
+  return `<div class="sp-card spf-weeks"><div class="sp-card-top"><div class="sp-card-n">Rutinas por semana</div><span class="sp-card-d" style="margin:0;">lo que registró cada semana</span></div>${list.join('')}</div>`;
+}
 // Volumen (peso × reps) de cada semana: línea con números y los tres datos para comparar
 function spfVolumeHtml(sessions) {
   const by = {}; sessions.forEach(s => { if (s.vol > 0) { const w = wkMonday(s.d); by[w] = (by[w] || 0) + s.vol; } });

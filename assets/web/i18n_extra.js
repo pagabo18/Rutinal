@@ -8921,6 +8921,106 @@ window.__I18N_EXTRA = {
    "pt-BR": "Instalar no Android: baixe e instale o APK",
    "fr": "Installer sur Android : téléchargez et installez l'APK"
   },
+  "Rutinas por día": {
+   "en": "Routines by day",
+   "pt-BR": "Rotinas por dia",
+   "fr": "Routines par jour"
+  },
+  "toca un día para cambiarla": {
+   "en": "tap a day to change it",
+   "pt-BR": "toque um dia para mudar",
+   "fr": "touchez un jour pour la changer"
+  },
+  "Se acomoda cuando abra la app": {
+   "en": "Updates when they open the app",
+   "pt-BR": "Atualiza quando abrir o app",
+   "fr": "Se met à jour à l'ouverture de l'app"
+  },
+  "Rutina suya": {
+   "en": "Their own routine",
+   "pt-BR": "Rotina própria",
+   "fr": "Sa propre routine"
+  },
+  "De otro especialista": {
+   "en": "From another specialist",
+   "pt-BR": "De outro especialista",
+   "fr": "D'un autre spécialiste"
+  },
+  "Asignada por ti": {
+   "en": "Assigned by you",
+   "pt-BR": "Atribuída por você",
+   "fr": "Assignée par vous"
+  },
+  "Elige qué rutina le toca este día. Se acomoda en su semana de Gym en cuanto abra la app.": {
+   "en": "Choose the routine for this day. It goes into their Gym week as soon as they open the app.",
+   "pt-BR": "Escolha a rotina deste dia. Ela entra na semana de Gym assim que abrir o app.",
+   "fr": "Choisissez la routine de ce jour. Elle s'ajoute à sa semaine Gym dès qu'il ouvre l'app."
+  },
+  "Sin días fijos": {
+   "en": "No fixed days",
+   "pt-BR": "Sem dias fixos",
+   "fr": "Pas de jours fixes"
+  },
+  "Todavía no le asignas rutinas.": {
+   "en": "You haven't assigned routines yet.",
+   "pt-BR": "Você ainda não atribuiu rotinas.",
+   "fr": "Vous n'avez pas encore assigné de routines."
+  },
+  "Ese día tiene": {
+   "en": "That day has",
+   "pt-BR": "Esse dia tem",
+   "fr": "Ce jour a"
+  },
+  "(rutina suya). Si eliges una tuya, la tuya queda ese día.": {
+   "en": "(their own routine). If you pick one of yours, yours takes that day.",
+   "pt-BR": "(rotina própria). Se escolher uma sua, a sua fica nesse dia.",
+   "fr": "(sa propre routine). Si vous en choisissez une à vous, la vôtre prend ce jour."
+  },
+  "(de otro especialista). Si eliges una tuya, la tuya queda ese día.": {
+   "en": "(from another specialist). If you pick one of yours, yours takes that day.",
+   "pt-BR": "(de outro especialista). Se escolher uma sua, a sua fica nesse dia.",
+   "fr": "(d'un autre spécialiste). Si vous en choisissez une à vous, la vôtre prend ce jour."
+  },
+  "+ Asignar otra rutina": {
+   "en": "+ Assign another routine",
+   "pt-BR": "+ Atribuir outra rotina",
+   "fr": "+ Assigner une autre routine"
+  },
+  "Esa rutina es suya: solo él o ella puede quitarla de ese día.": {
+   "en": "That routine is theirs: only they can remove it from that day.",
+   "pt-BR": "Essa rotina é dela: só ela pode tirá-la desse dia.",
+   "fr": "Cette routine est la sienne : seule cette personne peut la retirer de ce jour."
+  },
+  "Cambié tu rutina del": {
+   "en": "I changed your routine for",
+   "pt-BR": "Mudei sua rotina de",
+   "fr": "J'ai changé ta routine du"
+  },
+  "Ahora el": {
+   "en": "Now",
+   "pt-BR": "Agora",
+   "fr": "Maintenant le"
+  },
+  "es de descanso.": {
+   "en": "is a rest day.",
+   "pt-BR": "é de descanso.",
+   "fr": "est un jour de repos."
+  },
+  "Rutinas por semana": {
+   "en": "Routines by week",
+   "pt-BR": "Rotinas por semana",
+   "fr": "Routines par semaine"
+  },
+  "lo que registró cada semana": {
+   "en": "what they logged each week",
+   "pt-BR": "o que registrou em cada semana",
+   "fr": "ce qu'il a noté chaque semaine"
+  },
+  "Sin entrenos": {
+   "en": "No workouts",
+   "pt-BR": "Sem treinos",
+   "fr": "Aucun entraînement"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",
