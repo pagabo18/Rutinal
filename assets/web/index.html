@@ -2842,6 +2842,9 @@
   .aev-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 4px 0 8px; }
   .aev-chips button { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--text-2); cursor: pointer; }
   .aev-chips button.on { background: var(--mc); border-color: var(--mc); color: #fff; }
+  .tpl-exs { display: flex; align-items: center; gap: 6px; padding: 10px 12px 0; overflow: hidden; }
+  .tpl-exs > span { flex: 0 0 auto; } .tpl-exs .gym-media { border-radius: 10px; display: block; }
+  .tpl-exs small { font-size: 12.5px; font-weight: 600; color: var(--text-3); padding-left: 2px; }
   /* Agregar atleta (especialista) y bienvenida del atleta */
   .ca-slots { font-size: 12px; color: var(--text-3); margin: 0 0 10px; }
   .ca-cred { background: var(--surface-2); border-radius: 14px; padding: 10px 12px; margin: 4px 0 12px; display: grid; gap: 6px; } .ca-cred label { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-3); }
@@ -10595,6 +10598,14 @@ function tplClass(tp) {
 }
 const _tplF = { k: '', tag: '', sort: 'new' };
 // opts: { kinds, forClient, q, actions(tp) → html de botones }
+// Rutinas: los primeros ejercicios con su animación, para reconocerla sin leer
+function tplExStrip(tp) {
+  if (!tp || tp.kind !== 'routine' || typeof gymMediaHtml !== 'function') return '';
+  const p = tp.payload || {}, exs = (p.exercises || []).filter(e => e && e.name), sport = typeof gymIsSport === 'function' && gymIsSport(p);
+  if (!exs.length) return '';
+  const n = 5, more = exs.length - n;
+  return `<div class="tpl-exs">${exs.slice(0, n).map(e => `<span title="${escapeHtml(e.name)}">${gymMediaHtml(e, 44, sport)}</span>`).join('')}${more > 0 ? `<small translate="no">+${more}</small>` : ''}</div>`;
+}
 function tplBrowserHtml(list, opts) {
   const kinds = opts.kinds, shown0 = list.filter(tp => kinds.includes(tp.kind));
   if (_tplF.k && !shown0.some(tp => tp.kind === _tplF.k)) _tplF.k = '';
@@ -10614,7 +10625,7 @@ function tplBrowserHtml(list, opts) {
       <label class="pl-sort"><span>Ordenar</span><select data-tpl-sort="1"><option value="new"${_tplF.sort === 'new' ? ' selected' : ''}>Más recientes</option><option value="name"${_tplF.sort === 'name' ? ' selected' : ''}>Nombre</option><option value="kind"${_tplF.sort === 'kind' ? ' selected' : ''}>Tipo</option></select></label></div>` : ''}
     ${shown.map(tp => { const c = cls[tp.id]; return `<div class="tpx"><div class="tpl-ph" style="${c.img}"><div class="tpl-tx"><span class="tpl-k">${ASG_KINDS[tp.kind]}</span><b translate="no">${escapeHtml(tp.name)}</b><small>${asgSummary(tp.kind, tp.payload || {})}</small>
         ${c.tags.length ? `<div class="tpl-tags">${c.tags.map(t2 => `<span translate="no">${escapeHtml(t2)}</span>`).join('')}</div>` : ''}</div></div>
-        <div class="tpl-btns">${opts.actions(tp)}</div></div>`; }).join('') || `<div class="sp-empty">${shown0.length ? 'Ninguna plantilla coincide con el filtro.' : 'Aún no tienes plantillas. Crea la primera arriba.'}</div>`}`;
+        ${tplExStrip(tp)}<div class="tpl-btns">${opts.actions(tp)}</div></div>`; }).join('') || `<div class="sp-empty">${shown0.length ? 'Ninguna plantilla coincide con el filtro.' : 'Aún no tienes plantillas. Crea la primera arriba.'}</div>`}`;
 }
 function tplBrowserWire(root, rerender) {
   root.querySelectorAll('[data-tpl-g] button').forEach(b => b.addEventListener('click', () => { const g = b.closest('[data-tpl-g]').dataset.tplG; _tplF[g] = b.dataset.v; if (g === 'k') _tplF.tag = ''; rerender(); }));
@@ -14779,9 +14790,34 @@ const GYM_GROUP_KW = [
   ['brazo', /b[ií]ceps|tr[ií]ceps|curl|martillo|antebrazo|extensi[oó]n de codo|copa|patada/],
   ['core', /abdominal|abdomen|plancha|plank|crunch|core|rueda|elevaci[oó]n de piernas|russian|oblicuo/],
 ];
+// Ejercicios sin animación vinculada (plantillas escritas a mano, de PDF, por deporte o hechas antes de que
+// cargara la base): se busca la más parecida por nombre para mostrar su GIF. Solo se muestra; si la persona
+// vincula otra a mano, esa manda.
+const _gymAutoId = {};
+function gymAutoDbId(ex) {
+  if (!ex) return null;
+  if (ex.dbId) return ex.dbId;
+  if (ex.photo || !ex.name || !window.GYM_DB || ex.noAuto) return null;
+  const k = String(ex.name).trim().toLowerCase();
+  if (!(k in _gymAutoId)) { let id = null; try { id = gymBestMatch(ex.name, ''); } catch (e) {} _gymAutoId[k] = id; }
+  return _gymAutoId[k];
+}
+// Cuando termina de cargar la base, las imágenes pendientes se completan donde estén
+let _gymAutoWait = false;
+function gymAutoFill() {
+  if (_gymAutoWait || window.GYM_DB || typeof loadGymDb !== 'function') return;
+  _gymAutoWait = true;
+  loadGymDb().then(() => {
+    document.querySelectorAll('.gym-media-empty[data-auto]').forEach(el => {
+      const size = parseInt(el.style.width, 10) || 44, html = gymMediaHtml({ name: el.dataset.auto }, size);
+      if (html.indexOf('gym-media-empty') < 0) el.outerHTML = html;
+    });
+    document.querySelectorAll('.tpl-exs[data-auto-wait]').forEach(el => { el.removeAttribute('data-auto-wait'); });
+  }).catch(() => {}).then(() => { _gymAutoWait = false; });
+}
 function gymExGroup(ex) {
   if (!ex) return 'otro';
-  const db = ex.dbId ? gymDbById(ex.dbId) : null;
+  const db = gymAutoDbId(ex) ? gymDbById(gymAutoDbId(ex)) : null;
   const m = db && db.p && db.p[0];
   if (m && GYM_GROUP_OF[m]) return GYM_GROUP_OF[m];
   const n = String(ex.name || '').toLowerCase();
@@ -14809,8 +14845,10 @@ function gymMediaHtml(ex, size, sport) {
   const G = ` data-g="${gymExGroup(ex)}"`;
   const st = `width:${size}px;height:${size}px;`;
   if (ex.photo) return `<img class="gym-media"${G} src="${ex.photo}" style="${st}" alt="">`;
-  const fr = ex.dbId ? gymDbFrames(ex.dbId) : [];
+  const id = sport ? ex.dbId : gymAutoDbId(ex), fr = id ? gymDbFrames(id) : [];
   if (fr.length) return `<img class="gym-media gym-anim"${G} src="${fr[0]}" data-frames="${fr.join('|')}" style="${st}" alt="" loading="lazy" onerror="this.classList.add('gym-media-err')">`;
+  // Sin base todavía: queda marcada para completarse cuando cargue
+  if (!sport && !ex.dbId && ex.name && !window.GYM_DB) { gymAutoFill(); return `<div class="gym-media gym-media-empty"${G} data-auto="${escapeHtml(ex.name)}" style="${st}"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></div>`; }
   if (sport) return `<div class="gym-media gym-media-empty"${G} style="${st}"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M12 2.5v3.5"/></svg></div>`;
   return `<div class="gym-media gym-media-empty"${G} style="${st}"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></div>`;
 }
@@ -15329,7 +15367,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
     const last = gymLastLog(ex.id, dateKey, sw ? sw.name : null, sw ? sw.dbId : null);
     const rec = i => (sw ? null : gymRecLoad(exOrig, i));
     // Abierto y con foto: la imagen va grande debajo del nombre (tocarla la abre a pantalla completa)
-    const heroFr = isOpen && !ex.photo && ex.dbId ? gymDbFrames(ex.dbId) : [];
+    const heroId = sportR ? ex.dbId : gymAutoDbId(ex), heroFr = isOpen && !ex.photo && heroId ? gymDbFrames(heroId) : [];
     const hero = isOpen && (ex.photo || heroFr.length) ? `<button class="gym-ex-hero" ${sw ? `data-gym-zoom="${ex.id}"` : `data-gym-info="${ex.id}"`} aria-label="Ver instrucciones">
         ${ex.photo ? `<img src="${ex.photo}" alt="">` : `<img class="gym-anim" src="${heroFr[0]}" data-frames="${heroFr.join('|')}" alt="" onerror="this.closest('.gym-ex-hero').style.display='none'">`}
         ${sw ? '' : '<span class="gym-hero-zoom gym-hero-info"><span>Ver instrucciones</span></span>'}</button>` : '';
@@ -15851,7 +15889,7 @@ function gymLiveImgKey(src) {
 }
 function gymLiveImg(ex, sw) {
   if (!ex) return null;
-  const photo = sw ? null : ex.photo, dbId = sw ? sw.dbId : ex.dbId;
+  const photo = sw ? null : ex.photo, dbId = sw ? sw.dbId : gymAutoDbId(ex);
   if (photo && /^data:image\//.test(photo)) {
     const k = gymLiveImgKey(photo), A = window.Android;
     if (!_gymImgSent.has(k) && A && typeof A.setGymImg === 'function') { try { A.setGymImg(k, photo); _gymImgSent.add(k); } catch (e) {} }
@@ -16237,11 +16275,11 @@ function openGymExerciseInfo(routineId, exId, back) {
   const ex = r && r.exercises.find(e => e.id === exId);
   if (!ex) return;
   loadGymDb().catch(() => {}).then(() => {
-    const db = ex.dbId ? gymDbById(ex.dbId) : null;
+    const aid = gymAutoDbId(ex), db = aid ? gymDbById(aid) : null;
     const tr = x => (window.i18n && window.i18n.t) ? window.i18n.t(x) : x;
     const mus = db ? db.p.map(x => tr(GYM_MUSCLE_ES[x] || x)).join(', ') : '';
     const sec = db ? db.s.map(x => tr(GYM_MUSCLE_ES[x] || x)).join(', ') : '';
-    const fr = ex.dbId ? gymDbFrames(ex.dbId) : [];
+    const fr = aid ? gymDbFrames(aid) : [];
     openSheet(ex.name, `
       <div class="gym-info-sheet">
         <div class="gym-big-media">
@@ -16844,7 +16882,7 @@ function gymDrawEditor(isNew) {
       <div class="ge-ex-btns">
         <button class="food-edit-btn" data-ge-mv="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''}>↑</button>
         <button class="food-edit-btn" data-ge-mv="${i}" data-d="1" ${i === e.exercises.length - 1 ? 'disabled' : ''}>↓</button>
-        <button class="food-edit-btn" data-ge-link="${ex.id}">${ex.dbId ? 'Cambiar imagen' : 'Vincular'}</button>
+        <button class="food-edit-btn" data-ge-link="${ex.id}">${gymAutoDbId(ex) ? 'Cambiar imagen' : 'Vincular'}</button>
         <button class="food-edit-btn ge-del" data-ge-del="${i}">Quitar</button>
         <button class="food-edit-btn ge-done" data-ge-close="1">Listo</button>
       </div>
