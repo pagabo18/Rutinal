@@ -2828,6 +2828,21 @@
   .spf-pick span { display: flex; flex-direction: column; gap: 2px; } .spf-pick small { font-size: 11px; color: var(--text-3); }
   .spf-pick i { width: 18px; height: 18px; flex: none; border-radius: 50%; border: 2px solid var(--border-strong); }
   .spf-pick.on { border-color: var(--text); } .spf-pick.on i { border: 6px solid var(--text); }
+  .pkg-sec { margin: 4px 0 14px; }
+  .pkg-sec-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .pkg-sec-h b { font-size: 15px; } .pkg-sec-h small { display: block; font-size: 12px; color: var(--text-3); margin-top: 2px; }
+  .pkg-sec-h .btn-secondary { flex: none; width: auto; padding: 7px 12px; font-size: 13px; }
+  .pkg-sec-h > div { min-width: 0; }
+  .pkg-card { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 12px; margin-bottom: 8px; }
+  .pkg-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .pkg-h b { font-size: 15px; } .pkg-h small { font-size: 12px; color: var(--text-3); white-space: nowrap; }
+  .pkg-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 10px 0; }
+  .pkg-week span { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border-radius: 10px; background: var(--surface-2); min-width: 0; }
+  .pkg-week span.on { background: var(--text); color: var(--bg); }
+  .pkg-week i { font-style: normal; font-size: 10px; font-weight: 700; opacity: .75; }
+  .pkg-week b { font-size: 10px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pkg-week span:not(.on) b { color: var(--text-3); font-weight: 500; }
+  .pkg-row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 14px; } .pkg-row .auth-in { margin: 0; }
+  .pkg-as { margin-bottom: 10px; } .pkg-as b { display: block; font-size: 14px; margin-bottom: 4px; }
   .spf-wk-nav { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px; }
   .spf-wk-nav button { width: 40px; height: 36px; border: 0; background: none; font-size: 22px; color: var(--text-2); cursor: pointer; } .spf-wk-nav button:disabled { opacity: 0.3; }
   .spf-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
@@ -10673,6 +10688,7 @@ function tplBrowserHtml(list, opts) {
       <div class="pl-chips" data-tpl-g="k"><button class="${!_tplF.k ? 'on' : ''}" data-v="">Todas <small translate="no">${shown0.length}</small></button>${kinds.filter(kc).map(k => `<button class="${_tplF.k === k ? 'on' : ''}" data-v="${k}">${ASG_KINDS[k]} <small translate="no">${kc(k)}</small></button>`).join('')}</div>
       ${tags.length > 1 ? `<div class="pl-chips sub" data-tpl-g="tag"><button class="${!_tplF.tag ? 'on' : ''}" data-v="">Todo</button>${tags.map(t2 => `<button class="${_tplF.tag === t2 ? 'on' : ''}" data-v="${escapeHtml(t2)}" translate="no">${escapeHtml(t2)}</button>`).join('')}</div>` : ''}
       <label class="pl-sort"><span>Ordenar</span><select data-tpl-sort="1"><option value="new"${_tplF.sort === 'new' ? ' selected' : ''}>Más recientes</option><option value="name"${_tplF.sort === 'name' ? ' selected' : ''}>Nombre</option><option value="kind"${_tplF.sort === 'kind' ? ' selected' : ''}>Tipo</option></select></label></div>` : ''}
+    ${typeof pkgSectionHtml === 'function' ? pkgSectionHtml(list, opts) : ''}
     ${shown.map(tp => { const c = cls[tp.id]; return `<div class="tpx"><div class="tpl-ph" style="${c.img}"><div class="tpl-tx"><span class="tpl-k">${ASG_KINDS[tp.kind]}</span><b translate="no">${escapeHtml(tp.name)}</b><small>${asgSummary(tp.kind, tp.payload || {})}</small>
         ${c.tags.length ? `<div class="tpl-tags">${c.tags.map(t2 => `<span translate="no">${escapeHtml(t2)}</span>`).join('')}</div>` : ''}</div></div>
         ${tplExStrip(tp)}<div class="tpl-btns">${opts.actions(tp)}</div></div>`; }).join('') || `<div class="sp-empty">${shown0.length ? 'Ninguna plantilla coincide con el filtro.' : 'Aún no tienes plantillas. Crea la primera arriba.'}</div>`}`;
@@ -10712,6 +10728,7 @@ async function openTemplates(forClient) {
   }));
   document.querySelectorAll('[data-tp-assign]').forEach(b => b.addEventListener('click', () => openAssign(_tpls.find(x => x.id === b.dataset.tpAssign), forClient)));
   tplWireMe(root, _tpls);
+  if (typeof pkgWire === 'function') pkgWire(root, _tpls, forClient, () => openTemplates(forClient));
   };
   wireT();
 }
@@ -11447,10 +11464,10 @@ function caUserFrom(name) {
 function caProgramDows(n) { return ({ 1: [1], 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 4, 5], 6: [1, 2, 3, 4, 5, 6], 7: [1, 2, 3, 4, 5, 6, 0] })[n] || []; }
 // Opciones de rutina: programas (plantillas con el mismo prefijo «Programa · …») y rutinas sueltas
 function caRoutineOptions(list) {
-  const rs = list.filter(tp => tp.kind === 'routine'), byP = {};
-  rs.forEach(tp => { const i = String(tp.name).indexOf(' · '); if (i > 0) (byP[tp.name.slice(0, i)] = byP[tp.name.slice(0, i)] || []).push(tp); });
-  const progs = Object.keys(byP).filter(k => byP[k].length > 1).sort((a, b) => a.localeCompare(b, _loc()))
-    .map(k => ({ v: 'p:' + k, label: `${k} · ${byP[k].length} ${t('días')}`, tps: byP[k].slice().sort((a, b) => String(a.name).localeCompare(String(b.name), _loc(), { numeric: true })) }));
+  const rs = list.filter(tp => tp.kind === 'routine');
+  // Paquetes de semana: cada rutina con sus días
+  const progs = (typeof tplPackages === 'function' ? tplPackages(list) : []).sort((a, b) => a.name.localeCompare(b.name, _loc()))
+    .map(p => ({ v: 'p:' + p.name, label: `${p.name} · ${new Set(p.items.flatMap(it => it.dows)).size} ${t('días')}`, tps: p.items.map(it => Object.assign({}, it.tp, { payload: Object.assign({}, it.tp.payload || {}, { dows: it.dows }) })) }));
   const singles = rs.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), _loc(), { numeric: true })).map(tp => ({ v: 't:' + tp.id, label: tp.name, tps: [tp] }));
   return { progs, singles };
 }
@@ -11491,7 +11508,7 @@ async function spCreateAthlete() {
     const lk = { client_id: null, roles }, chosen = [];
     const rv = (document.getElementById('ca-rt') || {}).value || '';
     if (rv) { const o = ro.progs.concat(ro.singles).find(x => x.v === rv); if (o) { const dows = o.tps.length > 1 ? caProgramDows(o.tps.length) : [];
-      o.tps.forEach((tp, i) => chosen.push(Object.assign({}, tp, { payload: Object.assign({}, tp.payload || {}, dows[i] != null ? { dows: [dows[i]] } : {}) }))); } }
+      o.tps.forEach((tp, i) => chosen.push(Object.assign({}, tp, { payload: Object.assign({}, tp.payload || {}, Array.isArray((tp.payload || {}).dows) && tp.payload.dows.length ? {} : dows[i] != null ? { dows: [dows[i]] } : {}) }))); } }
     ['ca-diet', 'ca-tg'].forEach(id => { const v = (document.getElementById(id) || {}).value; const tp = v && list.find(x => x.id === v); if (tp) chosen.push(tp); });
     const sv = document.getElementById('sheet-save'); if (sv) sv.disabled = true; msg.textContent = '';
     let r = null;
@@ -12114,6 +12131,7 @@ tabRenderers['sp-templates'] = async function (cached) {
   el.querySelectorAll('[data-tp-edit]').forEach(b => b.addEventListener('click', () => { const tp = list.find(x => x.id === b.dataset.tpEdit); if (!tp) return; if (tp.kind === 'routine') openRoutineTemplateEditor(tp, null); else if (eqIsPlan(tp.payload)) openEqEditor({ tpl: tp }, null); else openDietEditor({ tpl: tp }, null); }));
   el.querySelectorAll('[data-tp-assign]').forEach(b => b.addEventListener('click', () => openAssign(list.find(x => x.id === b.dataset.tpAssign), null)));
   tplWireMe(el, list);
+  if (typeof pkgWire === 'function') pkgWire(el, list, null, () => { closeSheet(); tabRenderers['sp-templates'](); });
   el.querySelectorAll('[data-tp-del]').forEach(b => b.addEventListener('click', async () => {
     if (!confirm('¿Eliminar esta plantilla? Lo que ya asignaste no cambia.')) return;
     try { await sbRest('templates?id=eq.' + b.dataset.tpDel, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); } catch (e) {}

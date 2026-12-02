@@ -198,6 +198,9 @@ Si la serie se mide en segundos (`30-45 s`, `40 s`, `1 min`) o el ejercicio es i
 ### Ficha del atleta → Entrenos: rutinas por día y por semana
 «Rutinas por día» (`spfDaysHtml`, `spfDayMap`) muestra de lunes a domingo qué rutina le toca: las tuyas (con los días de la asignación), las suyas y las de otro especialista. Al tocar un día (`spfPickDay`) eliges una de las rutinas que le asignaste o descanso; se guarda en `payload.dows` de las asignaciones y su semana de Gym se acomoda al abrir la app. «Rutinas por semana» (`spfWeeksHtml`) lista lo que registró en las últimas 8 semanas; tocar una la abre en la semana de arriba. Prueba: `tests/spdays_test.py`.
 
+### Paquetes de semana
+En Plantillas, «Paquetes de semana» (`pkgSectionHtml`, pro.js) junta varias rutinas con sus días. «+ Nuevo» (`openPkgEditor`) pide el nombre y la rutina de cada día; guarda una plantilla por rutina con `payload.pkg` y `payload.dows`. «Asignar semana» (`openPkgAssign`) crea una asignación por rutina con sus días, opcionalmente termina las rutinas que ya le habías asignado (o les quita los días que chocan) y avisa por el chat. Las rutinas prehechas que guarda el especialista quedan como paquete. Al crear un atleta, los paquetes aparecen como programas con sus días. Sin cambios en la base de datos. Prueba: `tests/pkg_test.py`.
+
 ## Comida (rediseño)
 **Escanear y arrastrar.** «Añadir alimento» incluye «Escanear código de barras» (lo escaneado va a la comida desde la que se abrió). Los alimentos se mueven entre desayuno, comida, cena y snack arrastrándolos: en el teléfono desde los puntitos o manteniendo presionado; con mouse, arrastrando (`foodDnD`, `foodMoveItem`). Prueba: `tests/food_dnd_test.py`.
 

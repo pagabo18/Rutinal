@@ -9021,6 +9021,141 @@ window.__I18N_EXTRA = {
    "pt-BR": "Sem treinos",
    "fr": "Aucun entraînement"
   },
+  "Paquetes de semana": {
+   "en": "Weekly packages",
+   "pt-BR": "Pacotes semanais",
+   "fr": "Programmes de la semaine"
+  },
+  "Toda la semana de rutinas, con sus días, para asignarla de una vez.": {
+   "en": "A whole week of routines, with their days, to assign at once.",
+   "pt-BR": "A semana toda de rotinas, com seus dias, para atribuir de uma vez.",
+   "fr": "Toute la semaine de routines, avec leurs jours, à assigner en une fois."
+  },
+  "+ Nuevo": {
+   "en": "+ New",
+   "pt-BR": "+ Novo",
+   "fr": "+ Nouveau"
+  },
+  "Asignar semana": {
+   "en": "Assign week",
+   "pt-BR": "Atribuir semana",
+   "fr": "Assigner la semaine"
+  },
+  "Junta tus rutinas en un paquete: eliges la rutina de cada día y lo asignas completo.": {
+   "en": "Put your routines in a package: choose the routine for each day and assign it all at once.",
+   "pt-BR": "Junte suas rotinas em um pacote: escolha a rotina de cada dia e atribua tudo de uma vez.",
+   "fr": "Regroupez vos routines : choisissez la routine de chaque jour et assignez le tout."
+  },
+  "Editar paquete": {
+   "en": "Edit package",
+   "pt-BR": "Editar pacote",
+   "fr": "Modifier le programme"
+  },
+  "Nuevo paquete de semana": {
+   "en": "New weekly package",
+   "pt-BR": "Novo pacote semanal",
+   "fr": "Nouveau programme de la semaine"
+  },
+  "Nombre del paquete": {
+   "en": "Package name",
+   "pt-BR": "Nome do pacote",
+   "fr": "Nom du programme"
+  },
+  "Ej. Hipertrofia 4 días": {
+   "en": "E.g. Hypertrophy 4 days",
+   "pt-BR": "Ex. Hipertrofia 4 dias",
+   "fr": "Ex. Hypertrophie 4 jours"
+  },
+  "Elige la rutina de cada día. Puedes repetir una rutina en varios días.": {
+   "en": "Choose the routine for each day. You can repeat a routine on several days.",
+   "pt-BR": "Escolha a rotina de cada dia. Pode repetir uma rotina em vários dias.",
+   "fr": "Choisissez la routine de chaque jour. Vous pouvez répéter une routine plusieurs jours."
+  },
+  "Primero crea o guarda algunas rutinas como plantilla.": {
+   "en": "First create or save some routines as templates.",
+   "pt-BR": "Primeiro crie ou salve algumas rotinas como modelo.",
+   "fr": "Créez ou enregistrez d'abord des routines comme modèles."
+  },
+  "Eliminar paquete": {
+   "en": "Delete package",
+   "pt-BR": "Excluir pacote",
+   "fr": "Supprimer le programme"
+  },
+  "Ponle nombre al paquete.": {
+   "en": "Give the package a name.",
+   "pt-BR": "Dê um nome ao pacote.",
+   "fr": "Donnez un nom au programme."
+  },
+  "Ya tienes un paquete con ese nombre.": {
+   "en": "You already have a package with that name.",
+   "pt-BR": "Você já tem um pacote com esse nome.",
+   "fr": "Vous avez déjà un programme avec ce nom."
+  },
+  "Elige la rutina de al menos un día.": {
+   "en": "Choose the routine for at least one day.",
+   "pt-BR": "Escolha a rotina de pelo menos um dia.",
+   "fr": "Choisissez la routine d'au moins un jour."
+  },
+  "Paquete guardado": {
+   "en": "Package saved",
+   "pt-BR": "Pacote salvo",
+   "fr": "Programme enregistré"
+  },
+  "Guardar paquete": {
+   "en": "Save package",
+   "pt-BR": "Salvar pacote",
+   "fr": "Enregistrer le programme"
+  },
+  "¿Eliminar este paquete y sus rutinas? Lo que ya asignaste no cambia.": {
+   "en": "Delete this package and its routines? What you already assigned doesn't change.",
+   "pt-BR": "Excluir este pacote e suas rotinas? O que você já atribuiu não muda.",
+   "fr": "Supprimer ce programme et ses routines ? Ce que vous avez déjà assigné ne change pas."
+  },
+  "Paquete de semana": {
+   "en": "Weekly package",
+   "pt-BR": "Pacote semanal",
+   "fr": "Programme de la semaine"
+  },
+  "No tienes atletas a los que puedas asignar rutinas.": {
+   "en": "You have no athletes you can assign routines to.",
+   "pt-BR": "Você não tem atletas para atribuir rotinas.",
+   "fr": "Vous n'avez aucun athlète à qui assigner des routines."
+  },
+  "Días de cada rutina": {
+   "en": "Days for each routine",
+   "pt-BR": "Dias de cada rotina",
+   "fr": "Jours de chaque routine"
+  },
+  "Reemplazar las rutinas que ya le asignaste": {
+   "en": "Replace the routines you already assigned",
+   "pt-BR": "Substituir as rotinas que você já atribuiu",
+   "fr": "Remplacer les routines déjà assignées"
+  },
+  "Si no lo marcas, sus otras rutinas tuyas se quedan, pero dejan libres los días de este paquete.": {
+   "en": "If unchecked, your other routines stay, but free up this package's days.",
+   "pt-BR": "Se não marcar, suas outras rotinas ficam, mas liberam os dias deste pacote.",
+   "fr": "Si décoché, vos autres routines restent mais libèrent les jours de ce programme."
+  },
+  "Elige al menos un día.": {
+   "en": "Choose at least one day.",
+   "pt-BR": "Escolha pelo menos um dia.",
+   "fr": "Choisissez au moins un jour."
+  },
+  "Cada día solo puede tener una rutina.": {
+   "en": "Each day can only have one routine.",
+   "pt-BR": "Cada dia só pode ter uma rotina.",
+   "fr": "Chaque jour ne peut avoir qu'une routine."
+  },
+  "Te asigné la semana": {
+   "en": "I assigned you the week",
+   "pt-BR": "Atribuí a semana",
+   "fr": "Je t'ai assigné la semaine"
+  },
+  "Semana asignada": {
+   "en": "Week assigned",
+   "pt-BR": "Semana atribuída",
+   "fr": "Semaine assignée"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",
