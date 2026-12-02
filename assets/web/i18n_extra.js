@@ -8401,6 +8401,36 @@ window.__I18N_EXTRA = {
    "pt-BR": "exercício",
    "fr": "exercice"
   },
+  "Le aparece esos días en su semana de Gym. Si no eliges ninguno, el atleta decide cuándo hacerla.": {
+   "en": "It shows up on those days in their Gym week. If you pick none, the athlete decides when to do it.",
+   "pt-BR": "Aparece nesses dias na semana de Gym. Se não escolher nenhum, o atleta decide quando fazer.",
+   "fr": "Elle apparaît ces jours-là dans sa semaine de Gym. Si vous n'en choisissez aucun, l'athlète décide quand la faire."
+  },
+  "Cambiar días": {
+   "en": "Change days",
+   "pt-BR": "Mudar dias",
+   "fr": "Changer les jours"
+  },
+  "Guardar días": {
+   "en": "Save days",
+   "pt-BR": "Salvar dias",
+   "fr": "Enregistrer les jours"
+  },
+  "Elige qué días de la semana le toca. Se acomoda en su semana de Gym en cuanto abra la app.": {
+   "en": "Choose which weekdays it falls on. Their Gym week updates as soon as they open the app.",
+   "pt-BR": "Escolha em quais dias da semana ela cai. A semana de Gym se ajusta assim que abrir o app.",
+   "fr": "Choisissez les jours de la semaine. Sa semaine de Gym s'ajuste dès qu'il ouvre l'app."
+  },
+  "Cambié los días de tu rutina": {
+   "en": "I changed the days of your routine",
+   "pt-BR": "Mudei os dias da sua rotina",
+   "fr": "J'ai changé les jours de ta routine"
+  },
+  "Quité los días fijos de tu rutina": {
+   "en": "I removed the fixed days of your routine",
+   "pt-BR": "Tirei os dias fixos da sua rotina",
+   "fr": "J'ai retiré les jours fixes de ta routine"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

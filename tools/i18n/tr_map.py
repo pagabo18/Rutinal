@@ -1698,6 +1698,12 @@ MAP = [
 ("registró ayer", "logged yesterday", "registrou ontem", "a saisi hier"),
 ("último registro hace", "last log", "último registro há", "dernière saisie il y a"),
 ("ejercicio", "exercise", "exercício", "exercice"),
+("Le aparece esos días en su semana de Gym. Si no eliges ninguno, el atleta decide cuándo hacerla.", "It shows up on those days in their Gym week. If you pick none, the athlete decides when to do it.", "Aparece nesses dias na semana de Gym. Se não escolher nenhum, o atleta decide quando fazer.", "Elle apparaît ces jours-là dans sa semaine de Gym. Si vous n'en choisissez aucun, l'athlète décide quand la faire."),
+("Cambiar días", "Change days", "Mudar dias", "Changer les jours"),
+("Guardar días", "Save days", "Salvar dias", "Enregistrer les jours"),
+("Elige qué días de la semana le toca. Se acomoda en su semana de Gym en cuanto abra la app.", "Choose which weekdays it falls on. Their Gym week updates as soon as they open the app.", "Escolha em quais dias da semana ela cai. A semana de Gym se ajusta assim que abrir o app.", "Choisissez les jours de la semaine. Sa semaine de Gym s'ajuste dès qu'il ouvre l'app."),
+("Cambié los días de tu rutina", "I changed the days of your routine", "Mudei os dias da sua rotina", "J'ai changé les jours de ta routine"),
+("Quité los días fijos de tu rutina", "I removed the fixed days of your routine", "Tirei os dias fixos da sua rotina", "J'ai retiré les jours fixes de ta routine"),
 # --- Acceso / inicio de sesión ---
 ("Perfil de atleta", "Athlete profile", "Perfil de atleta", "Profil d'athlète"),
 ("Tus deportes, nivel y marcas", "Your sports, level and personal bests", "Seus esportes, nível e marcas", "Vos sports, niveau et records"),

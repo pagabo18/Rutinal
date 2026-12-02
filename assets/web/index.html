@@ -2844,6 +2844,9 @@
   .aev-chips button.on { background: var(--mc); border-color: var(--mc); color: #fff; }
   .tpl-exs { display: flex; align-items: center; gap: 6px; padding: 10px 12px 0; overflow: hidden; }
   .tpl-exs > span { flex: 0 0 auto; } .tpl-exs .gym-media { border-radius: 10px; display: block; }
+  .dow-pick { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .dow-pick button { border: 1px solid var(--border); background: var(--surface); color: var(--text-2); border-radius: 12px; padding: 11px 0; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 44px; }
+  .dow-pick button.on { background: var(--text); color: var(--surface); border-color: var(--text); }
   .tpl-exs small { font-size: 12.5px; font-weight: 600; color: var(--text-3); padding-left: 2px; }
   /* Agregar atleta (especialista) y bienvenida del atleta */
   .ca-slots { font-size: 12px; color: var(--text-3); margin: 0 0 10px; }
@@ -10571,7 +10574,7 @@ async function sbRest(path, opt) {
 }
 function asgMealsKcal(meals) { let k = 0; ASG_MEALS.forEach(([m]) => ((meals || {})[m] || []).forEach(it => { k += calcItemMacros(it).kcal; })); return Math.round(k); }
 function asgSummary(kind, p) {
-  if (kind === 'routine') return `${(p.exercises || []).length} <span>ejercicios</span>`;
+  if (kind === 'routine') return `${(p.exercises || []).length} <span>${(p.exercises || []).length === 1 ? 'ejercicio' : 'ejercicios'}</span>`;
   if (kind === 'diet') return eqIsPlan(p) ? eqSummaryHtml(p.eq) : `${asgMealsKcal(p.meals)} kcal`;
   if (kind === 'targets') return `${p.kcal} kcal · P ${p.protein || 0} g · C ${p.carbs || 0} g · G ${p.fat || 0} g`;
   return escapeHtml(String(p.text || '').slice(0, 70));
@@ -10900,6 +10903,16 @@ function tplSaved(rows, forClient, back) {
     fin();
   });
 }
+// Días de la semana para una rutina asignada (getDay: 0 = domingo). Lunes primero.
+const DOW_ORDER = [1, 2, 3, 4, 5, 6, 0];
+function dowName(d, len) { const x = new Date(2024, 0, 7 + d).toLocaleDateString(_loc(), { weekday: len || 'short' }).replace('.', ''); return x.charAt(0).toUpperCase() + x.slice(1); }
+function dowPickHtml(id, sel) {
+  sel = Array.isArray(sel) ? sel : [];
+  return `<div class="dow-pick" id="${id}" role="group">${DOW_ORDER.map(d => `<button type="button" class="${sel.includes(d) ? 'on' : ''}" data-dow="${d}" aria-pressed="${sel.includes(d)}">${escapeHtml(dowName(d))}</button>`).join('')}</div>`;
+}
+function dowPickWire(id) { const el = document.getElementById(id); if (el) el.querySelectorAll('[data-dow]').forEach(b => b.addEventListener('click', () => { b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); })); }
+function dowPickValue(id) { const el = document.getElementById(id); return el ? [...el.querySelectorAll('[data-dow].on')].map(b => +b.dataset.dow) : []; }
+function dowText(dows) { return (dows || []).slice().sort((a, b) => DOW_ORDER.indexOf(a) - DOW_ORDER.indexOf(b)).map(d => dowName(d, 'long')).join(', '); }
 async function openAssign(tp, forClient) {
   if (!tp) return;
   let clients = [];
@@ -10911,6 +10924,7 @@ async function openAssign(tp, forClient) {
   openSheet('Asignar', `<div class="lk-row"><div class="lk-top"><div class="lk-n">${escapeHtml(tp.name)}</div><span class="usr-badge">${ASG_KINDS[tp.kind]}</span></div><div class="lk-d">${asgSummary(tp.kind, tp.payload || {})}</div></div>
     <div class="lk-h">Atletas</div>
     ${clients.map((l, i) => `<label class="usr-check"><input type="checkbox" data-as-c="${i}" ${forClient ? 'checked' : ''}>${l.self ? '<span class="usr-badge on">Tú</span>' : `<span translate="no">${escapeHtml(l.name || '')}</span> ${rolesBadges(l)}`}</label>`).join('') || '<div class="lk-d">No tienes atletas a los que puedas asignar este tipo de plantilla.</div>'}
+    ${tp.kind === 'routine' ? `<div class="lk-h">Días de la semana</div>${dowPickHtml('as-dows', (tp.payload || {}).dows)}<div class="fit-note" style="margin-top:6px;">Le aparece esos días en su semana de Gym. Si no eliges ninguno, el atleta decide cuándo hacerla.</div>` : ''}
     <label class="auth-field" style="margin-top:12px;"><span>Nota para el atleta (opcional)</span><input class="auth-in" id="as-note" type="text" maxlength="300"></label>
     ${tp.kind === 'diet' || tp.kind === 'targets' ? '<div class="fit-note">Reemplaza lo que ya le hayas asignado de este mismo tipo.</div>' : ''}
     ${asgTtlHtml('as-ttl')}
@@ -10920,12 +10934,15 @@ async function openAssign(tp, forClient) {
     if (!sel.length) { msg.textContent = 'Elige al menos un atleta.'; return; }
     const s = authGet() || {}, note = document.getElementById('as-note').value.trim() || null, until = asgTtlValue('as-ttl');
     if (until === 'bad') { msg.textContent = t('Elige una fecha y hora futuras.'); return; }
-    try { await asgInsert(tp, sel, note, until); } catch (e) { msg.textContent = authErr(e.code); return; }
+    // Rutina: los días que eligió el especialista van con la asignación (el atleta la ve programada esos días)
+    let tpA = tp;
+    if (tp.kind === 'routine') { const dows = dowPickValue('as-dows'), pl = Object.assign({}, tp.payload || {}); if (dows.length) pl.dows = dows; else delete pl.dows; tpA = Object.assign({}, tp, { payload: pl }); }
+    try { await asgInsert(tpA, sel, note, until); } catch (e) { msg.textContent = authErr(e.code); return; }
     // Aviso en el chat de cada atleta, con lo asignado adjunto (a uno mismo no)
     for (const l of sel) { if (l.id && !l.self) { try { await ntPost(l.id, note || t('Te dejé esto en tu app.'), { t: 'asg', kind: tp.kind, name: tp.name }); } catch (e) {} } }
     tplDone(forClient);
   });
-  asgTtlWire('as-ttl');
+  asgTtlWire('as-ttl'); dowPickWire('as-dows');
 }
 // ---- Mensajes: chat por vínculo entre especialista y atleta ----
 // Los mensajes viven en public.notes; `ref` adjunta algo asignado (rutina, dieta, metas, indicaciones).
@@ -11137,6 +11154,18 @@ function assignedTargets() {
 }
 // Firma corta del contenido de una asignación, para saber si cambió
 function asgSig(a) { const str = (a.name || '') + JSON.stringify(a.payload || {}); let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return String(h); }
+// Programa una rutina asignada en los días que eligió el especialista (getDay). Quita la rutina de los días
+// que ya no van y la pone en los nuevos (lo que el especialista eligió manda sobre ese día). Si la asignación
+// no trae días, la semana del atleta no se toca.
+function asgApplyDows(id, dows, r) {
+  if (!Array.isArray(dows)) return false;
+  const want = dows.map(String).filter(k => /^[0-6]$/.test(k)), sch = gymSchedule(); let ch = false;
+  Object.keys(sch).forEach(k => { if (sch[k] === id && !want.includes(k)) { delete sch[k]; ch = true; } });
+  want.forEach(k => { if (sch[k] !== id) { sch[k] = id; ch = true; } });
+  if (ch) saveGymSchedule(sch);
+  if (r && r.assigned) r.assigned.dows = want.map(Number);
+  return ch;
+}
 function asgApplyRoutines() {
   const list = asgList().filter(a => a.kind === 'routine');
   const want = new Map(list.map(a => ['asg_' + a.id, a]));
@@ -11150,14 +11179,15 @@ function asgApplyRoutines() {
       // Ya la tiene: si el especialista la cambió, su copia se actualiza (mismo id, sus registros no se tocan)
       if (cur.assigned && cur.assigned.sig === sig) return;
       const i = rs.indexOf(cur);
-      rs[i] = Object.assign({}, JSON.parse(JSON.stringify(a.payload || {})), { id, name: a.name || cur.name, assigned: { by: a.author_name || '', role: a.role, sig, until: a.expires_at || null } });
+      rs[i] = Object.assign({}, JSON.parse(JSON.stringify(a.payload || {})), { id, name: a.name || cur.name, assigned: { by: a.author_name || '', role: a.role, sig, until: a.expires_at || null, dows: cur.assigned && cur.assigned.dows } });
+      // Si el especialista cambió los días, la semana del atleta se acomoda a los nuevos
+      if (JSON.stringify((a.payload || {}).dows || null) !== JSON.stringify((cur.assigned && cur.assigned.dows) || null)) asgApplyDows(id, (a.payload || {}).dows, rs[i]);
       changed = true;
       return;
     }
     rs.push(Object.assign({}, JSON.parse(JSON.stringify(a.payload || {})), { id, name: a.name || (a.payload || {}).name, assigned: { by: a.author_name || '', role: a.role, sig, until: a.expires_at || null } }));
-    // Si el especialista dijo qué días toca (programa asignado al crear la cuenta), se programa en los días libres
-    const dw = Array.isArray((a.payload || {}).dows) ? a.payload.dows : [];
-    if (dw.length) { const sch = gymSchedule(); let ch = false; dw.forEach(d => { const k = String(d); if (/^[0-6]$/.test(k) && !sch[k]) { sch[k] = id; ch = true; } }); if (ch) saveGymSchedule(sch); }
+    // Si el especialista dijo qué días toca, se programa esos días de su semana
+    asgApplyDows(id, (a.payload || {}).dows, rs[rs.length - 1]);
     changed = true;
   });
   if (changed) saveGymRoutines(rs); // lo que se retira y tiene registros queda archivado
@@ -11731,6 +11761,19 @@ function spPlanFilter() {
 // Documentos del atleta recién bajados (pueden pesar cientos de KB si su rutina trae fotos): moverse entre
 // las pestañas de su ficha o volver de una hoja no los baja otra vez. Al abrirlo desde la lista sí (fresh).
 let _spDocs = null;
+// Cambiar los días de una rutina ya asignada: se guarda en la asignación y el atleta la ve en esos días
+function spEditDows(a, cur, l, done) {
+  openSheet(a.name || '', `<div class="sp-sub" style="margin:0 0 10px;">Elige qué días de la semana le toca. Se acomoda en su semana de Gym en cuanto abra la app.</div>${dowPickHtml('pl-dows', cur)}<div class="auth-msg" id="pl-dows-msg"></div>`, async () => {
+    const dows = dowPickValue('pl-dows'), pl = Object.assign({}, a.payload || {}, { dows });
+    try { await sbRest('assignments?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', body: { payload: pl }, headers: { Prefer: 'return=minimal' } }); }
+    catch (e) { document.getElementById('pl-dows-msg').textContent = authErr(e.code); return; }
+    a.payload = pl;
+    try { if (l && l.id && !l.self) await ntPost(l.id, dows.length ? `${t('Cambié los días de tu rutina')} ${a.name}: ${dowText(dows)}.` : `${t('Quité los días fijos de tu rutina')} ${a.name}.`, { t: 'asg', kind: 'routine', name: a.name }); } catch (e) {}
+    closeSheet(); if (done) done();
+  });
+  dowPickWire('pl-dows');
+  const sv = document.getElementById('sheet-save'); if (sv) sv.textContent = t('Guardar días');
+}
 async function spOpenClient(l, fresh) {
   if (!l) return;
   const el = document.getElementById('tab-sp-clients');
@@ -11813,7 +11856,7 @@ async function spOpenClient(l, fresh) {
   const WD = [1, 2, 3, 4, 5, 6, 0], wdName = d => { const x = new Date(2024, 0, 7 + d).toLocaleDateString(_loc(), { weekday: 'long' }); return x.charAt(0).toUpperCase() + x.slice(1); };
   // --- Plan: un solo «Asignar» y lo asignado agrupado; cada fila abre sus opciones ---
   const PL_GROUPS = [['routine', 'Entrenamiento'], ['diet', 'Alimentación'], ['goal', 'Objetivos'], ['phase', 'Fases del plan']];
-  const plRow = a => { const dd = (asgDays[a.id] || []).sort((x, y) => WD.indexOf(x) - WD.indexOf(y)), p = a.payload || {};
+  const plRow = a => { const p = a.payload || {}, dd = (Array.isArray(p.dows) ? p.dows.slice() : (asgDays[a.id] || [])).sort((x, y) => WD.indexOf(x) - WD.indexOf(y));
     const what = a.kind === 'routine' ? `${(p.exercises || []).length} ${(p.exercises || []).length === 1 ? 'ejercicio' : 'ejercicios'}` : a.kind === 'diet' && p.kcal ? `${Math.round(+p.kcal).toLocaleString(_loc())} kcal` : '';
     const sub = [dd.length ? dd.map(wdName).join(', ') : '', what, a.expires_at ? asgUntilText(a.expires_at) : ''].filter(Boolean).join(' · ') || `${t('Asignado')}: ${cdFmtDay(String(a.created_at).slice(0, 10))}`;
     return `<button class="pl-row" data-pl-open="${a.id}"><span class="sp-row-b"><span class="sp-row-n" translate="no">${escapeHtml(a.name)}</span><span class="sp-row-d">${sub}</span></span><span class="sp-chev">›</span></button>
@@ -11899,12 +11942,13 @@ async function spOpenClient(l, fresh) {
     if (gc) gc.addEventListener('click', () => { openSheet('Calendario de entrenos', '<div id="sp-logs-gym"></div>'); const lc = Object.assign({}, logCtx, { nutri: false, gymR: true, meals: {}, mp: [] }); const box = document.getElementById('sp-logs-gym'); box.id = 'sp-logs'; spLogsPaint(lc); });
     el.querySelectorAll('[data-pl-open]').forEach(b => b.addEventListener('click', () => {
       const a = asg.find(x => String(x.id) === b.dataset.plOpen); if (!a) return;
-      const acts = [a.kind === 'routine' ? ['asg-rt', 'Editar rutina'] : null, a.kind === 'routine' ? ['asg-loads', 'Cargas por serie'] : null, a.kind === 'diet' ? ['asg-diet', 'Editar'] : null,
+      const acts = [a.kind === 'routine' ? ['asg-dows', 'Cambiar días'] : null, a.kind === 'routine' ? ['asg-rt', 'Editar rutina'] : null, a.kind === 'routine' ? ['asg-loads', 'Cargas por serie'] : null, a.kind === 'diet' ? ['asg-diet', 'Editar'] : null,
         a.kind === 'goal' ? ['asg-goal', 'Editar'] : null, a.kind === 'phase' ? ['asg-phase', 'Editar fases'] : null, ['asg-end', 'Quitar']].filter(Boolean);
-      const dd = (asgDays[a.id] || []).sort((x, y) => WD.indexOf(x) - WD.indexOf(y));
+      const dd = (Array.isArray((a.payload || {}).dows) ? a.payload.dows.slice() : (asgDays[a.id] || [])).sort((x, y) => WD.indexOf(x) - WD.indexOf(y));
       openSheet(a.name, `<div class="sp-sub" style="margin:0 0 12px;"><span>${ASG_KINDS[a.kind] || a.kind}</span>${dd.length ? ` · <span translate="no">${dd.map(wdName).join(', ')}</span>` : ''} · <span>Asignado</span>: ${escapeHtml(cdFmtDay(String(a.created_at).slice(0, 10)))}${a.expires_at ? ` · ${asgUntilText(a.expires_at)}` : ` · <span>Permanente</span>`}</div>
         <div class="pl-acts-sh">${acts.map(([k, n]) => `<button class="${k === 'asg-end' ? 'btn-danger' : 'btn-secondary'}" data-pl-act="${k}">${n}</button>`).join('')}</div>`);
       document.querySelectorAll('[data-pl-act]').forEach(x => x.addEventListener('click', () => {
+        if (x.dataset.plAct === 'asg-dows') return spEditDows(a, dd, l, () => spOpenClient(l));
         // La acción abre su propia hoja en lugar de esta (cerrar y abrir otra seguido descuadra el historial del botón Atrás)
         const hb = el.querySelector(`[data-${x.dataset.plAct}="${a.id}"]`);
         if (x.dataset.plAct === 'asg-end' || !hb) closeSheet();
