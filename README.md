@@ -211,6 +211,9 @@ En el Plan del atleta (nutriólogo), la tarjeta «Alimentación» (`spfFoodHtml`
 
 La pestaña Plantillas ahora es «Biblioteca»: botones «Crear» en chips que no se cortan, filtros que se acomodan en renglones, filas compactas (miniatura, nombre, resumen y botones chicos) y la pestaña «Semanas» con los paquetes (sus rutinas ya no salen sueltas). En Inicio, «Sin plan» lista a los atletas sin rutina (coach/fisio) o sin alimentación (nutriólogo); «Armar» abre su Plan. Pruebas: `tests/spfood_test.py`, `tests/lib_test.py`.
 
+### La rutina asignada y su plantilla
+Al asignar desde una plantilla, la asignación guarda `payload.src` (id de la plantilla) y `payload.srcAt` (su versión) con `asgWithSrc`. Si la plantilla cambia después, el Plan marca la fila con «Plantilla actualizada» (`spfSrcMark`) y la hoja de la fila ofrece «Actualizar desde «…»» (`spfSrcApply`: trae ejercicios y series, conserva días y nombre). Al editar la rutina de un atleta, el editor dice «Solo para …» y, si vino de una plantilla, ofrece «Guardar también en la plantilla». Crear una plantilla de rutina ya no menciona la pestaña Gym. Prueba: `tests/src_test.py`.
+
 ## Comida (rediseño)
 **Cuánto comer: todo el día o solo esta comida.** La tarjeta de recomendación del editor de porción tiene «Todo el día / Solo <comida>» (`fitScope`, se recuerda en `fit_scope`). En «Solo», las metas son la parte del día que le toca a esa comida (`fitMealSplit`, 25/35/25/15 por defecto, editable en «Cambiar reparto» → `meal_split`) y solo cuenta lo que ya hay en esa comida (`fitCtx`); al cambiar de comida se recalcula. Prueba: `tests/fitscope_test.py`.
 

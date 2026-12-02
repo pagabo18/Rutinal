@@ -4329,3 +4329,38 @@ async function spfFoodPick(l, asg, done) {
   };
   openSheet(t('Alimentación'), '<div></div>'); paint();
 }
+
+// ---- La rutina asignada y su plantilla de origen ----
+// ¿La plantilla de la que salió esta asignación cambió después? → la plantilla (si no, null)
+function spfSrcNewer(a) {
+  const p = (a && a.payload) || {}, list = typeof _tpls !== 'undefined' && Array.isArray(_tpls) ? _tpls : [];
+  if (!p.src) return null;
+  const tp = list.find(x => x.id === p.src);
+  if (!tp || !tp.updated_at) return null;
+  return !p.srcAt || String(tp.updated_at) > String(p.srcAt) ? tp : null;
+}
+// Marca en el Plan las rutinas cuya plantilla tiene cambios
+async function spfSrcMark(asg, root) {
+  try { if (typeof _tpls === 'undefined' || !Array.isArray(_tpls) || !_tpls.length) _tpls = await sbRest('templates?select=id,kind,name,payload,updated_at&order=updated_at.desc') || []; } catch (e) { return; }
+  asg.forEach(a => {
+    if (!spfSrcNewer(a)) return;
+    const row = root.querySelector(`[data-pl-open="${a.id}"] .sp-row-n`);
+    if (row && !row.querySelector('.pl-upd')) row.insertAdjacentHTML('beforeend', ` <span class="pl-upd">${escapeHtml(t('Plantilla actualizada'))}</span>`);
+  });
+}
+// Traer los cambios de la plantilla: ejercicios y series nuevos; se conservan sus días y su nombre
+async function spfSrcApply(a, tp, l, done) {
+  if (!confirm(t('¿Traer los cambios de la plantilla? Los ajustes que le hiciste solo a esta persona se reemplazan.'))) return;
+  const old = a.payload || {}, np = Object.assign({}, JSON.parse(JSON.stringify(tp.payload || {})), { src: tp.id, srcAt: tp.updated_at });
+  delete np.pkg; if (Array.isArray(old.dows)) np.dows = old.dows; else delete np.dows;
+  try { await sbRest('assignments?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', body: { payload: np }, headers: { Prefer: 'return=minimal' } }); a.payload = np; }
+  catch (e) { alert(authErr(e.code)); return; }
+  try { if (l.id && !l.self) await ntPost(l.id, t('Actualicé tu rutina.'), { t: 'asg', kind: 'routine', name: a.name }); } catch (e) {}
+  showToast(t('Rutina actualizada'));
+  closeSheet(); if (done) done();
+}
+// Casilla «Guardar también en la plantilla» del editor (el editor se vuelve a dibujar seguido)
+document.addEventListener('change', e => {
+  const c = e.target && e.target.closest && e.target.closest('[data-also-tpl]');
+  if (c && typeof _gymEditTarget !== 'undefined' && _gymEditTarget) _gymEditTarget.alsoTpl = c.checked;
+});

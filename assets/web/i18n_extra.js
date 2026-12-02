@@ -9576,6 +9576,51 @@ window.__I18N_EXTRA = {
    "pt-BR": "Montar ›",
    "fr": "Préparer ›"
   },
+  "Solo para": {
+   "en": "Only for",
+   "pt-BR": "Só para",
+   "fr": "Seulement pour"
+  },
+  "Guardar también en la plantilla": {
+   "en": "Also save to the template",
+   "pt-BR": "Salvar também no modelo",
+   "fr": "Enregistrer aussi dans le modèle"
+  },
+  "Actualizar desde": {
+   "en": "Update from",
+   "pt-BR": "Atualizar de",
+   "fr": "Mettre à jour depuis"
+  },
+  "Plantilla actualizada": {
+   "en": "Template updated",
+   "pt-BR": "Modelo atualizado",
+   "fr": "Modèle mis à jour"
+  },
+  "¿Traer los cambios de la plantilla? Los ajustes que le hiciste solo a esta persona se reemplazan.": {
+   "en": "Bring in the template's changes? Adjustments you made only for this person will be replaced.",
+   "pt-BR": "Trazer as mudanças do modelo? Os ajustes feitos só para esta pessoa serão substituídos.",
+   "fr": "Importer les modifications du modèle ? Les ajustements faits uniquement pour cette personne seront remplacés."
+  },
+  "Rutina actualizada": {
+   "en": "Routine updated",
+   "pt-BR": "Rotina atualizada",
+   "fr": "Routine mise à jour"
+  },
+  "O copia una rutina que tú entrenas": {
+   "en": "Or copy a routine you train",
+   "pt-BR": "Ou copie uma rotina que você treina",
+   "fr": "Ou copiez une routine que vous faites"
+  },
+  "Tus rutinas": {
+   "en": "Your routines",
+   "pt-BR": "Suas rotinas",
+   "fr": "Vos routines"
+  },
+  "Toca «Crear rutina nueva» para armarla.": {
+   "en": "Tap \"Create new routine\" to build it.",
+   "pt-BR": "Toque em «Criar rotina nova» para montá-la.",
+   "fr": "Touchez « Créer une nouvelle routine » pour la créer."
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

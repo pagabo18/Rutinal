@@ -2957,6 +2957,8 @@
   .pl-chips.days button { font-weight: 500; }
   .pl-chips.wrap { flex-wrap: wrap; overflow: visible; }
   .sp-arm { flex: none; font-size: 13px; font-weight: 600; color: var(--text); }
+  .pl-upd { display: inline-block; margin-left: 6px; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); color: var(--text); vertical-align: 1px; }
+  .rt-also { margin-top: 8px; font-size: 13px; color: var(--text); }
   /* Biblioteca: filas compactas (miniatura, nombre, resumen, botones chicos) */
   .tpx.tpr { border-radius: 14px; margin-bottom: 8px; padding: 10px 12px 0; }
   .tpr-top { display: flex; gap: 10px; align-items: flex-start; }
@@ -10892,8 +10894,8 @@ function openTemplateEditor(kind, forClient) {
   const today = keyDate();
   if (kind === 'routine') {
     const rs = gymRoutines().filter(r => !r.assigned);
-    body = `<button class="btn-primary" id="te-new-routine" style="width:100%;margin-bottom:14px;">Crear rutina nueva</button><div class="lk-h" style="margin-top:0;">O usa una de tu Gym</div>` + (rs.length ? `<label class="auth-field"><span>Rutina de tu pestaña Gym</span><select class="auth-in" id="te-src">${rs.map(r => `<option value="${r.id}">${escapeHtml(r.name)}</option>`).join('')}</select></label>`
-      : '<p class="lk-d">Todavía no tienes rutinas en tu pestaña Gym.</p>');
+    body = `<button class="btn-primary" id="te-new-routine" style="width:100%;margin-bottom:14px;">Crear rutina nueva</button>` + (rs.length ? `<div class="lk-h" style="margin-top:0;">O copia una rutina que tú entrenas</div><label class="auth-field"><span>Tus rutinas</span><select class="auth-in" id="te-src">${rs.map(r => `<option value="${r.id}">${escapeHtml(r.name)}</option>`).join('')}</select></label>`
+      : '');
   } else if (kind === 'diet') {
     body = `<p style="color:var(--text-2);font-size:14px;line-height:1.5;margin-bottom:10px;">Registra en tu pestaña Comida el menú de un día y guárdalo aquí como plan.</p>
       <label class="auth-field"><span>Día de tu registro</span><input class="auth-in" id="te-src" type="date" value="${today}" max="${today}"></label>
@@ -10914,7 +10916,7 @@ function openTemplateEditor(kind, forClient) {
     if (kind === 'routine') {
       const src = document.getElementById('te-src');
       const r = src && gymRoutines().find(x => x.id === src.value);
-      if (!r) { msg.textContent = 'Primero arma la rutina en tu pestaña Gym; aquí la guardas como plantilla.'; return; }
+      if (!r) { msg.textContent = 'Toca «Crear rutina nueva» para armarla.'; return; }
       payload = JSON.parse(JSON.stringify(r)); delete payload.assigned;
       if (!name) name = r.name;
     } else if (kind === 'diet') {
@@ -10943,13 +10945,19 @@ function openTemplateEditor(kind, forClient) {
   }
 }
 // Crea la asignación de una plantilla para varios atletas (dieta y metas reemplazan las del mismo tipo)
+// La asignación recuerda de qué plantilla salió (y su versión) para ofrecer «Actualizar desde la plantilla»
+function asgWithSrc(tp) {
+  const p = tp.payload || {};
+  if (!tp.id || typeof tp.id !== 'string' || /^asg_/.test(tp.id)) return p;
+  return Object.assign({}, p, { src: tp.id, srcAt: tp.updated_at || new Date().toISOString() });
+}
 async function asgInsert(tp, sel, note, until) {
   const s = authGet() || {};
   if (tp.kind === 'diet' || tp.kind === 'targets') {
     for (const l of sel) await sbRest('assignments?specialist_id=eq.' + encodeURIComponent(s.uid) + '&client_id=eq.' + encodeURIComponent(l.client_id) + '&kind=eq.' + tp.kind + '&status=eq.active', { method: 'PATCH', body: { status: 'ended' }, headers: { Prefer: 'return=minimal' } });
   }
   await sbRest('assignments', { method: 'POST', headers: { Prefer: 'return=minimal' },
-    body: sel.map(l => Object.assign({ client_id: l.client_id, role: asgRoleFor(l, tp.kind) || l.role, kind: tp.kind, name: tp.name, payload: tp.payload, note: note || null, author_name: s.name || s.user }, until ? { expires_at: until } : {})) });
+    body: sel.map(l => Object.assign({ client_id: l.client_id, role: asgRoleFor(l, tp.kind) || l.role, kind: tp.kind, name: tp.name, payload: asgWithSrc(tp), note: note || null, author_name: s.name || s.user }, until ? { expires_at: until } : {})) });
 }
 // Tu propio vínculo de atleta (lo crea si aún no existe)
 async function asgSelfLink() {
@@ -12053,17 +12061,22 @@ async function spOpenClient(l, fresh) {
     ${l.self ? '<div class="sp-self-note">Eres tu propio atleta: lo que te asignes aquí te aparece en tu modo Atleta. No ocupa lugar en tu límite.</div>' : ''}
     <div class="sp-tabs spf-tabs">${T.map(([k, n]) => `<button data-sp-t="${k}" class="${_sp.tab === k ? 'on' : ''}">${n}</button>`).join('')}</div>
     <div id="sp-tabbody">${body(_sp.tab)}</div>`;
-  const editRt = a => openRoutineEditorFor(Object.assign({}, a.payload || {}, { name: a.name }), {
-    title: 'Editar rutina',
-    sub: `<span>Rutina de</span> <b translate="no">${escapeHtml(l.name || '')}</b> · <span>los cambios solo aplican a esta persona</span>`,
+  const editRt = a => { const src = (a.payload || {}).src, tpl = src && Array.isArray(_tpls) ? _tpls.find(x => x.id === src) : null; const tg = {
+    title: 'Editar rutina', alsoTpl: false,
+    sub: () => `<span>Solo para</span> <b translate="no">${escapeHtml(l.name || '')}</b>${tpl ? `<label class="usr-check rt-also"><input type="checkbox" data-also-tpl${tg.alsoTpl ? ' checked' : ''}><span>Guardar también en la plantilla</span> <b translate="no">${escapeHtml(tpl.name)}</b></label>` : ''}`,
     onSave: async (r) => {
       try {
+        const now = new Date().toISOString();
+        if (tpl && tg.alsoTpl) {
+          const tp = JSON.parse(JSON.stringify(r)); delete tp.src; delete tp.srcAt; delete tp.dows;
+          await sbRest('templates?id=eq.' + encodeURIComponent(tpl.id), { method: 'PATCH', body: { name: tpl.name, payload: Object.assign({}, tp, (tpl.payload || {}).pkg ? { pkg: tpl.payload.pkg, dows: tpl.payload.dows } : {}) }, headers: { Prefer: 'return=minimal' } });
+          r = Object.assign({}, r, { srcAt: now }); tpl.updated_at = now;
+        }
         await sbRest('assignments?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', body: { name: r.name, payload: r }, headers: { Prefer: 'return=minimal' } });
         try { await ntPost(l.id, t('Actualicé tu rutina.'), { t: 'asg', kind: 'routine', name: r.name }); } catch (e) {}
       } catch (e) { alert(authErr(e.code)); }
       closeSheet(); spOpenClient(l);
-    }
-  });
+    } }; openRoutineEditorFor(Object.assign({}, a.payload || {}, { name: a.name }), tg); };
   // «Ajustar rutina» desde una sesión: si esa rutina se la asignaste tú, abre su editor
   const adjustFor = s => { const m = /^asg_(.+)$/.exec(String((s.lg || {}).routineId || '')), a = m && asg.find(x => String(x.id) === m[1] && x.kind === 'routine'); return a ? () => editRt(a) : null; };
   const wire = () => {
@@ -12091,6 +12104,7 @@ async function spOpenClient(l, fresh) {
     el.querySelectorAll('[data-spf-dw]').forEach(b => b.addEventListener('click', () => spfPickDay(l, asg, D, +b.dataset.spfDw, () => { _sp.tab = 'plan'; spOpenClient(l); },
       { edit: a => editRt(a), loads: a => openAsgLoads(a, l, () => { _sp.tab = 'plan'; spOpenClient(l); }) })));
     const wkp = document.getElementById('sp-week-pkg'); if (wkp) wkp.addEventListener('click', () => spfPickWeek(l));
+    if (asg.some(a => (a.payload || {}).src)) spfSrcMark(asg, el);
     if (typeof spfOwnWire === 'function') spfOwnWire(l);
     // Alimentación: cambiar, editar o poner metas / plan de comidas
     const back = () => { _sp.tab = 'plan'; spOpenClient(l); };
@@ -12111,13 +12125,15 @@ async function spOpenClient(l, fresh) {
     if (gc) gc.addEventListener('click', () => { openSheet('Calendario de entrenos', '<div id="sp-logs-gym"></div>'); const lc = Object.assign({}, logCtx, { nutri: false, gymR: true, meals: {}, mp: [] }); const box = document.getElementById('sp-logs-gym'); box.id = 'sp-logs'; spLogsPaint(lc); });
     el.querySelectorAll('[data-pl-open]').forEach(b => b.addEventListener('click', () => {
       const a = asg.find(x => String(x.id) === b.dataset.plOpen); if (!a) return;
-      const acts = [a.kind === 'routine' ? ['asg-dows', 'Cambiar días'] : null, a.kind === 'routine' ? ['asg-rt', 'Editar rutina'] : null, a.kind === 'routine' ? ['asg-loads', 'Cargas por serie'] : null, a.kind === 'diet' ? ['asg-diet', 'Editar'] : null,
+      const upd = spfSrcNewer(a);
+      const acts = [upd ? ['asg-upd', `${t('Actualizar desde')} «${upd.name}»`] : null, a.kind === 'routine' ? ['asg-dows', 'Cambiar días'] : null, a.kind === 'routine' ? ['asg-rt', 'Editar rutina'] : null, a.kind === 'routine' ? ['asg-loads', 'Cargas por serie'] : null, a.kind === 'diet' ? ['asg-diet', 'Editar'] : null,
         a.kind === 'goal' ? ['asg-goal', 'Editar'] : null, a.kind === 'phase' ? ['asg-phase', 'Editar fases'] : null, ['asg-end', 'Quitar']].filter(Boolean);
       const dd = (Array.isArray((a.payload || {}).dows) ? a.payload.dows.slice() : (asgDays[a.id] || [])).sort((x, y) => WD.indexOf(x) - WD.indexOf(y));
       openSheet(a.name, `<div class="sp-sub" style="margin:0 0 12px;"><span>${ASG_KINDS[a.kind] || a.kind}</span>${dd.length ? ` · <span translate="no">${dd.map(wdName).join(', ')}</span>` : ''} · <span>Asignado</span>: ${escapeHtml(cdFmtDay(String(a.created_at).slice(0, 10)))}${a.expires_at ? ` · ${asgUntilText(a.expires_at)}` : ` · <span>Permanente</span>`}</div>
         <div class="pl-acts-sh">${acts.map(([k, n]) => `<button class="${k === 'asg-end' ? 'btn-danger' : 'btn-secondary'}" data-pl-act="${k}">${n}</button>`).join('')}</div>`);
       document.querySelectorAll('[data-pl-act]').forEach(x => x.addEventListener('click', () => {
         if (x.dataset.plAct === 'asg-dows') return spEditDows(a, dd, l, () => spOpenClient(l));
+        if (x.dataset.plAct === 'asg-upd') return spfSrcApply(a, upd, l, () => { _sp.tab = 'plan'; spOpenClient(l); });
         // La acción abre su propia hoja en lugar de esta (cerrar y abrir otra seguido descuadra el historial del botón Atrás)
         const hb = el.querySelector(`[data-${x.dataset.plAct}="${a.id}"]`);
         if (x.dataset.plAct === 'asg-end' || !hb) closeSheet();
@@ -17279,7 +17295,7 @@ function gymDrawEditor(isNew) {
       <input class="field-input" id="ge-name" value="${escapeHtml(e.name)}" placeholder="Ej. Día 1 · Pecho / espalda">
       ${typeof SPORTS !== 'undefined' ? `<label class="fe-lbl" style="margin-top:12px;">Tipo de rutina</label><select class="field-input" id="ge-sport"><option value="">Gimnasio (peso y repeticiones)</option>${SPORTS.filter(x => !x.gym).map(x => `<option value="${x.id}"${(e.meta || {}).sport === x.id ? ' selected' : ''}>${escapeHtml(x.name)}</option>`).join('')}</select>
       <div class="lk-d" style="margin:4px 0 0;">En otros deportes se registra tiempo, distancia o rondas por serie, y al terminar queda como actividad.</div>` : ''}
-      ${_gymEditTarget ? (_gymEditTarget.sub ? `<div class="lk-d" style="margin:8px 0 0;">${_gymEditTarget.sub}</div>` : '') : `<label class="fe-lbl" style="margin-top:12px;">Días de la semana</label>
+      ${_gymEditTarget ? (_gymEditTarget.sub ? `<div class="lk-d" style="margin:8px 0 0;">${typeof _gymEditTarget.sub === 'function' ? _gymEditTarget.sub() : _gymEditTarget.sub}</div>` : '') : `<label class="fe-lbl" style="margin-top:12px;">Días de la semana</label>
       <div class="chips small" id="ge-days">${order.map(d => `<div class="chip ${e._days.includes(String(d)) ? 'selected' : ''}" data-d="${d}">${escapeHtml(dows[d])}</div>`).join('')}</div>`}
       <div class="ge-grid" style="margin-top:12px;">
         <label class="ge-wide"><span>Músculos</span><input class="field-input" id="ge-musculos" value="${escapeHtml(e.meta.musculos || '')}"></label>
