@@ -1393,6 +1393,14 @@
     cursor: pointer;
   }
   .meal-item:active { background: var(--surface-2); }
+  .meal-item { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .meal-grip { display: flex; align-items: center; align-self: stretch; padding: 0 8px 0 0; margin-left: -4px; color: var(--text-3); fill: currentColor; touch-action: none; cursor: grab; }
+  .meal-dragging { opacity: .35; }
+  .meal-ghost { position: fixed; z-index: 9999; pointer-events: none; margin: 0; box-shadow: 0 10px 28px rgba(0,0,0,.22); transform: scale(1.03); opacity: .96; background-color: var(--surface) !important; }
+  .meal-dnd-on .meal-group { transition: box-shadow .12s; }
+  .meal-dnd-on .meal-group.meal-drop { box-shadow: 0 0 0 2px var(--text); }
+  .meal-item.drop-before { box-shadow: 0 -3px 0 0 var(--text); }
+  .food-scan-row { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-size: 13px; padding: 10px; }
   .meal-item-info { flex: 1; min-width: 0; }
   .meal-item-name { font-size: 14px; color: var(--text-1); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .meal-item-meta { font-size: 11px; color: var(--text-3); margin-top: 2px; }
@@ -13132,6 +13140,81 @@ const MEALS = [
 const OFF_CACHE_TTL = 30 * 24 * 60 * 60 * 1000; // 30 días
 
 function mealLog() { return S.get('meal_log', {}); }
+// Mover un alimento a otra comida (o a otra posición de la misma) en el día que se está viendo
+function foodMoveItem(from, idx, to, pos) {
+  const log = mealLog(), day = log[foodViewDate] || {}, src = day[from] || [];
+  const it = src.splice(idx, 1)[0]; if (!it) return false;
+  const dst = day[to] || (day[to] = []);
+  let p = pos; if (from === to && p > idx) p--;
+  if (p == null || p < 0 || p > dst.length) dst.push(it); else dst.splice(p, 0, it);
+  if (!src.length && from !== to) delete day[from];
+  log[foodViewDate] = day; saveMealLog(log);
+  return true;
+}
+// Arrastrar alimentos entre desayuno, comida, cena, snacks…:
+// en el teléfono se toma de los puntitos o manteniendo presionado; con mouse, arrastrando.
+function foodDnD(cont) {
+  let d = null, pend = null, scrollIv = 0, lastY = 0;
+  const clear = () => cont.querySelectorAll('.meal-drop, .drop-before').forEach(x => x.classList.remove('meal-drop', 'drop-before'));
+  const begin = (li, x, y) => {
+    const r = li.getBoundingClientRect(), g = li.cloneNode(true);
+    g.classList.add('meal-ghost'); g.style.width = r.width + 'px'; g.style.left = r.left + 'px'; g.style.top = r.top + 'px';
+    document.body.appendChild(g); li.classList.add('meal-dragging'); cont.classList.add('meal-dnd-on');
+    d = { li, from: li.dataset.mealFrom, idx: +li.dataset.mi, ghost: g, ox: x - r.left, oy: y - r.top, to: null, pos: -1 };
+    if (navigator.vibrate) navigator.vibrate(18);
+    scrollIv = setInterval(() => { const H = window.innerHeight; if (lastY < 80) window.scrollBy(0, -10); else if (lastY > H - 110) window.scrollBy(0, 10); }, 16);
+    move(x, y);
+  };
+  const move = (x, y) => {
+    lastY = y; d.ghost.style.left = (x - d.ox) + 'px'; d.ghost.style.top = (y - d.oy) + 'px';
+    d.ghost.style.visibility = 'hidden'; const el = document.elementFromPoint(x, y); d.ghost.style.visibility = '';
+    const grp = el && el.closest('.meal-group[data-meal-id]');
+    clear(); d.to = grp ? grp.dataset.mealId : null; d.pos = -1;
+    if (!grp) return;
+    grp.classList.add('meal-drop');
+    const k = [...grp.querySelectorAll('.meal-item[data-mi]')].filter(it => it !== d.li).find(it => { const r = it.getBoundingClientRect(); return y < r.top + r.height / 2; });
+    if (k) { k.classList.add('drop-before'); d.pos = +k.dataset.mi; }
+  };
+  const end = ok => {
+    if (pend) { clearTimeout(pend.t); pend = null; }
+    if (!d) return false;
+    const x = d; d = null; clearInterval(scrollIv);
+    x.ghost.remove(); x.li.classList.remove('meal-dragging'); cont.classList.remove('meal-dnd-on'); clear();
+    x.li._dragged = true; setTimeout(() => { x.li._dragged = false; }, 450);
+    if (!ok || !x.to) return true;
+    const same = x.to === x.from && (x.pos === x.idx || x.pos === x.idx + 1 || (x.pos < 0 && x.idx === ((mealLog()[foodViewDate] || {})[x.from] || []).length - 1));
+    if (!same && foodMoveItem(x.from, x.idx, x.to, x.pos)) {
+      renderComida();
+      if (x.to !== x.from && typeof showToast === 'function') { const m = MEALS.find(z => z.id === x.to); showToast((t('Movido a') || 'Movido a') + ' ' + (m ? m.name : '')); }
+    }
+    return true;
+  };
+  cont.querySelectorAll('.meal-item[data-mi]').forEach(li => {
+    li.addEventListener('contextmenu', e => { if (d || pend) e.preventDefault(); });
+    // Táctil: los puntitos arrancan de inmediato; el resto del alimento, al mantenerlo presionado
+    li.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      const tc = e.touches[0], grip = e.target.closest('.meal-grip');
+      if (grip) { e.preventDefault(); begin(li, tc.clientX, tc.clientY); return; }
+      pend = { x: tc.clientX, y: tc.clientY, t: setTimeout(() => { if (pend) { const p = pend; pend = null; begin(li, p.x, p.y); } }, 380) };
+    }, { passive: false });
+    li.addEventListener('touchmove', e => {
+      const tc = e.touches[0];
+      if (d) { e.preventDefault(); move(tc.clientX, tc.clientY); return; }
+      if (pend && Math.hypot(tc.clientX - pend.x, tc.clientY - pend.y) > 8) { clearTimeout(pend.t); pend = null; }
+    }, { passive: false });
+    li.addEventListener('touchend', e => { if (end(true)) e.preventDefault(); });
+    li.addEventListener('touchcancel', () => end(false));
+    // Mouse
+    li.addEventListener('mousedown', e => {
+      if (e.button !== 0) return;
+      const sx = e.clientX, sy = e.clientY;
+      const mm = ev => { if (!d && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) begin(li, sx, sy); if (d) { ev.preventDefault(); move(ev.clientX, ev.clientY); } };
+      const mu = () => { document.removeEventListener('mousemove', mm); document.removeEventListener('mouseup', mu); end(true); };
+      document.addEventListener('mousemove', mm); document.addEventListener('mouseup', mu);
+    });
+  });
+}
 function saveMealLog(m) { S.set('meal_log', m); }
 function offCache() { return S.get('off_cache', {}); }
 function saveOffCache(c) { S.set('off_cache', c); }
@@ -14598,6 +14681,7 @@ function renderComida() {
     const planEq = plan && eqIsPlan(plan.payload) && eqMealTotals(plan.payload.eq[m.id]).kcal ? plan.payload.eq[m.id] : null;
     const grp = document.createElement('div');
     grp.className = 'meal-group mc' + (items.length ? '' : ' mc-none');
+    grp.dataset.mealId = m.id;
     grp.innerHTML = `
       <div class="mc-head">
         <div class="mc-ic">${FOOD_MEAL_ICONS[m.id] || ''}</div>
@@ -14648,22 +14732,25 @@ function renderComida() {
       const mm = calcItemMacros(it);
       const li = document.createElement('div');
       li.className = 'meal-item';
+      li.dataset.mi = i; li.dataset.mealFrom = m.id;
       const tint = foodTint(it);
       if (tint) {
         li.style.backgroundImage = tint.bg;
         li.style.borderLeft = '3px solid ' + tint.border;
       }
       li.innerHTML = `
+        <span class="meal-grip" aria-hidden="true"><svg viewBox="0 0 10 16" width="8" height="14"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></svg></span>
         <div class="meal-item-info">
           <div class="meal-item-name">${escapeHtml(it.name || 'Alimento')}</div>
           <div class="meal-item-meta">${it.portion ? escapeHtml(it.portion) : it.grams + 'g'}${it.brand ? ' · ' + escapeHtml(it.brand) : ''} · P${mm.protein} C${mm.carbs} G${mm.fat}</div>
         </div>
         <div class="meal-item-kcal">${mm.kcal}</div>`;
-      li.addEventListener('click', () => openPortionEditor(it, m.id, i));
+      li.addEventListener('click', () => { if (li._dragged) return; openPortionEditor(it, m.id, i); });
       list.appendChild(li);
     });
     cont.appendChild(grp);
   });
+  foodDnD(cont);
   renderFoodWater();
   if (typeof mpMount === 'function') { try { mpMount(); } catch (e) {} }
   const gl = document.getElementById('food-goals-link');
@@ -18422,6 +18509,7 @@ function openFoodSearch(mealId) {
   loadOffMx().catch(() => {}); // precargar el catálogo de México
   const body = `
     <input type="text" class="food-search-input" id="food-q" placeholder="Busca por nombre... (ej: plátano, leche)" autocomplete="off" />
+    <button class="btn-secondary food-scan-row" id="food-scan-in"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="8" x2="7" y2="16"/><line x1="10" y1="8" x2="10" y2="16"/><line x1="13" y1="8" x2="13" y2="16"/><line x1="17" y1="8" x2="17" y2="16"/></svg><span>Escanear código de barras</span></button>
     <div style="display:flex;gap:8px;margin:8px 0 10px;">
       <button class="btn-secondary" id="food-create-btn" style="flex:1;font-size:12px;padding:8px;">+ Crear alimento</button>
       <button class="btn-secondary" id="food-mine-btn" style="flex:1;font-size:12px;padding:8px;">Mis alimentos</button>
@@ -18435,6 +18523,8 @@ function openFoodSearch(mealId) {
     openFoodEditor(null, { prefillName: q, thenPortion: true });
   });
   document.getElementById('food-mine-btn').addEventListener('click', openMyFoodsList);
+  // Escanear desde aquí: el producto se agrega a la comida desde la que se abrió
+  document.getElementById('food-scan-in').addEventListener('click', () => openBarcodeScanner());
   const inp = document.getElementById('food-q');
   const res = document.getElementById('food-res');
   setTimeout(() => inp && inp.focus(), 100);

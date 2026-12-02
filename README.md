@@ -196,6 +196,8 @@ Cada ejercicio puede llevar `loads`: la carga recomendada de cada serie, en kg (
 Si la serie se mide en segundos (`30-45 s`, `40 s`, `1 min`) o el ejercicio es isométrico (plancha, hollow…), `gymIsTimed` cambia la fila: solo segundos y un botón de temporizador, sin kg/lb, reps, RIR ni tempo. `gymSetTimer` da 5 s para acomodarte, cuenta lo que falta de la serie y al terminar guarda los segundos (`sec`) y marca la serie (que arranca el descanso normal). Prueba: `tests/timed_test.py`.
 
 ## Comida (rediseño)
+**Escanear y arrastrar.** «Añadir alimento» incluye «Escanear código de barras» (lo escaneado va a la comida desde la que se abrió). Los alimentos se mueven entre desayuno, comida, cena y snack arrastrándolos: en el teléfono desde los puntitos o manteniendo presionado; con mouse, arrastrando (`foodDnD`, `foodMoveItem`). Prueba: `tests/food_dnd_test.py`.
+
 
 La pestaña Comida abre con la tarjeta **Meta diaria** (calorías objetivo, lo que falta o lo que se pasó, y barras de proteína, carbos y grasa) en lugar de los anillos. Cada comida es una tarjeta con icono, calorías, alimentos, macros y botón para añadir; las que están vacías muestran *+ Registrar* y, si el nutriólogo asignó una dieta, el plan de esa comida con *Registrar el plan*. Al final hay una tarjeta de **Agua** que usa la misma cuenta que Hábitos.
 

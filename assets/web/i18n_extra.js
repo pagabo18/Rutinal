@@ -8876,6 +8876,16 @@ window.__I18N_EXTRA = {
    "pt-BR": "Segundos da série",
    "fr": "Secondes de la série"
   },
+  "Escanear código de barras": {
+   "en": "Scan barcode",
+   "pt-BR": "Escanear código de barras",
+   "fr": "Scanner le code-barres"
+  },
+  "Movido a": {
+   "en": "Moved to",
+   "pt-BR": "Movido para",
+   "fr": "Déplacé vers"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

@@ -1793,6 +1793,8 @@ MAP = [
 ("Temporizador de la serie", "Set timer", "Temporizador da série", "Minuteur de la série"),
 ("Iniciar temporizador", "Start timer", "Iniciar temporizador", "Démarrer le minuteur"),
 ("Segundos de la serie", "Seconds for this set", "Segundos da série", "Secondes de la série"),
+("Escanear código de barras", "Scan barcode", "Escanear código de barras", "Scanner le code-barres"),
+("Movido a", "Moved to", "Movido para", "Déplacé vers"),
 # --- Acceso / inicio de sesión ---
 ("Perfil de atleta", "Athlete profile", "Perfil de atleta", "Profil d'athlète"),
 ("Tus deportes, nivel y marcas", "Your sports, level and personal bests", "Seus esportes, nível e marcas", "Vos sports, niveau et records"),
