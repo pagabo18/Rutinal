@@ -2822,6 +2822,12 @@
   .spf-dw-add { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 1.5px dashed var(--border-strong); color: var(--text-3); display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
   .spf-days .spf-dw .sp-chev { display: none; }
   .pl-week { width: 100%; margin: -2px 0 12px; }
+  .spf-food .sp-card-top .sp-act, .spf-food-r .sp-act { flex: none; padding: 6px 12px; font-size: 13px; }
+  .spf-food-r { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--border); }
+  .spf-food-k { width: 64px; flex: none; font-size: 12px; font-weight: 700; color: var(--text-2); }
+  .spf-food-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; } .spf-food-b b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .spf-food-b small { font-size: 11.5px; color: var(--text-3); } .spf-food-b .none { font-size: 13px; color: var(--text-3); }
+  .spf-rep { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; } .spf-rep span { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text-3); } .spf-rep b { font-size: 15px; } .spf-rep small { font-size: 12px; color: var(--text-2); }
+  .spf-rep.on { border-color: var(--text); } .spf-rep-arrow { text-align: center; color: var(--text-3); margin: 4px 0; }
   .spf-own { padding: 12px 14px; } .spf-own-r { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
   .spf-own-r b { display: block; font-size: 14px; } .spf-own-r small { display: block; font-size: 12px; color: var(--text-3); margin-top: 2px; }
   input.sw { appearance: none; -webkit-appearance: none; width: 44px; height: 26px; flex: none; border-radius: 999px; background: var(--border-strong); position: relative; cursor: pointer; transition: background .15s; margin: 0; }
@@ -2929,11 +2935,10 @@
   .pp-note { color: var(--text-3); font-size: 12px; } .pp-tip { font-size: 12.5px; color: var(--text-2); line-height: 1.45; padding: 8px 10px; margin-top: 8px; background: var(--surface-2); border-radius: 10px; }
   .pp-det { margin-top: 12px; font-size: 13px; } .pp-det summary { cursor: pointer; font-weight: 600; } .pp-det div { white-space: pre-wrap; color: var(--text-2); line-height: 1.45; margin-top: 8px; } .pp-det small { color: var(--text-3); }
   /* Plantillas: crear arriba, filtros y tarjetas con imagen */
-  .tpl-new { margin: 8px 0 6px; } .tpl-new-h { font-size: 13px; font-weight: 700; color: var(--text-2); margin-bottom: 8px; }
-  .tpl-new-b { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; } .tpl-new-b::-webkit-scrollbar { display: none; }
-  .tpl-nb { flex: 0 0 104px; display: flex; flex-direction: column; align-items: stretch; gap: 5px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 5px 5px 8px; border-radius: 14px; cursor: pointer; text-align: center; }
-  .tpl-nb.alt i::after { content: '›'; }
-  .tpl-nb i { display: block; height: 46px; border-radius: 10px; background: var(--ph) center / cover no-repeat #15191E; position: relative; } .tpl-nb i::after { content: '+'; position: absolute; right: 6px; bottom: 4px; width: 20px; height: 20px; line-height: 19px; border-radius: 50%; background: rgba(255,255,255,.92); color: #111; font-size: 16px; font-weight: 700; font-style: normal; }
+  .tpl-new { margin: 8px 0 6px; } .tpl-new-h { font-size: 12px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  .tpl-new-b { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tpl-nb { flex: 0 0 auto; border: 1px solid var(--text); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+  .tpl-nb.alt { border-color: var(--border); font-weight: 500; }
   .tpl-f { margin-top: 10px; } .pl-chips.sub button { font-size: 12px; font-weight: 500; padding: 5px 10px; }
   .tpx { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 12px; }
   .tpl-ph { min-height: 124px; display: flex; align-items: stretch; background: linear-gradient(90deg, rgba(10,12,15,.94) 0%, rgba(10,12,15,.82) 44%, rgba(10,12,15,.12) 82%), var(--ph) right center / cover no-repeat #15191E; color: #fff; }
@@ -2950,6 +2955,18 @@
   .pl-chips button { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
   .pl-chips button small { font-size: 11px; color: var(--text-3); margin-left: 2px; } .pl-chips button.on { background: var(--text); color: var(--bg, #fff); border-color: var(--text); } .pl-chips button.on small { color: inherit; opacity: .7; }
   .pl-chips.days button { font-weight: 500; }
+  .pl-chips.wrap { flex-wrap: wrap; overflow: visible; }
+  .sp-arm { flex: none; font-size: 13px; font-weight: 600; color: var(--text); }
+  /* Biblioteca: filas compactas (miniatura, nombre, resumen, botones chicos) */
+  .tpx.tpr { border-radius: 14px; margin-bottom: 8px; padding: 10px 12px 0; }
+  .tpr-top { display: flex; gap: 10px; align-items: flex-start; }
+  .tpx.tpr .tpl-ph { width: 44px; height: 44px; min-height: 0; flex: none; border-radius: 10px; background: var(--ph) center / cover no-repeat var(--surface-2); }
+  .tpr-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .tpr-b .tpl-k { color: var(--text-3); font-size: 10px; } .tpr-b b { font-size: 14.5px; line-height: 1.25; } .tpr-b small { font-size: 12px; color: var(--text-2); }
+  .tpr-b .tpl-tags { margin-top: 2px; gap: 4px; } .tpr-b .tpl-tags span { background: var(--surface-2); color: var(--text-2); font-size: 10.5px; padding: 2px 7px; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .tpx.tpr .tpl-exs { padding: 6px 0 0 54px; } .tpx.tpr .tpl-exs .gym-media { width: 28px !important; height: 28px !important; border-radius: 7px; }
+  .tpx.tpr .tpl-btns { padding: 8px 0 10px; gap: 6px; } .tpx.tpr .tpl-btns button { padding: 5px 6px !important; font-size: 12.5px; min-height: 0; }
+  .tpx.tpr .tpl-btns .tpl-del { flex: 0 0 36px; }
   .pl-sort { display: flex; align-items: center; justify-content: flex-end; gap: 8px; font-size: 12.5px; color: var(--text-3); } .pl-sort select { font: inherit; font-size: 13px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; }
   .pl-card[hidden] { display: none; }
   .pl-days { display: flex; gap: 4px; margin: 8px 0 2px; } .pl-days span { width: 28px; height: 24px; line-height: 24px; text-align: center; border-radius: 7px; font-size: 11px; font-weight: 600; color: var(--text-3); background: var(--surface-2); text-transform: capitalize; } .pl-days span.on { background: #0D9488; color: #fff; }
@@ -4230,7 +4247,7 @@ try {
   </button>
   <button data-tab="sp-templates" data-mode="spec">
     <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="16" rx="2"/><path d="M8 8h5M8 12h5M20 7v12a2 2 0 0 1-2 2H8"/></svg>
-    Plantillas
+    Biblioteca
   </button>
   <button data-tab="sp-notes" data-mode="spec">
     <svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>
@@ -10697,25 +10714,31 @@ function tplExStrip(tp) {
 }
 function tplBrowserHtml(list, opts) {
   const kinds = opts.kinds, shown0 = list.filter(tp => kinds.includes(tp.kind));
-  if (_tplF.k && !shown0.some(tp => tp.kind === _tplF.k)) _tplF.k = '';
-  const byK = shown0.filter(tp => !_tplF.k || tp.kind === _tplF.k), cls = {}; shown0.forEach(tp => { cls[tp.id] = tplClass(tp); });
+  const pkgs = kinds.includes('routine') && typeof tplPackages === 'function' ? tplPackages(list) : [];
+  if (_tplF.k && _tplF.k !== 'week' && !shown0.some(tp => tp.kind === _tplF.k)) _tplF.k = '';
+  if (_tplF.k === 'week' && !kinds.includes('routine')) _tplF.k = '';
+  // Las rutinas que forman una semana se ven en «Semanas», no sueltas
+  const inPkg = tp => tp.kind === 'routine' && (tp.payload || {}).pkg;
+  const byK = _tplF.k === 'week' ? [] : shown0.filter(tp => (!_tplF.k || tp.kind === _tplF.k) && !inPkg(tp)), cls = {}; shown0.forEach(tp => { cls[tp.id] = tplClass(tp); });
   const tags = []; byK.forEach(tp => { const c = cls[tp.id]; [c.prog].concat(c.tags).filter(Boolean).forEach(t2 => { if (!tags.includes(t2)) tags.push(t2); }); });
   if (_tplF.tag && !tags.includes(_tplF.tag)) _tplF.tag = '';
   const q = normalizeFoodQuery(opts.q || '');
   let shown = byK.filter(tp => (!_tplF.tag || cls[tp.id].prog === _tplF.tag || cls[tp.id].tags.includes(_tplF.tag)) && (!q || normalizeFoodQuery(tp.name).includes(q)));
   const KO = Object.keys(ASG_KINDS);
   shown = shown.slice().sort((a, b) => _tplF.sort === 'name' ? String(a.name).localeCompare(String(b.name), _loc(), { numeric: true }) : _tplF.sort === 'kind' ? (KO.indexOf(a.kind) - KO.indexOf(b.kind)) || String(a.name).localeCompare(String(b.name), _loc(), { numeric: true }) : String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
-  const kc = k => shown0.filter(tp => tp.kind === k).length;
-  return `<div class="tpl-new"><div class="tpl-new-h">Nueva plantilla</div><div class="tpl-new-b">${kinds.map(k => `<button class="tpl-nb" data-tp-new="${k}"><i style="${tplClass({ kind: k, name: '', payload: {} }).img}"></i><span>${ASG_KINDS[k]}</span></button>`).join('')}
-      ${kinds.includes('routine') ? '<button class="tpl-nb alt" id="tp-rx-plans"><i style="--ph:url(img/ph-squat.jpg)"></i><span>Rutinas prehechas</span></button><button class="tpl-nb alt" id="tp-rx-ai"><i style="--ph:url(img/ph-pullup.jpg)"></i><span>Asistente</span></button><button class="tpl-nb alt" id="tp-rx-pdf"><i style="--ph:url(img/tpl-note.svg)"></i><span>Importar PDF</span></button>' : ''}</div></div>
-    ${shown0.length ? `<div class="pl-f tpl-f">
-      <div class="pl-chips" data-tpl-g="k"><button class="${!_tplF.k ? 'on' : ''}" data-v="">Todas <small translate="no">${shown0.length}</small></button>${kinds.filter(kc).map(k => `<button class="${_tplF.k === k ? 'on' : ''}" data-v="${k}">${ASG_KINDS[k]} <small translate="no">${kc(k)}</small></button>`).join('')}</div>
-      ${tags.length > 1 ? `<div class="pl-chips sub" data-tpl-g="tag"><button class="${!_tplF.tag ? 'on' : ''}" data-v="">Todo</button>${tags.map(t2 => `<button class="${_tplF.tag === t2 ? 'on' : ''}" data-v="${escapeHtml(t2)}" translate="no">${escapeHtml(t2)}</button>`).join('')}</div>` : ''}
-      <label class="pl-sort"><span>Ordenar</span><select data-tpl-sort="1"><option value="new"${_tplF.sort === 'new' ? ' selected' : ''}>Más recientes</option><option value="name"${_tplF.sort === 'name' ? ' selected' : ''}>Nombre</option><option value="kind"${_tplF.sort === 'kind' ? ' selected' : ''}>Tipo</option></select></label></div>` : ''}
+  const kc = k => shown0.filter(tp => tp.kind === k && !inPkg(tp)).length;
+  const LBL = { routine: 'Rutinas', diet: 'Planes de comidas', targets: 'Metas', note: 'Indicaciones', goal: 'Objetivos', phase: 'Fases' };
+  const NEW = { routine: '+ Rutina', diet: '+ Plan de comidas', targets: '+ Metas', note: '+ Indicaciones', goal: '+ Objetivo', phase: '+ Fases' };
+  return `<div class="tpl-new"><div class="tpl-new-h">Crear</div><div class="tpl-new-b">${kinds.map(k => `<button class="tpl-nb" data-tp-new="${k}">${NEW[k] || ASG_KINDS[k]}</button>`).join('')}
+      ${kinds.includes('routine') ? '<button class="tpl-nb alt" id="tp-rx-plans">Prehechas</button><button class="tpl-nb alt" id="tp-rx-ai">Asistente</button><button class="tpl-nb alt" id="tp-rx-pdf">Importar PDF</button>' : ''}</div></div>
+    ${shown0.length || pkgs.length ? `<div class="pl-f tpl-f">
+      <div class="pl-chips wrap" data-tpl-g="k"><button class="${!_tplF.k ? 'on' : ''}" data-v="">Todo</button>${kinds.filter(kc).map(k => `<button class="${_tplF.k === k ? 'on' : ''}" data-v="${k}">${LBL[k] || ASG_KINDS[k]} <small translate="no">${kc(k)}</small></button>`).join('')}${pkgs.length ? `<button class="${_tplF.k === 'week' ? 'on' : ''}" data-v="week">Semanas <small translate="no">${pkgs.length}</small></button>` : ''}</div>
+      ${tags.length > 1 ? `<div class="pl-chips sub wrap" data-tpl-g="tag"><button class="${!_tplF.tag ? 'on' : ''}" data-v="">Todo</button>${tags.map(t2 => `<button class="${_tplF.tag === t2 ? 'on' : ''}" data-v="${escapeHtml(t2)}" translate="no">${escapeHtml(t2)}</button>`).join('')}</div>` : ''}
+      ${_tplF.k === 'week' ? '' : `<label class="pl-sort"><span>Ordenar</span><select data-tpl-sort="1"><option value="new"${_tplF.sort === 'new' ? ' selected' : ''}>Más recientes</option><option value="name"${_tplF.sort === 'name' ? ' selected' : ''}>Nombre</option><option value="kind"${_tplF.sort === 'kind' ? ' selected' : ''}>Tipo</option></select></label>`}</div>` : ''}
     ${typeof pkgSectionHtml === 'function' ? pkgSectionHtml(list, opts) : ''}
-    ${shown.map(tp => { const c = cls[tp.id]; return `<div class="tpx"><div class="tpl-ph" style="${c.img}"><div class="tpl-tx"><span class="tpl-k">${ASG_KINDS[tp.kind]}</span><b translate="no">${escapeHtml(tp.name)}</b><small>${asgSummary(tp.kind, tp.payload || {})}</small>
+    ${shown.map(tp => { const c = cls[tp.id]; return `<div class="tpx tpr"><div class="tpr-top"><i class="tpl-ph" style="${c.img}"></i><div class="tpr-b"><span class="tpl-k">${ASG_KINDS[tp.kind]}</span><b translate="no">${escapeHtml(tp.name)}</b><small>${asgSummary(tp.kind, tp.payload || {})}</small>
         ${c.tags.length ? `<div class="tpl-tags">${c.tags.map(t2 => `<span translate="no">${escapeHtml(t2)}</span>`).join('')}</div>` : ''}</div></div>
-        ${tplExStrip(tp)}<div class="tpl-btns">${opts.actions(tp)}</div></div>`; }).join('') || `<div class="sp-empty">${shown0.length ? 'Ninguna plantilla coincide con el filtro.' : 'Aún no tienes plantillas. Crea la primera arriba.'}</div>`}`;
+        ${tplExStrip(tp)}<div class="tpl-btns">${opts.actions(tp)}</div></div>`; }).join('') || (_tplF.k === 'week' ? '' : `<div class="sp-empty">${shown0.length ? 'Nada coincide con el filtro.' : 'Tu biblioteca está vacía. Crea lo primero arriba.'}</div>`)}`;
 }
 function tplBrowserWire(root, rerender) {
   root.querySelectorAll('[data-tpl-g] button').forEach(b => b.addEventListener('click', () => { const g = b.closest('[data-tpl-g]').dataset.tplG; _tplF[g] = b.dataset.v; if (g === 'k') _tplF.tag = ''; rerender(); }));
@@ -10724,7 +10747,7 @@ function tplBrowserWire(root, rerender) {
 // ---- Especialista: biblioteca ----
 let _tpls = [];
 async function openTemplates(forClient) {
-  const title = 'Mis plantillas';
+  const title = 'Biblioteca';
   _tplF.k = ''; _tplF.tag = '';
   openSheet(title, '<div class="skel" aria-busy="true"><i class="a"></i><i></i><i></i><i class="s"></i></div>');
   try { _tpls = await sbRest('templates?select=id,kind,name,payload,updated_at&order=updated_at.desc') || []; }
@@ -11646,14 +11669,27 @@ tabRenderers['sp-home'] = async function () {
     .sort((a, b) => (b.at.some(x => x.k === 'ck') - a.at.some(x => x.k === 'ck')) || (b.at.length - a.at.length));
   const next = apptUpcoming()[0], c = msgCache(), unread = (c.spec || []).filter(id => ntIsUnread(id, c.last[id]));
   const today = new Date().toLocaleDateString(_loc(), { weekday: 'long', day: 'numeric', month: 'long' });
+  // Sin plan: atletas a los que les falta su rutina (coach / fisio) o su alimentación (nutriólogo)
+  let noPlan = [];
+  try {
+    const mine = others.length ? await sbRest('assignments?select=client_id,kind&specialist_id=eq.' + encodeURIComponent(s.uid) + '&status=eq.active') || [] : [];
+    noPlan = others.map(l => {
+      const ks = new Set(mine.filter(a => a.client_id === l.client_id).map(a => a.kind)), rs = linkRoles(l), miss = [];
+      if (rs.some(r => r === 'coach' || r === 'fisioterapeuta') && !ks.has('routine')) miss.push(t('sin rutina'));
+      if (rs.includes('nutriologo') && !ks.has('diet') && !ks.has('targets')) miss.push(t('sin alimentación'));
+      return { l, miss };
+    }).filter(x => x.miss.length);
+  } catch (e) { noPlan = []; }
   el.innerHTML = `<div class="sp-top"><div><div class="sp-hello"><span>Hola</span>, <span translate="no">${escapeHtml(s.name || s.user || '')}</span></div><div class="sp-sub" style="margin:0;">${escapeHtml(today.charAt(0).toUpperCase() + today.slice(1))}</div></div>
       <button class="sp-round" id="sp-invite" aria-label="Agregar atleta" title="Agregar atleta">${SP_PLUS}</button></div>
     ${att.length ? `<div class="sp-box"><div class="sp-box-h"><b>Por atender</b><small translate="no">${att.length}</small></div>${att.map(x => spAttnRow(x.l, cs.indexOf(x.l), x.at)).join('')}</div>`
       : `<div class="sp-box sp-ok"><b>${others.length ? 'Todo al día' : 'Aún no tienes atletas'}</b><span>${others.length ? 'Nadie tiene check-ins sin responder, días sin registrar ni dolor alto.' : 'Agrega a tu primer atleta con el botón +.'}</span></div>`}
+    ${noPlan.length ? `<div class="sp-box"><div class="sp-box-h"><b>Sin plan</b><small translate="no">${noPlan.length}</small></div>${noPlan.map(x => `<button class="sp-at-row" data-sp-plan="${cs.indexOf(x.l)}"><span class="sp-av">${escapeHtml((x.l.name || '?').slice(0, 1))}</span><span class="sp-row-b"><span class="sp-row-n" translate="no">${escapeHtml(x.l.name || '')}</span><span class="sp-row-d"><span class="warn">${x.miss.map(escapeHtml).join(' · ')}</span></span></span><span class="sp-arm">Armar ›</span></button>`).join('')}</div>` : ''}
     ${next ? `<button class="sp-box sp-line" data-sp-agenda="1"><span class="sp-date"><b translate="no">${new Date(next.starts_at).getDate()}</b><small translate="no">${escapeHtml(new Date(next.starts_at).toLocaleDateString(_loc(), { weekday: 'short' }))}</small></span><span class="sp-row-b"><span class="sp-row-n" translate="no">${escapeHtml(apptName(next.link_id))} · ${escapeHtml(new Date(next.starts_at).toLocaleTimeString(_loc(), { hour: '2-digit', minute: '2-digit' }))}</span><span class="sp-row-d"><span>Próxima cita</span>${next.title ? ` · <span translate="no">${escapeHtml(next.title)}</span>` : ''}</span></span><span class="sp-chev">›</span></button>` : ''}
     ${unread.length ? `<button class="sp-box sp-line" data-sp-tab="sp-notes"><i class="sp-dot"></i><span class="sp-row-b"><span class="sp-row-n">${unread.length === 1 ? '<span>1 mensaje sin leer</span>' : `<span translate="no">${unread.length}</span> <span>mensajes sin leer</span>`}</span>${unread.length === 1 && c.last[unread[0]] ? `<span class="sp-row-d" translate="no">${escapeHtml(apptName(unread[0]))}: «${escapeHtml(String(c.last[unread[0]].body || '').slice(0, 60))}»</span>` : ''}</span><span class="sp-chev">›</span></button>` : ''}`;
   el.querySelectorAll('[data-sp-tab]').forEach(x => x.addEventListener('click', () => spGo(x.dataset.spTab)));
   el.querySelectorAll('[data-sp-open]').forEach(x => x.addEventListener('click', () => { _sp.tab = x.dataset.spAt === 'ck' ? 'checkins' : 'resumen'; spGo('sp-clients'); spOpenClient(cs[+x.dataset.spOpen], true); }));
+  el.querySelectorAll('[data-sp-plan]').forEach(x => x.addEventListener('click', () => { _sp.tab = 'plan'; spGo('sp-clients'); spOpenClient(cs[+x.dataset.spPlan], true); }));
   document.getElementById('sp-invite').addEventListener('click', spInvite);
   el.querySelectorAll('[data-sp-agenda]').forEach(x => x.addEventListener('click', () => openAgenda()));
 };
@@ -11974,6 +12010,7 @@ async function spOpenClient(l, fresh) {
   const gymPl = gymR && typeof spfDaysHtml === 'function', ownOk = !l.self && linkRoles(l).some(r => r === 'coach' || r === 'fisioterapeuta');
   const plans = `${gymPl ? `${spfDaysHtml(D, asg)}<button class="btn-secondary pl-week" id="sp-week-pkg">Asignar semana completa</button>` : ''}
     ${ownOk && typeof spfOwnHtml === 'function' ? spfOwnHtml(l) : ''}
+    ${nutri && typeof spfFoodHtml === 'function' ? spfFoodHtml(asg) : ''}
     <div class="sp-h" style="margin-top:16px;">Todo lo asignado</div>
     <button class="btn-primary pl-assign" id="sp-assign">Asignar desde la biblioteca</button>
     <div class="pl-more"><button class="sp-act" id="sp-goal-new">Poner objetivo</button>${linkRoles(l).some(r => r !== 'fisioterapeuta') ? '<button class="sp-act" id="sp-phase-edit">Fases del plan</button>' : ''}</div>
@@ -12055,6 +12092,15 @@ async function spOpenClient(l, fresh) {
       { edit: a => editRt(a), loads: a => openAsgLoads(a, l, () => { _sp.tab = 'plan'; spOpenClient(l); }) })));
     const wkp = document.getElementById('sp-week-pkg'); if (wkp) wkp.addEventListener('click', () => spfPickWeek(l));
     if (typeof spfOwnWire === 'function') spfOwnWire(l);
+    // Alimentación: cambiar, editar o poner metas / plan de comidas
+    const back = () => { _sp.tab = 'plan'; spOpenClient(l); };
+    const fch = document.getElementById('spf-food-change'); if (fch) fch.addEventListener('click', () => spfFoodPick(l, asg, back));
+    el.querySelectorAll('[data-spf-food-add]').forEach(b => b.addEventListener('click', () => b.dataset.spfFoodAdd === 'targets' ? spfTargetsSheet(l, null, back) : spfFoodPick(l, asg, back)));
+    el.querySelectorAll('[data-spf-food-edit]').forEach(b => b.addEventListener('click', () => {
+      const a = asg.find(x => String(x.id) === b.dataset.spfFoodEdit); if (!a) return;
+      if (a.kind === 'targets') return spfTargetsSheet(l, a, back);
+      if (eqIsPlan(a.payload)) openEqEditor({ asg: a, link: l }, null); else openDietEditor({ asg: a, link: l, onDone: back });
+    }));
     // Rutinas por semana: abre esa semana arriba
     el.querySelectorAll('[data-spf-wkoff]').forEach(b => b.addEventListener('click', () => {
       const box = document.getElementById('spf-wk'); if (!box) return;
@@ -12151,8 +12197,8 @@ tabRenderers['sp-templates'] = async function (cached) {
   const specs = (authGet() || {}).specs || [];
   const kinds = Object.keys(ASG_KINDS).filter(k => specs.some(sp => (ASG_ROLE_KINDS[sp] || []).includes(k)));
   const actions = tp => `<button class="btn-primary" data-tp-assign="${tp.id}">Asignar</button><button class="btn-secondary" data-tp-me="${tp.id}">Para mí</button>${tp.kind === 'diet' || tp.kind === 'routine' ? `<button class="btn-secondary" data-tp-edit="${tp.id}">Editar</button>` : ''}<button class="btn-secondary tpl-del" data-tp-del="${tp.id}" aria-label="Eliminar" title="Eliminar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>`;
-  el.innerHTML = `<div class="sp-hello">Plantillas</div><div class="sp-sub">Lo que dejas a tus atletas</div>
-    <input class="sp-search" id="sp-tq" type="search" placeholder="Buscar plantillas…" value="${escapeHtml(_sp.tq || '')}">
+  el.innerHTML = `<div class="sp-hello">Biblioteca</div><div class="sp-sub">Rutinas, semanas y planes que reutilizas con tus atletas</div>
+    <input class="sp-search" id="sp-tq" type="search" placeholder="Buscar en tu biblioteca…" value="${escapeHtml(_sp.tq || '')}">
     ${tplBrowserHtml(list, { kinds, q: _sp.tq, actions })}`;
   tplBrowserWire(el, () => { const y = window.scrollY; tabRenderers['sp-templates'](true).then(() => window.scrollTo(0, y)); });
   const rxp = document.getElementById('tp-rx-plans'); if (rxp) rxp.addEventListener('click', () => openRoutinePlans({ spec: true }));

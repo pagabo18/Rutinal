@@ -206,6 +206,11 @@ La pestaña Plan de la ficha empieza con «Su semana» (`spfDaysHtml`): lunes a 
 
 «Puede crear sus propias rutinas» (`spfOwnHtml`) guarda `links.can_own_routines` con `rutinal_set_own_routines` (migración `supabase/rutinal_own_routines.sql`; `rutinal_my_links` lo devuelve como `own_routines`). Apagado por defecto. La app del atleta lo lee al refrescar asignaciones (`gymOwnSet` → `__own`) y, si algún coach o fisioterapeuta lo tiene apagado (`gymLock`), Gym oculta agregar, importar, editar y mover días; sus rutinas propias quedan guardadas pero fuera de su semana (`gymShownRoutines`). Puede reemplazar un ejercicio en el entreno y el especialista lo ve como «⇄ en lugar de». Pruebas: `tests/spdays_test.py`, `tests/lock_test.py`.
 
+### Alimentación del atleta, Biblioteca e Inicio «Sin plan»
+En el Plan del atleta (nutriólogo), la tarjeta «Alimentación» (`spfFoodHtml`, pro.js) junta sus metas y su plan de comidas. «Cambiar» (`spfFoodPick`) lista tus planes y metas en filas con buscador y, antes de asignar, muestra qué reemplaza y cuántas kcal cambia; «Editar» abre el editor del plan o las metas (`spfTargetsSheet`, que también crea metas a mano sin pasar por la biblioteca).
+
+La pestaña Plantillas ahora es «Biblioteca»: botones «Crear» en chips que no se cortan, filtros que se acomodan en renglones, filas compactas (miniatura, nombre, resumen y botones chicos) y la pestaña «Semanas» con los paquetes (sus rutinas ya no salen sueltas). En Inicio, «Sin plan» lista a los atletas sin rutina (coach/fisio) o sin alimentación (nutriólogo); «Armar» abre su Plan. Pruebas: `tests/spfood_test.py`, `tests/lib_test.py`.
+
 ## Comida (rediseño)
 **Cuánto comer: todo el día o solo esta comida.** La tarjeta de recomendación del editor de porción tiene «Todo el día / Solo <comida>» (`fitScope`, se recuerda en `fit_scope`). En «Solo», las metas son la parte del día que le toca a esa comida (`fitMealSplit`, 25/35/25/15 por defecto, editable en «Cambiar reparto» → `meal_split`) y solo cuenta lo que ya hay en esa comida (`fitCtx`); al cambiar de comida se recalcula. Prueba: `tests/fitscope_test.py`.
 

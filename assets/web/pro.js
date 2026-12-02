@@ -4164,10 +4164,11 @@ function pkgDaysHtml(pkg) {
   return `<div class="pkg-week">${rows.map(([d, it]) => `<span class="${it ? 'on' : ''}"><i>${escapeHtml(dowName(d))}</i><b translate="no"${it ? '' : ' aria-label="' + escapeHtml(t('Descanso')) + '"'}>${it ? escapeHtml(pkgStrip(it.tp.name)) : '—'}</b></span>`).join('')}</div>`;
 }
 function pkgSectionHtml(list, opts) {
-  if (!opts || !(opts.kinds || []).includes('routine') || (_tplF.k && _tplF.k !== 'routine')) return '';
+  // Se ven en «Todo» y en «Semanas»
+  if (!opts || !(opts.kinds || []).includes('routine') || (_tplF.k && _tplF.k !== 'week')) return '';
   const q = normalizeFoodQuery(opts.q || '');
   let pk = tplPackages(list).filter(p => !q || normalizeFoodQuery(p.name).includes(q) || p.items.some(it => normalizeFoodQuery(it.tp.name).includes(q)));
-  if (_tplF.tag) { pk = pk.filter(p => p.name === _tplF.tag); if (!pk.length) return ''; }
+  if (_tplF.tag && _tplF.k !== 'week') { pk = pk.filter(p => p.name === _tplF.tag); if (!pk.length) return ''; }
   return `<div class="pkg-sec"><div class="pkg-sec-h"><div><b>Paquetes de semana</b><small>Toda la semana de rutinas, con sus días, para asignarla de una vez.</small></div><button class="btn-secondary" data-pkg-new="1">+ Nuevo</button></div>
     ${pk.length ? pk.map(p => { const nd = new Set(p.items.flatMap(it => it.dows)).size; return `<div class="pkg-card"><div class="pkg-h"><b translate="no">${escapeHtml(p.name)}</b><small><span translate="no">${p.items.length}</span> <span>${p.items.length === 1 ? 'rutina' : 'rutinas'}</span> · <span translate="no">${nd}</span> <span>${nd === 1 ? 'día' : 'días'}</span></small></div>
       ${pkgDaysHtml(p)}<div class="tpl-btns"><button class="btn-primary" data-pkg-assign="${escapeHtml(p.name)}">Asignar semana</button><button class="btn-secondary" data-pkg-edit="${escapeHtml(p.name)}">Editar</button></div></div>`; }).join('')
@@ -4262,4 +4263,69 @@ async function openPkgAssign(pkg, forClient) {
   });
   const sv = document.getElementById('sheet-save'); if (sv) { sv.textContent = t('Asignar'); sv.disabled = false; }
   asgTtlWire('pk-ttl'); pkg.items.forEach((it, i) => dowPickWire('pk-as-' + i));
+}
+
+// ---- Plan del atleta → Alimentación: metas y plan de comidas en una sola tarjeta ----
+function spfFoodKcal(p) { return +((p.goal || {}).kcal || p.kcal || 0) || (p.meals ? asgMealsKcal(p.meals) : 0); }
+function spfFoodHtml(asg) {
+  const last = k => (asg || []).filter(a => a.kind === k).sort((x, y) => String(y.created_at).localeCompare(String(x.created_at)))[0];
+  const tg = last('targets'), dt = last('diet');
+  const row = (k, a, empty, act) => `<div class="spf-food-r"><span class="spf-food-k">${k}</span><span class="spf-food-b">${a ? `<b translate="no">${escapeHtml(a.name || '')}</b><small>${asgSummary(a.kind, a.payload || {})}</small>` : `<span class="none">${empty}</span>`}</span>${a ? `<button class="sp-act" data-spf-food-edit="${escapeHtml(String(a.id))}">Editar</button>` : `<button class="sp-act" data-spf-food-add="${act}">Poner</button>`}</div>`;
+  return `<div class="sp-card spf-food"><div class="sp-card-top"><div class="sp-card-n">Alimentación</div><button class="sp-act" id="spf-food-change">Cambiar</button></div>
+    ${row('Metas', tg, 'Sin metas de kcal y macros', 'targets')}
+    ${row('Comidas', dt, 'Sin plan de comidas', 'diet')}</div>`;
+}
+// Metas rápidas para este atleta (sin pasar por la biblioteca)
+function spfTargetsSheet(l, a, done) {
+  const p = (a && a.payload) || {}, v = k => p[k] != null ? p[k] : '';
+  openSheet(a ? t('Editar metas') : t('Metas de kcal y macros'), `<div class="spf-tg">${[['kcal', 'Calorías', 'kcal'], ['protein', 'Proteína', 'g'], ['carbs', 'Carbohidratos', 'g'], ['fat', 'Grasa', 'g']].map(([k, n, u]) => `<label class="split-row"><span>${n}</span><input class="auth-in" type="number" inputmode="numeric" min="0" data-tg="${k}" value="${escapeHtml(String(v(k)))}"><small>${u}</small><b></b></label>`).join('')}</div>
+    <button class="btn-secondary" id="spf-tg-auto" style="width:100%;margin-top:4px;">Calcular macros desde las calorías (30 / 40 / 30)</button>
+    <div class="auth-msg" id="spf-tg-msg"></div>`, async () => {
+    const g = k => Math.round(+document.querySelector(`[data-tg="${k}"]`).value || 0), np = Object.assign({}, p, { kcal: g('kcal'), protein: g('protein'), carbs: g('carbs'), fat: g('fat') });
+    const msg = document.getElementById('spf-tg-msg');
+    if (!(np.kcal >= 800 && np.kcal <= 6000)) { msg.textContent = t('Pon calorías entre 800 y 6000.'); return; }
+    try {
+      if (a) { await sbRest('assignments?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', body: { payload: np }, headers: { Prefer: 'return=minimal' } }); a.payload = np; }
+      else await asgInsert({ kind: 'targets', name: `${t('Metas')} · ${np.kcal} kcal`, payload: np }, [l], null, null);
+    } catch (e) { msg.textContent = authErr(e.code); return; }
+    try { if (l.id && !l.self) await ntPost(l.id, `${t('Tus metas ahora son')} ${np.kcal} kcal · P ${np.protein} g · C ${np.carbs} g · G ${np.fat} g.`, { t: 'asg', kind: 'targets', name: '' }); } catch (e) {}
+    closeSheet(); if (done) done();
+  });
+  document.getElementById('spf-tg-auto').addEventListener('click', () => {
+    const k = +document.querySelector('[data-tg="kcal"]').value || 0; if (!k) return;
+    document.querySelector('[data-tg="protein"]').value = Math.round(k * 0.3 / 4); document.querySelector('[data-tg="carbs"]').value = Math.round(k * 0.4 / 4); document.querySelector('[data-tg="fat"]').value = Math.round(k * 0.3 / 9);
+  });
+}
+// «Cambiar»: tus planes y metas en filas compactas; al elegir, dice qué reemplaza antes de asignar
+async function spfFoodPick(l, asg, done) {
+  openSheet(t('Alimentación'), '<div class="skel" aria-busy="true"><i class="a"></i><i></i><i class="s"></i></div>');
+  let all = [];
+  try { all = await sbRest('templates?select=id,kind,name,payload,updated_at&order=updated_at.desc') || []; if (typeof _tpls !== 'undefined') _tpls = all; } catch (e) { openSheet(t('Alimentación'), `<p class="auth-msg">${escapeHtml(authErr(e.code))}</p>`); return; }
+  const cur = k => (asg || []).filter(a => a.kind === k).sort((x, y) => String(y.created_at).localeCompare(String(x.created_at)))[0];
+  let q = '';
+  const paint = () => {
+    const nq = normalizeFoodQuery(q), m = tp => !nq || normalizeFoodQuery(tp.name).includes(nq);
+    const rows = k => all.filter(tp => tp.kind === k && m(tp)).map(tp => `<button class="spf-pick" data-food-tp="${escapeHtml(String(tp.id))}"><span class="spf-pick-b"><b translate="no">${escapeHtml(tp.name || '')}</b><small>${asgSummary(tp.kind, tp.payload || {})}</small></span><i></i></button>`).join('');
+    const sb = document.getElementById('sheet-body'); if (!sb) return;
+    sb.innerHTML = `<input class="sp-search" id="spf-fq" type="search" placeholder="${escapeHtml(t('Buscar…'))}" value="${escapeHtml(q)}" autocomplete="off">
+      <div class="lk-h">Planes de comidas</div>${rows('diet') || `<div class="sp-empty">${escapeHtml(t('No tienes planes de comidas en tu biblioteca.'))}</div>`}
+      <div class="lk-h">Metas de kcal y macros</div>${rows('targets') || ''}
+      <button class="btn-secondary" id="spf-fq-new" style="width:100%;margin-top:6px;">+ Poner metas a mano</button>`;
+    const qi = document.getElementById('spf-fq'); qi.addEventListener('input', () => { q = qi.value; const pos = qi.selectionStart; paint(); const n = document.getElementById('spf-fq'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} });
+    document.getElementById('spf-fq-new').addEventListener('click', () => spfTargetsSheet(l, null, done));
+    sb.querySelectorAll('[data-food-tp]').forEach(b => b.addEventListener('click', () => { const tp = all.find(x => String(x.id) === b.dataset.foodTp); if (tp) confirmTp(tp); }));
+  };
+  const confirmTp = tp => {
+    const old = cur(tp.kind), kc = spfFoodKcal(tp.payload || {}), okc = old ? spfFoodKcal(old.payload || {}) : 0;
+    openSheet(tp.name, `<div class="spf-swap-c">${old ? `<div class="spf-rep"><span>Reemplaza</span><b translate="no">${escapeHtml(old.name || '')}</b><small translate="no">${okc ? okc.toLocaleString(_loc()) + ' kcal' : ''}</small></div><div class="spf-rep-arrow">↓</div>` : ''}
+      <div class="spf-rep on"><span>${old ? 'Por' : 'Le asignas'}</span><b translate="no">${escapeHtml(tp.name || '')}</b><small>${asgSummary(tp.kind, tp.payload || {})}</small></div></div>
+      ${old && okc && kc ? `<div class="fit-note" style="margin-top:8px;"><span>Cambio</span>: <b translate="no">${kc - okc > 0 ? '+' : ''}${(kc - okc).toLocaleString(_loc())} kcal</b> <span>al día</span></div>` : ''}
+      <div class="auth-msg" id="spf-rep-msg"></div>`, async () => {
+      try { await asgInsert(tp, [l], null, null); } catch (e) { document.getElementById('spf-rep-msg').textContent = authErr(e.code); return; }
+      try { if (l.id && !l.self) await ntPost(l.id, `${t('Te asigné')} ${tp.name}.`, { t: 'asg', kind: tp.kind, name: tp.name }); } catch (e) {}
+      closeSheet(); if (done) done();
+    });
+    const sv = document.getElementById('sheet-save'); if (sv) { sv.textContent = t('Asignar'); sv.disabled = false; }
+  };
+  openSheet(t('Alimentación'), '<div></div>'); paint();
 }

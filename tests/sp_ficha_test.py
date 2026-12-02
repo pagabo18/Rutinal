@@ -47,7 +47,7 @@ with sync_playwright() as p:
     # Inicio
     pg.click('nav button[data-tab="sp-home"]'); pg.wait_for_timeout(1200)
     home = pg.inner_text('#tab-sp-home')
-    check('Inicio: «Por atender» con una fila por atleta', pg.locator('#tab-sp-home .sp-at-row').count() == 2 and 'Por atender' in home, home[:160].replace('\n', ' | '))
+    check('Inicio: «Por atender» con una fila por atleta', pg.locator('#tab-sp-home .sp-at-row[data-sp-open]').count() == 2 and 'Por atender' in home, home[:160].replace('\n', ' | '))
     check('Inicio: sin contadores ni «Actividad reciente»', 'Actividad reciente' not in home and 'Invitaciones pendientes' not in home and pg.locator('#tab-sp-home .sp-stat').count() == 0)
     check('Inicio: botón + para agregar atleta', pg.locator('#tab-sp-home #sp-invite.sp-round').count() == 1)
     # Lista

@@ -9406,6 +9406,176 @@ window.__I18N_EXTRA = {
    "pt-BR": "Você já atingiu o sódio desta refeição.",
    "fr": "Vous avez atteint le sodium de ce repas."
   },
+  "Cambiar": {
+   "en": "Change",
+   "pt-BR": "Mudar",
+   "fr": "Changer"
+  },
+  "Metas": {
+   "en": "Goals",
+   "pt-BR": "Metas",
+   "fr": "Objectifs"
+  },
+  "Sin metas de kcal y macros": {
+   "en": "No calorie and macro goals",
+   "pt-BR": "Sem metas de kcal e macros",
+   "fr": "Pas d'objectifs de kcal et macros"
+  },
+  "Sin plan de comidas": {
+   "en": "No meal plan",
+   "pt-BR": "Sem plano de refeições",
+   "fr": "Pas de plan de repas"
+  },
+  "Poner": {
+   "en": "Set",
+   "pt-BR": "Definir",
+   "fr": "Définir"
+  },
+  "Metas de kcal y macros": {
+   "en": "Calorie and macro goals",
+   "pt-BR": "Metas de kcal e macros",
+   "fr": "Objectifs de kcal et macros"
+  },
+  "Calcular macros desde las calorías (30 / 40 / 30)": {
+   "en": "Calculate macros from calories (30 / 40 / 30)",
+   "pt-BR": "Calcular macros pelas calorias (30 / 40 / 30)",
+   "fr": "Calculer les macros à partir des calories (30 / 40 / 30)"
+  },
+  "Pon calorías entre 800 y 6000.": {
+   "en": "Enter calories between 800 and 6000.",
+   "pt-BR": "Coloque calorias entre 800 e 6000.",
+   "fr": "Indiquez des calories entre 800 et 6000."
+  },
+  "Tus metas ahora son": {
+   "en": "Your goals are now",
+   "pt-BR": "Suas metas agora são",
+   "fr": "Tes objectifs sont maintenant"
+  },
+  "Buscar…": {
+   "en": "Search…",
+   "pt-BR": "Buscar…",
+   "fr": "Rechercher…"
+  },
+  "Planes de comidas": {
+   "en": "Meal plans",
+   "pt-BR": "Planos de refeições",
+   "fr": "Plans de repas"
+  },
+  "No tienes planes de comidas en tu biblioteca.": {
+   "en": "You have no meal plans in your library.",
+   "pt-BR": "Você não tem planos de refeições na biblioteca.",
+   "fr": "Vous n'avez pas de plans de repas dans votre bibliothèque."
+  },
+  "+ Poner metas a mano": {
+   "en": "+ Set goals manually",
+   "pt-BR": "+ Definir metas manualmente",
+   "fr": "+ Définir les objectifs à la main"
+  },
+  "Reemplaza": {
+   "en": "Replaces",
+   "pt-BR": "Substitui",
+   "fr": "Remplace"
+  },
+  "Por": {
+   "en": "With",
+   "pt-BR": "Por",
+   "fr": "Par"
+  },
+  "Le asignas": {
+   "en": "You assign",
+   "pt-BR": "Você atribui",
+   "fr": "Vous assignez"
+  },
+  "Te asigné": {
+   "en": "I assigned you",
+   "pt-BR": "Atribuí a você",
+   "fr": "Je t'ai assigné"
+  },
+  "Biblioteca": {
+   "en": "Library",
+   "pt-BR": "Biblioteca",
+   "fr": "Bibliothèque"
+  },
+  "Rutinas, semanas y planes que reutilizas con tus atletas": {
+   "en": "Routines, weeks and plans you reuse with your athletes",
+   "pt-BR": "Rotinas, semanas e planos que você reutiliza com seus atletas",
+   "fr": "Routines, semaines et plans que vous réutilisez avec vos athlètes"
+  },
+  "Buscar en tu biblioteca…": {
+   "en": "Search your library…",
+   "pt-BR": "Buscar na sua biblioteca…",
+   "fr": "Rechercher dans votre bibliothèque…"
+  },
+  "+ Rutina": {
+   "en": "+ Routine",
+   "pt-BR": "+ Rotina",
+   "fr": "+ Routine"
+  },
+  "+ Plan de comidas": {
+   "en": "+ Meal plan",
+   "pt-BR": "+ Plano de refeições",
+   "fr": "+ Plan de repas"
+  },
+  "+ Metas": {
+   "en": "+ Goals",
+   "pt-BR": "+ Metas",
+   "fr": "+ Objectifs"
+  },
+  "+ Indicaciones": {
+   "en": "+ Instructions",
+   "pt-BR": "+ Orientações",
+   "fr": "+ Consignes"
+  },
+  "+ Objetivo": {
+   "en": "+ Objective",
+   "pt-BR": "+ Objetivo",
+   "fr": "+ Objectif"
+  },
+  "+ Fases": {
+   "en": "+ Phases",
+   "pt-BR": "+ Fases",
+   "fr": "+ Phases"
+  },
+  "Rutinas": {
+   "en": "Routines",
+   "pt-BR": "Rotinas",
+   "fr": "Routines"
+  },
+  "Fases": {
+   "en": "Phases",
+   "pt-BR": "Fases",
+   "fr": "Phases"
+  },
+  "Semanas": {
+   "en": "Weeks",
+   "pt-BR": "Semanas",
+   "fr": "Semaines"
+  },
+  "Tu biblioteca está vacía. Crea lo primero arriba.": {
+   "en": "Your library is empty. Create the first item above.",
+   "pt-BR": "Sua biblioteca está vazia. Crie o primeiro item acima.",
+   "fr": "Votre bibliothèque est vide. Créez le premier élément ci-dessus."
+  },
+  "Sin plan": {
+   "en": "No plan",
+   "pt-BR": "Sem plano",
+   "fr": "Sans plan"
+  },
+  "sin rutina": {
+   "en": "no routine",
+   "pt-BR": "sem rotina",
+   "fr": "sans routine"
+  },
+  "sin alimentación": {
+   "en": "no nutrition plan",
+   "pt-BR": "sem plano alimentar",
+   "fr": "sans plan alimentaire"
+  },
+  "Armar ›": {
+   "en": "Build ›",
+   "pt-BR": "Montar ›",
+   "fr": "Préparer ›"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",
