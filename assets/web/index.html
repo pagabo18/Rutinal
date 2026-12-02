@@ -1548,6 +1548,12 @@
   .fit-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
   .fit-legend i.top { background: #16A34A; } .fit-legend i.mid { background: #F59E0B; } .fit-legend i.bad { background: #EF4444; }
   .fit-note { font-size: 10px; color: var(--text-3); margin-top: 4px; }
+  .fit-scope { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border-radius: 10px; background: var(--surface-2); margin-bottom: 8px; }
+  .fit-scope button { border: 0; background: none; padding: 7px 6px; border-radius: 8px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--text-2); cursor: pointer; }
+  .fit-scope button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .fit-split { font-size: 12px; color: var(--text-2); margin: -2px 0 8px; } .fit-split .link { border: 0; background: none; padding: 0; font: inherit; color: var(--text); text-decoration: underline; cursor: pointer; }
+  .split-row { display: grid; grid-template-columns: 1fr 72px 16px 78px; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 14px; } .split-row .auth-in { margin: 0; text-align: right; } .split-row b { font-size: 12px; color: var(--text-3); font-weight: 500; text-align: right; }
+  .split-sum { font-size: 13px; font-weight: 600; text-align: right; } .split-sum.bad { color: #EF4444; }
   .portion-preview-num { font-size: 18px; font-weight: 600; color: var(--text-1); line-height: 1.2; }
   .portion-preview-lbl { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
 
@@ -18833,8 +18839,8 @@ function fitMaxGrams(item, info, totals, score) {
     kcal: t.kcal - totals.kcal,
     fat: t.fat - totals.fat,
     carbs: t.carbs - totals.carbs,
-    sugars: FIT_SUGAR_DAY - totals.sugars,
-    sodium: FIT_SODIUM_DAY - totals.sodium,
+    sugars: FIT_SUGAR_DAY * (info.share || 1) - totals.sugars,
+    sodium: FIT_SODIUM_DAY * (info.share || 1) - totals.sodium,
   };
   // En volumen el tope de kcal es más holgado (se permite llegar a la meta + 5%)
   if (info.kind === 'bulk') rem.kcal += t.kcal * 0.05;
@@ -18874,9 +18880,57 @@ const FIT_ROWS = [
   { k: 'fiber', label: 'Fibra', unit: 'g' },
   { k: 'sodium', label: 'Sodio', unit: 'mg', mult: 1000 },
 ];
-function fitDayTargets(t) {
-  return { kcal: t.kcal, protein: t.protein, carbs: t.carbs, fat: t.fat, sugars: FIT_SUGAR_DAY,
-    satFat: Math.round(t.kcal * 0.1 / 9), fiber: FIT_FIBER_DAY, sodium: FIT_SODIUM_DAY };
+function fitDayTargets(t, share) {
+  const sh = share > 0 ? share : 1;
+  return { kcal: t.kcal, protein: t.protein, carbs: t.carbs, fat: t.fat, sugars: Math.round(FIT_SUGAR_DAY * sh),
+    satFat: Math.round(t.kcal * 0.1 / 9), fiber: Math.round(FIT_FIBER_DAY * sh), sodium: Math.round(FIT_SODIUM_DAY * sh * 100) / 100 };
+}
+// ---- Recomendación para todo el día o solo para esta comida ----
+// El reparto del día entre comidas (%), editable por el usuario; por defecto 25/35/25/15.
+const FIT_SPLIT_DEF = { breakfast: 25, lunch: 35, dinner: 25, snack: 15 };
+function fitMealSplit() {
+  const v = S.get('meal_split', null), out = {};
+  let sum = 0; MEALS.forEach(m => { const n = v && +v[m.id] >= 0 ? +v[m.id] : FIT_SPLIT_DEF[m.id] || 0; out[m.id] = n; sum += n; });
+  if (Math.abs(sum - 100) > 0.5) return Object.assign({}, FIT_SPLIT_DEF);
+  return out;
+}
+function fitScope() { return S.get('fit_scope', 'day') === 'meal' ? 'meal' : 'day'; }
+// Metas y lo ya comido según el alcance: todo el día, o solo la comida elegida (su parte del día)
+function fitCtx(skipMeal, skipIndex, forMeal) {
+  const info = fitGoalInfo(); info.share = 1; info.scope = 'day';
+  let totals = fitDayTotals(skipMeal, skipIndex);
+  const m = MEALS.find(x => x.id === forMeal);
+  if (fitScope() === 'meal' && m) {
+    const pct = fitMealSplit()[m.id] || 0, sh = pct / 100, t = info.t;
+    info.scope = 'meal'; info.share = sh; info.pct = pct; info.meal = m; info.dayKcal = t.kcal;
+    info.t = { kcal: Math.round(t.kcal * sh), protein: Math.round(t.protein * sh), carbs: Math.round(t.carbs * sh), fat: Math.round(t.fat * sh) };
+    const tot = { kcal: 0, protein: 0, carbs: 0, fat: 0, sugars: 0, sodium: 0, satFat: 0, fiber: 0 };
+    ((todaysMeals() || {})[m.id] || []).forEach((it, i) => {
+      if (m.id === skipMeal && i === skipIndex) return;
+      const f = (it.grams || 0) / 100, p = it.per100g || {};
+      Object.keys(tot).forEach(k => { tot[k] += (p[k] || 0) * f; });
+    });
+    totals = tot;
+  }
+  return { info, totals };
+}
+// Palabras según el alcance: «hoy» o «en esta comida»
+function fitW(info) { const m = info.scope === 'meal'; return { hoy: m ? 'en esta comida' : 'hoy', deHoy: m ? 'de esta comida' : 'de hoy', meta: m ? 'meta de esta comida' : 'meta del día' }; }
+// Repartir el día entre comidas
+function openMealSplit(done) {
+  const sp = fitMealSplit(), info = fitGoalInfo();
+  openSheet(t('Reparto del día'), `<div class="sp-sub" style="margin:0 0 10px;">Qué parte de tus calorías y macros va en cada comida. Debe sumar 100%.</div>
+    ${MEALS.map(m => `<label class="split-row"><span>${escapeHtml(t(m.name))}</span><input type="number" class="auth-in" inputmode="numeric" min="0" max="100" step="5" data-split="${m.id}" value="${sp[m.id]}"><small>%</small><b data-split-k="${m.id}" translate="no"></b></label>`).join('')}
+    <div class="split-sum" id="split-sum"></div><button class="btn-secondary" id="split-def" style="width:100%;margin-top:8px;">Volver a 25 / 35 / 25 / 15</button>`, () => {
+    const v = {}; let sum = 0; document.querySelectorAll('[data-split]').forEach(i => { v[i.dataset.split] = Math.max(0, Math.round(+i.value || 0)); sum += v[i.dataset.split]; });
+    if (sum !== 100) { document.getElementById('split-sum').classList.add('bad'); return; }
+    S.set('meal_split', v); closeSheet(); if (done) done();
+  });
+  const upd = () => { let sum = 0; document.querySelectorAll('[data-split]').forEach(i => { const n = Math.max(0, +i.value || 0); sum += n; const k = document.querySelector(`[data-split-k="${i.dataset.split}"]`); if (k) k.textContent = Math.round(info.t.kcal * n / 100) + ' kcal'; });
+    const el = document.getElementById('split-sum'); el.textContent = `${t('Suma')}: ${Math.round(sum)}%`; el.classList.toggle('bad', Math.round(sum) !== 100); };
+  document.querySelectorAll('[data-split]').forEach(i => i.addEventListener('input', upd));
+  document.getElementById('split-def').addEventListener('click', () => { document.querySelectorAll('[data-split]').forEach(i => { i.value = FIT_SPLIT_DEF[i.dataset.split] || 0; }); upd(); });
+  upd();
 }
 function fitLevel(k, p, kind) {
   const kcal = p.kcal || 0, v = p[k];
@@ -18898,7 +18952,7 @@ function fitLevel(k, p, kind) {
 }
 function fitRowsHtml(item, grams, info, totals) {
   const p = item.per100g || {};
-  const tg = fitDayTargets(info.t);
+  const tg = fitDayTargets(info.t, info.share);
   const LIMIT = ['kcal', 'carbs', 'fat', 'sugars', 'satFat', 'sodium'];
   return FIT_ROWS.map(r => {
     const v100 = p[r.k];
@@ -19035,9 +19089,9 @@ function nomSellos(item) {
   return out;
 }
 
-function fitHtml(item, mealId, index) {
-  const info = fitGoalInfo();
-  const totals = fitDayTotals(mealId, index);
+function fitHtml(item, mealId, index, forMeal) {
+  const { info, totals } = fitCtx(mealId, index, forMeal || mealId);
+  const W = fitW(info);
   const q = fitQuality(item, info.kind);
   const lab = fitLabel(q.score);
   const mx = fitMaxGrams(item, info, totals, q.score);
@@ -19048,10 +19102,16 @@ function fitHtml(item, mealId, index) {
     const u = units.find(u => g >= u.g * 0.75);
     return u ? ` (≈ ${Math.max(1, Math.round(g / u.g * 2) / 2)} × ${u.label})` : '';
   };
-  const why = { kcal: 'Según las calorías que te quedan hoy.', fat: 'Según la grasa que te queda hoy.', carbs: 'Según los carbohidratos que te quedan hoy.',
+  const mealS = info.scope === 'meal';
+  const why = mealS ? { kcal: 'Según las calorías que te quedan en esta comida.', fat: 'Según la grasa que te queda en esta comida.', carbs: 'Según los carbohidratos que te quedan en esta comida.',
+    sugars: 'Para no pasarte del azúcar que le toca a esta comida.', sodium: 'Para no pasarte del sodio que le toca a esta comida.',
+    quality: 'Es un gusto ocasional: lo ideal es que no pase de ~10% de las calorías de esta comida.' }
+    : { kcal: 'Según las calorías que te quedan hoy.', fat: 'Según la grasa que te queda hoy.', carbs: 'Según los carbohidratos que te quedan hoy.',
     sugars: 'Para no pasarte del azúcar recomendado al día.', sodium: 'Para no pasarte del sodio recomendado al día.',
     quality: 'Es un gusto ocasional: lo ideal es que no pase de ~10% de tus calorías del día.' };
-  const whyNone = { kcal: 'Ya alcanzaste tus calorías de hoy.', fat: 'Ya alcanzaste tu grasa de hoy.', carbs: 'Ya alcanzaste tus carbohidratos de hoy.',
+  const whyNone = mealS ? { kcal: 'Ya alcanzaste las calorías de esta comida.', fat: 'Ya alcanzaste la grasa de esta comida.', carbs: 'Ya alcanzaste los carbohidratos de esta comida.',
+    sugars: 'Ya alcanzaste el azúcar de esta comida.', sodium: 'Ya alcanzaste el sodio de esta comida.', quality: '' }
+    : { kcal: 'Ya alcanzaste tus calorías de hoy.', fat: 'Ya alcanzaste tu grasa de hoy.', carbs: 'Ya alcanzaste tus carbohidratos de hoy.',
     sugars: 'Ya alcanzaste el azúcar recomendado de hoy.', sodium: 'Ya alcanzaste el sodio recomendado de hoy.', quality: '' };
   let maxHtml = '';
   // Porción de referencia: la unidad natural del alimento o 100 g
@@ -19080,7 +19140,7 @@ function fitHtml(item, mealId, index) {
     if (g >= 20) {
       maxHtml = `<div class="fit-max"><div class="fit-max-k">Cantidad recomendada</div>
         <div><b>${g} g</b><span>${escapeHtml(unitTxt(g))}</span></div>
-        <div class="fit-why">Con ${g} g cubres ${Math.round(pr.protein * g / 100)} g de proteína de los ${protRem} g que te faltan hoy.</div>
+        <div class="fit-why">Con ${g} g cubres ${Math.round(pr.protein * g / 100)} g de proteína de los ${protRem} g que te faltan ${W.hoy}.</div>
         <button class="fit-use" id="fit-use" data-g="${g}">Usar ${g} g</button></div>`;
     }
   }
@@ -19100,12 +19160,17 @@ function fitHtml(item, mealId, index) {
     <div class="fit-note">Calculados con la tabla nutricional; pueden diferir del empaque.</div></div>` : '';
   const goods = q.goods.length ? `<div class="fit-sec"><div class="fit-sec-k good">✓ <span>Sobresale en</span></div><div class="fit-chips">${q.goods.map(t => chip('good', t)).join('')}</div></div>` : '';
   const bads = q.bads.length ? `<div class="fit-sec"><div class="fit-sec-k bad">! <span>Cuidado con</span></div><div class="fit-chips">${q.bads.map(t => chip('bad', t)).join('')}</div></div>` : '';
+  const mName = (MEALS.find(m => m.id === (forMeal || mealId)) || {}).name;
+  const scopeHtml = mName ? `<div class="fit-scope" role="group" aria-label="${escapeHtml(t('Calcular para'))}">
+      <button class="${mealS ? '' : 'on'}" data-fit-scope="day">Todo el día</button><button class="${mealS ? 'on' : ''}" data-fit-scope="meal"><span>Solo</span> <span>${escapeHtml(t(mName))}</span></button></div>
+    ${mealS ? `<div class="fit-split"><span>${escapeHtml(t(mName))}</span> = <b translate="no">${info.pct}%</b> <span>del día</span> · <b translate="no">${info.t.kcal}</b> <span>de</span> <span translate="no">${info.dayKcal}</span> kcal · <button class="link" data-fit-split="1">Cambiar reparto</button></div>` : ''}` : '';
   return `<div class="fit-card" id="fit-card">
+    ${scopeHtml}
     <div class="fit-top">
       <div class="fit-score ${lab.c}">${q.score == null ? '—' : q.score}</div>
       <div class="fit-top-body">
         <div class="fit-title"><span>${lab.t}</span> <span class="fit-goal">· <span>para</span> <span>${goalTxt}</span></span></div>
-        <div class="fit-left">${left >= 0 ? `<span>Te quedan</span> <b>${left}</b> <span>kcal hoy</span>` : `<span>Ya te pasaste</span> <b>${-left}</b> <span>kcal hoy</span>`}</div>
+        <div class="fit-left">${left >= 0 ? `<span>Te quedan</span> <b>${left}</b> <span>kcal ${W.hoy}</span>` : `<span>Ya te pasaste</span> <b>${-left}</b> <span>kcal ${W.hoy}</span>`}</div>
       </div>
     </div>
     ${goods}${bads}
@@ -19118,16 +19183,16 @@ function fitHtml(item, mealId, index) {
       <div class="fit-row fit-head"><div>Tabla nutricional</div><div>100 g</div><div>Tu porción</div><div></div></div>
       <div id="fit-rows"></div>
       <div class="fit-legend"><span><i class="top"></i><span>Sobresale / bien</span></span><span><i class="mid"></i><span>Medio</span></span><span><i class="bad"></i><span>Alto o se pasa</span></span></div>
-      <div class="fit-note">% = parte de tu meta del día que cubre tu porción</div>
+      <div class="fit-note">% = <span>parte de tu ${W.meta} que cubre tu porción</span></div>
     </div>
   </div>`;
 }
 // Se llama cada vez que cambia la cantidad: tabla con tu porción + estado frente a lo recomendado
-function fitUpdateStatus(item, mealId, index, grams) {
+function fitUpdateStatus(item, mealId, index, grams, forMeal) {
   const rows = document.getElementById('fit-rows');
   if (!rows) return;
-  const info = fitGoalInfo();
-  const totals = fitDayTotals(mealId, index);
+  const { info, totals } = fitCtx(mealId, index, forMeal || mealId);
+  const W = fitW(info);
   rows.innerHTML = fitRowsHtml(item, grams > 0 ? grams : 0, info, totals);
   // Lo que te falta hoy y cuánto aporta esta porción
   const need = document.getElementById('fit-need');
@@ -19140,9 +19205,9 @@ function fitUpdateStatus(item, mealId, index, grams) {
     const kcalRem = Math.round(info.t.kcal - totals.kcal);
     let txt = '', cls = '';
     const protDense = pp.kcal > 0 && (pp.protein || 0) * 4 / pp.kcal >= 0.15;
-    if (protRem > 5 && porP >= 3 && protDense) { txt = `Te faltan ${protRem} g de proteína hoy · esta porción te da ${porP} g (${Math.min(100, Math.round(porP / protRem * 100))}%)`; cls = 'good'; }
-    else if (protRem > 5 && porK >= 150) { txt = `Te faltan ${protRem} g de proteína hoy y esta porción solo te da ${porP} g`; cls = 'warn'; }
-    else if (protRem <= 5 && (pp.kcal > 0) && (pp.protein || 0) * 4 / pp.kcal >= 0.18) { txt = 'Ya cubriste tu proteína de hoy'; cls = 'good'; }
+    if (protRem > 5 && porP >= 3 && protDense) { txt = `Te faltan ${protRem} g de proteína ${W.hoy} · esta porción te da ${porP} g (${Math.min(100, Math.round(porP / protRem * 100))}%)`; cls = 'good'; }
+    else if (protRem > 5 && porK >= 150) { txt = `Te faltan ${protRem} g de proteína ${W.hoy} y esta porción solo te da ${porP} g`; cls = 'warn'; }
+    else if (protRem <= 5 && (pp.kcal > 0) && (pp.protein || 0) * 4 / pp.kcal >= 0.18) { txt = `Ya cubriste tu proteína ${W.deHoy}`; cls = 'good'; }
     if (info.kind === 'bulk' && kcalRem > 300 && porK > 0) { txt += (txt ? '\n' : '') + `Te faltan ${kcalRem} kcal para tu meta · esta porción te da ${porK}`; if (!cls) cls = 'good'; }
     need.className = 'fit-need ' + cls;
     need.innerHTML = txt.split('\n').map(l => `<div>${escapeHtml(l)}</div>`).join('');
@@ -19157,7 +19222,7 @@ function fitUpdateStatus(item, mealId, index, grams) {
   const leftAfter = Math.round(info.t.kcal - totals.kcal - kcal);
   if (grams <= mx.grams + 0.5) {
     el.className = 'fit-status ok';
-    el.innerHTML = `✓ <span>Dentro de tu meta</span> · <span>te quedarían</span> ${Math.max(0, leftAfter)} kcal`;
+    el.innerHTML = `✓ <span>Dentro de tu meta</span> · <span>te quedarían</span> ${Math.max(0, leftAfter)} kcal <span>${W.hoy}</span>`;
   } else {
     el.className = 'fit-status over';
     el.innerHTML = `! <span>Es más de lo recomendado por</span> ${Math.round(grams - mx.grams)} g`;
@@ -19204,7 +19269,7 @@ function openPortionEditor(item, mealId, index) {
         <div class="portion-preview-item"><div class="portion-preview-num" id="pv-c">0</div><div class="portion-preview-lbl">C (g)</div></div>
         <div class="portion-preview-item"><div class="portion-preview-num" id="pv-g">0</div><div class="portion-preview-lbl">G (g)</div></div>
       </div>
-      ${mealId === '__dish__' ? '' : fitHtml(item, mealId, index)}
+      ${mealId === '__dish__' ? '' : fitHtml(item, mealId, index, mealId)}
       <div style="display:flex;gap:8px;margin-top:8px;">
         ${!isNew ? '<button class="btn-secondary" id="portion-del" style="flex:1;">Eliminar</button>' : ''}
         <button class="btn-primary" id="portion-save" style="flex:2;">${isNew ? 'Añadir' : 'Guardar'}</button>
@@ -19218,6 +19283,7 @@ function openPortionEditor(item, mealId, index) {
       document.querySelectorAll('.portion-meal-chip').forEach(c => c.classList.remove('selected'));
       chip.classList.add('selected');
       selectedMeal = chip.dataset.meal;
+      if (fitScope() === 'meal') fitRedraw();
     });
   });
 
@@ -19232,9 +19298,21 @@ function openPortionEditor(item, mealId, index) {
     document.getElementById('pv-p').textContent = mm.protein;
     document.getElementById('pv-c').textContent = mm.carbs;
     document.getElementById('pv-g').textContent = mm.fat;
-    fitUpdateStatus(item, mealId, index, grams);
+    fitUpdateStatus(item, mealId, index, grams, selectedMeal);
   }
   gramsInp.addEventListener('input', updatePreview);
+  // La tarjeta de recomendación se vuelve a dibujar al cambiar «Todo el día / Solo esta comida» o la comida
+  function fitRedraw() {
+    const fc = document.getElementById('fit-card'); if (!fc) return;
+    const tmp = document.createElement('div'); tmp.innerHTML = fitHtml(item, mealId, index, selectedMeal);
+    fc.replaceWith(tmp.firstElementChild); fitWire(); updatePreview();
+  }
+  function fitWire() {
+  document.querySelectorAll('[data-fit-scope]').forEach(b => b.addEventListener('click', () => { S.set('fit_scope', b.dataset.fitScope); fitRedraw(); }));
+  document.querySelectorAll('[data-fit-split]').forEach(b => b.addEventListener('click', () => {
+    const keepName = (document.getElementById('portion-name') || {}).value, g = (parseFloat(gramsInp.value) || 0) * (parseFloat(unitSel.value) || 1);
+    openMealSplit(() => openPortionEditor(Object.assign({}, item, { name: keepName || item.name, grams: g || item.grams }), selectedMeal === mealId ? mealId : selectedMeal, selectedMeal === mealId ? index : -1));
+  }));
   document.querySelectorAll('[data-fit-alt]').forEach(el => el.addEventListener('click', () => {
     const a = _fitAlts[+el.dataset.fitAlt];
     if (!a) return;
@@ -19248,6 +19326,8 @@ function openPortionEditor(item, mealId, index) {
     gramsInp.value = fitUse.dataset.g;
     updatePreview();
   });
+  }
+  fitWire();
   let _prevUnitMult = parseFloat(unitSel.value) || 1;
   unitSel.addEventListener('change', () => {
     // Convertir el número para conservar los gramos equivalentes: 100 g al

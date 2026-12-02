@@ -9291,6 +9291,121 @@ window.__I18N_EXTRA = {
    "pt-BR": ". Assim que enviar uma, ela aparece aqui.",
    "fr": ". Dès qu'il en envoie une, elle apparaît ici."
   },
+  "Solo": {
+   "en": "Only",
+   "pt-BR": "Só",
+   "fr": "Seulement"
+  },
+  "del día": {
+   "en": "of the day",
+   "pt-BR": "do dia",
+   "fr": "de la journée"
+  },
+  "Cambiar reparto": {
+   "en": "Change split",
+   "pt-BR": "Mudar divisão",
+   "fr": "Changer la répartition"
+  },
+  "Reparto del día": {
+   "en": "Daily split",
+   "pt-BR": "Divisão do dia",
+   "fr": "Répartition de la journée"
+  },
+  "Qué parte de tus calorías y macros va en cada comida. Debe sumar 100%.": {
+   "en": "How much of your calories and macros goes into each meal. It must add up to 100%.",
+   "pt-BR": "Quanto das suas calorias e macros vai em cada refeição. Deve somar 100%.",
+   "fr": "Quelle part de vos calories et macros va dans chaque repas. Le total doit faire 100 %."
+  },
+  "Volver a 25 / 35 / 25 / 15": {
+   "en": "Reset to 25 / 35 / 25 / 15",
+   "pt-BR": "Voltar para 25 / 35 / 25 / 15",
+   "fr": "Revenir à 25 / 35 / 25 / 15"
+  },
+  "Suma": {
+   "en": "Total",
+   "pt-BR": "Soma",
+   "fr": "Total"
+  },
+  "Calcular para": {
+   "en": "Calculate for",
+   "pt-BR": "Calcular para",
+   "fr": "Calculer pour"
+  },
+  "en esta comida": {
+   "en": "in this meal",
+   "pt-BR": "nesta refeição",
+   "fr": "dans ce repas"
+  },
+  "de esta comida": {
+   "en": "of this meal",
+   "pt-BR": "desta refeição",
+   "fr": "de ce repas"
+  },
+  "parte de tu meta de esta comida que cubre tu porción": {
+   "en": "share of this meal's goal covered by your portion",
+   "pt-BR": "parte da meta desta refeição que sua porção cobre",
+   "fr": "part de l'objectif de ce repas couverte par votre portion"
+  },
+  "parte de tu meta del día que cubre tu porción": {
+   "en": "share of your daily goal covered by your portion",
+   "pt-BR": "parte da sua meta do dia que sua porção cobre",
+   "fr": "part de votre objectif du jour couverte par votre portion"
+  },
+  "Según las calorías que te quedan en esta comida.": {
+   "en": "Based on the calories left for this meal.",
+   "pt-BR": "Com base nas calorias que restam nesta refeição.",
+   "fr": "Selon les calories qui restent pour ce repas."
+  },
+  "Según la grasa que te queda en esta comida.": {
+   "en": "Based on the fat left for this meal.",
+   "pt-BR": "Com base na gordura que resta nesta refeição.",
+   "fr": "Selon les lipides qui restent pour ce repas."
+  },
+  "Según los carbohidratos que te quedan en esta comida.": {
+   "en": "Based on the carbs left for this meal.",
+   "pt-BR": "Com base nos carboidratos que restam nesta refeição.",
+   "fr": "Selon les glucides qui restent pour ce repas."
+  },
+  "Para no pasarte del azúcar que le toca a esta comida.": {
+   "en": "So you don't go over this meal's share of sugar.",
+   "pt-BR": "Para não passar do açúcar desta refeição.",
+   "fr": "Pour ne pas dépasser le sucre prévu pour ce repas."
+  },
+  "Para no pasarte del sodio que le toca a esta comida.": {
+   "en": "So you don't go over this meal's share of sodium.",
+   "pt-BR": "Para não passar do sódio desta refeição.",
+   "fr": "Pour ne pas dépasser le sodium prévu pour ce repas."
+  },
+  "Es un gusto ocasional: lo ideal es que no pase de ~10% de las calorías de esta comida.": {
+   "en": "It's an occasional treat: ideally no more than ~10% of this meal's calories.",
+   "pt-BR": "É um agrado ocasional: o ideal é não passar de ~10% das calorias desta refeição.",
+   "fr": "C'est un plaisir occasionnel : idéalement pas plus de ~10 % des calories de ce repas."
+  },
+  "Ya alcanzaste las calorías de esta comida.": {
+   "en": "You've reached this meal's calories.",
+   "pt-BR": "Você já atingiu as calorias desta refeição.",
+   "fr": "Vous avez atteint les calories de ce repas."
+  },
+  "Ya alcanzaste la grasa de esta comida.": {
+   "en": "You've reached this meal's fat.",
+   "pt-BR": "Você já atingiu a gordura desta refeição.",
+   "fr": "Vous avez atteint les lipides de ce repas."
+  },
+  "Ya alcanzaste los carbohidratos de esta comida.": {
+   "en": "You've reached this meal's carbs.",
+   "pt-BR": "Você já atingiu os carboidratos desta refeição.",
+   "fr": "Vous avez atteint les glucides de ce repas."
+  },
+  "Ya alcanzaste el azúcar de esta comida.": {
+   "en": "You've reached this meal's sugar.",
+   "pt-BR": "Você já atingiu o açúcar desta refeição.",
+   "fr": "Vous avez atteint le sucre de ce repas."
+  },
+  "Ya alcanzaste el sodio de esta comida.": {
+   "en": "You've reached this meal's sodium.",
+   "pt-BR": "Você já atingiu o sódio desta refeição.",
+   "fr": "Vous avez atteint le sodium de ce repas."
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

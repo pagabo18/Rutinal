@@ -207,6 +207,8 @@ La pestaña Plan de la ficha empieza con «Su semana» (`spfDaysHtml`): lunes a 
 «Puede crear sus propias rutinas» (`spfOwnHtml`) guarda `links.can_own_routines` con `rutinal_set_own_routines` (migración `supabase/rutinal_own_routines.sql`; `rutinal_my_links` lo devuelve como `own_routines`). Apagado por defecto. La app del atleta lo lee al refrescar asignaciones (`gymOwnSet` → `__own`) y, si algún coach o fisioterapeuta lo tiene apagado (`gymLock`), Gym oculta agregar, importar, editar y mover días; sus rutinas propias quedan guardadas pero fuera de su semana (`gymShownRoutines`). Puede reemplazar un ejercicio en el entreno y el especialista lo ve como «⇄ en lugar de». Pruebas: `tests/spdays_test.py`, `tests/lock_test.py`.
 
 ## Comida (rediseño)
+**Cuánto comer: todo el día o solo esta comida.** La tarjeta de recomendación del editor de porción tiene «Todo el día / Solo <comida>» (`fitScope`, se recuerda en `fit_scope`). En «Solo», las metas son la parte del día que le toca a esa comida (`fitMealSplit`, 25/35/25/15 por defecto, editable en «Cambiar reparto» → `meal_split`) y solo cuenta lo que ya hay en esa comida (`fitCtx`); al cambiar de comida se recalcula. Prueba: `tests/fitscope_test.py`.
+
 **Escanear y arrastrar.** «Añadir alimento» incluye «Escanear código de barras» (lo escaneado va a la comida desde la que se abrió). Los alimentos se mueven entre desayuno, comida, cena y snack arrastrándolos: en el teléfono desde los puntitos o manteniendo presionado; con mouse, arrastrando (`foodDnD`, `foodMoveItem`). Prueba: `tests/food_dnd_test.py`.
 
 
