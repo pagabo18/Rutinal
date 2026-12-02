@@ -9,6 +9,7 @@ with sync_playwright() as p:
     login(pg,'ana','secreta1',False); pg.wait_for_timeout(800)
     pg.screenshot(path='/tmp/g/hab_1_hoy.png', full_page=False)
     print('en Hoy: bloques', pg.locator('#tab-hoy #today-list').count(), '| imprevisto', pg.locator('#tab-hoy #impr-btn').count(), '| resumen hábitos', 'Hábitos' in pg.inner_text('#hoy-dash'))
+    pg.evaluate("modSet('habitos', true)"); pg.wait_for_timeout(300)  # Hábitos viene apagado; se enciende en Personalizar
     pg.click('nav button[data-tab="habitos"]'); pg.wait_for_timeout(700)
     print('en Hábitos: bloques', pg.locator('#tab-habitos #today-list .block, #tab-habitos #today-list > *').count(), '| imprevisto', pg.locator('#tab-habitos #impr-btn').count(), '| ahora', len(pg.inner_text('#now-wrap')))
     pg.evaluate("document.getElementById('today-list').scrollIntoView({block:'center'})"); pg.wait_for_timeout(300)

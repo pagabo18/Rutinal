@@ -695,7 +695,9 @@ const MOD_LIST = [
   ['fotos', 'Fotos de progreso', ''],
 ];
 function modPrefs() { const p = S.get('app_prefs', null); return p && typeof p === 'object' ? p : {}; }
-function modOn(k) { const p = modPrefs(); return k === 'gymSimple' ? !!p.gymSimple : p[k] !== false; }
+// Apagadas de inicio (se encienden en Más → Personalizar): Hábitos estorbaba en la barra de abajo
+const MOD_DEFAULT_OFF = ['habitos'];
+function modOn(k) { const p = modPrefs(); return k === 'gymSimple' ? !!p.gymSimple : MOD_DEFAULT_OFF.includes(k) ? p[k] === true : p[k] !== false; }
 function modApply() {
   const h = document.documentElement;
   MOD_LIST.forEach(([k]) => h.classList.toggle('off-' + k, !modOn(k)));
@@ -703,7 +705,7 @@ function modApply() {
 }
 function modSet(k, on) {
   const p = Object.assign({}, modPrefs());
-  if (k === 'gymSimple') { if (on) p.gymSimple = true; else delete p.gymSimple; } else if (on) delete p[k]; else p[k] = false;
+  if (k === 'gymSimple') { if (on) p.gymSimple = true; else delete p.gymSimple; } else if (MOD_DEFAULT_OFF.includes(k)) { if (on) p[k] = true; else delete p[k]; } else if (on) delete p[k]; else p[k] = false;
   S.set('app_prefs', p); modApply();
   try { renderHoyDash(); } catch (e) {} try { if (typeof renderMas === 'function') renderMas(); } catch (e) {}
 }
