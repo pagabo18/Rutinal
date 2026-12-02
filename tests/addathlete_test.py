@@ -36,6 +36,9 @@ with sync_playwright() as p:
     check('asignados 3 días del programa y la dieta', sorted(a['name'] for a in A)==['Definición · 1600 kcal','Fuerza · Día 1 · Torso','Fuerza · Día 2 · Pierna','Fuerza · Día 3 · Brazo'], [a['name'] for a in A])
     check('con sus días de la semana', sorted((a['name'],a['payload'].get('dows')) for a in A if a['kind']=='routine')==[('Fuerza · Día 1 · Torso',[1]),('Fuerza · Día 2 · Pierna',[3]),('Fuerza · Día 3 · Brazo',[5])])
     check('WhatsApp con los datos', 'wa.me' in N.get_attribute('#ca-wa','href'))
+    import urllib.parse as _u
+    _wa = _u.unquote(N.get_attribute('#ca-wa','href').split('text=')[1])
+    check('WhatsApp con pasos para iPhone y APK', 'Usuario:' in _wa and 'Contraseña:' in _wa and 'Instalar en iPhone' in _wa and 'https://pagabo18.github.io/Rutinal/ en Safari' in _wa and 'Agregar a pantalla de inicio' in _wa and 'Rutinal.apk' in _wa, _wa)
     pw=txt.split('Contraseña:')[1].split()[0]
     # El atleta entra
     L=page(b); L.fill('#auth-user','ana.lopez'); L.fill('#auth-pass',pw); L.click('#auth-submit'); L.wait_for_timeout(3500)

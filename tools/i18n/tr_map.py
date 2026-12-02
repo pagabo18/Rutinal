@@ -1795,6 +1795,13 @@ MAP = [
 ("Segundos de la serie", "Seconds for this set", "Segundos da série", "Secondes de la série"),
 ("Escanear código de barras", "Scan barcode", "Escanear código de barras", "Scanner le code-barres"),
 ("Movido a", "Moved to", "Movido para", "Déplacé vers"),
+("Instalar en iPhone (es la versión web; el APK solo sirve en Android):", "Install on iPhone (it's the web version; the APK only works on Android):", "Instalar no iPhone (é a versão web; o APK só funciona no Android):", "Installer sur iPhone (c'est la version web ; l'APK ne marche que sur Android) :"),
+("Abre", "Open", "Abra", "Ouvrez"),
+("en Safari. Tiene que ser Safari: desde Chrome no se puede instalar.", "in Safari. It has to be Safari: it can't be installed from Chrome.", "no Safari. Tem que ser o Safari: pelo Chrome não dá para instalar.", "dans Safari. Ce doit être Safari : depuis Chrome on ne peut pas l'installer."),
+("Toca el botón Compartir (el cuadro con la flecha hacia arriba).", "Tap the Share button (the square with the up arrow).", "Toque no botão Compartilhar (o quadrado com a seta para cima).", "Touchez le bouton Partager (le carré avec la flèche vers le haut)."),
+("Elige \"Agregar a pantalla de inicio\" y luego \"Agregar\".", "Choose \"Add to Home Screen\" and then \"Add\".", "Escolha \"Adicionar à Tela de Início\" e depois \"Adicionar\".", "Choisissez « Sur l'écran d'accueil » puis « Ajouter »."),
+("Ábrela desde el ícono que aparece: se ve como app, sin la barra del navegador.", "Open it from the new icon: it looks like an app, without the browser bar.", "Abra pelo ícone que aparece: parece um app, sem a barra do navegador.", "Ouvrez-la depuis l'icône : elle s'affiche comme une app, sans la barre du navigateur."),
+("Instalar en Android: descarga e instala el APK", "Install on Android: download and install the APK", "Instalar no Android: baixe e instale o APK", "Installer sur Android : téléchargez et installez l'APK"),
 # --- Acceso / inicio de sesión ---
 ("Perfil de atleta", "Athlete profile", "Perfil de atleta", "Profil d'athlète"),
 ("Tus deportes, nivel y marcas", "Your sports, level and personal bests", "Seus esportes, nível e marcas", "Vos sports, niveau et records"),

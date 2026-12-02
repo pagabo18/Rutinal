@@ -8886,6 +8886,41 @@ window.__I18N_EXTRA = {
    "pt-BR": "Movido para",
    "fr": "Déplacé vers"
   },
+  "Instalar en iPhone (es la versión web; el APK solo sirve en Android):": {
+   "en": "Install on iPhone (it's the web version; the APK only works on Android):",
+   "pt-BR": "Instalar no iPhone (é a versão web; o APK só funciona no Android):",
+   "fr": "Installer sur iPhone (c'est la version web ; l'APK ne marche que sur Android) :"
+  },
+  "Abre": {
+   "en": "Open",
+   "pt-BR": "Abra",
+   "fr": "Ouvrez"
+  },
+  "en Safari. Tiene que ser Safari: desde Chrome no se puede instalar.": {
+   "en": "in Safari. It has to be Safari: it can't be installed from Chrome.",
+   "pt-BR": "no Safari. Tem que ser o Safari: pelo Chrome não dá para instalar.",
+   "fr": "dans Safari. Ce doit être Safari : depuis Chrome on ne peut pas l'installer."
+  },
+  "Toca el botón Compartir (el cuadro con la flecha hacia arriba).": {
+   "en": "Tap the Share button (the square with the up arrow).",
+   "pt-BR": "Toque no botão Compartilhar (o quadrado com a seta para cima).",
+   "fr": "Touchez le bouton Partager (le carré avec la flèche vers le haut)."
+  },
+  "Elige \"Agregar a pantalla de inicio\" y luego \"Agregar\".": {
+   "en": "Choose \"Add to Home Screen\" and then \"Add\".",
+   "pt-BR": "Escolha \"Adicionar à Tela de Início\" e depois \"Adicionar\".",
+   "fr": "Choisissez « Sur l'écran d'accueil » puis « Ajouter »."
+  },
+  "Ábrela desde el ícono que aparece: se ve como app, sin la barra del navegador.": {
+   "en": "Open it from the new icon: it looks like an app, without the browser bar.",
+   "pt-BR": "Abra pelo ícone que aparece: parece um app, sem a barra do navegador.",
+   "fr": "Ouvrez-la depuis l'icône : elle s'affiche comme une app, sans la barre du navigateur."
+  },
+  "Instalar en Android: descarga e instala el APK": {
+   "en": "Install on Android: download and install the APK",
+   "pt-BR": "Instalar no Android: baixe e instale o APK",
+   "fr": "Installer sur Android : téléchargez et installez l'APK"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

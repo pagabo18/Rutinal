@@ -11487,7 +11487,7 @@ async function spCreateAthlete() {
     if (r.id) for (const tp of chosen.filter(tp => asgRoleFor(lk, tp.kind))) { try { await asgInsert(tp, [lk], null, null); done.push(tp); } catch (e) { failed.push(tp); } }
     _sp.at = 0; _sp.slots = null;
     const nm = document.getElementById('ca-name').value.trim() || user, first = nm.split(/\s+/)[0];
-    const text = `Rutinal\n${location.origin}${location.pathname}\n${t('Usuario')}: ${user}\n${t('Contraseña')}: ${pass}`;
+    const text = caShareText(user, pass);
     const got = [];
     const rts = done.filter(tp => tp.kind === 'routine'); if (rts.length) got.push(rts.length > 1 ? (rv.startsWith('p:') ? rv.slice(2) : 'Rutinas') + ` (${rts.length} ${t('días')})` : rts[0].name);
     done.filter(tp => tp.kind !== 'routine').forEach(tp => got.push(tp.name));
@@ -11513,6 +11513,24 @@ async function spCreateAthlete() {
   document.getElementById('ca-code').addEventListener('click', () => spInviteCode());
   const upd = () => { if (!sv) return; const any = ['ca-rt', 'ca-diet', 'ca-tg'].some(id => (document.getElementById(id) || {}).value); sv.textContent = t(any ? 'Crear y asignar' : 'Crear'); };
   ['ca-rt', 'ca-diet', 'ca-tg'].forEach(id => { const e = document.getElementById(id); if (e) e.addEventListener('change', upd); });
+}
+// Mensaje para el atleta nuevo: datos de acceso y cómo instalar la app (iPhone por Safari, Android con el APK)
+const RUTINAL_WEB = 'https://pagabo18.github.io/Rutinal/';
+const RUTINAL_APK = 'https://github.com/pagabo18/Rutinal/releases/download/latest/Rutinal.apk';
+function caShareText(user, pass) {
+  return [
+    'Rutinal',
+    `${t('Usuario')}: ${user}`,
+    `${t('Contraseña')}: ${pass}`,
+    '',
+    t('Instalar en iPhone (es la versión web; el APK solo sirve en Android):'),
+    `1. ${t('Abre')} ${RUTINAL_WEB} ${t('en Safari. Tiene que ser Safari: desde Chrome no se puede instalar.')}`,
+    `2. ${t('Toca el botón Compartir (el cuadro con la flecha hacia arriba).')}`,
+    `3. ${t('Elige "Agregar a pantalla de inicio" y luego "Agregar".')}`,
+    `4. ${t('Ábrela desde el ícono que aparece: se ve como app, sin la barra del navegador.')}`,
+    '',
+    `${t('Instalar en Android: descarga e instala el APK')} ${RUTINAL_APK}`,
+  ].join('\n');
 }
 async function spInviteCode() {
   const specs = (authGet() || {}).specs || [];
