@@ -2,7 +2,7 @@
 <html lang="es" data-theme="auto">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover, user-scalable=no">
 <title>Rutinal</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -1400,6 +1400,19 @@
   .meal-dnd-on .meal-group { transition: box-shadow .12s; }
   .meal-dnd-on .meal-group.meal-drop { box-shadow: 0 0 0 2px var(--text); }
   .meal-item.drop-before { box-shadow: 0 -3px 0 0 var(--text); }
+  .scan-box[hidden], .scan-torch[hidden] { display: none; }
+  .scan-box { position: relative; border-radius: 14px; overflow: hidden; background: #000; }
+  .scan-box video { width: 100%; height: 300px; object-fit: cover; display: block; }
+  .scan-frame { position: absolute; left: 8%; right: 8%; top: 32%; height: 36%; border: 2px solid rgba(255,255,255,.9); border-radius: 12px; box-shadow: 0 0 0 2000px rgba(0,0,0,.28); pointer-events: none; }
+  .scan-frame i { position: absolute; left: 6%; right: 6%; top: 50%; height: 2px; background: #EF4444; opacity: .85; animation: scanline 1.6s ease-in-out infinite alternate; }
+  @keyframes scanline { from { transform: translateY(-34px); } to { transform: translateY(34px); } }
+  @media (prefers-reduced-motion: reduce) { .scan-frame i { animation: none; } }
+  .scan-torch { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .scan-torch.on { background: #fff; color: #111; }
+  .scan-status { text-align: center; color: var(--text-2); font-size: 13.5px; line-height: 1.35; margin-top: 10px; min-height: 36px; }
+  .scan-status.warn { color: var(--text); background: var(--surface-2); border-radius: 12px; padding: 10px 12px; text-align: left; }
+  .scan-alt { margin-top: 10px; } .scan-photo { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; cursor: pointer; }
+  .scan-manual { display: flex; gap: 8px; margin-top: 8px; } .scan-manual .food-search-input { flex: 1; margin: 0; min-width: 0; } .scan-manual .btn-secondary { flex: none; width: auto; min-height: 44px; }
   .food-scan-row { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-size: 13px; padding: 10px; }
   .meal-item-info { flex: 1; min-width: 0; }
   .meal-item-name { font-size: 14px; color: var(--text-1); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -3067,6 +3080,44 @@
   :root[data-theme="dark"] { --card-sh: none; }
   @media (prefers-color-scheme: dark) { :root[data-theme="auto"] { --card-sh: none; } }
   .hd-card, .mas-card, .mas-profile, .sp-row, .sp-stat, .sp-card, .sp-alert, .ant-c, .ant-row, .ft-card, .gym-today, .gym-routine, .gym-ex, .lk-row, .setting, .mc, .habit, .streak-card, .eq-grid, .eq-sum, .dp-k { box-shadow: var(--card-sh); }
+  /* ===== Auditoría UX/UI (dic 2026) ===== */
+  /* Contraste: el gris de textos secundarios pasa de 3:1 a más de 4.5:1 (WCAG AA) en claro y en oscuro */
+  :root { --text-3: #66666E; --success-t: #166534; }
+  :root[data-theme="dark"] { --text-3: #8E8E96; --success-t: #4ADE80; }
+  @media (prefers-color-scheme: dark) { :root[data-theme="auto"] { --text-3: #8E8E96; --success-t: #4ADE80; } }
+  /* Letra mínima de 11 px en etiquetas que estaban en 9–10 px */
+  .food-source-badge, .fit-head > div, .portion-preview-lbl, .gym-h2-hint, .fe-lbl2, .gym-day-v, .fit-max-k, .fit-note, .hd-badge, .gym-credit, .mc-k small, .fit-table small, .fit-table th, .fit-legend, .fit-legend span { font-size: 11px; }
+  .gym-day-v { -webkit-line-clamp: 2; }
+  /* Objetivos táctiles: el área que responde al dedo crece a ~44 px sin cambiar cómo se ve el botón */
+  .search-btn, .gym-check, .pomo-num-btn, .mc-cam, .mc-add, .meal-save-dish, .gym-icon-btn, .hd-prog-add, #food-day-prev, #food-day-next, #fw-plus, #fw-minus, #day-prev, #day-next, #gym-progress, #act-new, .gym-exunit button, .gym-tempo, .mas-back, #auth-show, #portion-save-mine, .h2-btn, .icon-btn { position: relative; }
+  :is(.search-btn, .gym-check, .pomo-num-btn, .mc-cam, .mc-add, .meal-save-dish, .gym-icon-btn, .hd-prog-add, #food-day-prev, #food-day-next, #fw-plus, #fw-minus, #day-prev, #day-next, #gym-progress, #act-new, .gym-exunit button, .gym-tempo, .mas-back, #auth-show, #portion-save-mine, .h2-btn, .icon-btn)::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+  .gym-exunit button::after { width: 100%; }
+  .auth-link { padding: 10px 0; margin-top: 4px; }
+  #food-create-btn, #food-mine-btn { min-height: 44px; font-size: 13.5px !important; }
+  .fit-scope button { min-height: 40px; }
+  /* Editar porción: Eliminar / Guardar siempre a la vista, sin tener que bajar toda la hoja */
+  .portion-bar { position: sticky; bottom: -20px; z-index: 3; display: flex; gap: 8px; margin: 12px -20px -20px; padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--border); }
+  .portion-bar button { min-height: 48px; margin: 0; }
+  /* Comidas: el pie de cada comida en un solo renglón (macros a la izquierda, acciones a la derecha) */
+  .mc-foot { flex-wrap: nowrap; gap: 5px; }
+  .mc-foot .mc-chip { white-space: nowrap; flex-shrink: 0; } .mc-foot .mc-chip i { font-style: normal; }
+  .mc-foot .mc-sp { flex: 1 1 0; min-width: 0; }
+  .mc-foot .mc-cam, .mc-foot .meal-save-dish, .mc-foot .mc-add { flex: none; }
+  .mc-cam[hidden] { display: none; }
+  .mc-head .mc-cam { margin-left: auto; padding: 8px; } .mc-head .mc-cam + .mc-log { margin-left: 0; }
+  @media (max-width: 400px) { .mc-foot .mc-chip i { display: none; } }
+  @media (max-width: 370px) { .mc-foot .meal-save-dish .lbl { display: none; } }
+  .nutri-mm input { width: 100%; min-width: 0; box-sizing: border-box; }
+  /* Verde de textos pequeños con contraste suficiente */
+  .ft-rem.ok, .fit-chip.good, .fit-max b.fit-ok, .fit-status.ok, .fit-need.good, .fit-sec-k.good, .fit-lv.good, .hd-badge.ok, .cd-num.ok, .hd-dc > small.ok, .usr-badge.on { color: var(--success-t); }
+  .fit-lv.top { background: #15803D; } .fit-lv.mid { color: #92400E; }
+  .gym-hist-d { text-transform: none; } .gym-hist-d::first-letter { text-transform: uppercase; }
+  #today-date::first-letter { text-transform: uppercase; } #today-date { text-transform: none; }
+  /* Alimentos recientes en «Añadir alimento» */
+  .food-recent-h { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); margin: 6px 2px 8px; }
+  .food-recent .food-result-kcal small { display: block; font-size: 11px; color: var(--text-3); font-weight: 500; text-align: right; }
+  /* Foco visible al navegar con teclado */
+  :is(button, a, [role="button"]):focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
   /* ===== Movimiento ===== */
   @keyframes rt-rise { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
   @keyframes rt-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -3645,12 +3696,12 @@ try {
     <!-- Sub-vista: Día -->
     <div id="cal-view-day" class="cal-view">
       <div class="week-nav">
-        <button class="icon-btn" id="day-prev"><svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="icon-btn" id="day-prev" aria-label="Día anterior"><svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
         <div style="text-align:center;">
           <div class="week-nav-title" id="day-title">Hoy</div>
           <div class="week-nav-title-sub" id="day-sub">—</div>
         </div>
-        <button class="icon-btn" id="day-next"><svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        <button class="icon-btn" id="day-next" aria-label="Día siguiente"><svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
       </div>
       <div class="chips" id="day-mode" style="margin-bottom:12px;">
         <div class="chip selected" data-v="list">Lista</div>
@@ -4212,7 +4263,7 @@ try {
 </main>
 
 <!-- FAB -->
-<button class="fab" id="fab" style="display:none;">
+<button class="fab" id="fab" style="display:none;" aria-label="Agregar">
   <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
 </button>
 
@@ -4697,6 +4748,15 @@ function renderMas() {
     people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.600 2.900-6 6.5-6s6.5 2.400 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.600.2 4.5 2 4.5 5"/>',
     cloud: '<path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.800 3.800 0 0 1 17.5 18z"/>',
     photo: '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>',
+    agenda: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="6"/><line x1="16" y1="3" x2="16" y2="6"/><polyline points="8.500 15.500 11 18 15.500 13.500"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.500 8 6.500"/>',
+    flag: '<path d="M5 21V4"/><path d="M5 4h11l-1.500 4 1.500 4H5"/>',
+    trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.500 21h7M10 17h4"/>',
+    bars: '<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>',
+    layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
+    body: '<circle cx="12" cy="5" r="2.200"/><path d="M6 9h12M12 9v6M12 15l-3 6M12 15l3 6"/>',
+    msg: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
     out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
   };
   const logged = !!s.user;
@@ -4704,15 +4764,15 @@ function renderMas() {
     ${logged ? `<button class="mas-profile" data-mas="ajustes"><span class="acct-av" translate="no">${escapeHtml(String(s.name || s.user || '?').trim().slice(0, 1).toUpperCase())}</span>
       <span class="acct-id"><span class="acct-name" translate="no">${escapeHtml(s.name || s.user || '')}</span><span class="acct-sub"><span translate="no">@${escapeHtml(s.user || '')}</span> · ${authRolesHtml(s.specs, s.admin)}</span></span><span class="mas-chev">›</span></button>` : ''}
     ${logged && (s.specs || []).length ? `<div class="mas-card">${typeof spMode === 'function' && spMode() ? row('mode', I.people, 'Cambiar a mi perfil de atleta', 'Tus propios registros, rutinas y comidas') : row('mode', I.people, 'Cambiar a especialista', 'Tus atletas, plantillas y mensajes')}</div>` : ''}
-    <div class="mas-card">${row('athlete', I.goal, 'Perfil de atleta', (typeof athSummary === 'function' && athSummary()) || 'Tus deportes, nivel y marcas')}</div>
-    <div class="mas-card">${row('phases', I.cal || I.goal, 'Fases del plan', (typeof phasesSummary === 'function' && phasesSummary()) || 'Volumen, definición, semana pico…')}</div>
-    <div class="mas-card">${row('goals', I.goal, 'Objetivos y logros', (typeof goalsSummary === 'function' && goalsSummary()) || 'Peso, récords, kilómetros y más')}</div>
+    <div class="mas-card">${row('athlete', I.user, 'Perfil de atleta', (typeof athSummary === 'function' && athSummary()) || 'Tus deportes, nivel y marcas')}</div>
+    <div class="mas-card">${row('phases', I.flag, 'Fases del plan', (typeof phasesSummary === 'function' && phasesSummary()) || 'Volumen, definición, semana pico…')}</div>
+    <div class="mas-card">${row('goals', I.trophy, 'Objetivos y logros', (typeof goalsSummary === 'function' && goalsSummary()) || 'Peso, récords, kilómetros y más')}</div>
     <h2>Herramientas</h2>
     <div class="mas-card">${row('pomo', I.clock, 'Reloj', 'Pomodoro y temporizador')}${row('cal', I.cal, 'Calendario', 'Tu día, semana y mes')}</div>
     <h2>Tu contenido</h2>
     <div class="mas-card">${row('blocks', I.blocks, 'Bloques', 'Tu horario del día')}${row('habits', I.check, 'Hábitos', 'Crea y ordena tus hábitos')}${row('imprs', I.alert, 'Imprevistos')}${row('cats', I.tag, 'Categorías')}${row('nutri', I.food, 'Nutrición', 'Perfil y metas de comida')}${row('plan', I.goal, 'Metas semanales')}</div>
     <h2>Cuenta y app</h2>
-    <div class="mas-card">${row('ajustes', I.gear, 'Ajustes', 'Tema, idioma y recordatorios')}${row('hoylayout', I.gear, 'Personalizar Hoy', 'Qué tarjetas ves y en qué orden')}${logged ? row('agenda', I.cal, 'Agenda', 'Citas con tus especialistas o atletas') + row('photos', I.photo, 'Fotos de progreso') + row('assess', I.goal, 'Composición corporal', 'Mediciones, % de grasa e índices') + row('checkins', I.check, 'Check-ins', 'Tu reporte semanal y la respuesta') + row('daysum', I.check, 'Resumen del día', 'Compártelo o mándaselo a tu especialista') + row('links', I.people, 'Especialistas y atletas') + row('sync', I.cloud, 'Respaldo en la nube') + row('logout', I.out, 'Cerrar sesión') : ''}</div>`;
+    <div class="mas-card">${row('ajustes', I.gear, 'Ajustes', 'Tema, idioma y recordatorios')}${row('hoylayout', I.layout, 'Personalizar Hoy', 'Qué tarjetas ves y en qué orden')}${logged ? row('agenda', I.agenda, 'Agenda', 'Citas con tus especialistas o atletas') + row('photos', I.photo, 'Fotos de progreso') + row('assess', I.body, 'Composición corporal', 'Mediciones, % de grasa e índices') + row('checkins', I.msg, 'Check-ins', 'Tu reporte semanal y la respuesta') + row('daysum', I.doc, 'Resumen del día', 'Compártelo o mándaselo a tu especialista') + row('links', I.people, 'Especialistas y atletas') + row('sync', I.cloud, 'Respaldo en la nube') + row('logout', I.out, 'Cerrar sesión') : ''}</div>`;
   el.querySelectorAll('[data-mas]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.mas;
     if (k === 'pomo' || k === 'cal') masGo(k);
@@ -4749,7 +4809,7 @@ function renderClock() {
   const d = new Date();
   const days = _dn(['domingo','lunes','martes','miércoles','jueves','viernes','sábado']);
   const months = _mn(['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']);
-  document.getElementById('today-date').textContent = `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`;
+  document.getElementById('today-date').textContent = (() => { try { return new Intl.DateTimeFormat(_loc(), { weekday: 'long', day: 'numeric', month: 'long' }).format(d); } catch (e) { return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]}`; } })();
   document.getElementById('today-time').textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
@@ -8619,17 +8679,17 @@ function renderEditNutri() {
         </div>
         <div class="nutri-field">
           <label>Edad</label>
-          <input type="number" id="nutri-age" value="${p.age}" min="14" max="90"/>
+          <input type="number" id="nutri-age" aria-label="Edad" value="${p.age}" min="14" max="90"/>
         </div>
       </div>
       <div class="nutri-field-row">
         <div class="nutri-field">
           <label>Altura (cm)</label>
-          <input type="number" id="nutri-h" value="${p.heightCm}" min="120" max="220"/>
+          <input type="number" id="nutri-h" aria-label="Altura" value="${p.heightCm}" min="120" max="220"/>
         </div>
         <div class="nutri-field">
           <label><span>Peso</span> (${bwUnit()})</label>
-          <input type="number" id="nutri-w" value="${bwDisp(p.weightKg)}" step="0.1"/>
+          <input type="number" id="nutri-w" aria-label="Peso" value="${bwDisp(p.weightKg)}" step="0.1"/>
         </div>
       </div>
       <div class="nutri-field">
@@ -8662,7 +8722,7 @@ function renderEditNutri() {
       </div>
       <div class="nutri-field" style="border-top:1px solid var(--border);padding-top:14px;margin-top:6px;">
         <label>Ajustar a tu gusto <span style="color:var(--text-3);font-weight:400;">(sobreescribe el cálculo automático)</span></label>
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px;">
+        <div class="nutri-mm" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px;">
           <div><span class="fe-lbl2">kcal</span><input type="number" id="nutri-manual" value="${p.manualKcal || ''}" min="800" max="8000" placeholder="${t.manual ? t.kcal : 'Auto'}"/></div>
           <div><span class="fe-lbl2">Prot g</span><input type="number" id="nutri-mm-p" value="${p.manualMacros ? p.manualMacros.p : ''}" min="0" max="500" placeholder="${t.protein}"/></div>
           <div><span class="fe-lbl2">Carb g</span><input type="number" id="nutri-mm-c" value="${p.manualMacros ? p.manualMacros.c : ''}" min="0" max="900" placeholder="${t.carbs}"/></div>
@@ -14841,7 +14901,7 @@ function renderComida() {
         <div class="mc-ic">${FOOD_MEAL_ICONS[m.id] || ''}</div>
         <div class="mc-t"><div class="meal-name">${m.name}</div>
           <div class="mc-sub">${items.length ? `<span>${items.length}</span> <span>${items.length === 1 ? 'alimento' : 'alimentos'}</span>` : 'Sin registrar'}</div></div>
-        ${items.length ? `<div class="mc-k"><b>${t.kcal}</b><small>kcal</small></div>` : `<button class="mc-log" data-mc-add="1">+ Registrar</button>`}
+        ${items.length ? `<div class="mc-k"><b>${t.kcal}</b><small>kcal</small></div>` : `<button class="mc-cam" data-mp-add="${m.id}" aria-label="Foto del plato"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="mc-log" data-mc-add="1">+ Registrar</button>`}
       </div>
       <div class="meal-list" data-meal="${m.id}"></div>
       <div class="mc-photos" data-mp="${m.id}" style="display:none;"></div>
@@ -14850,11 +14910,11 @@ function renderComida() {
         <button class="btn-secondary mc-plan-b" data-mc-plan="1">Registrar el plan</button></div>` : ''}
       ${planEq ? eqMealPlanHtml(planEq, m.id) : ''}
       <div class="mc-foot">
-        ${items.length ? `<span class="mc-chip p"><span data-i18n-ctx="macro">P</span> ${Math.round(t.protein)} g</span><span class="mc-chip c"><span data-i18n-ctx="macro">C</span> ${Math.round(t.carbs)} g</span><span class="mc-chip g"><span data-i18n-ctx="macro">G</span> ${Math.round(t.fat)} g</span>` : ''}
+        ${items.length ? `<span class="mc-chip p"><span data-i18n-ctx="macro">P</span> ${Math.round(t.protein)}<i> g</i></span><span class="mc-chip c"><span data-i18n-ctx="macro">C</span> ${Math.round(t.carbs)}<i> g</i></span><span class="mc-chip g"><span data-i18n-ctx="macro">G</span> ${Math.round(t.fat)}<i> g</i></span>` : ''}
         <span class="mc-sp"></span>
-        <button class="mc-cam" data-mp-add="${m.id}" title="Foto del plato" aria-label="Foto del plato"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+        <button class="mc-cam" data-mp-add="${m.id}" title="Foto del plato" aria-label="Foto del plato"${items.length ? '' : ' hidden'}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
         ${!items.length && yesterdayHasMeal(m.id) ? `<button class="meal-save-dish meal-copy-yday" data-meal="${m.id}" title="Repetir lo de ayer"><svg class="mini-ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Ayer</button>` : ''}
-        ${items.length ? `<button class="meal-save-dish" data-meal="${m.id}" title="Guardar como platillo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Guardar</button>
+        ${items.length ? `<button class="meal-save-dish" data-meal="${m.id}" title="Guardar como platillo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> <span class="lbl">Guardar</span></button>
           <button class="mc-add" data-mc-add="1" aria-label="Añadir alimento">+</button>` : ''}
       </div>`;
     grp.querySelectorAll('[data-mc-add]').forEach(b => b.addEventListener('click', (e) => { e.stopPropagation(); openFoodSearch(m.id); }));
@@ -18701,6 +18761,23 @@ function openFoodsImport() {
   });
 }
 
+// Alimentos distintos registrados en los últimos 45 días, del más reciente al más antiguo
+function foodRecents(n) {
+  const log = mealLog(), keys = Object.keys(log).sort().reverse().slice(0, 45), seen = new Set(), out = [];
+  for (const k of keys) {
+    const day = log[k] || {};
+    for (const mid of Object.keys(day)) {
+      const arr = Array.isArray(day[mid]) ? day[mid] : [];
+      for (let i = arr.length - 1; i >= 0; i--) {
+        const it = arr[i]; if (!it || !it.name || !it.per100g) continue;
+        const id = normalizeFoodQuery(it.name) + '|' + normalizeFoodQuery(it.brand || '');
+        if (seen.has(id)) continue; seen.add(id); out.push(it);
+        if (out.length >= n) return out;
+      }
+    }
+  }
+  return out;
+}
 function openFoodSearch(mealId) {
   _foodSearchMealId = mealId || 'lunch';
   loadOffMx().catch(() => {}); // precargar el catálogo de México
@@ -18712,7 +18789,6 @@ function openFoodSearch(mealId) {
       <button class="btn-secondary" id="food-mine-btn" style="flex:1;font-size:12px;padding:8px;">Mis alimentos</button>
     </div>
     <div class="food-search-results" id="food-res">
-      <div class="food-loader">Escribe al menos 2 letras para buscar</div>
     </div>`;
   openSheet('Añadir alimento', body);
   document.getElementById('food-create-btn').addEventListener('click', () => {
@@ -18724,6 +18800,21 @@ function openFoodSearch(mealId) {
   document.getElementById('food-scan-in').addEventListener('click', () => openBarcodeScanner());
   const inp = document.getElementById('food-q');
   const res = document.getElementById('food-res');
+  // Sin búsqueda: lo que comes seguido, para registrarlo con dos toques (con la última cantidad que usaste)
+  function renderFoodRecents() {
+    const rec = foodRecents(8);
+    if (!rec.length) { res.innerHTML = '<div class="food-loader">Escribe al menos 2 letras para buscar</div>'; return; }
+    res.innerHTML = '<div class="food-recent-h">Recientes</div>';
+    rec.forEach(it => {
+      const el = document.createElement('div'); el.className = 'food-result-item food-recent';
+      const rt = foodTint(it); if (rt) { el.style.backgroundImage = rt.bg; el.style.borderLeft = '3px solid ' + rt.border; }
+      const mm = calcItemMacros(it);
+      el.innerHTML = `${foodThumbHtml(it, 'food-result-img')}<div class="food-result-info"><div class="food-result-name">${escapeHtml(it.name || '')}</div><div class="food-result-brand">${it.portion ? escapeHtml(it.portion) : Math.round(it.grams || 0) + ' g'}${it.brand ? ' · ' + escapeHtml(it.brand) : ''}</div></div><div class="food-result-kcal">${mm.kcal} kcal</div>`;
+      el.addEventListener('click', () => { closeSheet(); openPortionEditor(Object.assign({}, it), _foodSearchMealId, -1); });
+      res.appendChild(el);
+    });
+  }
+  renderFoodRecents();
   setTimeout(() => inp && inp.focus(), 100);
   function renderFoodResults(products, stillLoading) {
     res.innerHTML = '';
@@ -18773,10 +18864,7 @@ function openFoodSearch(mealId) {
   inp.addEventListener('input', () => {
     clearTimeout(_foodSearchTimer);
     const q = inp.value.trim();
-    if (q.length < 2) {
-      res.innerHTML = '<div class="food-loader">Escribe al menos 2 letras para buscar</div>';
-      return;
-    }
+    if (q.length < 2) { renderFoodRecents(); return; }
     // Pintado inmediato de mis alimentos + base local; lo online llega después
     const locals = [...customFoodSearch(q), ...localFoodSearch(q)];
     if (locals.length) renderFoodResults(locals, true);
@@ -19322,7 +19410,7 @@ function openPortionEditor(item, mealId, index) {
       <div style="flex:1;min-width:0;">
         ${hasPhoto
           ? `<div class="portion-title">${escapeHtml(item.name)}</div>`
-          : `<input type="text" class="portion-title-input" id="portion-name" value="${escapeHtml(item.name)}" maxlength="80" title="Toca para renombrar"/>`}
+          : `<input type="text" class="portion-title-input" id="portion-name" value="${escapeHtml(item.name)}" maxlength="80" title="Toca para renombrar" aria-label="Nombre del alimento"/>`}
         <div class="portion-brand">${escapeHtml(item.brand || '—')}</div>
         <button class="portion-save-mine" id="portion-save-mine"><svg class="mini-ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Guardar en mis alimentos</button>
       </div>
@@ -19337,8 +19425,8 @@ function openPortionEditor(item, mealId, index) {
       <div>
         <label style="font-size:12px;color:var(--text-3);display:block;margin-bottom:6px;">Cantidad</label>
         <div class="portion-row">
-          <input type="number" class="portion-input" id="portion-grams" value="${item.grams || 100}" min="1" step="1"/>
-          <select class="portion-select" id="portion-unit">
+          <input type="number" class="portion-input" id="portion-grams" inputmode="decimal" aria-label="Cantidad" value="${item.grams || 100}" min="1" step="1"/>
+          <select class="portion-select" id="portion-unit" aria-label="Unidad">
             <option value="1">g</option>
             ${naturalUnits(item).map(u => `<option value="${u.g}">${u.label} (${u.g}g)</option>`).join('')}
             <option value="100">porción (100g)</option>
@@ -19352,7 +19440,7 @@ function openPortionEditor(item, mealId, index) {
         <div class="portion-preview-item"><div class="portion-preview-num" id="pv-g">0</div><div class="portion-preview-lbl">G (g)</div></div>
       </div>
       ${mealId === '__dish__' ? '' : fitHtml(item, mealId, index, mealId)}
-      <div style="display:flex;gap:8px;margin-top:8px;">
+      <div class="portion-bar">
         ${!isNew ? '<button class="btn-secondary" id="portion-del" style="flex:1;">Eliminar</button>' : ''}
         <button class="btn-primary" id="portion-save" style="flex:2;">${isNew ? 'Añadir' : 'Guardar'}</button>
       </div>
@@ -19543,72 +19631,171 @@ function stopWebScanner() {
   }
 }
 
+// Lector de códigos: el nativo donde sí funciona (Chrome en Android) y, donde no —iPhone y iPad:
+// Safari no trae BarcodeDetector o lo trae roto—, ZXing en WebAssembly servido desde la propia app.
+const SCAN_FORMATS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf'];
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let _zxApi = null;
+function loadZxing() {
+  if (_zxApi) return _zxApi;
+  _zxApi = new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = 'lib/barcode/ponyfill.js';
+    sc.onload = () => {
+      try {
+        const api = window.BarcodeDetectionAPI;
+        api.setZXingModuleOverrides({ locateFile: (path, prefix) => /\.wasm$/.test(path) ? 'lib/barcode/' + path : prefix + path });
+        res(api);
+      } catch (e) { rej(e); }
+    };
+    sc.onerror = () => { _zxApi = null; rej(new Error('zxing')); };
+    document.head.appendChild(sc);
+  });
+  return _zxApi;
+}
+async function scanDetector() {
+  if (!IS_IOS && 'BarcodeDetector' in window) {
+    try {
+      const sup = await BarcodeDetector.getSupportedFormats();
+      if (sup.includes('ean_13')) return new BarcodeDetector({ formats: SCAN_FORMATS.filter(f => sup.includes(f)) });
+    } catch (e) {}
+  }
+  const api = await loadZxing();
+  const det = new api.BarcodeDetector({ formats: SCAN_FORMATS }); det._zx = true;
+  return det;
+}
+// Cuadro de imagen para ZXing: se copia a un lienzo propio (sirve en cualquier iPhone, sin OffscreenCanvas),
+// recortado a la franja central en vertical y a un máximo de 1600 px para que lea rápido
+let _scanCv = null;
+function scanGrab(src, sw, sh, crop) {
+  _scanCv = _scanCv || document.createElement('canvas');
+  let sy = 0, h = sh;
+  if (crop && sh > sw) { h = Math.round(sh * 0.6); sy = Math.round((sh - h) / 2); }
+  const k = Math.min(1, 1600 / Math.max(sw, h));
+  _scanCv.width = Math.max(1, Math.round(sw * k)); _scanCv.height = Math.max(1, Math.round(h * k));
+  const ctx = _scanCv.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(src, 0, sy, sw, h, 0, 0, _scanCv.width, _scanCv.height);
+  return ctx.getImageData(0, 0, _scanCv.width, _scanCv.height);
+}
+function scanLoadImg(file) {
+  return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { res(im); setTimeout(() => URL.revokeObjectURL(u), 2000); }; im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('img')); }; im.src = u; });
+}
+// Leer el código de una foto (respaldo cuando la cámara en vivo no abre o no enfoca)
+async function scanFromPhoto(file) {
+  const det = await scanDetector();
+  let src = file;
+  try {
+    const im = await scanLoadImg(file);
+    src = det._zx ? scanGrab(im, im.naturalWidth, im.naturalHeight, false) : im;
+  } catch (e) {}
+  const codes = await det.detect(src);
+  return codes && codes.length && codes[0].rawValue ? String(codes[0].rawValue).trim() : '';
+}
+function scanExtrasHtml() {
+  return `<div class="scan-alt"><label class="btn-secondary scan-photo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Tomar foto del código</span><input type="file" id="scan-photo" accept="image/*" capture="environment" hidden></label></div>
+    <div class="scan-manual"><input type="text" class="food-search-input" id="manual-barcode" placeholder="O escribe el código" inputmode="numeric" autocomplete="off"/><button class="btn-secondary" id="manual-scan-btn">Buscar</button></div>`;
+}
+function scanWireExtras(status) {
+  bindManualBarcode();
+  const ph = document.getElementById('scan-photo');
+  if (ph) ph.addEventListener('change', async () => {
+    const f = ph.files && ph.files[0]; if (!f) return;
+    if (status) status.textContent = t('Leyendo la foto…');
+    let bc = '';
+    try { bc = await scanFromPhoto(f); } catch (e) {}
+    ph.value = '';
+    if (bc) { stopWebScanner(); handleScannedBarcode(bc); }
+    else if (status) status.textContent = t('No se vio un código en la foto. Acércalo, con buena luz y sin reflejos, o escríbelo abajo.');
+  });
+}
+function scanCamError(e) {
+  const n = (e && e.name) || '';
+  if (n === 'NotAllowedError' || n === 'SecurityError') return IS_IOS
+    ? t('La cámara está bloqueada para Rutinal. En el iPhone: Ajustes → Apps → Safari → Cámara → Permitir. Luego vuelve a abrir el escáner, o toma una foto del código.')
+    : t('La cámara está bloqueada. Dale permiso de cámara a Rutinal en los ajustes del navegador, o toma una foto del código.');
+  if (n === 'NotFoundError' || n === 'OverconstrainedError') return t('No se encontró la cámara trasera. Toma una foto del código o escríbelo abajo.');
+  if (n === 'NotReadableError') return t('Otra app está usando la cámara. Ciérrala y vuelve a intentar, o toma una foto del código.');
+  return t('No se pudo abrir la cámara. Toma una foto del código o escríbelo abajo.');
+}
+
 async function openBarcodeScanner() {
   window._pendingScanMeal = _foodSearchMealId || 'lunch';
   // 1) Puente nativo Android (CameraX + ML Kit), si el APK lo incluye
   if (window.Android && typeof window.Android.openBarcodeScanner === 'function') {
     try { window.Android.openBarcodeScanner(); return; } catch (e) {}
   }
-  // 2) Escáner web: cámara del WebView + BarcodeDetector
-  const canWebScan = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && 'BarcodeDetector' in window);
-  if (canWebScan) {
-    const body = `
-      <div style="position:relative;border-radius:12px;overflow:hidden;background:#000;">
-        <video id="scan-video" playsinline autoplay muted style="width:100%;height:280px;object-fit:cover;display:block;"></video>
-        <div style="position:absolute;left:10%;right:10%;top:38%;height:24%;border:2px solid rgba(255,255,255,0.85);border-radius:10px;box-shadow:0 0 0 2000px rgba(0,0,0,0.25);pointer-events:none;"></div>
-      </div>
-      <div id="scan-status" style="text-align:center;color:var(--text-3);font-size:13px;margin-top:10px;">Apunta al código de barras</div>
-      <div style="display:flex;gap:8px;margin-top:12px;">
-        <input type="text" class="food-search-input" id="manual-barcode" placeholder="O escribe el código" inputmode="numeric" style="flex:1;margin:0;"/>
-        <button class="btn-secondary" id="manual-scan-btn">Buscar</button>
-      </div>`;
-    openSheet('Escanear código', body);
-    bindManualBarcode();
-    const video = document.getElementById('scan-video');
-    const status = document.getElementById('scan-status');
-    const gen = _webScanGen;
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
-        audio: false,
-      });
-      // Si el usuario cerró el sheet mientras respondía el diálogo de permiso,
-      // apagar el stream recién obtenido en vez de dejar la cámara encendida.
-      if (gen !== _webScanGen) {
-        try { stream.getTracks().forEach(t => t.stop()); } catch (e2) {}
-        return;
-      }
-      _webScanStream = stream;
-      video.srcObject = _webScanStream;
-      await video.play().catch(() => {});
-      const detector = new BarcodeDetector({
-        formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf'],
-      });
-      _webScanTimer = setInterval(async () => {
-        if (!_webScanStream || !video.videoWidth) return;
-        try {
-          const codes = await detector.detect(video);
-          if (codes && codes.length && codes[0].rawValue) {
-            const bc = codes[0].rawValue.trim();
-            stopWebScanner();
-            if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) {} }
-            handleScannedBarcode(bc);
-          }
-        } catch (e) { /* frame no decodificable, seguir */ }
-      }, 280);
-    } catch (e) {
-      stopWebScanner();
-      if (status) status.textContent = 'No se pudo abrir la cámara. Revisa el permiso de cámara de la app, o escribe el código abajo.';
-    }
+  // 2) Escáner web con la cámara en vivo
+  const canCam = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  openSheet('Escanear código', `
+    <div class="scan-box"${canCam ? '' : ' hidden'}>
+      <video id="scan-video" playsinline autoplay muted></video>
+      <div class="scan-frame"><i></i></div>
+      <button class="scan-torch" id="scan-torch" hidden aria-label="Linterna"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8l-1 6 2 3v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9l2-3z"/><path d="M12 12v3"/></svg></button>
+    </div>
+    <div id="scan-status" class="scan-status" role="status">${canCam ? 'Abriendo la cámara…' : 'Este navegador no deja usar la cámara en vivo. Toma una foto del código o escríbelo.'}</div>
+    ${scanExtrasHtml()}`);
+  const video = document.getElementById('scan-video');
+  const status = document.getElementById('scan-status');
+  scanWireExtras(status);
+  if (!canCam) return;
+  const gen = _webScanGen;
+  let stream = null;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+      audio: false,
+    });
+  } catch (e) {
+    if (gen !== _webScanGen) return;
+    stopWebScanner();
+    const box = video && video.closest('.scan-box'); if (box) box.hidden = true;
+    if (status) { status.textContent = scanCamError(e); status.classList.add('warn'); }
     return;
   }
-  // 3) Último recurso: entrada manual
-  const body = `
-    <p style="color:var(--text-3);font-size:13px;margin-bottom:12px;">Tu dispositivo no soporta el escáner con cámara. Introduce el código manualmente:</p>
-    <input type="text" class="food-search-input" id="manual-barcode" placeholder="Código de barras" inputmode="numeric"/>
-    <button class="btn-primary" id="manual-scan-btn" style="width:100%;">Buscar</button>`;
-  openSheet('Código de barras', body);
-  bindManualBarcode();
+  // Si el usuario cerró el sheet mientras respondía el diálogo de permiso,
+  // apagar el stream recién obtenido en vez de dejar la cámara encendida.
+  if (gen !== _webScanGen) { try { stream.getTracks().forEach(t2 => t2.stop()); } catch (e2) {} return; }
+  _webScanStream = stream;
+  video.srcObject = stream;
+  await video.play().catch(() => {});
+  // Enfoque continuo y un poco de zoom: en iPhones con varias cámaras el código queda borroso de cerca
+  const track = stream.getVideoTracks()[0];
+  try {
+    const caps = track.getCapabilities ? track.getCapabilities() : {}, adv = {};
+    if (caps.focusMode && caps.focusMode.includes('continuous')) adv.focusMode = 'continuous';
+    if (caps.zoom && caps.zoom.max >= 2) adv.zoom = Math.max(caps.zoom.min || 1, Math.min(2, caps.zoom.max));
+    if (Object.keys(adv).length) await track.applyConstraints({ advanced: [adv] });
+    if (caps.torch) {
+      const tb = document.getElementById('scan-torch'); let on = false;
+      if (tb) { tb.hidden = false; tb.addEventListener('click', async () => { on = !on; try { await track.applyConstraints({ advanced: [{ torch: on }] }); tb.classList.toggle('on', on); } catch (e) {} }); }
+    }
+  } catch (e) {}
+  if (status) status.textContent = t('Preparando el lector…');
+  let detector = null;
+  try { detector = await scanDetector(); }
+  catch (e) {
+    if (gen !== _webScanGen) return;
+    if (status) { status.textContent = t('No se pudo cargar el lector (revisa tu conexión). Toma una foto del código o escríbelo abajo.'); status.classList.add('warn'); }
+    return;
+  }
+  if (gen !== _webScanGen) return;
+  if (status) status.textContent = t('Apunta al código de barras');
+  const t0 = Date.now(); let hinted = false, busy = false;
+  _webScanTimer = setInterval(async () => {
+    if (busy || !_webScanStream || !video.videoWidth) return;
+    busy = true;
+    try {
+      const codes = await detector.detect(detector._zx ? scanGrab(video, video.videoWidth, video.videoHeight, true) : video);
+      if (gen === _webScanGen && codes && codes.length && codes[0].rawValue) {
+        const bc = String(codes[0].rawValue).trim();
+        stopWebScanner();
+        if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) {} }
+        handleScannedBarcode(bc);
+        return;
+      }
+    } catch (e) { /* frame no decodificable, seguir */ }
+    busy = false;
+    if (!hinted && Date.now() - t0 > 9000 && status && gen === _webScanGen) { hinted = true; status.textContent = t('¿No lo lee? Aleja un poco el teléfono, busca buena luz y que el código quepa en el recuadro. También puedes tomarle foto.'); }
+  }, 200);
 }
 
 function bindManualBarcode() {

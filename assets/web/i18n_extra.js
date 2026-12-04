@@ -9621,6 +9621,91 @@ window.__I18N_EXTRA = {
    "pt-BR": "Toque em «Criar rotina nova» para montá-la.",
    "fr": "Touchez « Créer une nouvelle routine » pour la créer."
   },
+  "Leyendo la foto…": {
+   "en": "Reading the photo…",
+   "pt-BR": "Lendo a foto…",
+   "fr": "Lecture de la photo…"
+  },
+  "No se vio un código en la foto. Acércalo, con buena luz y sin reflejos, o escríbelo abajo.": {
+   "en": "No barcode found in the photo. Get closer, with good light and no glare, or type it below.",
+   "pt-BR": "Nenhum código encontrado na foto. Aproxime, com boa luz e sem reflexos, ou digite abaixo.",
+   "fr": "Aucun code trouvé sur la photo. Rapprochez-vous, avec une bonne lumière et sans reflets, ou saisissez-le ci-dessous."
+  },
+  "La cámara está bloqueada para Rutinal. En el iPhone: Ajustes → Apps → Safari → Cámara → Permitir. Luego vuelve a abrir el escáner, o toma una foto del código.": {
+   "en": "The camera is blocked for Rutinal. On iPhone: Settings → Apps → Safari → Camera → Allow. Then reopen the scanner, or take a photo of the barcode.",
+   "pt-BR": "A câmera está bloqueada para o Rutinal. No iPhone: Ajustes → Apps → Safari → Câmera → Permitir. Depois abra o leitor de novo, ou tire uma foto do código.",
+   "fr": "La caméra est bloquée pour Rutinal. Sur iPhone : Réglages → Apps → Safari → Appareil photo → Autoriser. Rouvrez ensuite le scanner, ou prenez le code en photo."
+  },
+  "La cámara está bloqueada. Dale permiso de cámara a Rutinal en los ajustes del navegador, o toma una foto del código.": {
+   "en": "The camera is blocked. Allow camera access for Rutinal in your browser settings, or take a photo of the barcode.",
+   "pt-BR": "A câmera está bloqueada. Dê permissão de câmera ao Rutinal nas configurações do navegador, ou tire uma foto do código.",
+   "fr": "La caméra est bloquée. Autorisez la caméra pour Rutinal dans les réglages du navigateur, ou prenez le code en photo."
+  },
+  "No se encontró la cámara trasera. Toma una foto del código o escríbelo abajo.": {
+   "en": "The rear camera wasn't found. Take a photo of the barcode or type it below.",
+   "pt-BR": "A câmera traseira não foi encontrada. Tire uma foto do código ou digite abaixo.",
+   "fr": "Caméra arrière introuvable. Prenez le code en photo ou saisissez-le ci-dessous."
+  },
+  "Otra app está usando la cámara. Ciérrala y vuelve a intentar, o toma una foto del código.": {
+   "en": "Another app is using the camera. Close it and try again, or take a photo of the barcode.",
+   "pt-BR": "Outro app está usando a câmera. Feche-o e tente de novo, ou tire uma foto do código.",
+   "fr": "Une autre app utilise la caméra. Fermez-la et réessayez, ou prenez le code en photo."
+  },
+  "No se pudo abrir la cámara. Toma una foto del código o escríbelo abajo.": {
+   "en": "The camera couldn't be opened. Take a photo of the barcode or type it below.",
+   "pt-BR": "Não foi possível abrir a câmera. Tire uma foto do código ou digite abaixo.",
+   "fr": "Impossible d'ouvrir la caméra. Prenez le code en photo ou saisissez-le ci-dessous."
+  },
+  "Abriendo la cámara…": {
+   "en": "Opening the camera…",
+   "pt-BR": "Abrindo a câmera…",
+   "fr": "Ouverture de la caméra…"
+  },
+  "Este navegador no deja usar la cámara en vivo. Toma una foto del código o escríbelo.": {
+   "en": "This browser doesn't allow the live camera. Take a photo of the barcode or type it.",
+   "pt-BR": "Este navegador não permite a câmera ao vivo. Tire uma foto do código ou digite.",
+   "fr": "Ce navigateur ne permet pas la caméra en direct. Prenez le code en photo ou saisissez-le."
+  },
+  "Preparando el lector…": {
+   "en": "Getting the reader ready…",
+   "pt-BR": "Preparando o leitor…",
+   "fr": "Préparation du lecteur…"
+  },
+  "No se pudo cargar el lector (revisa tu conexión). Toma una foto del código o escríbelo abajo.": {
+   "en": "The reader couldn't load (check your connection). Take a photo of the barcode or type it below.",
+   "pt-BR": "Não foi possível carregar o leitor (verifique sua conexão). Tire uma foto do código ou digite abaixo.",
+   "fr": "Le lecteur n'a pas pu se charger (vérifiez votre connexion). Prenez le code en photo ou saisissez-le ci-dessous."
+  },
+  "Apunta al código de barras": {
+   "en": "Point at the barcode",
+   "pt-BR": "Aponte para o código de barras",
+   "fr": "Visez le code-barres"
+  },
+  "¿No lo lee? Aleja un poco el teléfono, busca buena luz y que el código quepa en el recuadro. También puedes tomarle foto.": {
+   "en": "Not reading? Move the phone back a little, find good light and fit the barcode in the frame. You can also take a photo.",
+   "pt-BR": "Não lê? Afaste um pouco o celular, procure boa luz e encaixe o código no quadro. Você também pode tirar uma foto.",
+   "fr": "Il ne lit pas ? Éloignez un peu le téléphone, cherchez une bonne lumière et cadrez le code. Vous pouvez aussi le prendre en photo."
+  },
+  "Tomar foto del código": {
+   "en": "Take a photo of the barcode",
+   "pt-BR": "Tirar foto do código",
+   "fr": "Prendre le code en photo"
+  },
+  "Linterna": {
+   "en": "Flashlight",
+   "pt-BR": "Lanterna",
+   "fr": "Lampe torche"
+  },
+  "Recientes": {
+   "en": "Recent",
+   "pt-BR": "Recentes",
+   "fr": "Récents"
+  },
+  "Nombre del alimento": {
+   "en": "Food name",
+   "pt-BR": "Nome do alimento",
+   "fr": "Nom de l'aliment"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",
