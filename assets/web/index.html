@@ -2878,13 +2878,37 @@
   .pkg-sec-h .btn-secondary { flex: none; width: auto; padding: 7px 12px; font-size: 13px; }
   .pkg-sec-h > div { min-width: 0; }
   .pkg-card { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 12px; margin-bottom: 8px; }
-  .pkg-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .pkg-h b { font-size: 15px; } .pkg-h small { font-size: 12px; color: var(--text-3); white-space: nowrap; }
+  .pkg-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .pkg-h b { font-size: 15px; min-width: 0; overflow-wrap: anywhere; } .pkg-h small { font-size: 12px; color: var(--text-3); white-space: nowrap; }
   .pkg-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 10px 0; }
   .pkg-week span { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border-radius: 10px; background: var(--surface-2); min-width: 0; }
   .pkg-week span.on { background: var(--text); color: var(--bg); }
   .pkg-week i { font-style: normal; font-size: 10px; font-weight: 700; opacity: .75; }
   .pkg-week b { font-size: 10px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pkg-week span:not(.on) b { color: var(--text-3); font-weight: 500; }
+  /* Grupos de rutinas (Gym del atleta y Biblioteca) */
+  .gym-grp { margin-bottom: 10px; }
+  .gym-grp-h { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-2); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+  .gym-grp-t { flex: 1; min-width: 0; } .gym-grp-t b { display: block; font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gym-grp-t small { display: block; font-size: 12px; color: var(--text-3); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gym-grp-on { flex: none; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--text); color: var(--bg); }
+  .gym-grp-h svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--text-3); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
+  .gym-grp.open .gym-grp-h svg { transform: rotate(180deg); }
+  .gym-grp-b { margin: 8px 0 14px 8px; padding-left: 10px; border-left: 2px solid var(--border); }
+  .gym-grp-b .pkg-week { margin: 0 0 8px; } .gym-grp-b .gym-routine:last-child { margin-bottom: 0; }
+  .gym-grp-btns { display: flex; gap: 8px; margin-bottom: 8px; } .gym-grp-btns button { flex: 1; width: auto; margin: 0; padding: 10px 12px; font-size: 14px; }
+  .gym-grp-loose { font-size: 12px; font-weight: 700; color: var(--text-3); margin: 16px 2px 8px; }
+  .gym-week-g { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 0; }
+  .gym-week-g:empty { display: none; }
+  .gym-week-gn { flex: 1; min-width: 0; font-size: 13px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .gym-week-gn b { color: var(--text); }
+  .pkg-pick { display: block; width: 100%; font: inherit; color: inherit; text-align: left; cursor: pointer; } .pkg-pick.cur { border-color: var(--text); }
+  .grp-q { margin: 0 0 8px; }
+  .grp-pick { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .grp-r { border-bottom: 1px solid var(--border); } .grp-r:last-child { border-bottom: 0; } .grp-r[hidden] { display: none; }
+  .grp-c { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 12px; cursor: pointer; }
+  .grp-c input { flex: none; width: 20px; height: 20px; accent-color: var(--text); }
+  .grp-c span { min-width: 0; } .grp-c b { display: block; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .grp-c small { display: block; font-size: 12px; color: var(--text-3); margin-top: 1px; }
+  .grp-d { display: none; padding: 0 12px 12px; } .grp-r.on .grp-d { display: block; } .grp-r.on { background: var(--surface-2); }
+  .grp-count { font-size: 12px; color: var(--text-3); margin: 8px 2px 0; }
   .pkg-row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 14px; } .pkg-row .auth-in { margin: 0; }
   .pkg-as { margin-bottom: 10px; } .pkg-as b { display: block; font-size: 14px; margin-bottom: 4px; }
   .spf-wk-nav { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px; }
@@ -10319,7 +10343,7 @@ function openAuthUserEditor(u) {
 // dispositivos. En conflicto gana lo último que llega al servidor, por documento.
 // ============================================================
 const SYNC_DATED = ['meal_log', 'gym_logs', 'habitLog', 'weight_log', 'hydration_log', 'act_log', 'steps_log'];
-const SYNC_WHOLE = ['goals', 'phases', 'cardio_goal', 'athlete_profile', 'app_prefs', 'nutri_profile', 'food_goal_kcal', 'gym_routines', 'gym_schedule', 'gym_sched_since', 'gym_missed_skip', 'habits', 'habitTimes', 'cats', 'catGoals',
+const SYNC_WHOLE = ['goals', 'phases', 'cardio_goal', 'athlete_profile', 'app_prefs', 'nutri_profile', 'food_goal_kcal', 'gym_routines', 'gym_schedule', 'gym_groups', 'gym_sched_since', 'gym_missed_skip', 'habits', 'habitTimes', 'cats', 'catGoals',
   'sch_weekday', 'sch_saturday', 'sch_sunday', 'imprevistos', 'plan', 'planTasks', 'plan_start', 'hydration_settings',
   'custom_foods', 'dishes', 'diary', 'gym_unit', 'body_unit', 'achievements', 'bestStreak', 'streak_pauses', 'pomo_settings', 'pomo_sessions'];
 const SYNC_MAX_DOC = 300000; // caracteres; documentos más grandes (p. ej. con fotos) no se suben
@@ -10782,7 +10806,7 @@ function tplBrowserHtml(list, opts) {
   const pkgs = kinds.includes('routine') && typeof tplPackages === 'function' ? tplPackages(list) : [];
   if (_tplF.k && _tplF.k !== 'week' && !shown0.some(tp => tp.kind === _tplF.k)) _tplF.k = '';
   if (_tplF.k === 'week' && !kinds.includes('routine')) _tplF.k = '';
-  // Las rutinas que forman una semana se ven en «Semanas», no sueltas
+  // Las rutinas que están en un grupo se ven en «Grupos», no sueltas
   const inPkg = tp => tp.kind === 'routine' && (tp.payload || {}).pkg;
   const byK = _tplF.k === 'week' ? [] : shown0.filter(tp => (!_tplF.k || tp.kind === _tplF.k) && !inPkg(tp)), cls = {}; shown0.forEach(tp => { cls[tp.id] = tplClass(tp); });
   const tags = []; byK.forEach(tp => { const c = cls[tp.id]; [c.prog].concat(c.tags).filter(Boolean).forEach(t2 => { if (!tags.includes(t2)) tags.push(t2); }); });
@@ -10795,9 +10819,9 @@ function tplBrowserHtml(list, opts) {
   const LBL = { routine: 'Rutinas', diet: 'Planes de comidas', targets: 'Metas', note: 'Indicaciones', goal: 'Objetivos', phase: 'Fases' };
   const NEW = { routine: '+ Rutina', diet: '+ Plan de comidas', targets: '+ Metas', note: '+ Indicaciones', goal: '+ Objetivo', phase: '+ Fases' };
   return `<div class="tpl-new"><div class="tpl-new-h">Crear</div><div class="tpl-new-b">${kinds.map(k => `<button class="tpl-nb" data-tp-new="${k}">${NEW[k] || ASG_KINDS[k]}</button>`).join('')}
-      ${kinds.includes('routine') ? '<button class="tpl-nb alt" id="tp-rx-plans">Prehechas</button><button class="tpl-nb alt" id="tp-rx-ai">Asistente</button><button class="tpl-nb alt" id="tp-rx-pdf">Importar PDF</button>' : ''}</div></div>
+      ${kinds.includes('routine') ? '<button class="tpl-nb" data-pkg-new="1">+ Grupo</button><button class="tpl-nb alt" id="tp-rx-plans">Prehechas</button><button class="tpl-nb alt" id="tp-rx-ai">Asistente</button><button class="tpl-nb alt" id="tp-rx-pdf">Importar PDF</button>' : ''}</div></div>
     ${shown0.length || pkgs.length ? `<div class="pl-f tpl-f">
-      <div class="pl-chips wrap" data-tpl-g="k"><button class="${!_tplF.k ? 'on' : ''}" data-v="">Todo</button>${kinds.filter(kc).map(k => `<button class="${_tplF.k === k ? 'on' : ''}" data-v="${k}">${LBL[k] || ASG_KINDS[k]} <small translate="no">${kc(k)}</small></button>`).join('')}${pkgs.length ? `<button class="${_tplF.k === 'week' ? 'on' : ''}" data-v="week">Semanas <small translate="no">${pkgs.length}</small></button>` : ''}</div>
+      <div class="pl-chips wrap" data-tpl-g="k"><button class="${!_tplF.k ? 'on' : ''}" data-v="">Todo</button>${kinds.filter(kc).map(k => `<button class="${_tplF.k === k ? 'on' : ''}" data-v="${k}">${LBL[k] || ASG_KINDS[k]} <small translate="no">${kc(k)}</small></button>`).join('')}${pkgs.length ? `<button class="${_tplF.k === 'week' ? 'on' : ''}" data-v="week">Grupos <small translate="no">${pkgs.length}</small></button>` : ''}</div>
       ${tags.length > 1 ? `<div class="pl-chips sub wrap" data-tpl-g="tag"><button class="${!_tplF.tag ? 'on' : ''}" data-v="">Todo</button>${tags.map(t2 => `<button class="${_tplF.tag === t2 ? 'on' : ''}" data-v="${escapeHtml(t2)}" translate="no">${escapeHtml(t2)}</button>`).join('')}</div>` : ''}
       ${_tplF.k === 'week' ? '' : `<label class="pl-sort"><span>Ordenar</span><select data-tpl-sort="1"><option value="new"${_tplF.sort === 'new' ? ' selected' : ''}>Más recientes</option><option value="name"${_tplF.sort === 'name' ? ' selected' : ''}>Nombre</option><option value="kind"${_tplF.sort === 'kind' ? ' selected' : ''}>Tipo</option></select></label>`}</div>` : ''}
     ${typeof pkgSectionHtml === 'function' ? pkgSectionHtml(list, opts) : ''}
@@ -11094,6 +11118,34 @@ function dowPickHtml(id, sel) {
 }
 function dowPickWire(id) { const el = document.getElementById(id); if (el) el.querySelectorAll('[data-dow]').forEach(b => b.addEventListener('click', () => { b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); })); }
 function dowPickValue(id) { const el = document.getElementById(id); return el ? [...el.querySelectorAll('[data-dow].on')].map(b => +b.dataset.dow) : []; }
+// Lista de rutinas con casilla para armar un grupo: las marcadas muestran sus días. Un día solo lleva una rutina
+// (al marcarlo en una se quita de las demás). rows: [{ id, name, sub }], sel: { id: [getDay…] }.
+function grpPickHtml(rows, sel) {
+  sel = sel || {};
+  return `${rows.length > 6 ? `<input class="auth-in grp-q" id="grp-q" type="search" autocomplete="off" placeholder="${escapeHtml(t('Buscar rutina'))}" aria-label="${escapeHtml(t('Buscar rutina'))}">` : ''}
+    <div class="grp-pick" id="grp-pick">${rows.map((r, i) => { const on = sel[r.id] != null; return `<div class="grp-r${on ? ' on' : ''}" data-grp-r="${escapeHtml(String(r.id))}" data-n="${escapeHtml(normalizeFoodQuery(r.name))}">
+      <label class="grp-c"><input type="checkbox"${on ? ' checked' : ''}><span><b translate="no">${escapeHtml(r.name)}</b>${r.sub ? `<small>${r.sub}</small>` : ''}</span></label>
+      <div class="grp-d">${dowPickHtml('grp-d-' + i, on ? sel[r.id] : [])}</div></div>`; }).join('')}</div>
+    <div class="grp-count" id="grp-count" aria-live="polite"></div>`;
+}
+function grpPickValue() { return [...document.querySelectorAll('#grp-pick .grp-r')].filter(r => r.querySelector('input').checked).map(r => ({ id: r.dataset.grpR, dows: dowPickValue(r.querySelector('.dow-pick').id) })); }
+function grpPickWire() {
+  const box = document.getElementById('grp-pick'); if (!box) return;
+  const count = () => { const v = grpPickValue(), nd = new Set(v.flatMap(x => x.dows)).size, el = document.getElementById('grp-count');
+    if (el) el.innerHTML = v.length ? `<span translate="no">${v.length}</span> <span>${v.length === 1 ? 'rutina' : 'rutinas'}</span>${nd ? ` · <span translate="no">${nd}</span> <span>${nd === 1 ? 'día a la semana' : 'días a la semana'}</span>` : ''}` : '<span>Marca las rutinas que van en el grupo.</span>';
+  };
+  box.querySelectorAll('.grp-r').forEach(r => {
+    const pick = r.querySelector('.dow-pick'); dowPickWire(pick.id);
+    r.querySelector('input').addEventListener('change', e => { r.classList.toggle('on', e.target.checked); count(); });
+    pick.querySelectorAll('[data-dow]').forEach(b => b.addEventListener('click', () => {
+      if (b.classList.contains('on')) box.querySelectorAll(`.grp-r .dow-pick [data-dow="${b.dataset.dow}"].on`).forEach(o => { if (o !== b) { o.classList.remove('on'); o.setAttribute('aria-pressed', 'false'); } });
+      count();
+    }));
+  });
+  const q = document.getElementById('grp-q');
+  if (q) q.addEventListener('input', () => { const v = normalizeFoodQuery(q.value); box.querySelectorAll('.grp-r').forEach(r => { r.hidden = !!v && !r.dataset.n.includes(v) && !r.querySelector('input').checked; }); });
+  count();
+}
 function dowText(dows) { return (dows || []).slice().sort((a, b) => DOW_ORDER.indexOf(a) - DOW_ORDER.indexOf(b)).map(d => dowName(d, 'long')).join(', '); }
 async function openAssign(tp, forClient) {
   if (!tp) return;
@@ -11583,7 +11635,7 @@ function caProgramDows(n) { return ({ 1: [1], 2: [1, 4], 3: [1, 3, 5], 4: [1, 2,
 // Opciones de rutina: programas (plantillas con el mismo prefijo «Programa · …») y rutinas sueltas
 function caRoutineOptions(list) {
   const rs = list.filter(tp => tp.kind === 'routine');
-  // Paquetes de semana: cada rutina con sus días
+  // Grupos de rutinas: cada rutina con sus días
   const progs = (typeof tplPackages === 'function' ? tplPackages(list) : []).sort((a, b) => a.name.localeCompare(b.name, _loc()))
     .map(p => ({ v: 'p:' + p.name, label: `${p.name} · ${new Set(p.items.flatMap(it => it.dows)).size} ${t('días')}`, tps: p.items.map(it => Object.assign({}, it.tp, { payload: Object.assign({}, it.tp.payload || {}, { dows: it.dows }) })) }));
   const singles = rs.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), _loc(), { numeric: true })).map(tp => ({ v: 't:' + tp.id, label: tp.name, tps: [tp] }));
@@ -12077,7 +12129,7 @@ async function spOpenClient(l, fresh) {
   const groups = PL_GROUPS.concat(Object.keys(ASG_KINDS).filter(k => !PL_GROUPS.some(g => g[0] === k)).map(k => [k, ASG_KINDS[k]]))
     .map(([k, n]) => { const its = asg.filter(a => a.kind === k); return its.length ? `<div class="sp-box"><div class="sp-box-h"><b>${t(n)}</b><small translate="no">${its.length}</small></div>${its.map(plRow).join('')}</div>` : ''; }).join('');
   const gymPl = gymR && typeof spfDaysHtml === 'function';
-  const plans = `${gymPl ? `${spfDaysHtml(D, asg)}<button class="btn-secondary pl-week" id="sp-week-pkg">Asignar semana completa</button>` : ''}
+  const plans = `${gymPl ? `${spfDaysHtml(D, asg)}<button class="btn-secondary pl-week" id="sp-week-pkg">Asignar un grupo</button>` : ''}
     ${nutri && typeof spfFoodHtml === 'function' ? spfFoodHtml(asg) : ''}
     <div class="sp-h" style="margin-top:16px;">Todo lo asignado</div>
     <button class="btn-primary pl-assign" id="sp-assign">Asignar desde la biblioteca</button>
@@ -15117,6 +15169,117 @@ function gymTodayRoutine(dateKey) {
   return r && gymLock() && !r.assigned ? null : r;
 }
 
+// ---------- Grupos de rutinas ----------
+// gym_groups: [{ id, name, items:[{ rid, dows:[getDay…] }], createdAt }]. Un grupo guarda varias rutinas con sus
+// días; «Usar esta semana» deja la semana de Gym como dice el grupo. Una rutina puede estar en varios grupos.
+// Las rutinas que el especialista asigna juntas (payload.pkg) forman su grupo solas; ese no se edita aquí.
+function gymGroupsRaw() { const g = S.get('gym_groups', []); return Array.isArray(g) ? g : []; }
+function saveGymGroups(g) { S.set('gym_groups', g); }
+function gymGroups() {
+  const rs = gymShownRoutines(), has = new Set(rs.map(r => r.id)), ok = d => d >= 0 && d <= 6;
+  const own = gymGroupsRaw().filter(g => g && g.id && g.name).map(g => ({ id: g.id, name: String(g.name), items: (g.items || []).filter(it => it && has.has(it.rid)).map(it => ({ rid: it.rid, dows: (it.dows || []).map(Number).filter(ok) })) }));
+  const by = {};
+  rs.forEach(r => {
+    if (!r.assigned || !r.pkg) return;
+    const k = 'pkg:' + (r.assigned.by || '') + ':' + r.pkg;
+    (by[k] = by[k] || { id: k, name: String(r.pkg), by: r.assigned.by || '', ro: true, items: [] }).items.push({ rid: r.id, dows: (Array.isArray(r.dows) ? r.dows : (r.assigned.dows || [])).map(Number).filter(ok) });
+  });
+  // Dentro del grupo, las rutinas van en el orden de la semana (las que no tienen día, al final)
+  const first = it => it.dows.length ? Math.min(...it.dows.map(d => DOW_ORDER.indexOf(d))) : 9;
+  return own.concat(Object.values(by)).map(g => { g.items = g.items.map((it, i) => [it, i]).sort((a, b) => (first(a[0]) - first(b[0])) || (a[1] - b[1])).map(x => x[0]); return g; });
+}
+function gymGroupMap(g) { const m = {}; (g.items || []).forEach(it => it.dows.forEach(d => { if (m[d] == null) m[d] = it.rid; })); return m; }
+// El grupo está «en uso» cuando la semana de Gym es exactamente la suya
+function gymGroupActive(g) {
+  const m = gymGroupMap(g), s = gymSchedule();
+  return Object.keys(m).length > 0 && [0, 1, 2, 3, 4, 5, 6].every(d => (m[d] || null) === (s[String(d)] && gymRoutineById(s[String(d)]) ? s[String(d)] : null));
+}
+function gymSchedSet(m) { const s = {}; Object.keys(m).forEach(d => { s[String(d)] = m[d]; }); saveGymSchedule(s); }
+function gymGroupUse(id) {
+  const all = gymGroups(), g = all.find(x => x.id === id); if (!g) return false;
+  const m = gymGroupMap(g); if (!Object.keys(m).length) return false;
+  const cur = gymSchedule(), has = Object.keys(cur).some(d => gymRoutineById(cur[d]));
+  // La semana que tiene no está en ningún grupo: se avisa antes de cambiarla
+  if (has && !all.some(gymGroupActive) && !confirm(t('La semana que tienes ahora no está guardada en ningún grupo y se va a cambiar. ¿Continuar?'))) return false;
+  S.set('gym_sched_since', keyDate()); // con la semana nueva, las faltas se cuentan desde hoy
+  gymSchedSet(m); _gymGrpOpen[g.id] = true;
+  try { renderGym(); } catch (e) {} try { renderHoyDash(); } catch (e) {}
+  showToast(`${t('Tu semana ahora es')} «${g.name}»`);
+  return true;
+}
+// Mientras un grupo propio está en uso, la semana y el grupo son lo mismo: lo que se cambia en la semana
+// (un día de la tira, los días de una rutina) queda guardado en él. noAdd: rutina que no debe entrar al grupo.
+function gymGroupFollow(fn, noAdd) {
+  const act = gymGroups().find(g => !g.ro && gymGroupActive(g));
+  fn();
+  const raw = gymGroupsRaw(), g = act && raw.find(x => x.id === act.id); if (!g) return;
+  const s = gymSchedule(), by = {}; Object.keys(s).forEach(d => { if (gymRoutineById(s[d])) (by[s[d]] = by[s[d]] || []).push(+d); });
+  const items = (g.items || []).map(it => ({ rid: it.rid, dows: by[it.rid] || [] }));
+  Object.keys(by).forEach(rid => { if (rid !== noAdd && !items.some(it => it.rid === rid)) items.push({ rid, dows: by[rid] }); });
+  g.items = items; saveGymGroups(raw);
+}
+function gymGroupAdd(name, items) {
+  const list = gymGroupsRaw(), have = list.map(g => g.name), base = String(name || '').trim().slice(0, 50) || t('Grupo'); let n = base, k = 2;
+  while (have.includes(n)) n = `${base} (${k++})`;
+  const g = { id: uid(), name: n, items: items.map(it => ({ rid: it.rid, dows: (it.dows || []).map(Number) })), createdAt: Date.now() };
+  list.push(g); saveGymGroups(list); _gymGrpOpen[g.id] = true; return g;
+}
+// Nombre corto para la tira de la semana: sin el prefijo del grupo y sin lo que va después de « · »
+function gymShortName(r, grp) {
+  let n = String((r && r.name) || ''); const pre = grp || (r && r.pkg) || '';
+  if (pre && n.indexOf(pre + ' · ') === 0) n = n.slice(pre.length + 3); else n = n.split(' · ')[0];
+  return n;
+}
+function gymGroupWeekHtml(g) {
+  const m = gymGroupMap(g);
+  return `<div class="pkg-week">${DOW_ORDER.map(d => { const r = m[d] ? gymRoutineById(m[d]) : null; return `<span class="${r ? 'on' : ''}"><i>${escapeHtml(dowName(d))}</i><b translate="no"${r ? '' : ' aria-label="' + escapeHtml(t('Descanso')) + '"'}>${r ? escapeHtml(gymShortName(r, g.name)) : '—'}</b></span>`; }).join('')}</div>`;
+}
+function gymGroupMeta(g) {
+  const n = g.items.length, nd = Object.keys(gymGroupMap(g)).length;
+  return `<span translate="no">${n}</span> <span>${n === 1 ? 'rutina' : 'rutinas'}</span>${nd ? ` · <span translate="no">${nd}</span> <span>${nd === 1 ? 'día a la semana' : 'días a la semana'}</span>` : ''}${g.by ? ` · <span>de</span> <span translate="no">${escapeHtml(g.by)}</span>` : ''}`;
+}
+let _gymGrpOpen = {};
+// Crear o editar un grupo: nombre, rutinas (con casilla) y los días de cada una. Uno nuevo empieza con la semana actual.
+function openGymGroupEditor(id) {
+  const raw = gymGroupsRaw(), g = id ? gymGroups().find(x => x.id === id && !x.ro) : null, rs = gymShownRoutines(), sel = {};
+  if (g) g.items.forEach(it => { sel[it.rid] = it.dows; });
+  else { const s = gymSchedule(); Object.keys(s).forEach(d => { if (gymRoutineById(s[d])) (sel[s[d]] = sel[s[d]] || []).push(+d); }); }
+  const wasAct = !!(g && gymGroupActive(g)), fromWeek = !g && Object.keys(sel).length > 0;
+  const rows = rs.slice().sort((a, b) => (sel[b.id] != null) - (sel[a.id] != null)).map(r => ({ id: r.id, name: r.name, sub: `<span translate="no">${r.exercises.length}</span> <span>${r.exercises.length === 1 ? 'ejercicio' : 'ejercicios'}</span>${r.assigned && r.assigned.by ? ` · <span translate="no">${escapeHtml(r.assigned.by)}</span>` : ''}` }));
+  openSheet(g ? t('Editar grupo') : t('Nuevo grupo'), `
+    <label class="auth-field"><span>Nombre del grupo</span><input class="auth-in" id="gg-name" maxlength="50" value="${escapeHtml(g ? g.name : '')}" placeholder="${escapeHtml(t('Ej. Semana A, Fase 1, Volumen'))}"></label>
+    <div class="sp-sub" style="margin:2px 0 10px;">${fromWeek ? 'Empieza con tu semana de ahora. Agrega o quita rutinas y marca sus días.' : 'Marca las rutinas del grupo y los días de cada una. Los días son opcionales.'}</div>
+    ${rows.length ? grpPickHtml(rows, sel) : '<div class="empty">Primero agrega algunas rutinas.</div>'}
+    ${g ? '<button class="btn-danger" id="gg-del" style="width:100%;margin-top:14px;">Eliminar grupo</button><div class="lk-d" style="margin:6px 0 0;text-align:center;">Tus rutinas no se borran.</div>' : ''}
+    <div class="auth-msg" id="gg-msg"></div>`, rows.length ? () => {
+    const msg = document.getElementById('gg-msg'), name = document.getElementById('gg-name').value.trim().replace(/\s+/g, ' ');
+    if (!name) { msg.textContent = t('Ponle nombre al grupo.'); document.getElementById('gg-name').focus(); return; }
+    if (gymGroups().some(x => x.id !== (g && g.id) && x.name.toLowerCase() === name.toLowerCase())) { msg.textContent = t('Ya tienes un grupo con ese nombre.'); return; }
+    const val = grpPickValue(); if (!val.length) { msg.textContent = t('Elige al menos una rutina.'); return; }
+    const items = val.map(v => ({ rid: v.id, dows: v.dows })), i = g ? raw.findIndex(x => x.id === g.id) : -1;
+    const obj = { id: g ? g.id : uid(), name, items, createdAt: (i >= 0 && raw[i].createdAt) || Date.now() };
+    if (i >= 0) raw[i] = obj; else raw.push(obj);
+    saveGymGroups(raw); _gymGrpOpen[obj.id] = true;
+    // Si era el grupo en uso, la semana sigue a lo que se guardó
+    const m = gymGroupMap(obj); if (wasAct && Object.keys(m).length) gymSchedSet(m);
+    closeSheet(); try { renderGym(); } catch (e) {} try { renderHoyDash(); } catch (e) {}
+    showToast(t('Grupo guardado'));
+  } : null);
+  grpPickWire();
+  const del = document.getElementById('gg-del');
+  if (del) del.addEventListener('click', () => {
+    if (!confirm(t('¿Eliminar este grupo? Tus rutinas se quedan.'))) return;
+    saveGymGroups(gymGroupsRaw().filter(x => x.id !== g.id)); closeSheet(); try { renderGym(); } catch (e) {}
+  });
+}
+// Elegir qué grupo usar esta semana (desde la tira de la semana)
+function openGymGroupPick() {
+  const gs = gymGroups().filter(g => Object.keys(gymGroupMap(g)).length), act = gs.find(gymGroupActive);
+  openSheet(t('Usar un grupo'), `<div class="sp-sub" style="margin:0 0 10px;">Toca un grupo y tu semana queda con sus rutinas en sus días.</div>
+    ${gs.map(g => `<button class="pkg-card pkg-pick${act && act.id === g.id ? ' cur' : ''}" data-grp-pick="${escapeHtml(g.id)}"><div class="pkg-h"><b translate="no">${escapeHtml(g.name)}</b><small>${act && act.id === g.id ? '<span>En uso</span>' : gymGroupMeta(g)}</small></div>${gymGroupWeekHtml(g)}</button>`).join('') || '<div class="empty">Tus grupos todavía no tienen días.</div>'}`);
+  document.querySelectorAll('[data-grp-pick]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.grpPick; closeSheet(); if (!(act && act.id === id)) gymGroupUse(id); }));
+}
+
 let _gymDbPromise = null;
 function loadGymDb() {
   if (window.GYM_DB) return Promise.resolve(window.GYM_DB);
@@ -15631,14 +15794,14 @@ function renderGym() {
     if (r && lock && !r.assigned) r = null;
     return `<div class="gym-day${d === todayDow ? ' today' : ''}${r ? ' has' : ''}" data-gym-dow="${d}">
       <div class="gym-day-k">${escapeHtml(dows[d])}</div>
-      <div class="gym-day-v">${r ? escapeHtml(r.name.split(' · ')[0]) : '—'}</div>
+      <div class="gym-day-v">${r ? escapeHtml(gymShortName(r)) : '—'}</div>
     </div>`;
   }).join('');
 
   // ---- Rutinas ----
   // Si todas vienen del mismo especialista, se dice una vez en el título y no en cada tarjeta
   const bys = [...new Set(routines.map(r => r.assigned ? (r.assigned.by || '') : '-'))], oneBy = bys.length === 1 && bys[0] !== '-' ? bys[0] : null;
-  const list = routines.map(r => {
+  const row = r => {
     const days = order.filter(d => sched[String(d)] === r.id).map(d => dows[d]).join(', ');
     return `<div class="gym-routine ph" style="${gymPhotoVar(r)}" data-gym-open="${r.id}">
       ${gymMediaHtml(r.exercises[0] || {}, 44, gymIsSport(r))}
@@ -15649,16 +15812,41 @@ function renderGym() {
       </div>
       ${lock ? '' : `<button class="gym-icon-btn" data-gym-edit="${r.id}" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>`}
     </div>`;
-  }).join('');
+  };
+  // Con grupos, las rutinas salen dentro de su grupo (el que está en uso, abierto) y las demás en «Sin grupo»
+  const groups = gymGroups(), actG = groups.find(gymGroupActive), hasSched = order.some(d => sched[String(d)] && gymRoutineById(sched[String(d)]));
+  let list;
+  if (groups.length) {
+    const inG = new Set(groups.flatMap(g => g.items.map(it => it.rid)));
+    list = groups.map(g => {
+      const act = actG && actG.id === g.id, nd = Object.keys(gymGroupMap(g)).length, open = _gymGrpOpen[g.id] != null ? _gymGrpOpen[g.id] : (act || groups.length === 1);
+      const inside = g.items.map(it => routines.find(r => r.id === it.rid)).filter(Boolean);
+      return `<div class="gym-grp${open ? ' open' : ''}" data-gym-grp="${escapeHtml(g.id)}">
+        <button class="gym-grp-h" data-grp-tog="${escapeHtml(g.id)}" aria-expanded="${open}">
+          <span class="gym-grp-t"><b translate="no">${escapeHtml(g.name)}</b><small>${gymGroupMeta(g)}</small></span>
+          ${act ? '<span class="gym-grp-on">En uso</span>' : ''}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        ${open ? `<div class="gym-grp-b">${nd ? gymGroupWeekHtml(g) : ''}
+          ${(!act && nd) || !g.ro ? `<div class="gym-grp-btns">${!act && nd ? `<button class="btn-primary" data-grp-use="${escapeHtml(g.id)}">Usar esta semana</button>` : ''}${g.ro || lock ? '' : `<button class="btn-secondary" data-grp-edit="${escapeHtml(g.id)}">Editar grupo</button>`}</div>` : ''}
+          ${inside.map(row).join('') || '<div class="empty">Este grupo todavía no tiene rutinas.</div>'}</div>` : ''}
+      </div>`;
+    }).join('');
+    const loose = routines.filter(r => !inG.has(r.id));
+    if (loose.length) list += `<div class="gym-grp-loose">Sin grupo</div>${loose.map(row).join('')}`;
+  } else list = routines.map(row).join('');
+  const weekGrp = lock ? '' : `<div class="gym-week-g">${actG ? `<span class="gym-week-gn"><span>Grupo en uso:</span> <b translate="no">${escapeHtml(actG.name)}</b></span>` : ''}
+    ${!actG && hasSched && routines.length > 1 ? '<button class="h2-btn" id="gym-grp-save">Guardar semana como grupo</button>' : ''}
+    ${groups.filter(g => Object.keys(gymGroupMap(g)).length).length > (actG ? 1 : 0) ? `<button class="h2-btn" id="gym-grp-pick">${actG ? 'Cambiar' : 'Usar un grupo'}</button>` : ''}</div>`;
 
   el.innerHTML = `
     ${gymMissedHtml()}
     ${todayCard}
     ${routines.length ? `
     <h2>Semana ${lock ? '' : '<span class="gym-h2-hint">toca un día para cambiarlo</span>'}</h2>
-    <div class="gym-week">${week}</div>
+    <div class="gym-week">${week}</div>${weekGrp}
     <h2>Mis rutinas${oneBy ? ` <span class="gym-h2-by"><span>de</span> <span translate="no">${escapeHtml(oneBy)}</span></span>` : ''}
-      ${lock ? '' : `<span class="gym-h2-btns"><button class="h2-btn gym-add" id="gym-sport" aria-label="Agregar rutina: plantillas, importar PDF o nueva"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="gym-import" hidden></button><button id="gym-new" hidden></button></span>`}
+      ${lock ? '' : `<span class="gym-h2-btns">${routines.length > 1 ? '<button class="h2-btn" id="gym-grp-new">+ Grupo</button>' : ''}<button class="h2-btn gym-add" id="gym-sport" aria-label="Agregar rutina: plantillas, importar PDF o nueva"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="gym-import" hidden></button><button id="gym-new" hidden></button></span>`}
     </h2>
     ${lock && !oneBy ? `<div class="gym-lock-note"><span>Tus rutinas te las asigna</span> <b translate="no">${escapeHtml(lock.by || t('tu especialista'))}</b>.</div>` : ''}
     ${list}
@@ -15679,15 +15867,18 @@ function renderGym() {
   const pickPdf = () => inp.click();
   on('gym-import', pickPdf); on('gym-import-big', pickPdf);
   on('gym-progress', () => openGymProgress());
+  on('gym-grp-new', () => openGymGroupEditor(null)); on('gym-grp-save', () => openGymGroupEditor(null)); on('gym-grp-pick', () => openGymGroupPick());
+  el.querySelectorAll('[data-grp-tog]').forEach(b => b.addEventListener('click', () => { const g = b.closest('.gym-grp'); _gymGrpOpen[b.dataset.grpTog] = !g.classList.contains('open'); renderGym(); }));
+  el.querySelectorAll('[data-grp-use]').forEach(b => b.addEventListener('click', () => gymGroupUse(b.dataset.grpUse)));
+  el.querySelectorAll('[data-grp-edit]').forEach(b => b.addEventListener('click', () => openGymGroupEditor(b.dataset.grpEdit)));
   on('gym-hist-more', () => openGymHistory());
   on('gym-new', () => openGymEditor(null)); on('gym-new-big', () => openGymEditor(null));
   inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.value = ''; if (f) gymImportPdf(f); });
   if (!lock) el.querySelectorAll('[data-gym-dow]').forEach(d => d.addEventListener('click', () => {
     const dow = d.dataset.gymDow;
     gymPickRoutine(`${GYM_DOW()[dow]}: ¿qué rutina toca?`, id => {
-      const s = gymSchedule();
-      if (id) s[dow] = id; else delete s[dow];
-      saveGymSchedule(s); renderGym();
+      gymGroupFollow(() => { const s = gymSchedule(); if (id) s[dow] = id; else delete s[dow]; saveGymSchedule(s); });
+      renderGym();
     }, true);
   }));
   el.querySelectorAll('[data-gym-open]').forEach(c => c.addEventListener('click', (ev) => {
@@ -17273,6 +17464,11 @@ function openGymEditor(routineId, draft) {
     const s = gymSchedule();
     _gymEdit._days = Object.keys(s).filter(d => s[d] === _gymEdit.id);
   }
+  // Grupo propio en el que está (el primero, si está en varios)
+  if (_gymEdit._grp === undefined) {
+    const gs = gymGroups().filter(g => !g.ro), g0 = gs.find(g => g.items.some(it => it.rid === _gymEdit.id)), ga = isNew ? gs.find(gymGroupActive) : null;
+    _gymEdit._grp0 = g0 ? g0.id : ''; _gymEdit._grp = g0 ? g0.id : ga ? ga.id : ''; // una rutina nueva se propone para el grupo en uso
+  }
   gymDrawEditor(isNew);
 }
 function gymEditorSync() {
@@ -17282,6 +17478,7 @@ function gymEditorSync() {
   if (v('ge-name') !== undefined) _gymEdit.name = v('ge-name').trim();
   ['musculos', 'objetivo', 'periodo', 'calentamiento', 'descanso', 'notas'].forEach(k => { const x = v('ge-' + k); if (x !== undefined) _gymEdit.meta[k] = x.trim(); });
   if (v('ge-tempo') !== undefined) _gymEdit.tempo = v('ge-tempo').trim();
+  if (v('ge-grp') !== undefined) { _gymEdit._grp = v('ge-grp'); if (v('ge-grp-name') !== undefined) _gymEdit._grpName = v('ge-grp-name').trim().replace(/\s+/g, ' '); }
   if (v('ge-sport') !== undefined) { _gymEdit.meta = _gymEdit.meta || {}; if (v('ge-sport')) _gymEdit.meta.sport = v('ge-sport'); else delete _gymEdit.meta.sport; }
   try { cvEditorSync(sb, _gymEdit); } catch (e) {}
   sb.querySelectorAll('.ge-ex').forEach(row => {
@@ -17347,7 +17544,11 @@ function gymDrawEditor(isNew) {
       ${typeof SPORTS !== 'undefined' ? `<label class="fe-lbl" style="margin-top:12px;">Tipo de rutina</label><select class="field-input" id="ge-sport"><option value="">Gimnasio (peso y repeticiones)</option>${SPORTS.filter(x => !x.gym).map(x => `<option value="${x.id}"${(e.meta || {}).sport === x.id ? ' selected' : ''}>${escapeHtml(x.name)}</option>`).join('')}</select>
       <div class="lk-d" style="margin:4px 0 0;">En otros deportes se registra tiempo, distancia o rondas por serie, y al terminar queda como actividad.</div>` : ''}
       ${_gymEditTarget ? (_gymEditTarget.sub ? `<div class="lk-d" style="margin:8px 0 0;">${typeof _gymEditTarget.sub === 'function' ? _gymEditTarget.sub() : _gymEditTarget.sub}</div>` : '') : `<label class="fe-lbl" style="margin-top:12px;">Días de la semana</label>
-      <div class="chips small" id="ge-days">${order.map(d => `<div class="chip ${e._days.includes(String(d)) ? 'selected' : ''}" data-d="${d}">${escapeHtml(dows[d])}</div>`).join('')}</div>`}
+      <div class="chips small" id="ge-days">${order.map(d => `<div class="chip ${e._days.includes(String(d)) ? 'selected' : ''}" data-d="${d}">${escapeHtml(dows[d])}</div>`).join('')}</div>
+      <label class="fe-lbl" style="margin-top:12px;" for="ge-grp">Grupo</label>
+      <select class="field-input" id="ge-grp"><option value="">Sin grupo</option>${gymGroups().filter(g => !g.ro).map(g => `<option value="${escapeHtml(g.id)}"${e._grp === g.id ? ' selected' : ''} translate="no">${escapeHtml(g.name)}</option>`).join('')}<option value="__new"${e._grp === '__new' ? ' selected' : ''}>Nuevo grupo…</option></select>
+      <input class="field-input" id="ge-grp-name" maxlength="50" style="margin-top:6px;" value="${escapeHtml(e._grpName || '')}" placeholder="${escapeHtml(t('Nombre del grupo'))}" aria-label="${escapeHtml(t('Nombre del grupo'))}"${e._grp === '__new' ? '' : ' hidden'}>
+      <div class="lk-d" style="margin:4px 0 0;">Junta las rutinas de una semana en un grupo para ponerlas todas de un toque.</div>`}
       <div class="ge-grid" style="margin-top:12px;">
         <label class="ge-wide"><span>Músculos</span><input class="field-input" id="ge-musculos" value="${escapeHtml(e.meta.musculos || '')}"></label>
         <label><span>Tempo</span><input class="field-input" id="ge-tempo" value="${escapeHtml(e.tempo || '')}" placeholder="3-2-3"></label>
@@ -17374,7 +17575,9 @@ function gymDrawEditor(isNew) {
     ['warmup', 'cardio'].forEach(k => { if (Array.isArray(_gymEdit[k]) && !_gymEdit[k].length) delete _gymEdit[k]; });
     _gymEdit.exercises.forEach(ex => { if (!ex.name) ex.name = '—'; });
     const days = _gymEdit._days;
-    const clean = JSON.parse(JSON.stringify(_gymEdit)); delete clean._days; delete clean._open;
+    const clean = JSON.parse(JSON.stringify(_gymEdit)); delete clean._days; delete clean._open; delete clean._grp; delete clean._grp0; delete clean._grpName;
+    const grpSel = _gymEditTarget ? null : { to: _gymEdit._grp || '', from: _gymEdit._grp0 || '', name: _gymEdit._grpName || '' };
+    if (grpSel && grpSel.to === '__new' && !grpSel.name) { alert(t('Ponle nombre al grupo.')); return; }
     if (_gymEditTarget) { const tg = _gymEditTarget; _gymEditTarget = null; _gymEdit = null; tg.onSave(clean); return; }
     // Control de cambios: progresar cada 2–3 semanas y solo 1 variable a la vez
     const prevR = gymRoutineById(clean.id);
@@ -17401,14 +17604,29 @@ function gymDrawEditor(isNew) {
     const i = all.findIndex(x => x.id === clean.id);
     if (i >= 0) all[i] = clean; else all.push(clean);
     saveGymRoutines(all);
-    const s = gymSchedule();
-    Object.keys(s).forEach(d => { if (s[d] === clean.id && !days.includes(d)) delete s[d]; });
-    days.forEach(d => { s[d] = clean.id; });
-    saveGymSchedule(s);
+    const actG0 = gymGroups().find(g => !g.ro && gymGroupActive(g));
+    gymGroupFollow(() => {
+      const s = gymSchedule();
+      Object.keys(s).forEach(d => { if (s[d] === clean.id && !days.includes(d)) delete s[d]; });
+      days.forEach(d => { s[d] = clean.id; });
+      saveGymSchedule(s);
+    }, grpSel && actG0 && grpSel.to !== actG0.id ? clean.id : null);
+    // Grupo: si cambió, sale del anterior y entra al nuevo con los días que se marcaron aquí
+    if (grpSel && grpSel.to !== grpSel.from) {
+      const dn = days.map(Number), gl = gymGroupsRaw();
+      gl.forEach(g => { if (g.id === grpSel.from) g.items = (g.items || []).filter(it => it.rid !== clean.id); });
+      if (grpSel.to === '__new') { saveGymGroups(gl); const ex = gymGroupsRaw().find(g => g.name.toLowerCase() === grpSel.name.toLowerCase()); if (ex) { ex.items = (ex.items || []).filter(it => it.rid !== clean.id).map(it => Object.assign({}, it, { dows: (it.dows || []).filter(d => !dn.includes(+d)) })).concat([{ rid: clean.id, dows: dn }]); saveGymGroups(gymGroupsRaw().map(g => g.id === ex.id ? ex : g)); _gymGrpOpen[ex.id] = true; } else gymGroupAdd(grpSel.name, [{ rid: clean.id, dows: dn }]); }
+      else {
+        gl.forEach(g => { if (g.id === grpSel.to) { g.items = (g.items || []).filter(it => it.rid !== clean.id).map(it => Object.assign({}, it, { dows: (it.dows || []).filter(d => !dn.includes(+d)) })).concat([{ rid: clean.id, dows: dn }]); _gymGrpOpen[g.id] = true; } });
+        saveGymGroups(gl);
+      }
+    }
     _gymEdit = null;
     closeSheet(); renderGym();
   });
   const sb = document.getElementById('sheet-body');
+  const gsel = document.getElementById('ge-grp');
+  if (gsel) gsel.addEventListener('change', () => { const n = document.getElementById('ge-grp-name'); n.hidden = gsel.value !== '__new'; if (!n.hidden) n.focus(); });
   sb.querySelectorAll('#ge-days .chip').forEach(c => c.addEventListener('click', () => {
     const d = c.dataset.d;
     const k = _gymEdit._days.indexOf(d);
@@ -17474,7 +17692,7 @@ function gymDrawEditor(isNew) {
   if (dup) dup.addEventListener('click', () => {
     gymEditorSync();
     const copy = JSON.parse(JSON.stringify(_gymEdit));
-    copy.id = uid(); copy.name = copy.name + ' (copia)'; copy._days = [];
+    copy.id = uid(); copy.name = copy.name + ' (copia)'; copy._days = []; copy._grp0 = '';
     copy.exercises.forEach(x => { x.id = uid(); });
     openGymEditor(null, copy);
   });
@@ -17484,6 +17702,7 @@ function gymDrawEditor(isNew) {
     if (!confirm(t('¿Eliminar esta rutina? Tu historial de cargas se conserva.'))) return;
     saveGymRoutines(gymRoutines().filter(x => x.id !== _gymEdit.id));
     const s = gymSchedule(); Object.keys(s).forEach(d => { if (s[d] === _gymEdit.id) delete s[d]; }); saveGymSchedule(s);
+    const gl = gymGroupsRaw(); if (gl.some(g => (g.items || []).some(it => it.rid === _gymEdit.id))) saveGymGroups(gl.map(g => Object.assign({}, g, { items: (g.items || []).filter(it => it.rid !== _gymEdit.id) })));
     _gymEdit = null; closeSheet(); renderGym();
   });
 }
@@ -17934,6 +18153,8 @@ function gymProgramPreview(prog, progName, ctx) {
     const all = gymRoutines(), sch = gymSchedule(), doS = document.getElementById('pp-sched'), doG = document.getElementById('pp-goal');
     const byN = {}; rs.forEach(r => { byN[r._n] = r.id; delete r._n; all.push(r); });
     saveGymRoutines(all);
+    // Las rutinas del programa quedan juntas en un grupo, con los días del PDF
+    if (rs.length > 1) { const dw = {}; Object.entries(prog.sched).forEach(([wd, n]) => { if (byN[n]) (dw[byN[n]] = dw[byN[n]] || []).push(+wd); }); gymGroupAdd(name || t('Programa'), rs.map(r => ({ rid: r.id, dows: dw[r.id] || [] }))); }
     if (doS && doS.checked) { Object.entries(prog.sched).forEach(([wd, n]) => { if (byN[n]) sch[wd] = byN[n]; }); saveGymSchedule(sch); }
     if (doG && doG.checked) { const cg = Object.assign({}, S.get('cardio_goal', null) || {}); if (g.steps) cg.steps = g.steps; if (g.min) cg.min = g.min; S.set('cardio_goal', cg); }
     closeSheet(); try { renderGym(); } catch (e) {} try { renderHoyDash(); } catch (e) {}

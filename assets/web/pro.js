@@ -1273,7 +1273,7 @@ function rxOpenPreview(title, cfg, ctx) {
       const rs = rxToRoutines(plan, cfg, ctx && ctx.prefix);
       if (ctx && ctx.spec) {
         const sv = document.getElementById('sheet-save'); if (sv) sv.disabled = true;
-        // Se guardan como paquete de semana (cada rutina con su día); el nombre no se repite con otro paquete
+        // Se guardan como grupo (cada rutina con su día); el nombre no se repite con otro grupo
         const have = typeof tplPackages === 'function' ? tplPackages(typeof _tpls !== 'undefined' ? _tpls : []).map(p => p.name) : [];
         let pkgName = title, n = 2; while (have.includes(pkgName)) pkgName = `${title} (${n++})`;
         let rows = null;
@@ -1283,8 +1283,11 @@ function rxOpenPreview(title, cfg, ctx) {
         if (typeof openTemplates === 'function') openTemplates(ctx.forClient); return;
       }
       const all = gymRoutines(), sch = gymSchedule(), doSched = document.getElementById('rx-sched').checked;
+      const gi = rs.map(r => ({ rid: r.id, dows: r._dow != null ? [r._dow] : [] }));
       rs.forEach(r => { const dw = r._dow; delete r._dow; all.push(r); if (doSched && dw != null) sch[String(dw)] = r.id; });
       saveGymRoutines(all); if (doSched) saveGymSchedule(sch);
+      // La semana que arma la plantilla o el asistente queda guardada como grupo
+      if (rs.length > 1 && typeof gymGroupAdd === 'function') gymGroupAdd(title, gi);
       closeSheet(); try { renderGym(); } catch (e) {} try { renderHoyDash(); } catch (e) {}
     });
     const sv = document.getElementById('sheet-save'); if (sv) sv.textContent = t(ctx && ctx.spec ? 'Guardar plantillas' : 'Agregar');
@@ -4055,14 +4058,14 @@ async function spfPickDay(l, asg, D, wd, done, acts) {
     if (document.getElementById('spf-q')) paint();
   }
 }
-// «Asignar semana completa» desde su Plan: elige un paquete (o crea uno) y lo asigna a este atleta
+// «Asignar un grupo» desde su Plan: elige un grupo de rutinas y lo asigna a este atleta
 async function spfPickWeek(l) {
-  openSheet(t('Asignar semana completa'), '<div class="skel" aria-busy="true"><i class="a"></i><i></i><i class="s"></i></div>');
+  openSheet(t('Asignar un grupo'), '<div class="skel" aria-busy="true"><i class="a"></i><i></i><i class="s"></i></div>');
   let all = [];
-  try { all = await sbRest('templates?select=id,kind,name,payload,updated_at&order=updated_at.desc') || []; if (typeof _tpls !== 'undefined') _tpls = all; } catch (e) { openSheet(t('Asignar semana completa'), `<p class="auth-msg">${escapeHtml(authErr(e.code))}</p>`); return; }
+  try { all = await sbRest('templates?select=id,kind,name,payload,updated_at&order=updated_at.desc') || []; if (typeof _tpls !== 'undefined') _tpls = all; } catch (e) { openSheet(t('Asignar un grupo'), `<p class="auth-msg">${escapeHtml(authErr(e.code))}</p>`); return; }
   const pk = tplPackages(all);
-  openSheet(t('Asignar semana completa'), `<div class="sp-sub" style="margin:0 0 10px;">Elige una semana: cada rutina queda en sus días.</div>
-    ${pk.map(p => `<button class="pkg-card pkg-pick" data-pkg-pick="${escapeHtml(p.name)}"><div class="pkg-h"><b translate="no">${escapeHtml(p.name)}</b><small><span translate="no">${p.items.length}</span> <span>${p.items.length === 1 ? 'rutina' : 'rutinas'}</span></small></div>${pkgDaysHtml(p)}</button>`).join('') || '<div class="sp-empty">Todavía no tienes semanas armadas.</div>'}
+  openSheet(t('Asignar un grupo'), `<div class="sp-sub" style="margin:0 0 10px;">Elige un grupo: cada rutina queda en sus días.</div>
+    ${pk.map(p => `<button class="pkg-card pkg-pick" data-pkg-pick="${escapeHtml(p.name)}"><div class="pkg-h"><b translate="no">${escapeHtml(p.name)}</b><small><span translate="no">${p.items.length}</span> <span>${p.items.length === 1 ? 'rutina' : 'rutinas'}</span></small></div>${pkgDaysHtml(p)}</button>`).join('') || '<div class="sp-empty">Todavía no tienes grupos de rutinas.</div>'}
     <button class="btn-secondary" id="spf-wk-new" style="width:100%;margin-top:6px;">+ Armar una semana nueva</button>`);
   document.querySelectorAll('[data-pkg-pick]').forEach(b => b.addEventListener('click', () => { const p = pk.find(x => x.name === b.dataset.pkgPick); if (p) openPkgAssign(p, l); }));
   document.getElementById('spf-wk-new').addEventListener('click', () => openPkgEditor(null, all, () => spfPickWeek(l)));
@@ -4120,11 +4123,13 @@ function spfWeekHtml(D, sessions, off) {
     ${wkS.length ? wkS.map(([s, i]) => spfSessionCard(s, i)).join('') : `<div class="sp-empty">${sessions.length ? 'Sin entrenos esta semana.' : 'Aún no registra entrenamientos.'}</div>`}`;
 }
 
-// ---- Paquetes de semana: varias rutinas con sus días que se asignan juntas ----
-// Un paquete son plantillas de rutina con el mismo payload.pkg (o el mismo prefijo «Nombre · …»).
-// Cada plantilla lleva sus días en payload.dows; al asignar el paquete se crea una asignación por rutina
+// ---- Grupos de rutinas: varias rutinas con sus días que se asignan juntas ----
+// Un grupo son plantillas de rutina con el mismo payload.pkg (o el mismo prefijo «Nombre · …»).
+// Cada plantilla lleva sus días en payload.dows; al asignar el grupo se crea una asignación por rutina
 // con esos días, así la semana de Gym del atleta queda armada completa.
 function pkgStrip(name) { const s = String(name || ''), i = s.indexOf(' · '); return i > 0 ? s.slice(i + 3) : s; }
+// Nombre de la rutina dentro de su grupo: sin el prefijo del grupo si lo trae; si no, completo
+function pkgStripOf(name, grp) { const s = String(name || ''); return grp && s.indexOf(grp + ' · ') === 0 ? s.slice(grp.length + 3) : s; }
 function tplPackages(list) {
   const by = {};
   (list || []).filter(tp => tp && tp.kind === 'routine').forEach(tp => {
@@ -4150,10 +4155,10 @@ function pkgSectionHtml(list, opts) {
   const q = normalizeFoodQuery(opts.q || '');
   let pk = tplPackages(list).filter(p => !q || normalizeFoodQuery(p.name).includes(q) || p.items.some(it => normalizeFoodQuery(it.tp.name).includes(q)));
   if (_tplF.tag && _tplF.k !== 'week') { pk = pk.filter(p => p.name === _tplF.tag); if (!pk.length) return ''; }
-  return `<div class="pkg-sec"><div class="pkg-sec-h"><div><b>Paquetes de semana</b><small>Toda la semana de rutinas, con sus días, para asignarla de una vez.</small></div><button class="btn-secondary" data-pkg-new="1">+ Nuevo</button></div>
-    ${pk.length ? pk.map(p => { const nd = new Set(p.items.flatMap(it => it.dows)).size; return `<div class="pkg-card"><div class="pkg-h"><b translate="no">${escapeHtml(p.name)}</b><small><span translate="no">${p.items.length}</span> <span>${p.items.length === 1 ? 'rutina' : 'rutinas'}</span> · <span translate="no">${nd}</span> <span>${nd === 1 ? 'día' : 'días'}</span></small></div>
-      ${pkgDaysHtml(p)}<div class="tpl-btns"><button class="btn-primary" data-pkg-assign="${escapeHtml(p.name)}">Asignar semana</button><button class="btn-secondary" data-pkg-edit="${escapeHtml(p.name)}">Editar</button></div></div>`; }).join('')
-      : '<div class="sp-empty">Junta tus rutinas en un paquete: eliges la rutina de cada día y lo asignas completo.</div>'}</div>`;
+  return `<div class="pkg-sec"><div class="pkg-sec-h"><div><b>Grupos de rutinas</b><small>Varias rutinas con sus días, para asignarlas de una vez.</small></div><button class="btn-secondary" data-pkg-new="1">+ Nuevo</button></div>
+    ${pk.length ? pk.map(p => { const nd = new Set(p.items.flatMap(it => it.dows)).size; return `<div class="pkg-card"><div class="pkg-h"><b translate="no">${escapeHtml(p.name)}</b><small><span translate="no">${p.items.length}</span> <span>${p.items.length === 1 ? 'rutina' : 'rutinas'}</span> · <span translate="no">${nd}</span> <span>${nd === 1 ? 'día a la semana' : 'días a la semana'}</span></small></div>
+      ${pkgDaysHtml(p)}<div class="tpl-btns"><button class="btn-primary" data-pkg-assign="${escapeHtml(p.name)}">Asignar grupo</button><button class="btn-secondary" data-pkg-edit="${escapeHtml(p.name)}">Editar</button></div></div>`; }).join('')
+      : '<div class="sp-empty">Junta tus rutinas en un grupo: las marcas, eliges sus días y lo asignas completo.</div>'}</div>`;
 }
 function pkgWire(root, list, forClient, refresh) {
   const find = n => tplPackages(list).find(p => p.name === n);
@@ -4161,40 +4166,63 @@ function pkgWire(root, list, forClient, refresh) {
   root.querySelectorAll('[data-pkg-edit]').forEach(b => b.addEventListener('click', () => { const p = find(b.dataset.pkgEdit); if (p) openPkgEditor(p, list, refresh); }));
   root.querySelectorAll('[data-pkg-assign]').forEach(b => b.addEventListener('click', () => { const p = find(b.dataset.pkgAssign); if (p) openPkgAssign(p, forClient); }));
 }
-// Crear o editar un paquete: nombre y la rutina de cada día (se puede repetir una rutina en varios días)
+// Crear o editar un grupo: nombre, las rutinas (con casilla) y los días de cada una.
+// Una rutina suelta que marcas entra al grupo (no se duplica); si ya está en otro grupo, se copia a este.
+// Al quitarla del grupo vuelve a quedar suelta en la biblioteca.
 function openPkgEditor(pkg, list, refresh) {
-  const rts = (list || []).filter(tp => tp.kind === 'routine'), oldIds = pkg ? pkg.items.map(it => it.tp.id) : [], cur = {};
-  if (pkg) pkg.items.forEach(it => it.dows.forEach(d => { cur[d] = it.tp.id; }));
-  // Las rutinas del propio paquete primero (con su nombre corto), luego el resto
-  const opts = rts.slice().sort((a, b) => (oldIds.includes(b.id) - oldIds.includes(a.id)) || String(a.name).localeCompare(String(b.name), _loc(), { numeric: true }));
-  openSheet(pkg ? t('Editar paquete') : t('Nuevo paquete de semana'), `
-    <label class="auth-field"><span>Nombre del paquete</span><input class="auth-in" id="pk-name" maxlength="50" value="${escapeHtml(pkg ? pkg.name : '')}" placeholder="${escapeHtml(t('Ej. Hipertrofia 4 días'))}"></label>
-    <div class="sp-sub" style="margin:2px 0 8px;">Elige la rutina de cada día. Puedes repetir una rutina en varios días.</div>
-    ${rts.length ? DOW_ORDER.map(d => `<label class="pkg-row"><span>${escapeHtml(dowName(d, 'long'))}</span><select class="auth-in" data-pk-d="${d}"><option value="">${escapeHtml(t('Descanso'))}</option>${opts.map(tp => `<option value="${escapeHtml(tp.id)}"${cur[d] === tp.id ? ' selected' : ''}>${escapeHtml(oldIds.includes(tp.id) ? pkgStrip(tp.name) : tp.name)}</option>`).join('')}</select></label>`).join('')
-      : '<div class="sp-empty">Primero crea o guarda algunas rutinas como plantilla.</div>'}
-    ${pkg ? '<button class="btn-danger" id="pk-del" style="width:100%;margin-top:12px;">Eliminar paquete</button>' : ''}
+  const rts = (list || []).filter(tp => tp.kind === 'routine'), mineIds = pkg ? pkg.items.map(it => it.tp.id) : [], sel = {}, other = {};
+  if (pkg) pkg.items.forEach(it => { sel[it.tp.id] = it.dows; });
+  tplPackages(list).forEach(p => { if (!pkg || p.name !== pkg.name) p.items.forEach(it => { other[it.tp.id] = p.name; }); });
+  const exN = tp => ((tp.payload || {}).exercises || []).length;
+  // Primero las del grupo, luego las sueltas y al final las que están en otro grupo
+  const rank = tp => mineIds.includes(tp.id) ? 0 : other[tp.id] ? 2 : 1;
+  const rows = rts.slice().sort((a, b) => (rank(a) - rank(b)) || String(a.name).localeCompare(String(b.name), _loc(), { numeric: true }))
+    .map(tp => ({ id: tp.id, name: mineIds.includes(tp.id) && pkg ? pkgStripOf(tp.name, pkg.name) : tp.name, sub: `<span translate="no">${exN(tp)}</span> <span>${exN(tp) === 1 ? 'ejercicio' : 'ejercicios'}</span>${other[tp.id] ? ` · <span>se copia desde</span> <span translate="no">${escapeHtml(other[tp.id])}</span>` : ''}` }));
+  const strip = (nm, pre) => pre && String(nm).indexOf(pre + ' · ') === 0 ? String(nm).slice(pre.length + 3) : String(nm);
+  const patch = (tp, nm, pl) => sbRest('templates?id=eq.' + encodeURIComponent(tp.id), { method: 'PATCH', body: { name: nm, payload: Object.assign(pl, { name: nm }) }, headers: { Prefer: 'return=minimal' } });
+  // Deja una rutina suelta otra vez: sin grupo, sin días y sin el prefijo del grupo
+  const loose = tp => { const pl = JSON.parse(JSON.stringify(tp.payload || {})); delete pl.pkg; delete pl.dows; return patch(tp, strip(tp.name, pkg.name), pl); };
+  openSheet(pkg ? t('Editar grupo') : t('Nuevo grupo'), `
+    <label class="auth-field"><span>Nombre del grupo</span><input class="auth-in" id="pk-name" maxlength="50" value="${escapeHtml(pkg ? pkg.name : '')}" placeholder="${escapeHtml(t('Ej. Hipertrofia 4 días'))}"></label>
+    <div class="sp-sub" style="margin:2px 0 10px;">Marca las rutinas del grupo y los días de cada una. Las sueltas pasan al grupo; no se duplican.</div>
+    ${rts.length ? grpPickHtml(rows, sel) : '<div class="sp-empty">Primero crea o guarda algunas rutinas en tu biblioteca.</div>'}
+    ${pkg ? '<button class="btn-secondary" id="pk-loose" style="width:100%;margin-top:14px;">Desagrupar (las rutinas se quedan)</button><button class="btn-danger" id="pk-del" style="width:100%;margin-top:8px;">Eliminar grupo y sus rutinas</button>' : ''}
     <div class="auth-msg" id="pk-msg"></div>`, rts.length ? async () => {
     const msg = document.getElementById('pk-msg'), name = document.getElementById('pk-name').value.trim().replace(/\s+/g, ' ');
-    if (!name) { msg.textContent = t('Ponle nombre al paquete.'); return; }
-    if ((!pkg || pkg.name !== name) && tplPackages(list).some(p => p.name === name)) { msg.textContent = t('Ya tienes un paquete con ese nombre.'); return; }
-    const byT = {}; document.querySelectorAll('[data-pk-d]').forEach(s => { if (s.value) (byT[s.value] = byT[s.value] || []).push(+s.dataset.pkD); });
-    const ids = Object.keys(byT); if (!ids.length) { msg.textContent = t('Elige la rutina de al menos un día.'); return; }
-    const body = ids.map(id => { const tp = rts.find(x => x.id === id), pl = JSON.parse(JSON.stringify(tp.payload || {})), nm = `${name} · ${pkgStrip(tp.name)}`; pl.dows = byT[id]; pl.pkg = name; pl.name = nm; return { kind: 'routine', name: nm, payload: pl }; });
+    if (!name) { msg.textContent = t('Ponle nombre al grupo.'); return; }
+    if ((!pkg || pkg.name !== name) && tplPackages(list).some(p => p.name === name)) { msg.textContent = t('Ya tienes un grupo con ese nombre.'); return; }
+    const val = grpPickValue(); if (!val.length) { msg.textContent = t('Elige al menos una rutina.'); return; }
     const sv = document.getElementById('sheet-save'); if (sv) sv.disabled = true;
     try {
-      await sbRest('templates', { method: 'POST', body, headers: { Prefer: 'return=minimal' } });
-      for (const id of oldIds) await sbRest('templates?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+      const copies = [];
+      for (const v of val) {
+        const tp = rts.find(x => String(x.id) === String(v.id)); if (!tp) continue;
+        const pl = JSON.parse(JSON.stringify(tp.payload || {})); pl.pkg = name; pl.dows = v.dows;
+        if (other[tp.id]) { const nm = strip(tp.name, other[tp.id]); copies.push({ kind: 'routine', name: nm, payload: Object.assign(pl, { name: nm }) }); }
+        else await patch(tp, pkg && pkg.name !== name && strip(tp.name, pkg.name) !== tp.name ? `${name} · ${strip(tp.name, pkg.name)}` : tp.name, pl);
+      }
+      if (copies.length) await sbRest('templates', { method: 'POST', body: copies, headers: { Prefer: 'return=minimal' } });
+      const keep = val.map(v => String(v.id));
+      if (pkg) for (const it of pkg.items) if (!keep.includes(String(it.tp.id))) await loose(it.tp);
     } catch (e) { msg.textContent = authErr(e.code); if (sv) sv.disabled = false; return; }
     if (sv) sv.disabled = false;
-    showToast(t('Paquete guardado'));
+    showToast(t('Grupo guardado'));
     if (refresh) refresh(); else closeSheet();
   } : null);
-  const sv = document.getElementById('sheet-save'); if (sv) { sv.textContent = t('Guardar paquete'); sv.disabled = false; }
+  const sv = document.getElementById('sheet-save'); if (sv) sv.disabled = false;
+  grpPickWire();
+  const done = () => { if (refresh) refresh(); else closeSheet(); };
+  const un = document.getElementById('pk-loose');
+  if (un) un.addEventListener('click', async () => {
+    if (!confirm(t('¿Desagrupar? Las rutinas se quedan sueltas en tu biblioteca.'))) return;
+    try { for (const it of pkg.items) await loose(it.tp); } catch (e) {}
+    done();
+  });
   const del = document.getElementById('pk-del');
   if (del) del.addEventListener('click', async () => {
-    if (!confirm(t('¿Eliminar este paquete y sus rutinas? Lo que ya asignaste no cambia.'))) return;
-    try { for (const id of oldIds) await sbRest('templates?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); } catch (e) {}
-    if (refresh) refresh(); else closeSheet();
+    if (!confirm(t('¿Eliminar este grupo y sus rutinas? Lo que ya asignaste no cambia.'))) return;
+    try { for (const id of mineIds) await sbRest('templates?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); } catch (e) {}
+    done();
   });
 }
 // Asignar la semana completa a uno o varios atletas
@@ -4202,13 +4230,13 @@ async function openPkgAssign(pkg, forClient) {
   let clients = [];
   if (forClient) clients = [forClient];
   else { const r = await linkRpc('rutinal_my_links'); clients = r.ok ? spClients(r).filter(l => asgRoleFor(l, 'routine')) : []; }
-  openSheet(t('Asignar semana'), `<div class="lk-row"><div class="lk-top"><div class="lk-n" translate="no">${escapeHtml(pkg.name)}</div><span class="usr-badge">Paquete de semana</span></div></div>
+  openSheet(t('Asignar grupo'), `<div class="lk-row"><div class="lk-top"><div class="lk-n" translate="no">${escapeHtml(pkg.name)}</div><span class="usr-badge">Grupo de rutinas</span></div></div>
     <div class="lk-h">Atletas</div>
     ${clients.map((l, i) => `<label class="usr-check"><input type="checkbox" data-pk-c="${i}" ${forClient ? 'checked' : ''}>${l.self ? '<span class="usr-badge on">Tú</span>' : `<span translate="no">${escapeHtml(l.name || '')}</span> ${rolesBadges(l)}`}</label>`).join('') || '<div class="lk-d">No tienes atletas a los que puedas asignar rutinas.</div>'}
     <div class="lk-h">Días de cada rutina</div>
-    ${pkg.items.map((it, i) => `<div class="pkg-as"><b translate="no">${escapeHtml(pkgStrip(it.tp.name))}</b>${dowPickHtml('pk-as-' + i, it.dows)}</div>`).join('')}
+    ${pkg.items.map((it, i) => `<div class="pkg-as"><b translate="no">${escapeHtml(pkgStripOf(it.tp.name, pkg.name))}</b>${dowPickHtml('pk-as-' + i, it.dows)}</div>`).join('')}
     <label class="usr-check" style="margin-top:10px;"><input type="checkbox" id="pk-repl" checked><span>Reemplazar las rutinas que ya le asignaste</span></label>
-    <div class="fit-note" style="margin-top:4px;">Si no lo marcas, sus otras rutinas tuyas se quedan, pero dejan libres los días de este paquete.</div>
+    <div class="fit-note" style="margin-top:4px;">Si no lo marcas, sus otras rutinas tuyas se quedan, pero dejan libres los días de este grupo.</div>
     <label class="auth-field" style="margin-top:12px;"><span>Nota para el atleta (opcional)</span><input class="auth-in" id="pk-note" type="text" maxlength="300"></label>
     ${asgTtlHtml('pk-ttl')}
     <div class="auth-msg" id="pk-as-msg"></div>`, async () => {
@@ -4226,7 +4254,7 @@ async function openPkgAssign(pkg, forClient) {
         const q = 'assignments?specialist_id=eq.' + encodeURIComponent(me) + '&client_id=eq.' + encodeURIComponent(l.client_id) + '&kind=eq.routine&status=eq.active';
         if (repl) await sbRest(q, { method: 'PATCH', body: { status: 'ended' }, headers: { Prefer: 'return=minimal' } });
         else {
-          // Sus otras rutinas tuyas dejan libres los días del paquete
+          // Sus otras rutinas tuyas dejan libres los días del grupo
           const old = await sbRest(q.replace('assignments?', 'assignments?select=id,payload&')) || [];
           for (const a of old) { const ds = (a.payload || {}).dows; if (Array.isArray(ds) && ds.some(d => all.includes(+d))) await sbRest('assignments?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', body: { payload: Object.assign({}, a.payload, { dows: ds.filter(d => !all.includes(+d)) }) }, headers: { Prefer: 'return=minimal' } }); }
         }
@@ -4236,10 +4264,10 @@ async function openPkgAssign(pkg, forClient) {
         }
       }
     } catch (e) { msg.textContent = authErr(e.code); if (sv) sv.disabled = false; return; }
-    const wk = pkg.items.map((it, i) => days[i].length ? `${days[i].slice().sort((a, b) => DOW_ORDER.indexOf(a) - DOW_ORDER.indexOf(b)).map(d => dowName(d)).join(', ')}: ${pkgStrip(it.tp.name)}` : '').filter(Boolean).join(' · ');
-    for (const l of sel) { if (l.id && !l.self) { try { await ntPost(l.id, note || `${t('Te asigné la semana')} ${pkg.name}. ${wk}`, { t: 'asg', kind: 'routine', name: pkg.name }); } catch (e) {} } }
+    const wk = pkg.items.map((it, i) => days[i].length ? `${days[i].slice().sort((a, b) => DOW_ORDER.indexOf(a) - DOW_ORDER.indexOf(b)).map(d => dowName(d)).join(', ')}: ${pkgStripOf(it.tp.name, pkg.name)}` : '').filter(Boolean).join('; ');
+    for (const l of sel) { if (l.id && !l.self) { try { await ntPost(l.id, note || `${t('Te asigné el grupo')} ${pkg.name}. ${wk}`, { t: 'asg', kind: 'routine', name: pkg.name }); } catch (e) {} } }
     if (sv) sv.disabled = false;
-    showToast(t('Semana asignada'));
+    showToast(t('Grupo asignado'));
     tplDone(forClient);
   });
   const sv = document.getElementById('sheet-save'); if (sv) { sv.textContent = t('Asignar'); sv.disabled = false; }

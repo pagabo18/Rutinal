@@ -1,4 +1,5 @@
-# Paquetes de semana: varias rutinas con sus días que se asignan juntas.
+# Grupos de rutinas del especialista: varias rutinas con sus días que se asignan juntas.
+# Las rutinas sueltas entran al grupo (no se duplican); las de otro grupo se copian; al quitarlas quedan sueltas.
 import datetime
 from playwright.sync_api import sync_playwright
 exec(open('fake_links.py').read())
@@ -42,48 +43,75 @@ with sync_playwright() as p:
     login(pg, 'gabo', 'secreta9'); pg.wait_for_timeout(800); (pg.click('#sync-later') if pg.locator('#sync-later').count() else None)
     pg.evaluate("try{closeSheet()}catch(e){}; spSetMode(true)"); pg.wait_for_timeout(800)
     pg.click('nav button[data-tab="sp-templates"]'); pg.wait_for_timeout(1200)
-    check('sección de paquetes de semana', pg.locator('.pkg-sec').count() == 1 and pg.locator('.pkg-card').count() == 0)
-    pg.click('[data-pkg-new]'); pg.wait_for_timeout(500)
-    check('editor con un selector por día', pg.locator('[data-pk-d]').count() == 7)
+    tpk = lambda: sorted([(t['name'], sorted(t['payload'].get('dows', [])), t['payload'].get('pkg')) for t in TB['templates'] if (t['payload'] or {}).get('pkg')])
+    check('sección de grupos de rutinas', pg.locator('.pkg-sec').count() == 1 and pg.locator('.pkg-card').count() == 0 and 'Grupos de rutinas' in pg.inner_text('.pkg-sec'))
+    check('«+ Grupo» junto a los demás botones de crear', pg.locator('.tpl-new [data-pkg-new]').count() == 1)
+    pg.click('.pkg-sec [data-pkg-new]'); pg.wait_for_timeout(500)
+    check('editor con una casilla por rutina', pg.locator('#grp-pick .grp-r').count() == 2 and pg.locator('#grp-pick .grp-r.on').count() == 0)
     pg.fill('#pk-name', 'Semana fuerza')
-    pg.select_option('[data-pk-d="1"]', label='Full body · A'); pg.select_option('[data-pk-d="3"]', label='Torso/Pierna · Pierna A'); pg.select_option('[data-pk-d="5"]', label='Full body · A')
+    pg.click('[data-grp-r="t1"] .grp-c input'); pg.click('[data-grp-r="t1"] [data-dow="1"]'); pg.click('[data-grp-r="t1"] [data-dow="5"]')
+    pg.click('[data-grp-r="t0"] .grp-c input'); pg.click('[data-grp-r="t0"] [data-dow="3"]')
     pg.screenshot(path='/tmp/t/pkg_editor.png')
     pg.click('#sheet-save'); pg.wait_for_timeout(1500)
-    pk = sorted([(t['name'], sorted(t['payload'].get('dows', [])), t['payload'].get('pkg')) for t in TB['templates'] if (t['payload'] or {}).get('pkg')])
-    check('se guardan sus rutinas con días', pk == [('Semana fuerza · A', [1, 5], 'Semana fuerza'), ('Semana fuerza · Pierna A', [3], 'Semana fuerza')], pk)
-    check('aparece el paquete', pg.locator('.pkg-card').count() == 1)
+    check('las rutinas entran al grupo con sus días, sin duplicarse', tpk() == [('Full body · A', [1, 5], 'Semana fuerza'), ('Torso/Pierna · Pierna A', [3], 'Semana fuerza')] and len(TB['templates']) == 4, tpk())
+    check('aparece el grupo y sus rutinas ya no salen sueltas', pg.locator('.pkg-card').count() == 1 and pg.locator('.tpx.tpr').count() == 2, pg.locator('.tpx.tpr').count())
     wk = pg.evaluate("[...document.querySelectorAll('.pkg-card .pkg-week span')].map(s=>s.innerText.replace(/\\n/g,' '))")
     check('se ve la semana: lun A, mié Pierna A, vie A', wk[0] == 'Lun A' and wk[2] == 'Mié Pierna A' and wk[4] == 'Vie A' and wk[1] == 'Mar —', wk)
     pg.evaluate("document.querySelector('.pkg-sec').scrollIntoView()"); pg.wait_for_timeout(300); pg.screenshot(path='/tmp/t/pkg_card.png')
-    # Asignar la semana a Laura (reemplaza sus rutinas tuyas)
+    # Asignar el grupo a Laura (reemplaza sus rutinas tuyas)
     pg.click('[data-pkg-assign="Semana fuerza"]'); pg.wait_for_timeout(1000)
     pg.click('label.usr-check:has-text("Laura") input'); pg.wait_for_timeout(100)
     pg.screenshot(path='/tmp/t/pkg_assign.png')
     pg.click('#sheet-save'); pg.wait_for_timeout(2000)
-    act = sorted([(a['name'], sorted(a['payload'].get('dows', []))) for a in TB['assignments'] if a['kind'] == 'routine' and a['status'] == 'active'])
-    check('Laura queda con la semana del paquete', act == [('Semana fuerza · A', [1, 5]), ('Semana fuerza · Pierna A', [3])], act)
+    act = sorted([(a['name'], sorted(a['payload'].get('dows', [])), a['payload'].get('pkg')) for a in TB['assignments'] if a['kind'] == 'routine' and a['status'] == 'active'])
+    check('Laura queda con la semana del grupo (y el nombre del grupo viaja)', act == [('Full body · A', [1, 5], 'Semana fuerza'), ('Torso/Pierna · Pierna A', [3], 'Semana fuerza')], act)
     check('sus rutinas anteriores se terminan', all(a['status'] == 'ended' for a in TB['assignments'] if a['id'] in ('a1', 'a2')))
     # Se ve en su ficha, día por día
     pg.evaluate("(()=>{const l=spClients(_sp.links).find(x=>x.username==='lau'); _sp.tab='plan'; spOpenClient(l,true);})()"); pg.wait_for_timeout(1800)
     r = pg.evaluate("[...document.querySelectorAll('.spf-days .spf-dw')].map(b=>b.querySelector('.spf-dw-b b').textContent)")
-    check('ficha: lun A, mié Pierna A, vie A', r[0] == 'Semana fuerza · A' and r[2] == 'Semana fuerza · Pierna A' and r[4] == 'Semana fuerza · A' and r[3] == 'Descanso', r)
-    # Sin reemplazar: otra semana solo libera los días que choca
+    check('ficha: lun A, mié Pierna A, vie A', r[0] == 'Full body · A' and r[2] == 'Torso/Pierna · Pierna A' and r[4] == 'Full body · A' and r[3] == 'Descanso', r)
+    check('ficha: botón «Asignar un grupo»', pg.inner_text('#sp-week-pkg') == 'Asignar un grupo')
+    # Editar: renombrar y mover días cambia las mismas plantillas
     pg.click('nav button[data-tab="sp-templates"]'); pg.wait_for_timeout(1200)
     pg.click('[data-pkg-edit="Semana fuerza"]'); pg.wait_for_timeout(500)
-    pg.fill('#pk-name', 'Semana B'); pg.select_option('[data-pk-d="1"]', ''); pg.select_option('[data-pk-d="5"]', ''); pg.select_option('[data-pk-d="2"]', label='A')
+    check('el editor abre con sus rutinas y días marcados', pg.evaluate("grpPickValue().map(v=>[v.id, v.dows])") == [['t1', [1, 5]], ['t0', [3]]], pg.evaluate("grpPickValue().map(v=>[v.id, v.dows])"))
+    pg.fill('#pk-name', 'Semana B'); pg.click('[data-grp-r="t1"] [data-dow="1"]'); pg.click('[data-grp-r="t1"] [data-dow="5"]'); pg.click('[data-grp-r="t1"] [data-dow="2"]')
     pg.click('#sheet-save'); pg.wait_for_timeout(1500)
-    pk = sorted([(t['name'], sorted(t['payload'].get('dows', []))) for t in TB['templates'] if (t['payload'] or {}).get('pkg')])
-    check('editar reemplaza las rutinas del paquete', pk == [('Semana B · A', [2]), ('Semana B · Pierna A', [3])], pk)
+    check('editar cambia las mismas plantillas', tpk() == [('Full body · A', [2], 'Semana B'), ('Torso/Pierna · Pierna A', [3], 'Semana B')] and sorted(t['id'] for t in TB['templates']) == ['t0', 't1', 't2', 't3'], tpk())
     pg.click('[data-pkg-assign="Semana B"]'); pg.wait_for_timeout(1000)
     pg.click('label.usr-check:has-text("Laura") input'); pg.click('#pk-repl'); pg.wait_for_timeout(100)
     pg.click('#sheet-save'); pg.wait_for_timeout(2000)
     act = sorted([(a['name'], sorted(a['payload'].get('dows', []))) for a in TB['assignments'] if a['kind'] == 'routine' and a['status'] == 'active'])
-    check('sin reemplazar: la anterior deja libre el miércoles', act == [('Semana B · A', [2]), ('Semana B · Pierna A', [3]), ('Semana fuerza · A', [1, 5]), ('Semana fuerza · Pierna A', [])], act)
-    msgs = [n for n in TB.get('notes', []) if 'Te asigné la semana' in (n.get('body') or '')]
+    check('sin reemplazar: la anterior deja libre el miércoles', act == [('Full body · A', [1, 5]), ('Full body · A', [2]), ('Torso/Pierna · Pierna A', []), ('Torso/Pierna · Pierna A', [3])], act)
+    msgs = [n for n in TB.get('notes', []) if 'Te asigné el grupo' in (n.get('body') or '')]
     check('le avisa por el chat', len(msgs) >= 1, [n.get('body') for n in msgs][:1])
-    # Al crear un atleta, el paquete sale como programa con sus días
+    # Al crear un atleta, el grupo sale como programa con sus días
     o = pg.evaluate("caRoutineOptions(_tpls).progs.map(p=>[p.label, p.tps.map(t=>t.payload.dows)])")
-    check('crear atleta: el paquete con sus días', ['Semana B · 2 días', [[2], [3]]] in o, o)
+    check('crear atleta: el grupo con sus días', ['Semana B · 2 días', [[2], [3]]] in o, o)
+    # Una rutina que ya está en otro grupo se copia; la original se queda donde estaba
+    pg.click('.tpl-new [data-pkg-new]'); pg.wait_for_timeout(500)
+    check('avisa que se copia desde su grupo', 'se copia desde' in pg.inner_text('[data-grp-r="t1"]'))
+    pg.fill('#pk-name', 'Descarga'); pg.click('[data-grp-r="t1"] .grp-c input'); pg.click('[data-grp-r="t1"] [data-dow="6"]')
+    pg.click('#sheet-save'); pg.wait_for_timeout(1500)
+    check('copia a otro grupo', tpk() == [('Full body · A', [2], 'Semana B'), ('Full body · A', [6], 'Descarga'), ('Torso/Pierna · Pierna A', [3], 'Semana B')] and len(TB['templates']) == 5, tpk())
+    # Quitar una rutina del grupo la deja suelta otra vez
+    pg.click('[data-pkg-edit="Semana B"]'); pg.wait_for_timeout(500)
+    pg.click('[data-grp-r="t0"] .grp-c input'); pg.click('#sheet-save'); pg.wait_for_timeout(1500)
+    t0 = [t for t in TB['templates'] if t['id'] == 't0'][0]
+    check('al quitarla del grupo queda suelta', 'pkg' not in t0['payload'] and 'dows' not in t0['payload'] and t0['name'] == 'Torso/Pierna · Pierna A', t0['payload'].keys())
+    # Desagrupar: se quedan las rutinas
+    pg.click('[data-pkg-edit="Semana B"]'); pg.wait_for_timeout(500); pg.click('#pk-loose'); pg.wait_for_timeout(1500)
+    check('desagrupar conserva las rutinas', tpk() == [('Full body · A', [6], 'Descarga')] and len(TB['templates']) == 5, tpk())
+    # Grupo viejo por prefijo («Programa · Día 1»): al renombrarlo cambia el prefijo
+    TB['templates'] += [{'id': 'x%d' % i, 'owner_id': G, 'kind': 'routine', 'name': 'Programa · Día %d' % i, 'payload': dict(RT, name='Programa · Día %d' % i), 'updated_at': K(0) + 'T13:00:00Z', 'created_at': K(0) + 'T13:00:00Z'} for i in (1, 2)]
+    pg.evaluate("tabRenderers['sp-templates']()"); pg.wait_for_timeout(1500)
+    pg.click('[data-pkg-edit="Programa"]'); pg.wait_for_timeout(500)
+    check('grupo por prefijo: nombres cortos', pg.evaluate("[...document.querySelectorAll('#grp-pick .grp-r.on b')].map(b=>b.textContent)") == ['Día 1', 'Día 2'])
+    pg.fill('#pk-name', 'Fuerza 2'); pg.click('#sheet-save'); pg.wait_for_timeout(1500)
+    check('renombrar cambia el prefijo y guarda el grupo', [x for x in tpk() if x[2] == 'Fuerza 2'] == [('Fuerza 2 · Día 1', [1], 'Fuerza 2'), ('Fuerza 2 · Día 2', [4], 'Fuerza 2')], tpk())
+    # Eliminar el grupo con sus rutinas
+    pg.click('[data-pkg-edit="Fuerza 2"]'); pg.wait_for_timeout(500); pg.click('#pk-del'); pg.wait_for_timeout(1500)
+    check('eliminar grupo y sus rutinas', all(t['id'] not in ('x1', 'x2') for t in TB['templates']) and len(TB['templates']) == 5)
     check('sin errores', not errs, errs[:3])
     b.close()
-print('paquetes de semana:', sum(ok), '/', len(ok)); import sys; sys.exit(0 if all(ok) else 1)
+print('grupos del especialista:', sum(ok), '/', len(ok)); import sys; sys.exit(0 if all(ok) else 1)

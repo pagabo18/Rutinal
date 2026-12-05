@@ -198,18 +198,33 @@ Si la serie se mide en segundos (`30-45 s`, `40 s`, `1 min`) o el ejercicio es i
 ### Ficha del atleta → Entrenos: rutinas por día y por semana
 «Rutinas por día» (`spfDaysHtml`, `spfDayMap`) muestra de lunes a domingo qué rutina le toca: las tuyas (con los días de la asignación), las suyas y las de otro especialista. Al tocar un día (`spfPickDay`) eliges una de las rutinas que le asignaste o descanso; se guarda en `payload.dows` de las asignaciones y su semana de Gym se acomoda al abrir la app. «Rutinas por semana» (`spfWeeksHtml`) lista lo que registró en las últimas 8 semanas; tocar una la abre en la semana de arriba. Prueba: `tests/spdays_test.py`.
 
-### Paquetes de semana
-En Plantillas, «Paquetes de semana» (`pkgSectionHtml`, pro.js) junta varias rutinas con sus días. «+ Nuevo» (`openPkgEditor`) pide el nombre y la rutina de cada día; guarda una plantilla por rutina con `payload.pkg` y `payload.dows`. «Asignar semana» (`openPkgAssign`) crea una asignación por rutina con sus días, opcionalmente termina las rutinas que ya le habías asignado (o les quita los días que chocan) y avisa por el chat. Las rutinas prehechas que guarda el especialista quedan como paquete. Al crear un atleta, los paquetes aparecen como programas con sus días. Sin cambios en la base de datos. Prueba: `tests/pkg_test.py`.
+### Grupos de rutinas (dic 2026)
+Un grupo junta varias rutinas con sus días para no buscarlas una por una. Antes se llamaban «paquetes de semana» y solo los tenía el especialista.
+
+**Atleta (Gym).** Clave `gym_groups` (se respalda con la cuenta): `[{ id, name, items:[{ rid, dows:[getDay…] }], createdAt }]`. Una rutina puede estar en varios grupos y cada día del grupo lleva una sola rutina.
+- «Mis rutinas» muestra cada grupo como bloque que se abre (`gymGroups`, `renderGym`): su semana, «Usar esta semana» (`gymGroupUse`, deja la semana de Gym como dice el grupo y cuenta las faltas desde hoy) y «Editar grupo» (`openGymGroupEditor`). Las demás rutinas quedan en «Sin grupo».
+- Debajo de la semana: «Grupo en uso» con «Cambiar» (`openGymGroupPick`), o «Guardar semana como grupo» cuando la semana no coincide con ninguno. Un grupo está en uso cuando la semana es exactamente la suya (`gymGroupActive`).
+- Mientras un grupo propio está en uso, lo que cambias en la semana (un día de la tira o los días de una rutina) se guarda en él (`gymGroupFollow`).
+- El editor de rutina tiene el campo «Grupo» (uno existente o «Nuevo grupo…»).
+- Un PDF con programa de varios días y las plantillas o el asistente de varios días quedan guardados como grupo (`gymGroupAdd`).
+- Lo que el especialista asigna como grupo llega con `payload.pkg` y se ve agrupado, con su nombre y sin edición.
+
+**Especialista (Biblioteca).** Un grupo son plantillas de rutina con el mismo `payload.pkg` (o el mismo prefijo «Nombre · …») y sus días en `payload.dows`; sin cambios en la base de datos.
+- «+ Grupo» en «Crear» y la sección «Grupos de rutinas» (`pkgSectionHtml`, pro.js). El editor (`openPkgEditor`) es una lista con casillas y los días de cada rutina (`grpPickHtml`, la misma del atleta).
+- Las rutinas sueltas que marcas entran al grupo sin duplicarse (PATCH, conservan su id y el `src` de lo ya asignado); una que ya está en otro grupo se copia; al quitarla vuelve a quedar suelta. «Desagrupar» conserva las rutinas y «Eliminar grupo y sus rutinas» las borra.
+- «Asignar grupo» (`openPkgAssign`) crea una asignación por rutina con sus días, opcionalmente termina las rutinas que ya le habías asignado (o les quita los días que chocan) y avisa por el chat. En la ficha del atleta, «Asignar un grupo» (`spfPickWeek`). Al crear un atleta, los grupos aparecen como programas con sus días.
+
+Pruebas: `tests/grp_test.py` (atleta) y `tests/pkg_test.py` (especialista).
 
 ### Plan del atleta y permiso de crear rutinas
-La pestaña Plan de la ficha empieza con «Su semana» (`spfDaysHtml`): lunes a domingo con la rutina de cada día, sus ejercicios y miniaturas. Tocar un día (`spfPickDay`) abre una hoja con la rutina que tiene (editar ejercicios, cargas), las ya asignadas, la biblioteca con buscador, «Crear desde cero» (queda en ese día y en la biblioteca), «Prehechas» y descanso; un toque la deja puesta y avisa por el chat. «Asignar semana completa» (`spfPickWeek`) elige un paquete de semana. La asignación nueva guarda `payload.src` con la plantilla de origen.
+La pestaña Plan de la ficha empieza con «Su semana» (`spfDaysHtml`): lunes a domingo con la rutina de cada día, sus ejercicios y miniaturas. Tocar un día (`spfPickDay`) abre una hoja con la rutina que tiene (editar ejercicios, cargas), las ya asignadas, la biblioteca con buscador, «Crear desde cero» (queda en ese día y en la biblioteca), «Prehechas» y descanso; un toque la deja puesta y avisa por el chat. «Asignar un grupo» (`spfPickWeek`) elige un grupo de rutinas. La asignación nueva guarda `payload.src` con la plantilla de origen.
 
 El atleta siempre puede crear, importar (PDF) y editar sus rutinas: el permiso «Puede crear sus propias rutinas» se retiró (`gymLock()` devuelve null; la columna `links.can_own_routines` queda en la base sin uso). Si cambia un ejercicio en el entreno, el especialista lo ve como «⇄ en lugar de». Prueba: `tests/spdays_test.py`.
 
 ### Alimentación del atleta, Biblioteca e Inicio «Sin plan»
 En el Plan del atleta (nutriólogo), la tarjeta «Alimentación» (`spfFoodHtml`, pro.js) junta sus metas y su plan de comidas. «Cambiar» (`spfFoodPick`) lista tus planes y metas en filas con buscador y, antes de asignar, muestra qué reemplaza y cuántas kcal cambia; «Editar» abre el editor del plan o las metas (`spfTargetsSheet`, que también crea metas a mano sin pasar por la biblioteca).
 
-La pestaña Plantillas ahora es «Biblioteca»: botones «Crear» en chips que no se cortan, filtros que se acomodan en renglones, filas compactas (miniatura, nombre, resumen y botones chicos) y la pestaña «Semanas» con los paquetes (sus rutinas ya no salen sueltas). En Inicio, «Sin plan» lista a los atletas sin rutina (coach/fisio) o sin alimentación (nutriólogo); «Armar» abre su Plan. Pruebas: `tests/spfood_test.py`, `tests/lib_test.py`.
+La pestaña Plantillas ahora es «Biblioteca»: botones «Crear» en chips que no se cortan, filtros que se acomodan en renglones, filas compactas (miniatura, nombre, resumen y botones chicos) y la pestaña «Grupos» con los grupos de rutinas (sus rutinas ya no salen sueltas). En Inicio, «Sin plan» lista a los atletas sin rutina (coach/fisio) o sin alimentación (nutriólogo); «Armar» abre su Plan. Pruebas: `tests/spfood_test.py`, `tests/lib_test.py`.
 
 ### La rutina asignada y su plantilla
 Al asignar desde una plantilla, la asignación guarda `payload.src` (id de la plantilla) y `payload.srcAt` (su versión) con `asgWithSrc`. Si la plantilla cambia después, el Plan marca la fila con «Plantilla actualizada» (`spfSrcMark`) y la hoja de la fila ofrece «Actualizar desde «…»» (`spfSrcApply`: trae ejercicios y series, conserva días y nombre). Al editar la rutina de un atleta, el editor dice «Solo para …» y, si vino de una plantilla, ofrece «Guardar también en la plantilla». Crear una plantilla de rutina ya no menciona la pestaña Gym. Prueba: `tests/src_test.py`.

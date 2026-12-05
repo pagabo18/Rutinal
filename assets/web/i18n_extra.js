@@ -9706,6 +9706,266 @@ window.__I18N_EXTRA = {
    "pt-BR": "Nome do alimento",
    "fr": "Nom de l'aliment"
   },
+  "Buscar rutina": {
+   "en": "Search routine",
+   "pt-BR": "Buscar rotina",
+   "fr": "Rechercher une routine"
+  },
+  "Marca las rutinas que van en el grupo.": {
+   "en": "Check the routines that go in the group.",
+   "pt-BR": "Marque as rotinas que vão no grupo.",
+   "fr": "Cochez les routines du groupe."
+  },
+  "La semana que tienes ahora no está guardada en ningún grupo y se va a cambiar. ¿Continuar?": {
+   "en": "Your current week isn't saved in any group and will be replaced. Continue?",
+   "pt-BR": "A semana que você tem agora não está salva em nenhum grupo e vai mudar. Continuar?",
+   "fr": "Votre semaine actuelle n'est enregistrée dans aucun groupe et va être remplacée. Continuer ?"
+  },
+  "Tu semana ahora es": {
+   "en": "Your week is now",
+   "pt-BR": "Sua semana agora é",
+   "fr": "Votre semaine est maintenant"
+  },
+  "Grupos": {
+   "en": "Groups",
+   "pt-BR": "Grupos",
+   "fr": "Groupes"
+  },
+  "Editar grupo": {
+   "en": "Edit group",
+   "pt-BR": "Editar grupo",
+   "fr": "Modifier le groupe"
+  },
+  "Nuevo grupo": {
+   "en": "New group",
+   "pt-BR": "Novo grupo",
+   "fr": "Nouveau groupe"
+  },
+  "Nuevo grupo…": {
+   "en": "New group…",
+   "pt-BR": "Novo grupo…",
+   "fr": "Nouveau groupe…"
+  },
+  "Nombre del grupo": {
+   "en": "Group name",
+   "pt-BR": "Nome do grupo",
+   "fr": "Nom du groupe"
+  },
+  "Ej. Semana A, Fase 1, Volumen": {
+   "en": "E.g. Week A, Phase 1, Bulk",
+   "pt-BR": "Ex.: Semana A, Fase 1, Volume",
+   "fr": "Ex. Semaine A, Phase 1, Volume"
+  },
+  "Empieza con tu semana de ahora. Agrega o quita rutinas y marca sus días.": {
+   "en": "It starts with your current week. Add or remove routines and set their days.",
+   "pt-BR": "Começa com a sua semana de agora. Adicione ou tire rotinas e marque os dias.",
+   "fr": "Il part de votre semaine actuelle. Ajoutez ou retirez des routines et choisissez leurs jours."
+  },
+  "Marca las rutinas del grupo y los días de cada una. Los días son opcionales.": {
+   "en": "Check the group's routines and the days for each. Days are optional.",
+   "pt-BR": "Marque as rotinas do grupo e os dias de cada uma. Os dias são opcionais.",
+   "fr": "Cochez les routines du groupe et les jours de chacune. Les jours sont facultatifs."
+  },
+  "Primero agrega algunas rutinas.": {
+   "en": "Add some routines first.",
+   "pt-BR": "Primeiro adicione algumas rotinas.",
+   "fr": "Ajoutez d'abord quelques routines."
+  },
+  "Eliminar grupo": {
+   "en": "Delete group",
+   "pt-BR": "Excluir grupo",
+   "fr": "Supprimer le groupe"
+  },
+  "Tus rutinas no se borran.": {
+   "en": "Your routines are not deleted.",
+   "pt-BR": "Suas rotinas não são apagadas.",
+   "fr": "Vos routines ne sont pas supprimées."
+  },
+  "Ponle nombre al grupo.": {
+   "en": "Give the group a name.",
+   "pt-BR": "Dê um nome ao grupo.",
+   "fr": "Donnez un nom au groupe."
+  },
+  "Ya tienes un grupo con ese nombre.": {
+   "en": "You already have a group with that name.",
+   "pt-BR": "Você já tem um grupo com esse nome.",
+   "fr": "Vous avez déjà un groupe portant ce nom."
+  },
+  "Elige al menos una rutina.": {
+   "en": "Choose at least one routine.",
+   "pt-BR": "Escolha pelo menos uma rotina.",
+   "fr": "Choisissez au moins une routine."
+  },
+  "Grupo guardado": {
+   "en": "Group saved",
+   "pt-BR": "Grupo salvo",
+   "fr": "Groupe enregistré"
+  },
+  "¿Eliminar este grupo? Tus rutinas se quedan.": {
+   "en": "Delete this group? Your routines stay.",
+   "pt-BR": "Excluir este grupo? Suas rotinas ficam.",
+   "fr": "Supprimer ce groupe ? Vos routines restent."
+  },
+  "Usar un grupo": {
+   "en": "Use a group",
+   "pt-BR": "Usar um grupo",
+   "fr": "Utiliser un groupe"
+  },
+  "Toca un grupo y tu semana queda con sus rutinas en sus días.": {
+   "en": "Tap a group and your week is set with its routines on their days.",
+   "pt-BR": "Toque em um grupo e sua semana fica com as rotinas dele nos dias certos.",
+   "fr": "Touchez un groupe et votre semaine reprend ses routines aux bons jours."
+  },
+  "En uso": {
+   "en": "In use",
+   "pt-BR": "Em uso",
+   "fr": "En cours"
+  },
+  "Tus grupos todavía no tienen días.": {
+   "en": "Your groups have no days yet.",
+   "pt-BR": "Seus grupos ainda não têm dias.",
+   "fr": "Vos groupes n'ont pas encore de jours."
+  },
+  "Usar esta semana": {
+   "en": "Use this week",
+   "pt-BR": "Usar esta semana",
+   "fr": "Utiliser cette semaine"
+  },
+  "Este grupo todavía no tiene rutinas.": {
+   "en": "This group has no routines yet.",
+   "pt-BR": "Este grupo ainda não tem rotinas.",
+   "fr": "Ce groupe n'a pas encore de routines."
+  },
+  "Sin grupo": {
+   "en": "No group",
+   "pt-BR": "Sem grupo",
+   "fr": "Sans groupe"
+  },
+  "Grupo en uso:": {
+   "en": "Group in use:",
+   "pt-BR": "Grupo em uso:",
+   "fr": "Groupe en cours :"
+  },
+  "Guardar semana como grupo": {
+   "en": "Save week as a group",
+   "pt-BR": "Salvar semana como grupo",
+   "fr": "Enregistrer la semaine comme groupe"
+  },
+  "+ Grupo": {
+   "en": "+ Group",
+   "pt-BR": "+ Grupo",
+   "fr": "+ Groupe"
+  },
+  "Junta las rutinas de una semana en un grupo para ponerlas todas de un toque.": {
+   "en": "Put a week's routines in a group to set them all with one tap.",
+   "pt-BR": "Junte as rotinas de uma semana em um grupo para colocá-las todas com um toque.",
+   "fr": "Regroupez les routines d'une semaine pour les placer toutes d'un seul geste."
+  },
+  "Programa": {
+   "en": "Program",
+   "pt-BR": "Programa",
+   "fr": "Programme"
+  },
+  "Marca las rutinas del grupo y los días de cada una. Las sueltas pasan al grupo; no se duplican.": {
+   "en": "Check the group's routines and the days for each. Loose routines move into the group; they aren't duplicated.",
+   "pt-BR": "Marque as rotinas do grupo e os dias de cada uma. As soltas passam para o grupo; não são duplicadas.",
+   "fr": "Cochez les routines du groupe et les jours de chacune. Les routines isolées passent dans le groupe sans être dupliquées."
+  },
+  "Primero crea o guarda algunas rutinas en tu biblioteca.": {
+   "en": "First create or save some routines in your library.",
+   "pt-BR": "Primeiro crie ou salve algumas rotinas na sua biblioteca.",
+   "fr": "Créez ou enregistrez d'abord quelques routines dans votre bibliothèque."
+  },
+  "Desagrupar (las rutinas se quedan)": {
+   "en": "Ungroup (routines stay)",
+   "pt-BR": "Desagrupar (as rotinas ficam)",
+   "fr": "Dégrouper (les routines restent)"
+  },
+  "Eliminar grupo y sus rutinas": {
+   "en": "Delete group and its routines",
+   "pt-BR": "Excluir grupo e suas rotinas",
+   "fr": "Supprimer le groupe et ses routines"
+  },
+  "se copia desde": {
+   "en": "copied from",
+   "pt-BR": "copiada de",
+   "fr": "copiée depuis"
+  },
+  "¿Desagrupar? Las rutinas se quedan sueltas en tu biblioteca.": {
+   "en": "Ungroup? The routines stay in your library as loose routines.",
+   "pt-BR": "Desagrupar? As rotinas ficam soltas na sua biblioteca.",
+   "fr": "Dégrouper ? Les routines restent isolées dans votre bibliothèque."
+  },
+  "¿Eliminar este grupo y sus rutinas? Lo que ya asignaste no cambia.": {
+   "en": "Delete this group and its routines? What you already assigned doesn't change.",
+   "pt-BR": "Excluir este grupo e suas rotinas? O que você já atribuiu não muda.",
+   "fr": "Supprimer ce groupe et ses routines ? Ce que vous avez déjà attribué ne change pas."
+  },
+  "Grupos de rutinas": {
+   "en": "Routine groups",
+   "pt-BR": "Grupos de rotinas",
+   "fr": "Groupes de routines"
+  },
+  "Varias rutinas con sus días, para asignarlas de una vez.": {
+   "en": "Several routines with their days, to assign all at once.",
+   "pt-BR": "Várias rotinas com seus dias, para atribuir de uma vez.",
+   "fr": "Plusieurs routines avec leurs jours, à attribuer en une fois."
+  },
+  "Asignar grupo": {
+   "en": "Assign group",
+   "pt-BR": "Atribuir grupo",
+   "fr": "Attribuer le groupe"
+  },
+  "Junta tus rutinas en un grupo: las marcas, eliges sus días y lo asignas completo.": {
+   "en": "Put your routines in a group: check them, pick their days and assign it all at once.",
+   "pt-BR": "Junte suas rotinas em um grupo: marque-as, escolha os dias e atribua tudo de uma vez.",
+   "fr": "Regroupez vos routines : cochez-les, choisissez leurs jours et attribuez le tout."
+  },
+  "Grupo de rutinas": {
+   "en": "Routine group",
+   "pt-BR": "Grupo de rotinas",
+   "fr": "Groupe de routines"
+  },
+  "Si no lo marcas, sus otras rutinas tuyas se quedan, pero dejan libres los días de este grupo.": {
+   "en": "If you leave it unchecked, their other routines from you stay but free up this group's days.",
+   "pt-BR": "Se não marcar, as outras rotinas suas ficam, mas liberam os dias deste grupo.",
+   "fr": "Si vous ne cochez pas, ses autres routines venant de vous restent mais libèrent les jours de ce groupe."
+  },
+  "Te asigné el grupo": {
+   "en": "I assigned you the group",
+   "pt-BR": "Atribuí a você o grupo",
+   "fr": "Je vous ai attribué le groupe"
+  },
+  "Grupo asignado": {
+   "en": "Group assigned",
+   "pt-BR": "Grupo atribuído",
+   "fr": "Groupe attribué"
+  },
+  "Asignar un grupo": {
+   "en": "Assign a group",
+   "pt-BR": "Atribuir um grupo",
+   "fr": "Attribuer un groupe"
+  },
+  "Elige un grupo: cada rutina queda en sus días.": {
+   "en": "Choose a group: each routine lands on its days.",
+   "pt-BR": "Escolha um grupo: cada rotina fica nos seus dias.",
+   "fr": "Choisissez un groupe : chaque routine se place sur ses jours."
+  },
+  "Todavía no tienes grupos de rutinas.": {
+   "en": "You don't have routine groups yet.",
+   "pt-BR": "Você ainda não tem grupos de rotinas.",
+   "fr": "Vous n'avez pas encore de groupes de routines."
+  },
+  "días a la semana": {
+   "en": "days a week",
+   "pt-BR": "dias por semana",
+   "fr": "jours par semaine"
+  },
+  "día a la semana": {
+   "en": "day a week",
+   "pt-BR": "dia por semana",
+   "fr": "jour par semaine"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

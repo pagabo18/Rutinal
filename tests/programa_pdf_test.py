@@ -68,6 +68,8 @@ with sync_playwright() as p:
     check('calentamiento, descanso y progresión', 'cardio leve' in R[0]['m']['calentamiento'] and '1:30' in R[0]['m']['descanso'] and 'PROGRESIÓN' in R[0]['m']['notas'], R[0]['m']['descanso'])
     sch=pg.evaluate("(()=>{const s=gymSchedule(),rs=gymRoutines();return Object.fromEntries(Object.entries(s).map(([k,v])=>[k,(rs.find(r=>r.id===v)||{}).name]))})()")
     check('programada en la semana', sch=={'1':'Día 1 · Torso','3':'Día 2 · Pierna','5':'Día 3 · Brazo y hombro'}, sch)
+    gg=pg.evaluate("gymGroups().map(g=>[g.name, g.items.map(it=>[gymRoutineById(it.rid).name.split(' · ')[0], it.dows]), gymGroupActive(g)])")
+    check('el programa queda como grupo en uso, con sus días', gg==[['Programa fase 2', [['Día 1',[1]],['Día 2',[3]],['Día 3',[5]]], True]], gg)
     g=pg.evaluate("S.get('cardio_goal',null)")
     check('metas de pasos y cardio', g and g.get('steps')==9000 and g.get('min')==30, g)
     # Especialista: el mismo PDF se guarda como plantillas con el nombre del programa de prefijo

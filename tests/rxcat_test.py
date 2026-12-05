@@ -40,6 +40,8 @@ with sync_playwright() as p:
     pg.click('#sheet-save'); pg.wait_for_timeout(600)
     rs = pg.evaluate("gymRoutines().slice(%d)" % before)
     check('se guardan 3 rutinas en circuito con sus indicaciones', len(rs) == 3 and all(all(e.get('circuit') == 1 for e in r['exercises']) for r in rs) and 'Circuito' in rs[0]['meta']['notas'], [r['name'] for r in rs])
+    gr = pg.evaluate("gymGroups().map(g=>[g.items.length, g.items.every(it=>it.dows.length===1)])")
+    check('la plantilla de varios días queda como grupo con sus días', gr and gr[-1] == [3, True], gr)
     check('con GIF en sus ejercicios', all(all(e.get('dbId') or e['name'] == 'Burpees' for e in r['exercises']) for r in rs))
     # Deportes desde el catálogo
     pg.evaluate("_rpF.cat='deporte'; openRoutinePlans({})"); pg.wait_for_timeout(400)
