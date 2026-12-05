@@ -2885,6 +2885,19 @@
   .pkg-week i { font-style: normal; font-size: 10px; font-weight: 700; opacity: .75; }
   .pkg-week b { font-size: 10px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pkg-week span:not(.on) b { color: var(--text-3); font-weight: 500; }
+  /* Filtros de rutinas: tipo, variante, etapa y músculo */
+  .gym-filt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; }
+  .gym-fsel { display: inline-flex; align-items: center; min-height: 40px; max-width: 100%; padding: 0 2px 0 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 13px; color: var(--text-3); cursor: pointer; }
+  .gym-fsel select { font: inherit; font-size: 13px; font-weight: 600; color: var(--text); background: transparent; border: 0; min-height: 38px; max-width: 150px; padding: 0 4px; cursor: pointer; }
+  .gym-fsel.on { border-color: var(--text); color: var(--text-2); }
+  .gym-fclr { min-height: 40px; padding: 0 10px; border: 0; background: none; color: var(--text-2); font: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+  .gym-fcount { font-size: 12px; color: var(--text-3); margin-left: auto; padding-right: 2px; }
+  .tpl-f .gym-filt { margin: 0; }
+  .gym-cls { font-weight: 600; color: var(--text-2); }
+  .ge-cls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+  .ge-cls label { display: flex; flex-direction: column; gap: 3px; min-width: 0; } .ge-cls label span { font-size: 11px; color: var(--text-3); }
+  .ge-cls .field-input { width: 100%; box-sizing: border-box; min-width: 0; padding: 8px 4px 8px 8px; font-size: 14px; }
+  .ge-cls-t { margin-top: 6px; } .ge-cls-t[hidden] { display: none; }
   /* Grupos de rutinas (Gym del atleta y Biblioteca) */
   .gym-grp { margin-bottom: 10px; }
   .gym-grp-h { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-2); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
@@ -10772,8 +10785,9 @@ function asgSummary(kind, p) {
 // ---- Tarjetas de plantilla con imagen y filtros (pestaña Plantillas y hoja «Asignar») ----
 // Clasifica una plantilla para su imagen de fondo y sus filtros: programa, enfoque muscular u objetivo de la dieta.
 function tplClass(tp) {
-  const p = tp.payload || {}, name = String(tp.name || ''), o = { img: '', tags: [], prog: '' };
+  const p = tp.payload || {}, name = String(tp.name || ''), o = { img: '', tags: [], prog: '', cls: [] };
   if (tp.kind === 'routine') {
+    o.cls = GYM_CLS.map(([k]) => (p.meta || {})[k]).filter(Boolean).map(String);
     const gs = typeof gymRoutineGroups === 'function' ? gymRoutineGroups(p) : [];
     o.img = typeof gymPhotoVar === 'function' ? gymPhotoVar(p, false) : '';
     const i = name.indexOf(' · '); if (i > 0) o.prog = name.slice(0, i);
@@ -10791,7 +10805,7 @@ function tplClass(tp) {
   } else o.img = `--ph:url(img/${tp.kind === 'note' ? 'tpl-note' : tp.kind === 'phase' ? 'tpl-phase' : 'tpl-goal'}.svg)`;
   return o;
 }
-const _tplF = { k: '', tag: '', sort: 'new' };
+const _tplF = { k: '', tag: '', sort: 'new', tipo: '', variante: '', etapa: '', musc: '' };
 // opts: { kinds, forClient, q, actions(tp) → html de botones }
 // Rutinas: los primeros ejercicios con su animación, para reconocerla sin leer
 function tplExStrip(tp) {
@@ -10812,7 +10826,10 @@ function tplBrowserHtml(list, opts) {
   const tags = []; byK.forEach(tp => { const c = cls[tp.id]; [c.prog].concat(c.tags).filter(Boolean).forEach(t2 => { if (!tags.includes(t2)) tags.push(t2); }); });
   if (_tplF.tag && !tags.includes(_tplF.tag)) _tplF.tag = '';
   const q = normalizeFoodQuery(opts.q || '');
-  let shown = byK.filter(tp => (!_tplF.tag || cls[tp.id].prog === _tplF.tag || cls[tp.id].tags.includes(_tplF.tag)) && (!q || normalizeFoodQuery(tp.name).includes(q)));
+  // Tipo, variante y etapa que escribiste en tus rutinas (con uno puesto solo se ven rutinas y grupos)
+  const fOpts = kinds.includes('routine') && (!_tplF.k || _tplF.k === 'routine' || _tplF.k === 'week') ? gymFacetOpts(shown0.filter(tp => tp.kind === 'routine').map(tp => tp.payload || {}), true) : { tipo: [], variante: [], etapa: [], musc: [] };
+  gymFacetClean(_tplF, fOpts); const fOn = gymFacetOn(_tplF);
+  let shown = byK.filter(tp => (!_tplF.tag || cls[tp.id].prog === _tplF.tag || cls[tp.id].tags.includes(_tplF.tag)) && (!q || normalizeFoodQuery(tp.name).includes(q)) && (!fOn || (tp.kind === 'routine' && gymFacetMatch(tp.payload || {}, _tplF, true))));
   const KO = Object.keys(ASG_KINDS);
   shown = shown.slice().sort((a, b) => _tplF.sort === 'name' ? String(a.name).localeCompare(String(b.name), _loc(), { numeric: true }) : _tplF.sort === 'kind' ? (KO.indexOf(a.kind) - KO.indexOf(b.kind)) || String(a.name).localeCompare(String(b.name), _loc(), { numeric: true }) : String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
   const kc = k => shown0.filter(tp => tp.kind === k && !inPkg(tp)).length;
@@ -10823,15 +10840,18 @@ function tplBrowserHtml(list, opts) {
     ${shown0.length || pkgs.length ? `<div class="pl-f tpl-f">
       <div class="pl-chips wrap" data-tpl-g="k"><button class="${!_tplF.k ? 'on' : ''}" data-v="">Todo</button>${kinds.filter(kc).map(k => `<button class="${_tplF.k === k ? 'on' : ''}" data-v="${k}">${LBL[k] || ASG_KINDS[k]} <small translate="no">${kc(k)}</small></button>`).join('')}${pkgs.length ? `<button class="${_tplF.k === 'week' ? 'on' : ''}" data-v="week">Grupos <small translate="no">${pkgs.length}</small></button>` : ''}</div>
       ${tags.length > 1 ? `<div class="pl-chips sub wrap" data-tpl-g="tag"><button class="${!_tplF.tag ? 'on' : ''}" data-v="">Todo</button>${tags.map(t2 => `<button class="${_tplF.tag === t2 ? 'on' : ''}" data-v="${escapeHtml(t2)}" translate="no">${escapeHtml(t2)}</button>`).join('')}</div>` : ''}
+      ${gymFacetBarHtml(fOpts, _tplF, 'data-tpl-f')}
       ${_tplF.k === 'week' ? '' : `<label class="pl-sort"><span>Ordenar</span><select data-tpl-sort="1"><option value="new"${_tplF.sort === 'new' ? ' selected' : ''}>Más recientes</option><option value="name"${_tplF.sort === 'name' ? ' selected' : ''}>Nombre</option><option value="kind"${_tplF.sort === 'kind' ? ' selected' : ''}>Tipo</option></select></label>`}</div>` : ''}
     ${typeof pkgSectionHtml === 'function' ? pkgSectionHtml(list, opts) : ''}
     ${shown.map(tp => { const c = cls[tp.id]; return `<div class="tpx tpr"><div class="tpr-top"><i class="tpl-ph" style="${c.img}"></i><div class="tpr-b"><span class="tpl-k">${ASG_KINDS[tp.kind]}</span><b translate="no">${escapeHtml(tp.name)}</b><small>${asgSummary(tp.kind, tp.payload || {})}</small>
-        ${c.tags.length ? `<div class="tpl-tags">${c.tags.map(t2 => `<span translate="no">${escapeHtml(t2)}</span>`).join('')}</div>` : ''}</div></div>
+        ${c.tags.length || c.cls.length ? `<div class="tpl-tags">${c.tags.concat(c.cls.filter(x => !c.tags.includes(x))).map(t2 => `<span translate="no">${escapeHtml(t2)}</span>`).join('')}</div>` : ''}</div></div>
         ${tplExStrip(tp)}<div class="tpl-btns">${opts.actions(tp)}</div></div>`; }).join('') || (_tplF.k === 'week' ? '' : `<div class="sp-empty">${shown0.length ? 'Nada coincide con el filtro.' : 'Tu biblioteca está vacía. Crea lo primero arriba.'}</div>`)}`;
 }
 function tplBrowserWire(root, rerender) {
   root.querySelectorAll('[data-tpl-g] button').forEach(b => b.addEventListener('click', () => { const g = b.closest('[data-tpl-g]').dataset.tplG; _tplF[g] = b.dataset.v; if (g === 'k') _tplF.tag = ''; rerender(); }));
   const so = root.querySelector('[data-tpl-sort]'); if (so) so.addEventListener('change', () => { _tplF.sort = so.value; rerender(); });
+  root.querySelectorAll('[data-tpl-f]').forEach(x => x.addEventListener('change', () => { _tplF[x.dataset.tplF] = x.value; rerender(); }));
+  root.querySelectorAll('[data-tpl-f-clear]').forEach(x => x.addEventListener('click', () => { GYM_CLS.forEach(([k]) => { _tplF[k] = ''; }); rerender(); }));
 }
 // ---- Especialista: biblioteca ----
 let _tpls = [];
@@ -12324,7 +12344,7 @@ tabRenderers['sp-templates'] = async function (cached) {
   const specs = (authGet() || {}).specs || [];
   const kinds = Object.keys(ASG_KINDS).filter(k => specs.some(sp => (ASG_ROLE_KINDS[sp] || []).includes(k)));
   const actions = tp => `<button class="btn-primary" data-tp-assign="${tp.id}">Asignar</button><button class="btn-secondary" data-tp-me="${tp.id}">Para mí</button>${tp.kind === 'diet' || tp.kind === 'routine' ? `<button class="btn-secondary" data-tp-edit="${tp.id}">Editar</button>` : ''}<button class="btn-secondary tpl-del" data-tp-del="${tp.id}" aria-label="Eliminar" title="Eliminar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>`;
-  el.innerHTML = `<div class="sp-hello">Biblioteca</div><div class="sp-sub">Rutinas, semanas y planes que reutilizas con tus atletas</div>
+  el.innerHTML = `<div class="sp-hello">Biblioteca</div><div class="sp-sub">Rutinas, grupos y planes que reutilizas con tus atletas</div>
     <input class="sp-search" id="sp-tq" type="search" placeholder="Buscar en tu biblioteca…" value="${escapeHtml(_sp.tq || '')}">
     ${tplBrowserHtml(list, { kinds, q: _sp.tq, actions })}`;
   tplBrowserWire(el, () => { const y = window.scrollY; tabRenderers['sp-templates'](true).then(() => window.scrollTo(0, y)); });
@@ -15169,6 +15189,51 @@ function gymTodayRoutine(dateKey) {
   return r && gymLock() && !r.assigned ? null : r;
 }
 
+// ---------- Filtros de rutinas: tipo, variante, etapa y músculo ----------
+// Cada rutina puede llevar meta.tipo, meta.variante y meta.etapa (se eligen en el editor, texto libre de hasta 30
+// letras). Sin ellos, el tipo sale del deporte o del objetivo y la etapa del periodo; con strict solo cuenta lo
+// escrito (la Biblioteca ya filtra el objetivo con sus etiquetas). El músculo sale de los ejercicios.
+const GYM_CLS = [['tipo', 'Tipo'], ['variante', 'Variante'], ['etapa', 'Etapa']];
+const GYM_CLS_PRE = { tipo: ['Fuerza', 'Hipertrofia', 'Resistencia', 'Acondicionamiento', 'Movilidad', 'Cardio'], variante: ['A', 'B', 'C', 'Gimnasio', 'Casa'], etapa: ['Adaptación', 'Volumen', 'Definición', 'Descarga', 'Mantenimiento'] };
+function gymFacets(r, strict) {
+  const m = (r && r.meta) || {}, sh = v => { v = String(v || '').trim(); return v && v.length <= 30 ? v : ''; };
+  const sp = m.sport && typeof SPORT_BY !== 'undefined' && SPORT_BY[m.sport] && !SPORT_BY[m.sport].gym ? SPORT_BY[m.sport].name : '';
+  return { tipo: sh(m.tipo) || sp || (strict ? '' : sh(m.objetivo)), variante: sh(m.variante), etapa: sh(m.etapa) || (strict ? '' : sh(m.periodo)),
+    musc: strict ? [] : gymRoutineGroups(r).slice(0, 2).map(g => GYM_GROUP_ES[g]).filter(Boolean) };
+}
+// Valores de cada filtro en una lista de rutinas. Un filtro solo sirve si separa la lista: dos valores, o uno que no todas tienen.
+function gymFacetOpts(list, strict) {
+  const out = {}, fs = (list || []).map(r => gymFacets(r, strict));
+  ['tipo', 'variante', 'etapa', 'musc'].forEach(k => {
+    const seen = {}; let n = 0;
+    fs.forEach(f => { const vs = [].concat(f[k] || []); if (vs.length) n++; vs.forEach(v => { const lk = v.toLowerCase(); if (!seen[lk]) seen[lk] = v; }); });
+    const vals = Object.values(seen).sort((a, b) => a.localeCompare(b, _loc(), { numeric: true }));
+    out[k] = vals.length > 1 || (vals.length === 1 && n < fs.length) ? vals : [];
+  });
+  return out;
+}
+function gymFacetOn(F) { return ['tipo', 'variante', 'etapa', 'musc'].some(k => F[k]); }
+function gymFacetMatch(r, F, strict) {
+  const f = gymFacets(r, strict);
+  return ['tipo', 'variante', 'etapa', 'musc'].every(k => !F[k] || [].concat(f[k] || []).some(v => v.toLowerCase() === String(F[k]).toLowerCase()));
+}
+// Quita del filtro los valores que ya no existen en la lista
+function gymFacetClean(F, opts) { ['tipo', 'variante', 'etapa', 'musc'].forEach(k => { if (F[k] && !opts[k].some(v => v.toLowerCase() === String(F[k]).toLowerCase())) F[k] = ''; }); }
+function gymFacetBarHtml(opts, F, attr, count) {
+  const defs = GYM_CLS.concat([['musc', 'Músculo']]).filter(([k]) => opts[k].length);
+  if (!defs.length) return '';
+  return `<div class="gym-filt" role="group" aria-label="${escapeHtml(t('Filtrar rutinas'))}">${defs.map(([k, lbl]) => `<label class="gym-fsel${F[k] ? ' on' : ''}"><span>${lbl}</span><select ${attr}="${k}"><option value="">Todo</option>${opts[k].map(v => `<option value="${escapeHtml(v)}"${String(F[k]).toLowerCase() === v.toLowerCase() ? ' selected' : ''}>${escapeHtml(v)}</option>`).join('')}</select></label>`).join('')}${gymFacetOn(F) ? `<button class="gym-fclr" ${attr}-clear="1">Quitar filtros</button>${count || ''}` : ''}</div>`;
+}
+// Opciones del editor para tipo, variante o etapa: las sugeridas, las que ya usa y la que tiene
+function gymClsOptions(k, cur) {
+  const seen = {}, add = v => { v = String(v || '').trim(); if (v && v.length <= 30 && !seen[v.toLowerCase()]) seen[v.toLowerCase()] = v; };
+  GYM_CLS_PRE[k].forEach(add);
+  const used = gymRoutines().map(r => (r.meta || {})[k]).concat(typeof _tpls !== 'undefined' && Array.isArray(_tpls) ? _tpls.filter(tp => tp.kind === 'routine').map(tp => ((tp.payload || {}).meta || {})[k]) : []);
+  used.filter(Boolean).sort((a, b) => String(a).localeCompare(String(b), _loc(), { numeric: true })).forEach(add); add(cur);
+  return Object.values(seen);
+}
+let _gymF = { tipo: '', variante: '', etapa: '', musc: '' };
+
 // ---------- Grupos de rutinas ----------
 // gym_groups: [{ id, name, items:[{ rid, dows:[getDay…] }], createdAt }]. Un grupo guarda varias rutinas con sus
 // días; «Usar esta semana» deja la semana de Gym como dice el grupo. Una rutina puede estar en varios grupos.
@@ -15809,18 +15874,26 @@ function renderGym() {
         <div class="gym-routine-name">${escapeHtml(r.name)}</div>${gymGroupChips(r, 2)}
         <div class="gym-routine-meta">${r.exercises.length} ejercicios${days ? ' · ' + escapeHtml(days) : ''}${r.assigned && !oneBy ? ` · <span translate="no">${escapeHtml(r.assigned.by || '')}</span>` : ''}</div>
         ${r.assigned && r.assigned.until ? `<div class="gym-routine-meta asg-until">${asgUntilText(r.assigned.until)}</div>` : ''}
+        ${GYM_CLS.some(([k]) => (r.meta || {})[k]) ? `<div class="gym-routine-meta gym-cls" translate="no">${GYM_CLS.map(([k]) => (r.meta || {})[k]).filter(Boolean).map(escapeHtml).join(' · ')}</div>` : ''}
       </div>
       ${lock ? '' : `<button class="gym-icon-btn" data-gym-edit="${r.id}" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>`}
     </div>`;
   };
   // Con grupos, las rutinas salen dentro de su grupo (el que está en uso, abierto) y las demás en «Sin grupo»
   const groups = gymGroups(), actG = groups.find(gymGroupActive), hasSched = order.some(d => sched[String(d)] && gymRoutineById(sched[String(d)]));
+  // Filtros (desde 4 rutinas): con uno puesto solo se ven las rutinas que coinciden, dentro de su grupo
+  const fOpts = routines.length >= 4 ? gymFacetOpts(routines) : { tipo: [], variante: [], etapa: [], musc: [] };
+  gymFacetClean(_gymF, fOpts);
+  const fOn = gymFacetOn(_gymF), vis = fOn ? routines.filter(r => gymFacetMatch(r, _gymF)) : routines;
+  const fBar = gymFacetBarHtml(fOpts, _gymF, 'data-gym-f', `<span class="gym-fcount"><span translate="no">${vis.length}</span> <span>de</span> <span translate="no">${routines.length}</span> <span>rutinas</span></span>`);
   let list;
-  if (groups.length) {
+  if (fOn && !vis.length) list = '<div class="empty">Ninguna rutina coincide con el filtro.</div>';
+  else if (groups.length) {
     const inG = new Set(groups.flatMap(g => g.items.map(it => it.rid)));
     list = groups.map(g => {
-      const act = actG && actG.id === g.id, nd = Object.keys(gymGroupMap(g)).length, open = _gymGrpOpen[g.id] != null ? _gymGrpOpen[g.id] : (act || groups.length === 1);
-      const inside = g.items.map(it => routines.find(r => r.id === it.rid)).filter(Boolean);
+      const inside = g.items.map(it => vis.find(r => r.id === it.rid)).filter(Boolean);
+      if (fOn && !inside.length) return '';
+      const act = actG && actG.id === g.id, nd = Object.keys(gymGroupMap(g)).length, open = fOn || (_gymGrpOpen[g.id] != null ? _gymGrpOpen[g.id] : (act || groups.length === 1));
       return `<div class="gym-grp${open ? ' open' : ''}" data-gym-grp="${escapeHtml(g.id)}">
         <button class="gym-grp-h" data-grp-tog="${escapeHtml(g.id)}" aria-expanded="${open}">
           <span class="gym-grp-t"><b translate="no">${escapeHtml(g.name)}</b><small>${gymGroupMeta(g)}</small></span>
@@ -15832,9 +15905,9 @@ function renderGym() {
           ${inside.map(row).join('') || '<div class="empty">Este grupo todavía no tiene rutinas.</div>'}</div>` : ''}
       </div>`;
     }).join('');
-    const loose = routines.filter(r => !inG.has(r.id));
+    const loose = vis.filter(r => !inG.has(r.id));
     if (loose.length) list += `<div class="gym-grp-loose">Sin grupo</div>${loose.map(row).join('')}`;
-  } else list = routines.map(row).join('');
+  } else list = vis.map(row).join('');
   const weekGrp = lock ? '' : `<div class="gym-week-g">${actG ? `<span class="gym-week-gn"><span>Grupo en uso:</span> <b translate="no">${escapeHtml(actG.name)}</b></span>` : ''}
     ${!actG && hasSched && routines.length > 1 ? '<button class="h2-btn" id="gym-grp-save">Guardar semana como grupo</button>' : ''}
     ${groups.filter(g => Object.keys(gymGroupMap(g)).length).length > (actG ? 1 : 0) ? `<button class="h2-btn" id="gym-grp-pick">${actG ? 'Cambiar' : 'Usar un grupo'}</button>` : ''}</div>`;
@@ -15849,7 +15922,7 @@ function renderGym() {
       ${lock ? '' : `<span class="gym-h2-btns">${routines.length > 1 ? '<button class="h2-btn" id="gym-grp-new">+ Grupo</button>' : ''}<button class="h2-btn gym-add" id="gym-sport" aria-label="Agregar rutina: plantillas, importar PDF o nueva"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="gym-import" hidden></button><button id="gym-new" hidden></button></span>`}
     </h2>
     ${lock && !oneBy ? `<div class="gym-lock-note"><span>Tus rutinas te las asigna</span> <b translate="no">${escapeHtml(lock.by || t('tu especialista'))}</b>.</div>` : ''}
-    ${list}
+    ${fBar}${list}
     <h2>Historial <span class="gym-h2-btns"><button class="h2-btn" id="gym-progress">Progreso</button></span></h2>
     ${gymHistoryHtml(3)}` : ''}
     <div id="gym-acts"></div>
@@ -15868,6 +15941,8 @@ function renderGym() {
   on('gym-import', pickPdf); on('gym-import-big', pickPdf);
   on('gym-progress', () => openGymProgress());
   on('gym-grp-new', () => openGymGroupEditor(null)); on('gym-grp-save', () => openGymGroupEditor(null)); on('gym-grp-pick', () => openGymGroupPick());
+  el.querySelectorAll('[data-gym-f]').forEach(x => x.addEventListener('change', () => { _gymF[x.dataset.gymF] = x.value; renderGym(); }));
+  el.querySelectorAll('[data-gym-f-clear]').forEach(x => x.addEventListener('click', () => { _gymF = { tipo: '', variante: '', etapa: '', musc: '' }; renderGym(); }));
   el.querySelectorAll('[data-grp-tog]').forEach(b => b.addEventListener('click', () => { const g = b.closest('.gym-grp'); _gymGrpOpen[b.dataset.grpTog] = !g.classList.contains('open'); renderGym(); }));
   el.querySelectorAll('[data-grp-use]').forEach(b => b.addEventListener('click', () => gymGroupUse(b.dataset.grpUse)));
   el.querySelectorAll('[data-grp-edit]').forEach(b => b.addEventListener('click', () => openGymGroupEditor(b.dataset.grpEdit)));
@@ -17478,6 +17553,12 @@ function gymEditorSync() {
   if (v('ge-name') !== undefined) _gymEdit.name = v('ge-name').trim();
   ['musculos', 'objetivo', 'periodo', 'calentamiento', 'descanso', 'notas'].forEach(k => { const x = v('ge-' + k); if (x !== undefined) _gymEdit.meta[k] = x.trim(); });
   if (v('ge-tempo') !== undefined) _gymEdit.tempo = v('ge-tempo').trim();
+  GYM_CLS.forEach(([k]) => {
+    const sv = v('ge-c-' + k); if (sv === undefined) return;
+    const cn = _gymEdit._cn || (_gymEdit._cn = {}), val = sv === '__new' ? String(v('ge-c-' + k + '-t') || '').trim().replace(/\s+/g, ' ').slice(0, 30) : sv;
+    if (sv === '__new') cn[k] = 1; else delete cn[k];
+    if (val) _gymEdit.meta[k] = val; else delete _gymEdit.meta[k];
+  });
   if (v('ge-grp') !== undefined) { _gymEdit._grp = v('ge-grp'); if (v('ge-grp-name') !== undefined) _gymEdit._grpName = v('ge-grp-name').trim().replace(/\s+/g, ' '); }
   if (v('ge-sport') !== undefined) { _gymEdit.meta = _gymEdit.meta || {}; if (v('ge-sport')) _gymEdit.meta.sport = v('ge-sport'); else delete _gymEdit.meta.sport; }
   try { cvEditorSync(sb, _gymEdit); } catch (e) {}
@@ -17549,6 +17630,9 @@ function gymDrawEditor(isNew) {
       <select class="field-input" id="ge-grp"><option value="">Sin grupo</option>${gymGroups().filter(g => !g.ro).map(g => `<option value="${escapeHtml(g.id)}"${e._grp === g.id ? ' selected' : ''} translate="no">${escapeHtml(g.name)}</option>`).join('')}<option value="__new"${e._grp === '__new' ? ' selected' : ''}>Nuevo grupo…</option></select>
       <input class="field-input" id="ge-grp-name" maxlength="50" style="margin-top:6px;" value="${escapeHtml(e._grpName || '')}" placeholder="${escapeHtml(t('Nombre del grupo'))}" aria-label="${escapeHtml(t('Nombre del grupo'))}"${e._grp === '__new' ? '' : ' hidden'}>
       <div class="lk-d" style="margin:4px 0 0;">Junta las rutinas de una semana en un grupo para ponerlas todas de un toque.</div>`}
+      <label class="fe-lbl" style="margin-top:12px;">Clasificación <span class="gym-h2-hint">para filtrar tus rutinas</span></label>
+      <div class="ge-cls">${GYM_CLS.map(([k, lbl]) => { const cur = (e.meta || {})[k] || '', nw = !!(e._cn && e._cn[k]); return `<label><span>${lbl}</span><select class="field-input" id="ge-c-${k}"><option value="">—</option>${gymClsOptions(k, nw ? '' : cur).map(v => `<option value="${escapeHtml(v)}"${!nw && cur.toLowerCase() === v.toLowerCase() ? ' selected' : ''}>${escapeHtml(v)}</option>`).join('')}<option value="__new"${nw ? ' selected' : ''}>Otro…</option></select></label>`; }).join('')}</div>
+      ${GYM_CLS.map(([k, lbl]) => { const nw = !!(e._cn && e._cn[k]); return `<input class="field-input ge-cls-t" id="ge-c-${k}-t" maxlength="30" value="${nw ? escapeHtml((e.meta || {})[k] || '') : ''}" placeholder="${escapeHtml(t({ tipo: 'Escribe el tipo', variante: 'Escribe la variante', etapa: 'Escribe la etapa' }[k]))}" aria-label="${escapeHtml(t({ tipo: 'Escribe el tipo', variante: 'Escribe la variante', etapa: 'Escribe la etapa' }[k]))}"${nw ? '' : ' hidden'}>`; }).join('')}
       <div class="ge-grid" style="margin-top:12px;">
         <label class="ge-wide"><span>Músculos</span><input class="field-input" id="ge-musculos" value="${escapeHtml(e.meta.musculos || '')}"></label>
         <label><span>Tempo</span><input class="field-input" id="ge-tempo" value="${escapeHtml(e.tempo || '')}" placeholder="3-2-3"></label>
@@ -17575,7 +17659,7 @@ function gymDrawEditor(isNew) {
     ['warmup', 'cardio'].forEach(k => { if (Array.isArray(_gymEdit[k]) && !_gymEdit[k].length) delete _gymEdit[k]; });
     _gymEdit.exercises.forEach(ex => { if (!ex.name) ex.name = '—'; });
     const days = _gymEdit._days;
-    const clean = JSON.parse(JSON.stringify(_gymEdit)); delete clean._days; delete clean._open; delete clean._grp; delete clean._grp0; delete clean._grpName;
+    const clean = JSON.parse(JSON.stringify(_gymEdit)); delete clean._days; delete clean._open; delete clean._grp; delete clean._grp0; delete clean._grpName; delete clean._cn;
     const grpSel = _gymEditTarget ? null : { to: _gymEdit._grp || '', from: _gymEdit._grp0 || '', name: _gymEdit._grpName || '' };
     if (grpSel && grpSel.to === '__new' && !grpSel.name) { alert(t('Ponle nombre al grupo.')); return; }
     if (_gymEditTarget) { const tg = _gymEditTarget; _gymEditTarget = null; _gymEdit = null; tg.onSave(clean); return; }
@@ -17625,6 +17709,7 @@ function gymDrawEditor(isNew) {
     closeSheet(); renderGym();
   });
   const sb = document.getElementById('sheet-body');
+  GYM_CLS.forEach(([k]) => { const x = document.getElementById('ge-c-' + k), n = document.getElementById('ge-c-' + k + '-t'); if (x && n) x.addEventListener('change', () => { n.hidden = x.value !== '__new'; if (!n.hidden) n.focus(); }); });
   const gsel = document.getElementById('ge-grp');
   if (gsel) gsel.addEventListener('change', () => { const n = document.getElementById('ge-grp-name'); n.hidden = gsel.value !== '__new'; if (!n.hidden) n.focus(); });
   sb.querySelectorAll('#ge-days .chip').forEach(c => c.addEventListener('click', () => {

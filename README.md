@@ -216,6 +216,13 @@ Un grupo junta varias rutinas con sus días para no buscarlas una por una. Antes
 
 Pruebas: `tests/grp_test.py` (atleta) y `tests/pkg_test.py` (especialista).
 
+### Filtros de rutinas: tipo, variante, etapa y músculo (dic 2026)
+Cada rutina puede llevar `meta.tipo`, `meta.variante` y `meta.etapa` (texto libre de hasta 30 letras). Se eligen en el editor de rutina, en «Clasificación»: sugeridos (`GYM_CLS_PRE`), los que ya usas u «Otro…» para escribir uno. Sirve igual para las rutinas del atleta y para las plantillas del especialista.
+- **Atleta (Gym).** Desde 4 rutinas, sobre «Mis rutinas» salen los filtros que separan la lista (`gymFacetOpts`, `gymFacetBarHtml`): Tipo, Variante, Etapa y Músculo. Se combinan; con uno puesto solo se ven las rutinas que coinciden, dentro de su grupo. Si la rutina no trae tipo, cuenta su deporte o su objetivo; si no trae etapa, su periodo (así las de PDF ya se pueden filtrar). El músculo sale de los ejercicios.
+- **Especialista (Biblioteca).** Los mismos filtros, solo con lo que escribiste (`strict`; el objetivo ya se filtra con las etiquetas). Filtran rutinas y grupos; cada fila muestra su tipo, variante y etapa.
+
+Prueba: `tests/filt_test.py`.
+
 ### Plan del atleta y permiso de crear rutinas
 La pestaña Plan de la ficha empieza con «Su semana» (`spfDaysHtml`): lunes a domingo con la rutina de cada día, sus ejercicios y miniaturas. Tocar un día (`spfPickDay`) abre una hoja con la rutina que tiene (editar ejercicios, cargas), las ya asignadas, la biblioteca con buscador, «Crear desde cero» (queda en ese día y en la biblioteca), «Prehechas» y descanso; un toque la deja puesta y avisa por el chat. «Asignar un grupo» (`spfPickWeek`) elige un grupo de rutinas. La asignación nueva guarda `payload.src` con la plantilla de origen.
 

@@ -9966,6 +9966,81 @@ window.__I18N_EXTRA = {
    "pt-BR": "dia por semana",
    "fr": "jour par semaine"
   },
+  "Filtrar rutinas": {
+   "en": "Filter routines",
+   "pt-BR": "Filtrar rotinas",
+   "fr": "Filtrer les routines"
+  },
+  "Variante": {
+   "en": "Variant",
+   "pt-BR": "Variante",
+   "fr": "Variante"
+  },
+  "Etapa": {
+   "en": "Stage",
+   "pt-BR": "Etapa",
+   "fr": "Étape"
+  },
+  "Quitar filtros": {
+   "en": "Clear filters",
+   "pt-BR": "Limpar filtros",
+   "fr": "Effacer les filtres"
+  },
+  "Ninguna rutina coincide con el filtro.": {
+   "en": "No routine matches the filter.",
+   "pt-BR": "Nenhuma rotina corresponde ao filtro.",
+   "fr": "Aucune routine ne correspond au filtre."
+  },
+  "Clasificación": {
+   "en": "Classification",
+   "pt-BR": "Classificação",
+   "fr": "Classement"
+  },
+  "para filtrar tus rutinas": {
+   "en": "to filter your routines",
+   "pt-BR": "para filtrar suas rotinas",
+   "fr": "pour filtrer vos routines"
+  },
+  "Otro…": {
+   "en": "Other…",
+   "pt-BR": "Outro…",
+   "fr": "Autre…"
+  },
+  "Escribe el tipo": {
+   "en": "Type the type",
+   "pt-BR": "Escreva o tipo",
+   "fr": "Saisissez le type"
+  },
+  "Escribe la variante": {
+   "en": "Type the variant",
+   "pt-BR": "Escreva a variante",
+   "fr": "Saisissez la variante"
+  },
+  "Escribe la etapa": {
+   "en": "Type the stage",
+   "pt-BR": "Escreva a etapa",
+   "fr": "Saisissez l'étape"
+  },
+  "Gimnasio": {
+   "en": "Gym",
+   "pt-BR": "Academia",
+   "fr": "Salle"
+  },
+  "Casa": {
+   "en": "Home",
+   "pt-BR": "Casa",
+   "fr": "Maison"
+  },
+  "Adaptación": {
+   "en": "Adaptation",
+   "pt-BR": "Adaptação",
+   "fr": "Adaptation"
+  },
+  "Rutinas, grupos y planes que reutilizas con tus atletas": {
+   "en": "Routines, groups and plans you reuse with your athletes",
+   "pt-BR": "Rotinas, grupos e planos que você reutiliza com seus atletas",
+   "fr": "Routines, groupes et plans que vous réutilisez avec vos athlètes"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

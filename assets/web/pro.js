@@ -4155,6 +4155,8 @@ function pkgSectionHtml(list, opts) {
   const q = normalizeFoodQuery(opts.q || '');
   let pk = tplPackages(list).filter(p => !q || normalizeFoodQuery(p.name).includes(q) || p.items.some(it => normalizeFoodQuery(it.tp.name).includes(q)));
   if (_tplF.tag && _tplF.k !== 'week') { pk = pk.filter(p => p.name === _tplF.tag); if (!pk.length) return ''; }
+  // Con filtro de tipo, variante o etapa: los grupos que tienen alguna rutina que coincide
+  if (typeof gymFacetOn === 'function' && gymFacetOn(_tplF)) { pk = pk.filter(p => p.items.some(it => gymFacetMatch(it.tp.payload || {}, _tplF, true))); if (!pk.length) return ''; }
   return `<div class="pkg-sec"><div class="pkg-sec-h"><div><b>Grupos de rutinas</b><small>Varias rutinas con sus días, para asignarlas de una vez.</small></div><button class="btn-secondary" data-pkg-new="1">+ Nuevo</button></div>
     ${pk.length ? pk.map(p => { const nd = new Set(p.items.flatMap(it => it.dows)).size; return `<div class="pkg-card"><div class="pkg-h"><b translate="no">${escapeHtml(p.name)}</b><small><span translate="no">${p.items.length}</span> <span>${p.items.length === 1 ? 'rutina' : 'rutinas'}</span> · <span translate="no">${nd}</span> <span>${nd === 1 ? 'día a la semana' : 'días a la semana'}</span></small></div>
       ${pkgDaysHtml(p)}<div class="tpl-btns"><button class="btn-primary" data-pkg-assign="${escapeHtml(p.name)}">Asignar grupo</button><button class="btn-secondary" data-pkg-edit="${escapeHtml(p.name)}">Editar</button></div></div>`; }).join('')
