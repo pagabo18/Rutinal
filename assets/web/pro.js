@@ -1462,8 +1462,10 @@ function gymMissedFrom(sched, logs, routines, todayKey, opts) {
   const keys = Object.keys(logs).sort(), out = {};
   for (let n = days; n >= 1; n--) {
     const d = new Date(todayKey + 'T00:00:00'); d.setDate(d.getDate() - n);
-    const dk = k(d), rid = sched[String(d.getDay())], r = byId[rid];
-    if (!r || dk < since || skip[dk]) continue;
+    const dk = k(d), wk = (opts.week || {})[dk], rid = wk && 'rid' in wk ? wk.rid : sched[String(d.getDay())], r = byId[rid];
+    if (!r || dk < since || skip[dk] || (wk && wk.cov)) continue;
+    // Ese día entrenó otra rutina en su lugar: cuenta como reemplazada, no como falta
+    if (logs[dk] && logs[dk].routineId && logs[dk].routineId !== rid && did(dk, logs[dk].routineId)) continue;
     if (r.createdAt && r.createdAt > d.getTime() + 864e5) continue;
     if (r.assigned && r.assigned.until && Date.parse(r.assigned.until) <= now) continue;
     if (keys.some(x => x >= dk && x <= todayKey && did(x, rid))) continue;

@@ -62,6 +62,8 @@
     --personal-bd: #E4E4E7;
     --impr-bg: #FFF7ED;
     --impr-bd: #FED7AA;
+    --dok-bg: #DCFCE7; --dok-bd: #16A34A; --dok-t: #166534; --dsub-bg: #FEF3C7; --dsub-bd: #D97706; --dsub-t: #92400E;
+    --dmiss-bg: #FEE2E2; --dmiss-bd: #DC2626; --dmiss-t: #991B1B; --dtod-bg: #DBEAFE; --dtod-bd: #2563EB; --dtod-t: #1D4ED8;
   }
   /* Tema oscuro: se aplica cuando data-theme="dark" o cuando data-theme="auto" y el sistema está en oscuro */
   :root[data-theme="dark"],
@@ -103,6 +105,8 @@
       --personal-bd: rgba(161, 161, 166, 0.20);
       --impr-bg: rgba(249, 115, 22, 0.10);
       --impr-bd: rgba(249, 115, 22, 0.28);
+      --dok-bg: rgba(34,197,94,.16); --dok-bd: #22C55E; --dok-t: #4ADE80; --dsub-bg: rgba(245,158,11,.16); --dsub-bd: #F59E0B; --dsub-t: #FBBF24;
+      --dmiss-bg: rgba(239,68,68,.16); --dmiss-bd: #EF4444; --dmiss-t: #F87171; --dtod-bg: rgba(59,130,246,.18); --dtod-bd: #60A5FA; --dtod-t: #93C5FD;
     }
   }
   :root[data-theme="dark"] {
@@ -139,6 +143,8 @@
     --personal-bd: rgba(161, 161, 166, 0.20);
     --impr-bg: rgba(249, 115, 22, 0.10);
     --impr-bd: rgba(249, 115, 22, 0.28);
+      --dok-bg: rgba(34,197,94,.16); --dok-bd: #22C55E; --dok-t: #4ADE80; --dsub-bg: rgba(245,158,11,.16); --dsub-bd: #F59E0B; --dsub-t: #FBBF24;
+      --dmiss-bg: rgba(239,68,68,.16); --dmiss-bd: #EF4444; --dmiss-t: #F87171; --dtod-bg: rgba(59,130,246,.18); --dtod-bd: #60A5FA; --dtod-t: #93C5FD;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -1750,6 +1756,21 @@
   .gym-day-k { font-size: 11px; font-weight: 700; color: var(--text-2); }
   .gym-day-v { font-size: 10px; color: var(--text-3); margin-top: 4px; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; word-break: break-word; }
   .gym-day.has .gym-day-v { color: var(--text); font-weight: 600; }
+  /* Estado del día: verde hecho, amarillo reemplazado, rojo no se hizo, azul hoy */
+  .gym-day { position: relative; }
+  .gym-day.st-ok { background: var(--dok-bg); border-color: var(--dok-bd); } .gym-day.st-ok .gym-day-k { color: var(--dok-t); }
+  .gym-day.st-sub { background: var(--dsub-bg); border-color: var(--dsub-bd); } .gym-day.st-sub .gym-day-k, .gym-day-s { color: var(--dsub-t); }
+  .gym-day.st-miss { background: var(--dmiss-bg); border-color: var(--dmiss-bd); } .gym-day.st-miss .gym-day-k { color: var(--dmiss-t); }
+  .gym-day.st-miss .gym-day-v { text-decoration: line-through; text-decoration-color: var(--dmiss-bd); }
+  .gym-day.today { border: 2px solid var(--dtod-bd); padding: 7px 3px; } .gym-day.today:not(.st-ok):not(.st-sub) { background: var(--dtod-bg); } .gym-day.today .gym-day-k { color: var(--dtod-t); }
+  .gym-day-s { font-size: 10px; font-weight: 700; margin-top: 2px; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; hyphens: auto; }
+  .gym-week .gym-day { padding-left: 2px; padding-right: 2px; } .gym-week .gym-day.today { padding-left: 1px; padding-right: 1px; }
+  .gym-week .gym-day-v { word-break: normal; overflow-wrap: anywhere; hyphens: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .gym-wleg { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 2px 0; font-size: 11px; color: var(--text-3); }
+  .gym-wleg span { display: inline-flex; align-items: center; gap: 5px; } .gym-wleg i { width: 9px; height: 9px; border-radius: 3px; border: 1.5px solid; }
+  .gym-wleg .lg-ok i { background: var(--dok-bg); border-color: var(--dok-bd); } .gym-wleg .lg-sub i { background: var(--dsub-bg); border-color: var(--dsub-bd); }
+  .gym-wleg .lg-miss i { background: var(--dmiss-bg); border-color: var(--dmiss-bd); } .gym-wleg .lg-today i { background: var(--dtod-bg); border-color: var(--dtod-bd); }
   .gym-routine { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 8px; cursor: pointer; }
   .gym-routine-thumbs { display: grid; grid-template-columns: repeat(2, 34px); gap: 3px; flex: 0 0 auto; }
   .gym-routine-body { flex: 1; min-width: 0; }
@@ -3345,7 +3366,7 @@
   .miss-card { border: 1px solid var(--border-strong); border-radius: 16px; padding: 12px 14px; margin: 0 0 12px; background: var(--surface); }
   .miss-k { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #D97706; }
   .miss-t { font-size: 16px; font-weight: 700; margin-top: 2px; } .miss-d { font-size: 13px; color: var(--text-3); margin-top: 2px; line-height: 1.35; }
-  .miss-btns { display: flex; gap: 8px; margin-top: 10px; } .miss-btns > button { margin: 0; } .miss-btns .btn-primary { flex: 1 1 auto; width: auto; } .miss-btns .btn-secondary { flex: 0 0 auto; width: auto; padding: 10px 18px; }
+  .miss-btns { display: flex; gap: 8px; margin-top: 10px; } .miss-btns > button { margin: 0; } .miss-btns .btn-primary { flex: 1 1 auto; width: auto; } .miss-btns .btn-secondary { flex: 0 0 auto; width: auto; padding: 10px 14px; }
 
   /* ===== Visor de foto del ejercicio ===== */
   .imgv { position: fixed; inset: 0; z-index: 9000; background: #09090B; display: flex; flex-direction: column; opacity: 0; transition: opacity .18s ease; color: #F4F4F5; }
@@ -10356,7 +10377,7 @@ function openAuthUserEditor(u) {
 // dispositivos. En conflicto gana lo último que llega al servidor, por documento.
 // ============================================================
 const SYNC_DATED = ['meal_log', 'gym_logs', 'habitLog', 'weight_log', 'hydration_log', 'act_log', 'steps_log'];
-const SYNC_WHOLE = ['goals', 'phases', 'cardio_goal', 'athlete_profile', 'app_prefs', 'nutri_profile', 'food_goal_kcal', 'gym_routines', 'gym_schedule', 'gym_groups', 'gym_sched_since', 'gym_missed_skip', 'habits', 'habitTimes', 'cats', 'catGoals',
+const SYNC_WHOLE = ['goals', 'phases', 'cardio_goal', 'athlete_profile', 'app_prefs', 'nutri_profile', 'food_goal_kcal', 'gym_routines', 'gym_schedule', 'gym_groups', 'gym_week', 'gym_sched_since', 'gym_missed_skip', 'habits', 'habitTimes', 'cats', 'catGoals',
   'sch_weekday', 'sch_saturday', 'sch_sunday', 'imprevistos', 'plan', 'planTasks', 'plan_start', 'hydration_settings',
   'custom_foods', 'dishes', 'diary', 'gym_unit', 'body_unit', 'achievements', 'bestStreak', 'streak_pauses', 'pomo_settings', 'pomo_sessions'];
 const SYNC_MAX_DOC = 300000; // caracteres; documentos más grandes (p. ej. con fotos) no se suben
@@ -12128,7 +12149,7 @@ async function spOpenClient(l, fresh) {
     kpis.push(`<div class="sp-kpi"><span>Entrenamientos (7 días)</span><b>${n7}</b></div>`);
     try {
       const lk = Object.keys(D.gym_logs || {}).sort()[0] || '';
-      const miss = gymMissedFrom(D.gym_schedule || {}, D.gym_logs || {}, gymActiveOf(D.gym_routines || []), keyDate(), { days: 7, since: D.gym_sched_since || lk, skip: D.gym_missed_skip || {} });
+      const miss = gymMissedFrom(D.gym_schedule || {}, D.gym_logs || {}, gymActiveOf(D.gym_routines || []), keyDate(), { days: 7, since: D.gym_sched_since || lk, skip: D.gym_missed_skip || {}, week: D.gym_week || {} });
       const nm = miss.reduce((a, x) => a + x.times, 0);
       wk7.miss = nm;
       kpis.push(`<div class="sp-kpi"><span>Sin hacer (7 días)</span><b class="${nm ? 'warn' : ''}">${nm}</b>${nm ? `<small translate="no">${miss.map(x => escapeHtml(x.name)).join(', ')}</small>` : ''}</div>`);
@@ -15148,12 +15169,46 @@ function gymShownRoutines() { const rs = gymRoutines(); return gymLock() ? rs.fi
 function saveGymRoutines(r) { S.set('gym_routines', gymArchiveMerge(gymRoutinesRaw(), r, gymLogs())); }
 function gymRoutineHist(id) { return gymRoutinesRaw().find(r => r && r.id === id) || null; }          // para leer registros viejos
 function gymSchedule() { return S.get('gym_schedule', {}); }
+// Cambios por fecha, sin tocar el plan: gym_week[fecha] = { rid } (rid null = descanso solo ese día) y/o
+// { cov, by }: la rutina de ese día se cubrió el día cov con la rutina by (la sustituta). Se guardan 60 días.
+function gymWeekX() { const w = S.get('gym_week', {}); return w && typeof w === 'object' ? w : {}; }
+function saveGymWeekX(w) { const lim = keyDate(new Date(Date.now() - 60 * 864e5)); Object.keys(w).forEach(d => { if (d < lim || !w[d] || !Object.keys(w[d]).length) delete w[d]; }); S.set('gym_week', w); }
+// Rutina que toca en una fecha: el cambio de esa semana si hay, si no la del plan
+function gymPlanId(dk, sched, wx) {
+  wx = wx || gymWeekX(); const o = wx[dk];
+  if (o && 'rid' in o) return o.rid || null;
+  return (sched || gymSchedule())[String(new Date(dk + 'T00:00:00').getDay())] || null;
+}
+// Fechas (lunes a domingo) de la semana en curso
+function gymWeekDates(todayKey) { const st = new Date((todayKey || keyDate()) + 'T00:00:00'); st.setDate(st.getDate() - ((st.getDay() + 6) % 7)); return [0, 1, 2, 3, 4, 5, 6].map(i => { const d = new Date(st); d.setDate(st.getDate() + i); return keyDate(d); }); }
+function gymLogDid(lg) { return !!(lg && lg.routineId && (lg.done || Object.keys(lg.ex || {}).some(e => (lg.ex[e] || []).some(x => x && x.done)))); }
+// Estado del día en la tira: ok (entrenó lo del plan, o entrenó un día sin plan), sub (hizo otra, la cubrió otro día
+// o se cambió solo esta semana), miss (pasó y no se hizo), today, o vacío
+function gymDayState(dk, todayKey, sched, wx, logs) {
+  const base = sched[String(new Date(dk + 'T00:00:00').getDay())] || null, plan = gymPlanId(dk, sched, wx), o = wx[dk] || {}, lg = logs[dk];
+  if (gymLogDid(lg)) {
+    const sub = !!base && lg.routineId !== base;
+    return { st: sub ? 'sub' : 'ok', plan, did: lg.routineId };
+  }
+  if (o.cov) return { st: 'sub', plan, cov: o.cov, did: o.by };
+  if (dk < todayKey && plan && dk >= (S.get('gym_sched_since', '') || '')) return { st: 'miss', plan };
+  if ('rid' in o && (o.rid || null) !== base) return { st: dk === todayKey ? 'today sub' : 'sub', plan, chg: true };
+  return { st: dk === todayKey ? 'today' : '', plan };
+}
+// Si hoy se terminó una rutina distinta a la que tocaba y hay una falta pendiente, esa falta queda cubierta
+function gymAutoCover(rid, dk) {
+  if (dk !== keyDate() || !rid) return;
+  if (rid === gymPlanId(dk)) return;
+  const miss = gymMissed().filter(m => m.rid !== rid); if (!miss.length) return;
+  const m = miss[miss.length - 1], wx = gymWeekX();
+  wx[m.date] = Object.assign({}, wx[m.date] || {}, { cov: dk, by: rid }); saveGymWeekX(wx);
+}
 function saveGymSchedule(s) { if (!S.get('gym_sched_since', '')) S.set('gym_sched_since', keyDate()); S.set('gym_schedule', s); }
 // Las faltas se cuentan desde que existe el programa (así no aparecen avisos viejos al actualizar)
 function gymMissed() {
   if (!S.get('gym_sched_since', '') && Object.keys(gymSchedule()).length) S.set('gym_sched_since', keyDate());
   if (typeof gymMissedFrom !== 'function') return [];
-  return gymMissedFrom(gymSchedule(), gymLogs(), gymShownRoutines(), keyDate(), { since: S.get('gym_sched_since', ''), skip: S.get('gym_missed_skip', {}) });
+  return gymMissedFrom(gymSchedule(), gymLogs(), gymShownRoutines(), keyDate(), { since: S.get('gym_sched_since', ''), skip: S.get('gym_missed_skip', {}), week: gymWeekX() });
 }
 function gymMissedHtml() {
   const list = gymMissed();
@@ -15166,11 +15221,22 @@ function gymMissedHtml() {
     <div class="miss-k">Te faltó</div>
     <div class="miss-t" translate="no">${escapeHtml(m.name)}</div>
     <div class="miss-d"><span>Tocaba el</span> <span translate="no">${escapeHtml(f.format(new Date(m.date + 'T00:00:00')))}</span>${m.times > 1 ? ` · <span translate="no">${m.times}</span> <span>veces esta semana</span>` : ''}. ${note}${more ? ` <span>También quedó pendiente:</span> <span translate="no">${list.slice(0, -1).map(x => escapeHtml(x.name)).join(', ')}</span>.` : ''}</div>
-    <div class="miss-btns"><button class="btn-primary" data-miss-do="${escapeHtml(m.rid)}">Hacerla hoy</button><button class="btn-secondary" data-miss-skip="${escapeHtml(m.dates.join(','))}">Omitir</button></div>
+    <div class="miss-btns"><button class="btn-primary" data-miss-do="${escapeHtml(m.rid)}">Hacerla hoy</button><button class="btn-secondary" data-miss-sub="${escapeHtml(m.date)}">Hice otra</button><button class="btn-secondary" data-miss-skip="${escapeHtml(m.dates.join(','))}">Omitir</button></div>
   </div>`;
 }
 function gymMissedBind(root, rerender) {
   root.querySelectorAll('[data-miss-do]').forEach(b => b.addEventListener('click', () => openGymWorkout(b.dataset.missDo, keyDate())));
+  // Hizo otra rutina en su lugar: la falta queda cubierta (amarilla) y, si esa rutina no está registrada hoy, se abre
+  root.querySelectorAll('[data-miss-sub]').forEach(b => b.addEventListener('click', () => {
+    const md = b.dataset.missSub;
+    gymPickRoutine(t('¿Qué rutina hiciste en su lugar?'), id => {
+      if (!id) return;
+      const wx = gymWeekX(), today = keyDate(); wx[md] = Object.assign({}, wx[md] || {}, { cov: today, by: id }); saveGymWeekX(wx);
+      rerender(); try { renderGym(); } catch (e) {} try { renderHoyDash(); } catch (e) {}
+      const lg = gymLogs()[today];
+      if (!(lg && lg.routineId === id && gymLogDid(lg))) openGymWorkout(id, today); else showToast(t('Listo: quedó como sustituta'));
+    });
+  }));
   root.querySelectorAll('[data-miss-skip]').forEach(b => b.addEventListener('click', () => {
     const sk = S.get('gym_missed_skip', {});
     b.dataset.missSkip.split(',').forEach(d => { sk[d] = 1; });
@@ -15185,7 +15251,7 @@ function saveGymLogs(l) { S.set('gym_logs', l); }
 function gymRoutineById(id) { return gymRoutines().find(r => r.id === id) || null; }
 function gymTodayRoutine(dateKey) {
   const d = dateKey ? new Date(dateKey + 'T00:00:00') : new Date();
-  const id = gymSchedule()[String(d.getDay())], r = id ? gymRoutineById(id) : null;
+  const id = gymPlanId(keyDate(d)), r = id ? gymRoutineById(id) : null;
   return r && gymLock() && !r.assigned ? null : r;
 }
 
@@ -15854,14 +15920,25 @@ function renderGym() {
   }
 
   // ---- Semana ----
-  const week = order.map(d => {
-    let r = sched[String(d)] ? gymRoutineById(sched[String(d)]) : null;
+  const wDates = gymWeekDates(todayKey), wx = gymWeekX(), wSt = {};
+  const stTxt = { ok: 'Hecho', sub: 'Reemplazado', miss: 'No se hizo', today: 'Hoy' };
+  const week = order.map((d, i) => {
+    const dk = wDates[i], ds = gymDayState(dk, todayKey, sched, wx, logs);
+    let r = ds.plan ? gymRoutineById(ds.plan) : null;
     if (r && lock && !r.assigned) r = null;
-    return `<div class="gym-day${d === todayDow ? ' today' : ''}${r ? ' has' : ''}" data-gym-dow="${d}">
+    const did = ds.did && ds.did !== ds.plan ? gymRoutineById(ds.did) : null;
+    ds.st.split(' ').forEach(x => { if (x) wSt[x] = 1; });
+    if (dk === todayKey) wSt.today = 1;
+    const lab = ds.st.split(' ').filter(Boolean).map(x => t(stTxt[x])).join(', ');
+    return `<div class="gym-day${dk === todayKey ? ' today' : ''}${r ? ' has' : ''}${ds.st.split(' ').filter(x => x && x !== 'today').map(x => ' st-' + x).join('')}" data-gym-dow="${d}" data-gym-date="${dk}"${lab ? ` title="${escapeHtml(lab)}"` : ''}>
       <div class="gym-day-k">${escapeHtml(dows[d])}</div>
       <div class="gym-day-v">${r ? escapeHtml(gymShortName(r)) : '—'}</div>
+      ${did ? `<div class="gym-day-s" translate="no">→ ${escapeHtml(gymShortName(did))}</div>` : ''}
+      ${lab ? `<span class="sr-only">${escapeHtml(lab)}</span>` : ''}
     </div>`;
   }).join('');
+  const wLeg = [['ok', 'Hecho'], ['sub', 'Reemplazado'], ['miss', 'No se hizo'], ['today', 'Hoy']].filter(([k]) => wSt[k]);
+  const weekLeg = wLeg.length > 1 ? `<div class="gym-wleg">${wLeg.map(([k, l]) => `<span class="lg-${k}"><i></i>${l}</span>`).join('')}</div>` : '';
 
   // ---- Rutinas ----
   // Si todas vienen del mismo especialista, se dice una vez en el título y no en cada tarjeta
@@ -15917,7 +15994,7 @@ function renderGym() {
     ${todayCard}
     ${routines.length ? `
     <h2>Semana ${lock ? '' : '<span class="gym-h2-hint">toca un día para cambiarlo</span>'}</h2>
-    <div class="gym-week">${week}</div>${weekGrp}
+    <div class="gym-week">${week}</div>${weekLeg}${weekGrp}
     <h2>Mis rutinas${oneBy ? ` <span class="gym-h2-by"><span>de</span> <span translate="no">${escapeHtml(oneBy)}</span></span>` : ''}
       ${lock ? '' : `<span class="gym-h2-btns">${routines.length > 1 ? '<button class="h2-btn" id="gym-grp-new">+ Grupo</button>' : ''}<button class="h2-btn gym-add" id="gym-sport" aria-label="Agregar rutina: plantillas, importar PDF o nueva"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="gym-import" hidden></button><button id="gym-new" hidden></button></span>`}
     </h2>
@@ -15950,10 +16027,22 @@ function renderGym() {
   on('gym-new', () => openGymEditor(null)); on('gym-new-big', () => openGymEditor(null));
   inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.value = ''; if (f) gymImportPdf(f); });
   if (!lock) el.querySelectorAll('[data-gym-dow]').forEach(d => d.addEventListener('click', () => {
-    const dow = d.dataset.gymDow;
+    const dow = d.dataset.gymDow, dk = d.dataset.gymDate;
     gymPickRoutine(`${GYM_DOW()[dow]}: ¿qué rutina toca?`, id => {
-      gymGroupFollow(() => { const s = gymSchedule(); if (id) s[dow] = id; else delete s[dow]; saveGymSchedule(s); });
-      renderGym();
+      id = id || null;
+      const base = gymSchedule()[dow] || null, wx = gymWeekX();
+      const plan = () => { gymGroupFollow(() => { const s = gymSchedule(); if (id) s[dow] = id; else delete s[dow]; saveGymSchedule(s); }); const w = gymWeekX(); if (w[dk]) { delete w[dk].rid; saveGymWeekX(w); } renderGym(); try { renderHoyDash(); } catch (e) {} };
+      const once = () => { const w = gymWeekX(); w[dk] = Object.assign({}, w[dk] || {}); if (id === base) delete w[dk].rid; else w[dk].rid = id; saveGymWeekX(w); renderGym(); try { renderHoyDash(); } catch (e) {} };
+      // Si vuelve a la del plan, solo se quita el cambio de esta semana
+      if (id === base) { if (wx[dk] && 'rid' in wx[dk]) once(); return; }
+      const r = id ? gymRoutineById(id) : null;
+      openSheet(t('¿Solo esta semana?'), `<div class="sp-sub" style="margin:0 0 12px;"><b translate="no">${escapeHtml(GYM_DOW()[dow])}</b>: <span translate="no">${escapeHtml(r ? r.name : t('Descanso'))}</span></div>
+        <button class="btn-primary" id="gd-once" style="width:100%;">Solo esta semana</button>
+        <div class="lk-d" style="margin:6px 0 12px;">Se marca en amarillo. La próxima semana vuelve tu plan.</div>
+        <button class="btn-secondary" id="gd-plan" style="width:100%;">Cambiar el plan</button>
+        <div class="lk-d" style="margin:6px 0 0;">${gymGroups().some(g => !g.ro && gymGroupActive(g)) ? 'Todas las semanas y en tu grupo en uso.' : 'Todas las semanas.'}</div>`);
+      document.getElementById('gd-once').addEventListener('click', () => { closeSheet(); once(); });
+      document.getElementById('gd-plan').addEventListener('click', () => { closeSheet(); plan(); });
     }, true);
   }));
   el.querySelectorAll('[data-gym-open]').forEach(c => c.addEventListener('click', (ev) => {
@@ -17238,6 +17327,7 @@ function openGymFinish(r, dateKey, lg, persist, onDone) {
   document.getElementById('gym-fin-save').addEventListener('click', () => {
     feel.note = document.getElementById('gym-fin-note').value.trim();
     lg.feel = feel; lg.done = true; lg.end = lg.end || Date.now();
+    try { gymAutoCover(lg.routineId, dateKey); } catch (e) {}
     try { if (gymIsSport(r) && typeof actFromRoutine === 'function') actFromRoutine(r, dateKey, lg); } catch (e) {}
     persist(); onDone();
   });

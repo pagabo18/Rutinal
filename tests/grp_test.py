@@ -73,10 +73,10 @@ with sync_playwright() as p:
     A.click('.pkg-pick:not(.cur)'); A.wait_for_timeout(500)
     check('vuelve a la semana A', sched(A) == {'1': 'r1', '3': 'r2', '5': 'r3'}, sched(A))
     # Con un grupo propio en uso, cambiar un día en la tira de la semana se guarda en el grupo
-    A.click('.gym-day[data-gym-dow="2"]'); A.wait_for_timeout(300); A.click('[data-pick="r4"]'); A.wait_for_timeout(400)
+    A.click('.gym-day[data-gym-dow="2"]'); A.wait_for_timeout(300); A.click('[data-pick="r4"]'); A.wait_for_timeout(300); A.click('#gd-plan'); A.wait_for_timeout(400)
     g = dict((n, it) for n, it in grps(A))
     check('el grupo en uso sigue a la semana', ['r4', [2]] in g['Semana A'] and A.locator('.gym-grp-on').count() == 1 and 'Semana A' in A.inner_text('.gym-week-gn'), g['Semana A'])
-    A.click('.gym-day[data-gym-dow="2"]'); A.wait_for_timeout(300); A.click('[data-pick=""]'); A.wait_for_timeout(400)
+    A.click('.gym-day[data-gym-dow="2"]'); A.wait_for_timeout(300); A.click('[data-pick=""]'); A.wait_for_timeout(300); A.click('#gd-plan'); A.wait_for_timeout(400)
     check('quitar el día lo quita del grupo', ['r4', []] in dict((n, it) for n, it in grps(A))['Semana A'] and sched(A) == {'1': 'r1', '3': 'r2', '5': 'r3'}, grps(A))
     A.evaluate("(()=>{const l=gymGroupsRaw(); l[0].items=l[0].items.filter(it=>it.rid!=='r4'); saveGymGroups(l); renderGym();})()"); A.wait_for_timeout(200)
     # Semana cambiada desde fuera: ningún grupo en uso; al usar uno avisa

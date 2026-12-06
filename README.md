@@ -216,6 +216,15 @@ Un grupo junta varias rutinas con sus días para no buscarlas una por una. Antes
 
 Pruebas: `tests/grp_test.py` (atleta) y `tests/pkg_test.py` (especialista).
 
+### Semana: plan fijo, cambios de esta semana y lo que se hizo (dic 2026)
+- **Plan:** `gym_schedule` (rutina por día de la semana). Solo cambia con «Cambiar el plan», el editor de la rutina o un grupo.
+- **Cambios de una fecha:** `gym_week[fecha] = { rid }` (solo esa semana; `rid: null` = descanso) y `{ cov, by }` (la rutina de ese día se cubrió el día `cov` con la rutina `by`). Se respalda con la cuenta y guarda 60 días. `gymPlanId(fecha)` da la rutina que toca; la usan la tarjeta de hoy, Inicio y las faltas.
+- **Tira de la semana** (`gymDayState`): verde = entrenó lo del plan; amarillo = hizo otra, la cubrió con otra o se cambió solo esta semana (muestra «→ Brazo»); rojo = pasó y no se hizo; azul = hoy. Leyenda debajo.
+- **Tocar un día** pregunta «Solo esta semana» o «Cambiar el plan». Volver a la rutina del plan solo quita el cambio.
+- **Sustitutas:** si hay una falta pendiente y hoy terminas una rutina distinta a la de hoy, la falta más reciente queda cubierta (`gymAutoCover`). El aviso «Te faltó» tiene «Hice otra». Un día en que entrenaste otra rutina no cuenta como falta.
+
+Prueba: `tests/wkst_test.py`.
+
 ### Filtros de rutinas: tipo, variante, etapa y músculo (dic 2026)
 Cada rutina puede llevar `meta.tipo`, `meta.variante` y `meta.etapa` (texto libre de hasta 30 letras). Se eligen en el editor de rutina, en «Clasificación»: sugeridos (`GYM_CLS_PRE`), los que ya usas u «Otro…» para escribir uno. Sirve igual para las rutinas del atleta y para las plantillas del especialista.
 - **Atleta (Gym).** Desde 4 rutinas, sobre «Mis rutinas» salen los filtros que separan la lista (`gymFacetOpts`, `gymFacetBarHtml`): Tipo, Variante, Etapa y Músculo. Se combinan; con uno puesto solo se ven las rutinas que coinciden, dentro de su grupo. Si la rutina no trae tipo, cuenta su deporte o su objetivo; si no trae etapa, su periodo (así las de PDF ya se pueden filtrar). El músculo sale de los ejercicios.

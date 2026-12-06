@@ -10041,6 +10041,61 @@ window.__I18N_EXTRA = {
    "pt-BR": "Rotinas, grupos e planos que você reutiliza com seus atletas",
    "fr": "Routines, groupes et plans que vous réutilisez avec vos athlètes"
   },
+  "Reemplazado": {
+   "en": "Replaced",
+   "pt-BR": "Substituído",
+   "fr": "Remplacé"
+  },
+  "No se hizo": {
+   "en": "Not done",
+   "pt-BR": "Não feito",
+   "fr": "Pas fait"
+  },
+  "Hice otra": {
+   "en": "I did another",
+   "pt-BR": "Fiz outra",
+   "fr": "J'en ai fait une autre"
+  },
+  "¿Qué rutina hiciste en su lugar?": {
+   "en": "Which routine did you do instead?",
+   "pt-BR": "Qual rotina você fez no lugar?",
+   "fr": "Quelle routine avez-vous faite à la place ?"
+  },
+  "Listo: quedó como sustituta": {
+   "en": "Done: saved as a substitute",
+   "pt-BR": "Pronto: ficou como substituta",
+   "fr": "C'est fait : enregistrée comme remplacement"
+  },
+  "¿Solo esta semana?": {
+   "en": "Just this week?",
+   "pt-BR": "Só esta semana?",
+   "fr": "Seulement cette semaine ?"
+  },
+  "Solo esta semana": {
+   "en": "Just this week",
+   "pt-BR": "Só esta semana",
+   "fr": "Seulement cette semaine"
+  },
+  "Se marca en amarillo. La próxima semana vuelve tu plan.": {
+   "en": "It's marked in yellow. Next week your plan comes back.",
+   "pt-BR": "Fica marcado em amarelo. Na próxima semana volta o seu plano.",
+   "fr": "C'est marqué en jaune. La semaine prochaine, votre plan revient."
+  },
+  "Cambiar el plan": {
+   "en": "Change the plan",
+   "pt-BR": "Mudar o plano",
+   "fr": "Modifier le plan"
+  },
+  "Todas las semanas.": {
+   "en": "Every week.",
+   "pt-BR": "Todas as semanas.",
+   "fr": "Toutes les semaines."
+  },
+  "Todas las semanas y en tu grupo en uso.": {
+   "en": "Every week and in the group in use.",
+   "pt-BR": "Todas as semanas e no grupo em uso.",
+   "fr": "Toutes les semaines et dans le groupe en cours."
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",
