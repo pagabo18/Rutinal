@@ -2493,6 +2493,11 @@
   .sp-row-b { flex: 1; min-width: 0; }
   .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); max-width: calc(100% - 40px); padding: 10px 16px; border-radius: 12px; background: var(--text); color: var(--bg); font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 9999; text-align: center; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  /* Aviso fijo arriba del contenido: algo no se pudo guardar o respaldar */
+  .app-warn { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 12px; padding: 10px 12px; border: 1px solid #F59E0B; border-radius: 12px; background: rgba(245, 158, 11, .12); color: var(--text); font-size: 13px; line-height: 1.4; }
+  .app-warn[hidden] { display: none; }
+  .app-warn-t { flex: 1; min-width: 0; } .app-warn-t div + div { margin-top: 6px; }
+  .app-warn button { flex: 0 0 auto; border: 0; background: none; color: var(--text-2); font: inherit; font-size: 13px; font-weight: 600; padding: 0 2px; cursor: pointer; }
   .sp-row-n { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sp-at { font-weight: 500; font-size: .86em; color: var(--text-3); }
   .sp-princ { font-size: 12px; color: var(--text-3); margin-top: 2px; }
@@ -4481,10 +4486,28 @@ setTimeout(__syncWidgets, 800);
 function _dn(a) { return (window.i18n && window.i18n.dayNames) ? window.i18n.dayNames(a) : a; }
 function _mn(a) { return (window.i18n && window.i18n.monthNames) ? window.i18n.monthNames(a) : a; }
 function _loc() { return (window.i18n && window.i18n.locale) ? window.i18n.locale() : 'es-MX'; }
+// Escrituras que no cupieron porque el almacenamiento está lleno: clave → texto guardado. Mientras estén
+// aquí se leen de aquí (lo guardado no se pierde durante la sesión), se avisa y se vuelven a intentar.
+const __lsFail = {};
+function lsRaw(k) { return k in __lsFail ? __lsFail[k] : localStorage.getItem(k); }
+function lsPut(k, raw) {
+  try { localStorage.setItem(k, raw); if (k in __lsFail) { delete __lsFail[k]; storageWarn(); } return true; }
+  catch (e) { __lsFail[k] = raw; storageWarn(); return false; }
+}
+function storageFull() { return Object.keys(__lsFail).length > 0; }
+function storageWarn() { try { if (typeof appWarnRender === 'function') appWarnRender(); } catch (e) {} }
+// Vuelve a intentar lo que no cupo (al liberar espacio queda guardado de verdad)
+function storageRetry() {
+  Object.keys(__lsFail).forEach(k => { try { localStorage.setItem(k, __lsFail[k]); delete __lsFail[k]; } catch (e) {} });
+  storageWarn();
+  return !storageFull();
+}
+setInterval(() => { if (storageFull()) storageRetry(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && storageFull()) storageRetry(); });
 const S = {
   get(k, d) {
     if (__hasLS) {
-      const v = localStorage.getItem(k);
+      const v = lsRaw(k);
       if (v === null) return d;
       try { return JSON.parse(v); } catch(e) { return d; }
     }
@@ -4492,9 +4515,9 @@ const S = {
   },
   set(k, v) {
     let old; // valor anterior, para que el respaldo en la nube sepa qué cambió
-    if (__hasLS && window.__syncTouch) { try { old = localStorage.getItem(k); } catch(e) {} }
+    if (__hasLS && window.__syncTouch) { try { old = lsRaw(k); } catch(e) {} }
     if (__hasLS) {
-      try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) { __mem[k] = v; }
+      lsPut(k, JSON.stringify(v)); // si no cabe queda en __lsFail: S.get lo sigue devolviendo y se avisa
     } else {
       __mem[k] = v;
     }
@@ -4504,14 +4527,15 @@ const S = {
   },
   del(k) {
     let old;
-    if (__hasLS && window.__syncTouch) { try { old = localStorage.getItem(k); } catch(e) {} }
+    if (__hasLS && window.__syncTouch) { try { old = lsRaw(k); } catch(e) {} }
     if (__hasLS) { try { localStorage.removeItem(k); } catch(e) {} }
+    if (k in __lsFail) { delete __lsFail[k]; storageWarn(); }
     delete __mem[k];
     if (__WIDGET_TRIGGERS.has(k)) __syncWidgets();
     if (window.__syncTouch) window.__syncTouch(k, old, undefined);
   },
   allKeys() {
-    if (__hasLS) { try { return Object.keys(localStorage); } catch(e) {} }
+    if (__hasLS) { try { return Object.keys(localStorage).concat(Object.keys(__lsFail).filter(k => localStorage.getItem(k) === null)); } catch(e) {} }
     return Object.keys(__mem);
   }
 };
@@ -9866,7 +9890,7 @@ function authPassMsg(pass, user) { const w = typeof passWeak === 'function' ? pa
 function authEndSession(msg, info) {
   try { if (typeof chatBgOff === 'function') chatBgOff(false); } catch (e) {}
   try { if (window.Android && window.Android.setAppointments) window.Android.setAppointments('[]'); } catch (e) {}
-  try { localStorage.removeItem('__asg'); localStorage.removeItem('__msgs'); localStorage.removeItem('__appts'); localStorage.removeItem('__ant'); localStorage.removeItem('__ck'); if (typeof asgRenderCard === 'function') asgRenderCard(); } catch (e) {}
+  try { delete __lsFail.__asg; localStorage.removeItem('__asg'); localStorage.removeItem('__msgs'); localStorage.removeItem('__appts'); localStorage.removeItem('__ant'); localStorage.removeItem('__ck'); if (typeof asgRenderCard === 'function') asgRenderCard(); } catch (e) {}
   try { document.documentElement.dataset.mode = ''; document.documentElement.classList.remove('is-spec'); localStorage.removeItem('__mode'); document.querySelector('nav button[data-tab="hoy"]').click(); } catch (e) {}
   const s = authGet();
   authSet(s && s.user ? { user: s.user } : null);
@@ -10397,8 +10421,10 @@ const SYNC_WHOLE = ['goals', 'phases', 'cardio_goal', 'athlete_profile', 'app_pr
   'sch_weekday', 'sch_saturday', 'sch_sunday', 'imprevistos', 'plan', 'planTasks', 'plan_start', 'hydration_settings',
   'custom_foods', 'dishes', 'diary', 'gym_unit', 'body_unit', 'achievements', 'bestStreak', 'streak_pauses', 'pomo_settings', 'pomo_sessions'];
 const SYNC_MAX_DOC = 300000; // caracteres; documentos más grandes (p. ej. con fotos) no se suben
-function syncMeta() { try { return JSON.parse(localStorage.getItem('__sync') || '{}') || {}; } catch (e) { return {}; } }
-function syncSave(m) { try { localStorage.setItem('__sync', JSON.stringify(m)); } catch (e) {} }
+// Con el almacenamiento lleno el estado del respaldo queda en memoria (lsPut): si se perdiera, lo que se
+// guardó mientras tanto dejaría de estar marcado como pendiente y nunca se subiría.
+function syncMeta() { try { return JSON.parse(lsRaw('__sync') || '{}') || {}; } catch (e) { return {}; } }
+function syncSave(m) { try { lsPut('__sync', JSON.stringify(m)); } catch (e) {} }
 function syncOn() { const m = syncMeta(), s = authGet(); return !!(m.consent === true && s && s.refresh && s.uid && m.uid === s.uid); }
 // JSON con las claves ordenadas, para comparar sin que importe el orden (el servidor las reordena)
 function syncCanon(v) {
@@ -10441,14 +10467,16 @@ function syncValueOf(id) {
 }
 async function syncPush() {
   const m = syncMeta();
-  const ids = Object.keys(m.dirty || {});
+  const ids = Object.keys(m.dirty || {}), big = [];
   let sent = 0;
   for (let i = 0; i < ids.length; i += 100) {
     const batch = ids.slice(i, i + 100), stamp = {}, rows = [];
     batch.forEach(id => {
-      stamp[id] = m.dirty[id];
       const r = syncValueOf(id);
-      if (r.value !== null && JSON.stringify(r.value).length > SYNC_MAX_DOC) return; // demasiado grande: se queda solo en el dispositivo
+      // Demasiado grande: se queda solo en el dispositivo. No se da por subido: sigue pendiente (así una bajada
+      // de otro dispositivo no lo pisa) y se avisa (syncSkipped).
+      if (r.value !== null && JSON.stringify(r.value).length > SYNC_MAX_DOC) { big.push(id); return; }
+      stamp[id] = m.dirty[id];
       rows.push({ user_id: m.uid, key: r.key, sub: r.sub, value: r.value });
     });
     let back = [];
@@ -10465,11 +10493,40 @@ async function syncPush() {
       const id = x.key + '|' + (x.sub || '');
       if (cur.dirty && cur.dirty[id] === stamp[id]) cur.stamps[id] = x.updated_at; // lo de aquí es justo lo que se subió
     });
-    batch.forEach(id => { if (cur.dirty && cur.dirty[id] === stamp[id]) delete cur.dirty[id]; });
+    batch.forEach(id => { if (cur.dirty && id in stamp && cur.dirty[id] === stamp[id]) delete cur.dirty[id]; });
     syncSave(cur);
     sent += rows.length;
   }
+  const end = syncMeta();
+  if (big.join() !== (end.skipped || []).join()) { if (big.length) end.skipped = big; else delete end.skipped; syncSave(end); }
+  storageWarn();
   return sent;
+}
+// Documentos que no se pudieron respaldar por pesar demasiado (ids «clave|sub»)
+function syncSkipped() { const m = syncMeta(); return m.consent === true && Array.isArray(m.skipped) ? m.skipped : []; }
+function syncSkippedText() {
+  const sk = syncSkipped();
+  if (!sk.length) return '';
+  return sk.every(id => id === 'gym_routines|')
+    ? t('Tus rutinas no se pudieron respaldar: pesan demasiado por las fotos de los ejercicios. Siguen solo en este dispositivo; quita fotos para aligerarlas.')
+    : t('Algunos de tus datos no se pudieron respaldar porque pesan demasiado. Siguen solo en este dispositivo.');
+}
+// Aviso fijo arriba del contenido mientras algo no se pudo guardar (almacenamiento lleno) o respaldar.
+// «Cerrar» lo esconde hasta que cambie lo que avisa o se vuelva a abrir la app.
+let _appWarnSeen = '';
+function appWarnRender() {
+  const main = document.querySelector('main'); if (!main) return;
+  const msgs = [];
+  if (storageFull()) msgs.push(t('El almacenamiento de este dispositivo está lleno. Lo que guardes ahora se pierde al cerrar la app: libera espacio (borra fotos de ejercicios o rutinas que ya no uses).'));
+  if (syncSkipped().length) msgs.push(syncSkippedText());
+  let el = document.getElementById('app-warn');
+  const key = msgs.join('|');
+  if (!msgs.length || key === _appWarnSeen) { if (el) el.hidden = true; if (!msgs.length) _appWarnSeen = ''; return; }
+  if (!el) { el = document.createElement('div'); el.id = 'app-warn'; el.className = 'app-warn'; el.setAttribute('role', 'alert'); main.insertBefore(el, main.firstChild); }
+  el.innerHTML = `<div class="app-warn-t">${msgs.map(x => `<div>${escapeHtml(x)}</div>`).join('')}</div><button type="button" id="app-warn-x">${escapeHtml(t('Cerrar'))}</button>`;
+  el.hidden = false;
+  document.getElementById('app-warn-x').addEventListener('click', () => { _appWarnSeen = key; el.hidden = true; });
+  try { syncRenderStatus(); } catch (e) {}
 }
 // Fechas del servidor con precisión de microsegundos (Date.parse solo llega a milisegundos)
 function syncTsCmp(a, b) {
@@ -10599,12 +10656,13 @@ async function syncEnable() {
   if (!ok) syncSchedule(15000);
   return ok;
 }
-function syncDisable() { const m = syncMeta(); m.consent = false; m.dirty = {}; syncSave(m); syncRenderStatus(); }
+function syncDisable() { const m = syncMeta(); m.consent = false; m.dirty = {}; delete m.skipped; syncSave(m); syncRenderStatus(); storageWarn(); }
 function syncRenderStatus() {
   const b = document.getElementById('btn-acct-sync');
   if (!b) return;
   const m = syncMeta();
-  b.innerHTML = `<span>Respaldo en la nube</span>: <span>${m.consent === true ? 'activado' : 'desactivado'}</span>`;
+  const sk = syncSkipped().length;
+  b.innerHTML = `<span>Respaldo en la nube</span>: <span>${m.consent === true ? 'activado' : 'desactivado'}</span>${sk ? ` · <span translate="no">${sk}</span> <span>sin respaldar</span>` : ''}`;
 }
 function openSyncSheet(first) {
   const m = syncMeta(), on = m.consent === true;
@@ -10616,6 +10674,7 @@ function openSyncSheet(first) {
       <li>Solo tú los ves, hasta que aceptes la invitación de un especialista; él verá solo lo de su área.</li>
       <li>Las fotos de alimentos se quedan en tu dispositivo.</li>
     </ul>
+    ${on && syncSkipped().length ? `<div class="app-warn"><div class="app-warn-t">${escapeHtml(syncSkippedText())}</div></div>` : ''}
     ${on ? `<div class="fit-note" style="margin-bottom:12px;"><span>Estado: activado.</span> ${last ? `<span>Última sincronización:</span> ${escapeHtml(last)}` : ''}</div>
       <button class="btn-primary" id="sync-now" style="width:100%;margin-bottom:8px;">Sincronizar ahora</button>
       <button class="btn-secondary" id="sync-off" style="width:100%;">Desactivar respaldo</button>
@@ -10636,7 +10695,7 @@ function openSyncSheet(first) {
     ev.target.disabled = true; msg.textContent = 'Sincronizando...';
     const ok = await syncNow();
     ev.target.disabled = false;
-    msg.textContent = ok ? 'Listo, todo está al día.' : 'No se pudo conectar. Inténtalo más tarde.';
+    msg.textContent = !ok ? 'No se pudo conectar. Inténtalo más tarde.' : syncSkipped().length ? syncSkippedText() : 'Listo, todo está al día.';
   });
   if (q('sync-off')) q('sync-off').addEventListener('click', () => { if (confirm('¿Desactivar el respaldo en la nube? Tus datos se quedan en este dispositivo.')) { syncDisable(); closeSheet(); } });
 }
@@ -11426,7 +11485,7 @@ setInterval(() => { if (document.visibilityState === 'visible') msgRefresh(false
 // ---- Atleta: lo que le asignaron ----
 // Lo asignado ya vencido no cuenta, aunque la copia local aún no se haya refrescado del servidor.
 function asgLive(a) { return !a || !a.expires_at || Date.parse(a.expires_at) > Date.now(); }
-function asgList() { try { const a = JSON.parse(localStorage.getItem('__asg') || '[]'); return Array.isArray(a) ? a.filter(asgLive) : []; } catch (e) { return []; } }
+function asgList() { try { const a = JSON.parse(lsRaw('__asg') || '[]'); return Array.isArray(a) ? a.filter(asgLive) : []; } catch (e) { return []; } }
 // Vigencia: opciones para el especialista y texto "vence en…".
 const ASG_TTL = [['', 'Permanente'], ['6h', '6 horas'], ['12h', '12 horas'], ['1d', '1 día'], ['3d', '3 días'], ['7d', '1 semana'], ['14d', '2 semanas'], ['28d', '4 semanas'], ['date', 'Hasta una fecha…']];
 function asgTtlHtml(id) { return `<label class="auth-field" style="margin-top:12px;"><span>Vigencia</span><select class="auth-in" id="${id}">${ASG_TTL.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></label>
@@ -11507,8 +11566,8 @@ async function asgRefresh(force) {
   let rows;
   try { rows = await sbRest('assignments?select=id,kind,name,payload,note,author_name,role,created_at,expires_at&client_id=eq.' + encodeURIComponent(s.uid) + '&status=eq.active&order=created_at.desc'); }
   catch (e) { return; }
-  const before = localStorage.getItem('__asg') || '[]', after = JSON.stringify(rows || []), same = before === after;
-  if (!same) { try { localStorage.setItem('__asg', after); } catch (e) {} }
+  const before = lsRaw('__asg') || '[]', after = JSON.stringify(rows || []), same = before === after;
+  if (!same) lsPut('__asg', after); // si no cabe (almacenamiento lleno) queda en memoria y se avisa
   // Las rutinas asignadas se reponen siempre, no solo cuando cambia la lista de asignaciones: otra sesión
   // del mismo atleta (o un respaldo bajado de otro dispositivo) pudo dejar la lista de rutinas sin ellas.
   const fixed = asgApplyRoutines();

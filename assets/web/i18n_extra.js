@@ -10126,6 +10126,26 @@ window.__I18N_EXTRA = {
    "pt-BR": "O servidor não conseguiu concluir isso. Tente de novo em instantes.",
    "fr": "Le serveur n'a pas pu terminer cette action. Réessayez dans un instant."
   },
+  "El almacenamiento de este dispositivo está lleno. Lo que guardes ahora se pierde al cerrar la app: libera espacio (borra fotos de ejercicios o rutinas que ya no uses).": {
+   "en": "This device's storage is full. What you save now is lost when you close the app: free up space (delete exercise photos or routines you no longer use).",
+   "pt-BR": "O armazenamento deste dispositivo está cheio. O que você salvar agora se perde ao fechar o app: libere espaço (apague fotos de exercícios ou rotinas que não usa mais).",
+   "fr": "Le stockage de cet appareil est plein. Ce que vous enregistrez maintenant sera perdu à la fermeture de l'app : libérez de l'espace (supprimez des photos d'exercices ou des routines que vous n'utilisez plus)."
+  },
+  "Tus rutinas no se pudieron respaldar: pesan demasiado por las fotos de los ejercicios. Siguen solo en este dispositivo; quita fotos para aligerarlas.": {
+   "en": "Your routines could not be backed up: they are too large because of the exercise photos. They remain only on this device; remove photos to make them lighter.",
+   "pt-BR": "Suas rotinas não puderam ser salvas na nuvem: estão grandes demais por causa das fotos dos exercícios. Continuam só neste dispositivo; remova fotos para deixá-las mais leves.",
+   "fr": "Vos routines n'ont pas pu être sauvegardées : elles sont trop lourdes à cause des photos des exercices. Elles restent uniquement sur cet appareil ; retirez des photos pour les alléger."
+  },
+  "Algunos de tus datos no se pudieron respaldar porque pesan demasiado. Siguen solo en este dispositivo.": {
+   "en": "Some of your data could not be backed up because it is too large. It remains only on this device.",
+   "pt-BR": "Alguns dos seus dados não puderam ser salvos na nuvem porque estão grandes demais. Continuam só neste dispositivo.",
+   "fr": "Certaines de vos données n'ont pas pu être sauvegardées car elles sont trop lourdes. Elles restent uniquement sur cet appareil."
+  },
+  "sin respaldar": {
+   "en": "not backed up",
+   "pt-BR": "sem backup",
+   "fr": "non sauvegardé(s)"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",
