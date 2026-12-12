@@ -10146,6 +10146,41 @@ window.__I18N_EXTRA = {
    "pt-BR": "sem backup",
    "fr": "non sauvegardé(s)"
   },
+  "Asignada a": {
+   "en": "Assigned to",
+   "pt-BR": "Atribuída a",
+   "fr": "Assignée à"
+  },
+  "Se asignó a": {
+   "en": "Assigned to",
+   "pt-BR": "Atribuído a",
+   "fr": "Assigné à"
+  },
+  "ya la tenía": {
+   "en": "already had it",
+   "pt-BR": "já tinha",
+   "fr": "l'avait déjà"
+  },
+  "ya la tenían": {
+   "en": "already had it",
+   "pt-BR": "já tinham",
+   "fr": "l'avaient déjà"
+  },
+  "ya tiene activa esta plantilla. No se duplicó.": {
+   "en": "already has this template active. It was not duplicated.",
+   "pt-BR": "já tem este modelo ativo. Não foi duplicado.",
+   "fr": "a déjà ce modèle actif. Il n'a pas été dupliqué."
+  },
+  "ya tienen activa esta plantilla. No se duplicó.": {
+   "en": "already have this template active. It was not duplicated.",
+   "pt-BR": "já têm este modelo ativo. Não foi duplicado.",
+   "fr": "ont déjà ce modèle actif. Il n'a pas été dupliqué."
+  },
+  "ti": {
+   "en": "you",
+   "pt-BR": "você",
+   "fr": "vous"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

@@ -2047,6 +2047,13 @@ MAP = [
 ("Tus rutinas no se pudieron respaldar: pesan demasiado por las fotos de los ejercicios. Siguen solo en este dispositivo; quita fotos para aligerarlas.", "Your routines could not be backed up: they are too large because of the exercise photos. They remain only on this device; remove photos to make them lighter.", "Suas rotinas não puderam ser salvas na nuvem: estão grandes demais por causa das fotos dos exercícios. Continuam só neste dispositivo; remova fotos para deixá-las mais leves.", "Vos routines n'ont pas pu être sauvegardées : elles sont trop lourdes à cause des photos des exercices. Elles restent uniquement sur cet appareil ; retirez des photos pour les alléger."),
 ("Algunos de tus datos no se pudieron respaldar porque pesan demasiado. Siguen solo en este dispositivo.", "Some of your data could not be backed up because it is too large. It remains only on this device.", "Alguns dos seus dados não puderam ser salvos na nuvem porque estão grandes demais. Continuam só neste dispositivo.", "Certaines de vos données n'ont pas pu être sauvegardées car elles sont trop lourdes. Elles restent uniquement sur cet appareil."),
 ("sin respaldar", "not backed up", "sem backup", "non sauvegardé(s)"),
+("Asignada a", "Assigned to", "Atribuída a", "Assignée à"),
+("Se asignó a", "Assigned to", "Atribuído a", "Assigné à"),
+("ya la tenía", "already had it", "já tinha", "l'avait déjà"),
+("ya la tenían", "already had it", "já tinham", "l'avaient déjà"),
+("ya tiene activa esta plantilla. No se duplicó.", "already has this template active. It was not duplicated.", "já tem este modelo ativo. Não foi duplicado.", "a déjà ce modèle actif. Il n'a pas été dupliqué."),
+("ya tienen activa esta plantilla. No se duplicó.", "already have this template active. It was not duplicated.", "já têm este modelo ativo. Não foi duplicado.", "ont déjà ce modèle actif. Il n'a pas été dupliqué."),
+("ti", "you", "você", "vous"),
 # --- Acceso / inicio de sesión ---
 ("Perfil de atleta", "Athlete profile", "Perfil de atleta", "Profil d'athlète"),
 ("Tus deportes, nivel y marcas", "Your sports, level and personal bests", "Seus esportes, nível e marcas", "Vos sports, niveau et records"),

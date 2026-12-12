@@ -11175,6 +11175,20 @@ async function asgInsert(tp, sel, note, until) {
   await sbRest('assignments', { method: 'POST', headers: { Prefer: 'return=minimal' },
     body: sel.map(l => Object.assign({ client_id: l.client_id, role: asgRoleFor(l, tp.kind) || l.role, kind: tp.kind, name: tp.name, payload: asgWithSrc(tp), note: note || null, author_name: s.name || s.user }, until ? { expires_at: until } : {})) });
 }
+// Atletas de `sel` que ya tienen activa esta plantilla asignada por ti (para no dejársela duplicada).
+// Las asignaciones guardan de qué plantilla salieron en payload.src (asgWithSrc). Si la consulta falla por
+// algo que no sea la conexión, no se bloquea el asignar: se sigue como antes.
+async function asgAlreadyHas(tp, sel) {
+  if (!tp.id || typeof tp.id !== 'string' || /^asg_/.test(tp.id)) return [];
+  const s = authGet() || {};
+  let rows = [];
+  try { rows = await sbRest('assignments?select=client_id,expires_at,src:payload->>src&specialist_id=eq.' + encodeURIComponent(s.uid) + '&kind=eq.' + encodeURIComponent(tp.kind) + '&status=eq.active') || []; }
+  catch (e) { if (e && (e.code === 'network' || e.code === 'session')) throw e; return []; }
+  const has = new Set(rows.filter(x => asgLive(x) && String(x.src !== undefined ? x.src : (x.payload || {}).src) === tp.id).map(x => x.client_id));
+  return sel.filter(l => has.has(l.client_id));
+}
+// «Laura, Mario» (o «4 atletas» si son muchos) para los avisos de asignación
+function asgNames(ls) { return ls.length > 3 ? ls.length + ' ' + t('atletas') : ls.map(l => l.self ? t('ti') : (l.name || '')).join(', '); }
 // Tu propio vínculo de atleta (lo crea si aún no existe)
 async function asgSelfLink() {
   let r = await linkRpc('rutinal_my_links');
@@ -11300,10 +11314,19 @@ async function openAssign(tp, forClient) {
     // Rutina: los días que eligió el especialista van con la asignación (el atleta la ve programada esos días)
     let tpA = tp;
     if (tp.kind === 'routine') { const dows = dowPickValue('as-dows'), pl = Object.assign({}, tp.payload || {}); if (dows.length) pl.dows = dows; else delete pl.dows; tpA = Object.assign({}, tp, { payload: pl }); }
-    try { await asgInsert(tpA, sel, note, until); } catch (e) { msg.textContent = authErr(e.code); return; }
+    // Quien ya tiene activa esta plantilla no la recibe otra vez (antes quedaba duplicada en su app).
+    // Plan de comidas y metas no entran aquí: esos reemplazan lo anterior.
+    let had = [], fresh = sel;
+    try {
+      if (tp.kind !== 'diet' && tp.kind !== 'targets') { had = await asgAlreadyHas(tpA, sel); fresh = sel.filter(l => !had.includes(l)); }
+      if (!fresh.length) { msg.textContent = asgNames(had) + ' ' + t(had.length === 1 ? 'ya tiene activa esta plantilla. No se duplicó.' : 'ya tienen activa esta plantilla. No se duplicó.'); return; }
+      await asgInsert(tpA, fresh, note, until);
+    } catch (e) { msg.textContent = authErr(e.code); return; }
     // Aviso en el chat de cada atleta, con lo asignado adjunto (a uno mismo no)
-    for (const l of sel) { if (l.id && !l.self) { try { await ntPost(l.id, note || t('Te dejé esto en tu app.'), { t: 'asg', kind: tp.kind, name: tp.name }); } catch (e) {} } }
+    for (const l of fresh) { if (l.id && !l.self) { try { await ntPost(l.id, note || t('Te dejé esto en tu app.'), { t: 'asg', kind: tp.kind, name: tp.name }); } catch (e) {} } }
     tplDone(forClient);
+    // El especialista ve a quién quedó (antes la hoja se cerraba sin decir nada)
+    showToast(t(tp.kind === 'routine' ? 'Asignada a' : 'Se asignó a') + ' ' + asgNames(fresh) + (had.length ? ' · ' + asgNames(had) + ' ' + t(had.length === 1 ? 'ya la tenía' : 'ya la tenían') : ''));
   });
   asgTtlWire('as-ttl'); dowPickWire('as-dows');
 }
