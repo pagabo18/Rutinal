@@ -10545,6 +10545,9 @@ async function syncPull(full) {
     m2.stamps = st;
   }
   syncSave(m2);
+  // Si bajó la lista de rutinas (otra sesión pudo subirla sin las asignadas), se revisan las asignaciones
+  // ya, sin esperar el intervalo: asgRefresh las repone y el respaldo se corrige en la siguiente subida.
+  if (seen.has('gym_routines|')) setTimeout(() => { try { asgRefresh(true); } catch (e) {} }, 0);
   return { changed, seen };
 }
 function syncRefreshUi() {
@@ -11504,11 +11507,13 @@ async function asgRefresh(force) {
   let rows;
   try { rows = await sbRest('assignments?select=id,kind,name,payload,note,author_name,role,created_at,expires_at&client_id=eq.' + encodeURIComponent(s.uid) + '&status=eq.active&order=created_at.desc'); }
   catch (e) { return; }
-  const before = localStorage.getItem('__asg') || '[]', after = JSON.stringify(rows || []);
-  if (before === after) return;
-  try { localStorage.setItem('__asg', after); } catch (e) {}
-  asgApplyRoutines();
-  if (typeof asgApplyPro === 'function' && asgApplyPro()) { try { renderHoyDash(); } catch (e) {} }
+  const before = localStorage.getItem('__asg') || '[]', after = JSON.stringify(rows || []), same = before === after;
+  if (!same) { try { localStorage.setItem('__asg', after); } catch (e) {} }
+  // Las rutinas asignadas se reponen siempre, no solo cuando cambia la lista de asignaciones: otra sesión
+  // del mismo atleta (o un respaldo bajado de otro dispositivo) pudo dejar la lista de rutinas sin ellas.
+  const fixed = asgApplyRoutines();
+  if (same && !fixed) return;
+  if (!same && typeof asgApplyPro === 'function' && asgApplyPro()) { try { renderHoyDash(); } catch (e) {} }
   asgRenderCard();
   syncRefreshUi();
 }
