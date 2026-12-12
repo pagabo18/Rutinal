@@ -9845,6 +9845,10 @@ const AUTH_ERRORS = {
   locked: 'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.',
   disabled: 'Tu acceso está desactivado. Contacta a quien te dio la cuenta.',
   network: 'No se pudo conectar. Revisa tu internet e inténtalo de nuevo.',
+  // Rechazos del servidor (ver sbRestErr): la conexión está bien, así que no se culpa al internet
+  too_big: 'Pesa demasiado para guardarse. Quita fotos o divídelo en partes más chicas.',
+  denied: 'No tienes permiso para hacer esto. Si es con un atleta, revisa que su vínculo contigo siga activo.',
+  server: 'El servidor no pudo completar esto. Inténtalo de nuevo en un momento.',
   weak: 'La contraseña debe tener al menos 8 caracteres.',
   common: 'Esa contraseña es muy fácil de adivinar. Usa una más larga, que no sea una palabra, una secuencia o tu usuario.',
   same: 'La contraseña nueva debe ser distinta a la actual.',
@@ -10802,9 +10806,19 @@ document.getElementById('btn-acct-links').addEventListener('click', openLinks);
 const ASG_KINDS = { routine: 'Rutina', diet: 'Plan de alimentación', targets: 'Metas de nutrición', note: 'Indicaciones', goal: 'Objetivo', phase: 'Fases del plan' };
 const ASG_ROLE_KINDS = { coach: ['routine', 'note'], fisioterapeuta: ['routine', 'note'], nutriologo: ['diet', 'targets', 'note'] };
 const ASG_MEALS = [['breakfast', 'Desayuno'], ['lunch', 'Comida'], ['dinner', 'Cena'], ['snack', 'Snacks']];
+// Por qué rechazó el servidor. Sin conexión no se llega aquí: sbFetch ya lanzó 'network'.
+//   too_big: pasa del límite de tamaño (check de `payload` en templates/assignments, o 413)
+//   denied:  no lo permiten las reglas de acceso (403 o 42501: p. ej. el vínculo con el atleta ya terminó)
+//   server:  cualquier otro rechazo
+async function sbRestErr(r) {
+  let b = null; try { b = await r.json(); } catch (e) {}
+  const pg = String((b && b.code) || ''), msg = String((b && b.message) || '');
+  const code = r.status === 413 || (pg === '23514' && /payload/i.test(msg)) ? 'too_big' : r.status === 403 || pg === '42501' ? 'denied' : 'server';
+  const e = authErrObj(code); e.status = r.status; e.pg = pg; return e;
+}
 async function sbRest(path, opt) {
   const r = await sbFetch('/rest/v1/' + path, opt);
-  if (!r.ok) throw authErrObj('network');
+  if (!r.ok) throw await sbRestErr(r);
   if (r.status === 204 || r.status === 201 && !(r.headers.get('content-type') || '').includes('json')) return null;
   return r.json().catch(() => null);
 }
@@ -10912,7 +10926,7 @@ async function openTemplates(forClient) {
   const rxf = document.getElementById('tp-rx-pdf'); if (rxf) rxf.addEventListener('click', () => gymPickPdf({ spec: true, forClient }));
   document.querySelectorAll('[data-tp-del]').forEach(b => b.addEventListener('click', async () => {
     if (!confirm('¿Eliminar esta plantilla? Lo que ya asignaste no cambia.')) return;
-    try { await sbRest('templates?id=eq.' + b.dataset.tpDel, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); } catch (e) {}
+    try { await sbRest('templates?id=eq.' + b.dataset.tpDel, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); } catch (e) { alert(authErr(e.code)); return; }
     openTemplates(forClient);
   }));
   document.querySelectorAll('[data-tp-assign]').forEach(b => b.addEventListener('click', () => openAssign(_tpls.find(x => x.id === b.dataset.tpAssign), forClient)));
@@ -12393,7 +12407,7 @@ tabRenderers['sp-templates'] = async function (cached) {
   if (typeof pkgWire === 'function') pkgWire(el, list, null, () => { closeSheet(); tabRenderers['sp-templates'](); });
   el.querySelectorAll('[data-tp-del]').forEach(b => b.addEventListener('click', async () => {
     if (!confirm('¿Eliminar esta plantilla? Lo que ya asignaste no cambia.')) return;
-    try { await sbRest('templates?id=eq.' + b.dataset.tpDel, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); } catch (e) {}
+    try { await sbRest('templates?id=eq.' + b.dataset.tpDel, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); } catch (e) { alert(authErr(e.code)); return; }
     tabRenderers['sp-templates']();
   }));
 };

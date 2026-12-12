@@ -10111,6 +10111,21 @@ window.__I18N_EXTRA = {
    "pt-BR": "Só é possível soltar arquivos PDF.",
    "fr": "Seuls les fichiers PDF peuvent être déposés."
   },
+  "Pesa demasiado para guardarse. Quita fotos o divídelo en partes más chicas.": {
+   "en": "It is too large to save. Remove photos or split it into smaller parts.",
+   "pt-BR": "É grande demais para salvar. Remova fotos ou divida em partes menores.",
+   "fr": "C'est trop lourd pour être enregistré. Retirez des photos ou divisez-le en parties plus petites."
+  },
+  "No tienes permiso para hacer esto. Si es con un atleta, revisa que su vínculo contigo siga activo.": {
+   "en": "You do not have permission to do this. If it involves an athlete, check that their link with you is still active.",
+   "pt-BR": "Você não tem permissão para fazer isso. Se for com um atleta, confira se o vínculo dele com você continua ativo.",
+   "fr": "Vous n'avez pas la permission de faire cela. S'il s'agit d'un athlète, vérifiez que son lien avec vous est toujours actif."
+  },
+  "El servidor no pudo completar esto. Inténtalo de nuevo en un momento.": {
+   "en": "The server could not complete this. Try again in a moment.",
+   "pt-BR": "O servidor não conseguiu concluir isso. Tente de novo em instantes.",
+   "fr": "Le serveur n'a pas pu terminer cette action. Réessayez dans un instant."
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

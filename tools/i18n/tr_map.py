@@ -2040,6 +2040,9 @@ MAP = [
 ("Arrastra aquí un PDF de rutina", "Drag a routine PDF here", "Arraste aqui um PDF de rotina", "Glissez ici un PDF de routine"),
 ("o haz clic para elegirlo", "or click to choose it", "ou clique para escolher", "ou cliquez pour le choisir"),
 ("Solo se pueden soltar archivos PDF.", "Only PDF files can be dropped.", "Só é possível soltar arquivos PDF.", "Seuls les fichiers PDF peuvent être déposés."),
+("Pesa demasiado para guardarse. Quita fotos o divídelo en partes más chicas.", "It is too large to save. Remove photos or split it into smaller parts.", "É grande demais para salvar. Remova fotos ou divida em partes menores.", "C'est trop lourd pour être enregistré. Retirez des photos ou divisez-le en parties plus petites."),
+("No tienes permiso para hacer esto. Si es con un atleta, revisa que su vínculo contigo siga activo.", "You do not have permission to do this. If it involves an athlete, check that their link with you is still active.", "Você não tem permissão para fazer isso. Se for com um atleta, confira se o vínculo dele com você continua ativo.", "Vous n'avez pas la permission de faire cela. S'il s'agit d'un athlète, vérifiez que son lien avec vous est toujours actif."),
+("El servidor no pudo completar esto. Inténtalo de nuevo en un momento.", "The server could not complete this. Try again in a moment.", "O servidor não conseguiu concluir isso. Tente de novo em instantes.", "Le serveur n'a pas pu terminer cette action. Réessayez dans un instant."),
 # --- Acceso / inicio de sesión ---
 ("Perfil de atleta", "Athlete profile", "Perfil de atleta", "Profil d'athlète"),
 ("Tus deportes, nivel y marcas", "Your sports, level and personal bests", "Seus esportes, nível e marcas", "Vos sports, niveau et records"),
