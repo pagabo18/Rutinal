@@ -172,12 +172,7 @@
       width: 100%; max-width: 640px;
     }
     .fab { right: max(20px, calc(50vw - 320px + 20px)); }
-    .sheet {
-      left: 50%; right: auto;
-      max-width: 640px; width: 100%;
-      transform: translate(-50%, 100%);
-    }
-    .sheet.show { transform: translate(-50%, 0); }
+    /* La hoja centrada de tablet y escritorio está después de la regla base `.sheet` (si va aquí, la base la anula) */
   }
 
   /* Tablet grande / Fold 7 desplegado / desktop: sidebar lateral + contenido ancho */
@@ -240,18 +235,6 @@
       right: max(24px, calc((100vw - 240px - 1100px) / 2 + 24px));
       bottom: 24px;
     }
-    /* Sheets/modales más cómodos en desktop */
-    .sheet {
-      left: 50%;
-      right: auto;
-      max-width: 560px;
-      width: 100%;
-      transform: translate(-50%, 100%);
-      border-radius: 20px;
-      bottom: 5vh;
-      max-height: 85vh;
-    }
-    .sheet.show { transform: translate(-50%, 0); }
   }
 
   /* Fold 7 desplegado (~750dp), tablets y desktop: dos columnas en Hoy y Comida */
@@ -2016,6 +1999,28 @@
     .gym-wo-bar, .gym-cta-wrap { background: var(--bg); }
     .chat-bar { bottom: -28px; margin-bottom: -28px; }
     .gym-cta-wrap { background: linear-gradient(to bottom, transparent, var(--bg) 28%); }
+  }
+  /* Tablet y escritorio: la hoja va centrada. Estas reglas van DESPUÉS de la base `.sheet`:
+     con la misma especificidad gana la última, y arriba del archivo quedaban anuladas. */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .sheet {
+      left: 50%; right: auto;
+      max-width: 640px; width: 100%;
+      transform: translate(-50%, 100%);
+    }
+    .sheet.show { transform: translate(-50%, 0); }
+  }
+  @media (min-width: 1024px) {
+    /* Flota separada del borde: escondida baja su alto más ese margen para no asomar */
+    .sheet {
+      left: 50%; right: auto;
+      max-width: 560px; width: 100%;
+      transform: translate(-50%, calc(100% + 5vh + 24px));
+      border-radius: 20px;
+      bottom: 5vh;
+      max-height: 85vh;
+    }
+    .sheet.show { transform: translate(-50%, 0); }
   }
 
   .field { margin-bottom: 14px; }
