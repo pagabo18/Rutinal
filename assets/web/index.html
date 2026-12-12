@@ -12480,13 +12480,17 @@ tabRenderers['sp-templates'] = async function (cached) {
   const actions = tp => `<button class="btn-primary" data-tp-assign="${tp.id}">Asignar</button><button class="btn-secondary" data-tp-me="${tp.id}">Para mí</button>${tp.kind === 'diet' || tp.kind === 'routine' ? `<button class="btn-secondary" data-tp-edit="${tp.id}">Editar</button>` : ''}<button class="btn-secondary tpl-del" data-tp-del="${tp.id}" aria-label="Eliminar" title="Eliminar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>`;
   el.innerHTML = `<div class="sp-hello">Biblioteca</div><div class="sp-sub">Rutinas, grupos y planes que reutilizas con tus atletas</div>
     <input class="sp-search" id="sp-tq" type="search" placeholder="Buscar en tu biblioteca…" value="${escapeHtml(_sp.tq || '')}">
-    ${tplBrowserHtml(list, { kinds, q: _sp.tq, actions, drop: 'lib' })}`;
+    <div id="sp-tlist"></div>`;
+  // El buscador filtra al escribir. Solo se vuelve a pintar la lista (#sp-tlist): el campo no se toca, para
+  // no perder el foco ni cortar un acento a medias, y para que el primer toque en la lista no se pierda.
+  const inp = document.getElementById('sp-tq'), box = document.getElementById('sp-tlist');
+  const paint = () => { box.innerHTML = tplBrowserHtml(list, { kinds, q: _sp.tq, actions, drop: 'lib' }); wire(); };
+  inp.addEventListener('input', () => { _sp.tq = inp.value; paint(); });
+  const wire = () => {
   tplBrowserWire(el, () => { const y = window.scrollY; tabRenderers['sp-templates'](true).then(() => window.scrollTo(0, y)); });
   const rxp = document.getElementById('tp-rx-plans'); if (rxp) rxp.addEventListener('click', () => openRoutinePlans({ spec: true }));
   const rxa = document.getElementById('tp-rx-ai'); if (rxa) rxa.addEventListener('click', () => openRoutineAssistant({ spec: true }));
   const rxf = document.getElementById('tp-rx-pdf'); if (rxf) rxf.addEventListener('click', () => gymPickPdf({ spec: true }));
-  const inp = document.getElementById('sp-tq');
-  inp.addEventListener('change', () => { _sp.tq = inp.value; tabRenderers['sp-templates'](true); });
   el.querySelectorAll('[data-tp-new]').forEach(b => b.addEventListener('click', () => openTemplateEditor(b.dataset.tpNew, null)));
   el.querySelectorAll('[data-tp-edit]').forEach(b => b.addEventListener('click', () => { const tp = list.find(x => x.id === b.dataset.tpEdit); if (!tp) return; if (tp.kind === 'routine') openRoutineTemplateEditor(tp, null); else if (eqIsPlan(tp.payload)) openEqEditor({ tpl: tp }, null); else openDietEditor({ tpl: tp }, null); }));
   el.querySelectorAll('[data-tp-assign]').forEach(b => b.addEventListener('click', () => openAssign(list.find(x => x.id === b.dataset.tpAssign), null)));
@@ -12497,6 +12501,8 @@ tabRenderers['sp-templates'] = async function (cached) {
     try { await sbRest('templates?id=eq.' + b.dataset.tpDel, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); } catch (e) { alert(authErr(e.code)); return; }
     tabRenderers['sp-templates']();
   }));
+  };
+  paint();
 };
 // ---- Notas ----
 tabRenderers['sp-notes'] = async function () {
