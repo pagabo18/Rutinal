@@ -10096,6 +10096,21 @@ window.__I18N_EXTRA = {
    "pt-BR": "Todas as semanas e no grupo em uso.",
    "fr": "Toutes les semaines et dans le groupe en cours."
   },
+  "Arrastra aquí un PDF de rutina": {
+   "en": "Drag a routine PDF here",
+   "pt-BR": "Arraste aqui um PDF de rotina",
+   "fr": "Glissez ici un PDF de routine"
+  },
+  "o haz clic para elegirlo": {
+   "en": "or click to choose it",
+   "pt-BR": "ou clique para escolher",
+   "fr": "ou cliquez pour le choisir"
+  },
+  "Solo se pueden soltar archivos PDF.": {
+   "en": "Only PDF files can be dropped.",
+   "pt-BR": "Só é possível soltar arquivos PDF.",
+   "fr": "Seuls les fichiers PDF peuvent être déposés."
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

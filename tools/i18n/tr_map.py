@@ -2037,6 +2037,9 @@ MAP = [
 ("Cambiar el plan", "Change the plan", "Mudar o plano", "Modifier le plan"),
 ("Todas las semanas.", "Every week.", "Todas as semanas.", "Toutes les semaines."),
 ("Todas las semanas y en tu grupo en uso.", "Every week and in the group in use.", "Todas as semanas e no grupo em uso.", "Toutes les semaines et dans le groupe en cours."),
+("Arrastra aquí un PDF de rutina", "Drag a routine PDF here", "Arraste aqui um PDF de rotina", "Glissez ici un PDF de routine"),
+("o haz clic para elegirlo", "or click to choose it", "ou clique para escolher", "ou cliquez pour le choisir"),
+("Solo se pueden soltar archivos PDF.", "Only PDF files can be dropped.", "Só é possível soltar arquivos PDF.", "Seuls les fichiers PDF peuvent être déposés."),
 # --- Acceso / inicio de sesión ---
 ("Perfil de atleta", "Athlete profile", "Perfil de atleta", "Profil d'athlète"),
 ("Tus deportes, nivel y marcas", "Your sports, level and personal bests", "Seus esportes, nível e marcas", "Vos sports, niveau et records"),

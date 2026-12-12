@@ -3008,6 +3008,12 @@
   .rx-ex.pp-abs .rx-ex-n::before { content: 'Abs · '; color: var(--text-3); font-weight: 500; }
   .pp-note { color: var(--text-3); font-size: 12px; } .pp-tip { font-size: 12.5px; color: var(--text-2); line-height: 1.45; padding: 8px 10px; margin-top: 8px; background: var(--surface-2); border-radius: 10px; }
   .pp-det { margin-top: 12px; font-size: 13px; } .pp-det summary { cursor: pointer; font-weight: 600; } .pp-det div { white-space: pre-wrap; color: var(--text-2); line-height: 1.45; margin-top: 8px; } .pp-det small { color: var(--text-3); }
+  /* Zona para soltar PDFs: solo donde hay ratón (en pantalla táctil no se arrastra) */
+  .pdf-drop { display: none; width: 100%; box-sizing: border-box; margin: 10px 0 4px; padding: 14px 12px; border: 1.5px dashed var(--border); border-radius: 14px; background: none; color: var(--text-3); font: inherit; font-size: 13px; line-height: 1.4; text-align: center; cursor: pointer; }
+  .pdf-drop b { color: var(--text); font-weight: 600; }
+  html.file-drag .pdf-drop { border-color: var(--text-3); color: var(--text); }
+  .pdf-drop.over { border-color: var(--text); color: var(--text); background: var(--surface-2); }
+  @media (hover: hover) and (pointer: fine) { .pdf-drop { display: block; } }
   /* Plantillas: crear arriba, filtros y tarjetas con imagen */
   .tpl-new { margin: 8px 0 6px; } .tpl-new-h { font-size: 12px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
   .tpl-new-b { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -9202,7 +9208,8 @@ function openSheet(title, body, onSave) {
   // Visibilidad del botón Guardar según si hay callback
   const saveBtn = document.getElementById('sheet-save');
   const closeBtn = document.getElementById('sheet-close');
-  if (saveBtn) { saveBtn.style.display = onSave ? '' : 'none'; saveBtn.textContent = 'Guardar'; }
+  // Cada hoja abre con Guardar habilitado: una hoja anterior pudo dejarlo apagado al guardar con éxito
+  if (saveBtn) { saveBtn.style.display = onSave ? '' : 'none'; saveBtn.textContent = 'Guardar'; saveBtn.disabled = false; }
   if (closeBtn) closeBtn.textContent = onSave ? 'Cancelar' : 'Cerrar';
 }
 function closeSheet() {
@@ -10857,7 +10864,7 @@ function tplBrowserHtml(list, opts) {
   const LBL = { routine: 'Rutinas', diet: 'Planes de comidas', targets: 'Metas', note: 'Indicaciones', goal: 'Objetivos', phase: 'Fases' };
   const NEW = { routine: '+ Rutina', diet: '+ Plan de comidas', targets: '+ Metas', note: '+ Indicaciones', goal: '+ Objetivo', phase: '+ Fases' };
   return `<div class="tpl-new"><div class="tpl-new-h">Crear</div><div class="tpl-new-b">${kinds.map(k => `<button class="tpl-nb" data-tp-new="${k}">${NEW[k] || ASG_KINDS[k]}</button>`).join('')}
-      ${kinds.includes('routine') ? '<button class="tpl-nb" data-pkg-new="1">+ Grupo</button><button class="tpl-nb alt" id="tp-rx-plans">Prehechas</button><button class="tpl-nb alt" id="tp-rx-ai">Asistente</button><button class="tpl-nb alt" id="tp-rx-pdf">Importar PDF</button>' : ''}</div></div>
+      ${kinds.includes('routine') ? '<button class="tpl-nb" data-pkg-new="1">+ Grupo</button><button class="tpl-nb alt" id="tp-rx-plans">Prehechas</button><button class="tpl-nb alt" id="tp-rx-ai">Asistente</button><button class="tpl-nb alt" id="tp-rx-pdf">Importar PDF</button>' : ''}</div>${opts.drop && kinds.includes('routine') ? pdfDropHtml(opts.drop) : ''}</div>
     ${shown0.length || pkgs.length ? `<div class="pl-f tpl-f">
       <div class="pl-chips wrap" data-tpl-g="k"><button class="${!_tplF.k ? 'on' : ''}" data-v="">Todo</button>${kinds.filter(kc).map(k => `<button class="${_tplF.k === k ? 'on' : ''}" data-v="${k}">${LBL[k] || ASG_KINDS[k]} <small translate="no">${kc(k)}</small></button>`).join('')}${pkgs.length ? `<button class="${_tplF.k === 'week' ? 'on' : ''}" data-v="week">Grupos <small translate="no">${pkgs.length}</small></button>` : ''}</div>
       ${tags.length > 1 ? `<div class="pl-chips sub wrap" data-tpl-g="tag"><button class="${!_tplF.tag ? 'on' : ''}" data-v="">Todo</button>${tags.map(t2 => `<button class="${_tplF.tag === t2 ? 'on' : ''}" data-v="${escapeHtml(t2)}" translate="no">${escapeHtml(t2)}</button>`).join('')}</div>` : ''}
@@ -12173,7 +12180,7 @@ async function spOpenClient(l, fresh) {
   const plans = `${gymPl ? `${spfDaysHtml(D, asg)}<button class="btn-secondary pl-week" id="sp-week-pkg">Asignar un grupo</button>` : ''}
     ${nutri && typeof spfFoodHtml === 'function' ? spfFoodHtml(asg) : ''}
     <div class="sp-h" style="margin-top:16px;">Todo lo asignado</div>
-    <button class="btn-primary pl-assign" id="sp-assign">Asignar desde la biblioteca</button>
+    <button class="btn-primary pl-assign" id="sp-assign">Asignar desde la biblioteca</button>${asgKindsFor(l).includes('routine') ? pdfDropHtml('client') : ''}
     <div class="pl-more"><button class="sp-act" id="sp-goal-new">Poner objetivo</button>${linkRoles(l).some(r => r !== 'fisioterapeuta') ? '<button class="sp-act" id="sp-phase-edit">Fases del plan</button>' : ''}</div>
     ${groups || '<div class="sp-empty">Nada asignado todavía.</div>'}${asg.length ? '<div class="pl-hint">Toca una fila para editarla, ver sus cargas o quitarla.</div>' : ''}`;
   // --- Resumen: lo pendiente arriba, la semana en tres números, el peso por semana y la fase ---
@@ -12367,7 +12374,7 @@ tabRenderers['sp-templates'] = async function (cached) {
   const actions = tp => `<button class="btn-primary" data-tp-assign="${tp.id}">Asignar</button><button class="btn-secondary" data-tp-me="${tp.id}">Para mí</button>${tp.kind === 'diet' || tp.kind === 'routine' ? `<button class="btn-secondary" data-tp-edit="${tp.id}">Editar</button>` : ''}<button class="btn-secondary tpl-del" data-tp-del="${tp.id}" aria-label="Eliminar" title="Eliminar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>`;
   el.innerHTML = `<div class="sp-hello">Biblioteca</div><div class="sp-sub">Rutinas, grupos y planes que reutilizas con tus atletas</div>
     <input class="sp-search" id="sp-tq" type="search" placeholder="Buscar en tu biblioteca…" value="${escapeHtml(_sp.tq || '')}">
-    ${tplBrowserHtml(list, { kinds, q: _sp.tq, actions })}`;
+    ${tplBrowserHtml(list, { kinds, q: _sp.tq, actions, drop: 'lib' })}`;
   tplBrowserWire(el, () => { const y = window.scrollY; tabRenderers['sp-templates'](true).then(() => window.scrollTo(0, y)); });
   const rxp = document.getElementById('tp-rx-plans'); if (rxp) rxp.addEventListener('click', () => openRoutinePlans({ spec: true }));
   const rxa = document.getElementById('tp-rx-ai'); if (rxa) rxa.addEventListener('click', () => openRoutineAssistant({ spec: true }));
@@ -18344,6 +18351,34 @@ function gymPickPdf(ctx) {
   inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.remove(); if (f) gymImportPdf(f, ctx); });
   inp.click();
 }
+// ---- Soltar un PDF (compu) ----
+// Zonas: Biblioteca ('lib') y Plan de la ficha del atleta ('client'). Un clic en la zona abre el selector.
+function pdfDropHtml(where) { return `<button type="button" class="pdf-drop" data-pdf-drop="${where}"><b>Arrastra aquí un PDF de rutina</b> <span>o haz clic para elegirlo</span></button>`; }
+function pdfDropCtx(z) { return z.dataset.pdfDrop === 'client' && _sp.client ? { spec: true, forClient: _sp.client } : { spec: true }; }
+(function () {
+  const hasFiles = e => !!e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+  const zoneOf = e => (e.target && e.target.closest) ? e.target.closest('[data-pdf-drop]') : null;
+  const mark = z => { document.querySelectorAll('.pdf-drop.over').forEach(x => { if (x !== z) x.classList.remove('over'); }); if (z) z.classList.add('over'); };
+  let offT = null;
+  const end = () => { clearTimeout(offT); document.documentElement.classList.remove('file-drag'); mark(null); };
+  // Sin esto, el navegador abre el archivo soltado en la pestaña y saca al usuario de la app
+  window.addEventListener('dragover', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    const z = zoneOf(e); e.dataTransfer.dropEffect = z ? 'copy' : 'none';
+    document.documentElement.classList.add('file-drag'); mark(z);
+    clearTimeout(offT); offT = setTimeout(end, 400); // dragleave no avisa siempre: se apaga al dejar de llegar dragover
+  });
+  window.addEventListener('drop', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); end();
+    const z = zoneOf(e); if (!z) return;
+    const f = Array.from(e.dataTransfer.files || []).find(x => x.type === 'application/pdf' || /\.pdf$/i.test(x.name || ''));
+    if (!f) { showToast(t('Solo se pueden soltar archivos PDF.')); return; }
+    gymImportPdf(f, pdfDropCtx(z));
+  });
+  document.addEventListener('click', e => { const z = zoneOf(e); if (z) gymPickPdf(pdfDropCtx(z)); });
+})();
 tabRenderers.gym = renderGym;
 
 
