@@ -10466,6 +10466,8 @@ function syncValueOf(id) {
   return { key: k, sub: '', value: v === undefined ? null : v };
 }
 async function syncPush() {
+  // Las rutinas no caben por sus fotos: primero se aligeran (las guardadas antes pesaban ~2× más)
+  if ((syncMeta().dirty || {})['gym_routines|'] && JSON.stringify(S.get('gym_routines', null)).length > SYNC_MAX_DOC) { try { await gymSlimStoredPhotos(); } catch (e) {} }
   const m = syncMeta();
   const ids = Object.keys(m.dirty || {}), big = [];
   let sent = 0;
@@ -17235,13 +17237,45 @@ function openGymExerciseInfo(routineId, exId, back) {
     document.getElementById('gym-link').addEventListener('click', () => openGymExercisePicker(ex.name, (dbEx) => update(ee => { ee.dbId = dbEx.i; }), () => openGymExerciseInfo(routineId, exId, back)));
     document.getElementById('gym-photo').addEventListener('change', (e) => {
       const f = e.target.files && e.target.files[0];
-      if (f) gymResizeImage(f, 320).then(url => update(ee => { ee.photo = url; }));
+      if (f) gymResizeImage(f, GYM_PHOTO_MAX).then(url => update(ee => { ee.photo = url; }));
     });
     const del = document.getElementById('gym-photo-del');
     if (del) del.addEventListener('click', () => update(ee => { delete ee.photo; }));
     const bk = document.getElementById('gym-back');
     if (bk) bk.addEventListener('click', back);
   });
+}
+// Fotos de ejercicios: van dentro de la rutina, y todas las rutinas se respaldan en un solo documento con
+// tope de tamaño (SYNC_MAX_DOC). Por eso son chicas: 200 px de lado mayor (en la app se ven a 44 px en las
+// listas y a 140-200 px de alto en el entrenamiento) y JPEG 0.6. Antes eran de 300-320 px y pesaban ~2× más.
+const GYM_PHOTO_MAX = 200, GYM_PHOTO_Q = 0.6;
+// Devuelve la foto (data URL) reducida a GYM_PHOTO_MAX, o la misma si ya es chica, no ganó nada o no se pudo leer
+async function gymPhotoSlim(url) {
+  if (typeof url !== 'string' || !/^data:image\//.test(url)) return url;
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    if (Math.max(img.width, img.height) <= GYM_PHOTO_MAX) return url;
+    const k = GYM_PHOTO_MAX / Math.max(img.width, img.height), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    const out = c.toDataURL('image/jpeg', GYM_PHOTO_Q);
+    return out.length < url.length ? out : url;
+  } catch (e) { return url; }
+}
+// Aligera las fotos ya guardadas en las rutinas del dispositivo (las de antes, más grandes). Devuelve cuántas
+// cambió. Se reducen aparte y se aplican sobre la lista vigente, por si el usuario editó algo mientras tanto.
+async function gymSlimStoredPhotos() {
+  const slim = new Map();
+  for (const r of gymRoutinesRaw()) for (const ex of (r && r.exercises) || []) {
+    if (!ex || !ex.photo || slim.has(ex.photo)) continue;
+    const out = await gymPhotoSlim(ex.photo);
+    if (out !== ex.photo) slim.set(ex.photo, out);
+  }
+  if (!slim.size) return 0;
+  const all = gymRoutinesRaw(); let n = 0;
+  all.forEach(r => ((r && r.exercises) || []).forEach(ex => { if (ex && slim.has(ex.photo)) { ex.photo = slim.get(ex.photo); n++; } }));
+  if (n) S.set('gym_routines', all);
+  return n;
 }
 function gymResizeImage(file, max) {
   return new Promise((resolve, reject) => {
@@ -17253,7 +17287,7 @@ function gymResizeImage(file, max) {
       c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
-      resolve(c.toDataURL('image/jpeg', 0.7));
+      resolve(c.toDataURL('image/jpeg', GYM_PHOTO_Q));
     };
     img.onerror = reject;
     img.src = url;
@@ -18116,11 +18150,11 @@ function gymCropPhoto(cv, c, scale) {
   const right = scan(w - 1, left, -1, x => colHas(x, top, bot));
   const cw = right - left + 1, ch = bot - top + 1;
   if (cw < 20 || ch < 20) return null;
-  const max = 300, k = Math.min(1, max / Math.max(cw, ch));
+  const k = Math.min(1, GYM_PHOTO_MAX / Math.max(cw, ch));
   const out = document.createElement('canvas');
   out.width = Math.round(cw * k); out.height = Math.round(ch * k);
   out.getContext('2d').drawImage(cv, x0 + left, y0 + top, cw, ch, 0, 0, out.width, out.height);
-  return out.toDataURL('image/jpeg', 0.66);
+  return out.toDataURL('image/jpeg', GYM_PHOTO_Q);
 }
 
 /* ---------- Parser de rutinas en PDF (formato tabla de coach) ----------
