@@ -18385,6 +18385,7 @@ function gymParsePdfPages(pages) {
  * Para lo que no es la tabla «de coach» (gymParsePdfPages) ni un programa por días (gymParsePdfProgram):
  *   · tabla con columnas separadas: Ejercicio | Series | Repeticiones | Descanso | RIR…
  *   · lista sin encabezado, con las series junto al ejercicio: «Sentadilla con barra 4x8-10»
+ *   · prosa: «Sentadilla: 4 series de 8-10 repeticiones»
  * Misma entrada que gymParsePdfPages. Salida: { meta, exercises: [{ name, sets, rir, rpe, rest, tempo, notes }] }
  * (sin recorte de foto: estos formatos no traen una celda de imagen por ejercicio). */
 // Filas del PDF: elementos a la misma altura (±3 pt), partidos en celdas donde hay un hueco de 8 pt o más
@@ -18425,10 +18426,12 @@ function gymParsePdfSimple(pages) {
   // Un renglón que es un ejercicio: «Sentadilla con barra 4x8-10», «- Remo: 3 x 10 (RIR 2), descanso 90 s»
   const NUM = '(\\d{1,3}(?:\\s*(?:[-–]|a)\\s*\\d{1,3})?)', SEP = '(?:^|[\\s:,;(\\-–—])', SEC = 'seg(?:undos?|s)?\\b\\.?|s\\b|min(?:utos?|s)?\\b\\.?|"|\'\'';
   const LIST_RE = new RegExp('^(.*?)' + SEP + '(\\d{1,2})\\s*[x×X]\\s*' + NUM + '\\s*(' + SEC + ')?(.*)$');
+  // …o una frase: «Sentadilla: 4 series de 8-10 repeticiones», «Plancha, 3 series de 30 segundos»
+  const PROSE_RE = new RegExp('^(.*?)' + SEP + '(\\d{1,2})\\s*(?:series?|sets?|vueltas|rondas)\\s*(?:de|x|×|por|con|[,:])?\\s*' + NUM + '\\s*(' + SEC + '|repeticiones|repes|reps?\\b\\.?)?(.*)$', 'i');
   const LETTERS = /[A-Za-zÁÉÍÓÚáéíóúñÑ]{2}/;
   const lineEx = txt => {
     const s = norm(txt).replace(/^(?:\d{1,2}\s*[.)]\s+|[•·\-*▪●–—]\s*)/, '');
-    const m = s.match(LIST_RE); if (!m) return null;
+    const m = s.match(PROSE_RE) || s.match(LIST_RE); if (!m) return null;
     const cnt = +m[2]; if (!(cnt > 0 && cnt < 20)) return null;
     const ex = { name: m[1].replace(/[\s:,;(\-–—.]+$/, ''), sets: [{ count: cnt, reps: repsOf(m[3], m[4] || ''), note: '' }], rir: '', rpe: '', rest: '', tempo: '', notes: '' };
     let tail = m[5] || '';
