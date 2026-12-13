@@ -6214,7 +6214,7 @@ function renderHabitos() {
       <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
       <div class="info">
         <div class="name">${h.name}</div>
-        <div class="meta">${h.meta || ''}</div>
+        <div class="meta">${escapeHtml(h.meta || '')}</div>
         ${cat ? `<div class="cat-tag" style="color:${cat.color}">${cat.label}</div>` : ''}
       </div>
       <button class="edit-btn" title="Editar" aria-label="Editar hábito">
@@ -7685,7 +7685,7 @@ function renderEditHabits() {
       </div>
       <div class="edit-row-body">
         <div class="edit-row-label">${h.name}</div>
-        <div class="edit-row-meta">${h.meta || 'Sin detalle'}${catBadge}</div>
+        <div class="edit-row-meta">${h.meta ? escapeHtml(h.meta) : 'Sin detalle'}${catBadge}</div>
       </div>
       <button class="edit-row-edit" title="Editar">
         <svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
@@ -8654,8 +8654,8 @@ function calcNutriTargets(pIn, foreign) {
   // Metas asignadas por el nutriólogo (solo para la cuenta propia, no al ver a un atleta)
   if (!foreign && typeof assignedTargets === 'function') {
     const a = assignedTargets();
-    if (a && a.kcal > 0) {
-      out.kcal = a.kcal; out.protein = a.protein || out.protein; out.carbs = a.carbs || out.carbs; out.fat = a.fat || out.fat;
+    if (a && numPos(a.kcal) > 0) {
+      out.kcal = numPos(a.kcal); out.protein = numPos(a.protein) || out.protein; out.carbs = numPos(a.carbs) || out.carbs; out.fat = numPos(a.fat) || out.fat;
       out.proteinKcal = out.protein * 4; out.carbKcal = out.carbs * 4; out.fatKcal = out.fat * 9; out.assigned = true;
     }
   }
@@ -8716,13 +8716,13 @@ function renderEditNutri() {
     </div>
 
     <div class="nutri-summary">
-      <div class="nutri-sum-num">${t.kcal}</div>
+      <div class="nutri-sum-num">${escV(t.kcal)}</div>
       <div class="nutri-sum-lbl">kcal / día objetivo${t.manual || p.manualKcal ? ' · <b style="color:#A855F7;">meta manual</b>' : ''}</div>
       <div class="nutri-sum-sub">BMR ${t.bmr} · TDEE ${t.tdee}${p.bodyFatPct ? ' · Katch-McArdle' : ' · Mifflin-St Jeor'}</div>
       <div class="nutri-sum-macros">
-        <div class="nutri-sum-macro" style="--mc:#E5484D;"><b>${t.protein}g</b><span>Proteína</span></div>
-        <div class="nutri-sum-macro" style="--mc:#F2A20C;"><b>${t.carbs}g</b><span>Carbos</span></div>
-        <div class="nutri-sum-macro" style="--mc:#6BA31A;"><b>${t.fat}g</b><span>Grasa</span></div>
+        <div class="nutri-sum-macro" style="--mc:#E5484D;"><b>${escV(t.protein)}g</b><span>Proteína</span></div>
+        <div class="nutri-sum-macro" style="--mc:#F2A20C;"><b>${escV(t.carbs)}g</b><span>Carbos</span></div>
+        <div class="nutri-sum-macro" style="--mc:#6BA31A;"><b>${escV(t.fat)}g</b><span>Grasa</span></div>
       </div>
     </div>
 
@@ -8782,9 +8782,9 @@ function renderEditNutri() {
         <label>Ajustar a tu gusto <span style="color:var(--text-3);font-weight:400;">(sobreescribe el cálculo automático)</span></label>
         <div class="nutri-mm" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px;">
           <div><span class="fe-lbl2">kcal</span><input type="number" id="nutri-manual" value="${p.manualKcal || ''}" min="800" max="8000" placeholder="${t.manual ? t.kcal : 'Auto'}"/></div>
-          <div><span class="fe-lbl2">Prot g</span><input type="number" id="nutri-mm-p" value="${p.manualMacros ? p.manualMacros.p : ''}" min="0" max="500" placeholder="${t.protein}"/></div>
-          <div><span class="fe-lbl2">Carb g</span><input type="number" id="nutri-mm-c" value="${p.manualMacros ? p.manualMacros.c : ''}" min="0" max="900" placeholder="${t.carbs}"/></div>
-          <div><span class="fe-lbl2">Grasa g</span><input type="number" id="nutri-mm-g" value="${p.manualMacros ? p.manualMacros.f : ''}" min="0" max="400" placeholder="${t.fat}"/></div>
+          <div><span class="fe-lbl2">Prot g</span><input type="number" id="nutri-mm-p" value="${p.manualMacros ? p.manualMacros.p : ''}" min="0" max="500" placeholder="${escV(t.protein)}"/></div>
+          <div><span class="fe-lbl2">Carb g</span><input type="number" id="nutri-mm-c" value="${p.manualMacros ? p.manualMacros.c : ''}" min="0" max="900" placeholder="${escV(t.carbs)}"/></div>
+          <div><span class="fe-lbl2">Grasa g</span><input type="number" id="nutri-mm-g" value="${p.manualMacros ? p.manualMacros.f : ''}" min="0" max="400" placeholder="${escV(t.fat)}"/></div>
         </div>
         <div id="nutri-mm-hint" style="font-size:11px;color:var(--text-3);margin-top:6px;">${p.manualMacros ? 'Usando tu meta manual. ' : 'Deja vacío lo que quieras en automático. '}Los gramos que escribas mandan sobre todo lo demás.</div>
         ${(p.manualKcal || p.manualMacros) ? '<button class="btn-secondary" id="nutri-mm-reset" style="width:100%;margin-top:8px;font-size:12px;padding:8px;">Restablecer cálculo automático</button>' : ''}
@@ -9042,9 +9042,9 @@ function startNutriWizard(initial) {
               <div class="wiz-sum-sub">BMR ${t.bmr} · TDEE ${t.tdee}</div>
             </div>
             <div class="wiz-sum-macros">
-              <div class="wiz-sum-macro" style="--mc:#E5484D;"><b>${t.protein}g</b><span>Proteína</span></div>
-              <div class="wiz-sum-macro" style="--mc:#F2A20C;"><b>${t.carbs}g</b><span>Carbos</span></div>
-              <div class="wiz-sum-macro" style="--mc:#6BA31A;"><b>${t.fat}g</b><span>Grasa</span></div>
+              <div class="wiz-sum-macro" style="--mc:#E5484D;"><b>${escV(t.protein)}g</b><span>Proteína</span></div>
+              <div class="wiz-sum-macro" style="--mc:#F2A20C;"><b>${escV(t.carbs)}g</b><span>Carbos</span></div>
+              <div class="wiz-sum-macro" style="--mc:#6BA31A;"><b>${escV(t.fat)}g</b><span>Grasa</span></div>
             </div>
             <div class="wiz-sum-recap">
               <div><span>Sexo</span><b>${draft.sex === 'M' ? 'Hombre' : 'Mujer'}</b></div>
@@ -13814,7 +13814,7 @@ function buildReviewDoc(data) {
   const n1 = v => (Math.round(v * 10) / 10).toString();
 
   const stat = (lbl, val, sub) => `<div class="rp-stat"><div class="rp-stat-v">${val}</div><div class="rp-stat-l">${lbl}</div>${sub ? `<div class="rp-stat-s">${sub}</div>` : ''}</div>`;
-  const goalSub = (v) => T ? `<span>/ ${v}</span>` : '';
+  const goalSub = (v) => T ? `<span>/ ${escV(v)}</span>` : '';
 
   // Reparto de macros (% de kcal)
   const pk = data.avg.protein * 4, ck = data.avg.carbs * 4, fk = data.avg.fat * 9;
@@ -14422,6 +14422,8 @@ function escapeHtml(s) {
 // Para lo que debería ser un número, un id o una unidad pero pudo escribirlo otra cuenta (el especialista en una
 // asignación, el atleta en sus documentos): se escapa igual que un texto. A diferencia de escapeHtml, conserva el 0.
 function escV(v) { return v == null ? '' : escapeHtml(String(v)); }
+// Número mayor que cero, o 0: para metas y cantidades que pudo escribir otra cuenta
+function numPos(v) { const n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
 
 function openDishesList() {
   const list = dishesAll();
@@ -19326,7 +19328,7 @@ function fitGoalInfo() {
   if (!t) {
     const k = parseInt(S.get('food_goal_kcal', 0)) || 2000;
     t = { kcal: k, protein: Math.round(k * 0.3 / 4), carbs: Math.round(k * 0.4 / 4), fat: Math.round(k * 0.3 / 9) };
-    try { const a = typeof assignedTargets === 'function' ? assignedTargets() : null; if (a && a.kcal > 0) t = { kcal: a.kcal, protein: a.protein || t.protein, carbs: a.carbs || t.carbs, fat: a.fat || t.fat }; } catch (e) {}
+    try { const a = typeof assignedTargets === 'function' ? assignedTargets() : null; if (a && numPos(a.kcal) > 0) t = { kcal: numPos(a.kcal), protein: numPos(a.protein) || t.protein, carbs: numPos(a.carbs) || t.carbs, fat: numPos(a.fat) || t.fat }; } catch (e) {}
     try { const ph = typeof phaseTargets === 'function' ? phaseTargets() : null; if (ph) t = { kcal: ph.kcal, protein: ph.protein || t.protein, carbs: ph.carbs || t.carbs, fat: ph.fat || t.fat }; } catch (e) {}
   }
   const kind = goal === 'cut' ? 'cut' : (goal === 'gain_lean' || goal === 'gain_fast') ? 'bulk' : 'maintain';
