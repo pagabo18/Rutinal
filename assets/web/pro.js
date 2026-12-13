@@ -3297,7 +3297,7 @@ async function spLogsPaint(ctx) {
   // --- calendario ---
   const cell = k => { const d = parseKey(k), m = ctx.meals[k], g = ctx.gym[k];
     const hp = !m && (ctx.mp || []).some(r => r.day === k);
-    return `<button class="aec-d${k === st.focus ? ' on' : ''}${k === today ? ' today' : ''}${k > today ? ' fut' : ''}" data-lg-day="${k}"><b translate="no">${d.getDate()}</b><span>${m ? `<i class="m ${spLogsStatus(m.k, tg)}"></i>` : hp ? '<i class="m n"></i>' : ''}${g ? '<i class="g"></i>' : ''}</span></button>`; };
+    return `<button class="aec-d${k === st.focus ? ' on' : ''}${k === today ? ' today' : ''}${k > today ? ' fut' : ''}" data-lg-day="${escapeHtml(k)}"><b translate="no">${d.getDate()}</b><span>${m ? `<i class="m ${spLogsStatus(m.k, tg)}"></i>` : hp ? '<i class="m n"></i>' : ''}${g ? '<i class="g"></i>' : ''}</span></button>`; };
   const s0 = parseKey(R.a), cs = [];
   if (st.mode === 'month') { const lead = (s0.getDay() + 6) % 7, n = parseKey(R.b).getDate(); for (let i = 0; i < lead; i++) cs.push('<span class="aec-e"></span>'); for (let i = 1; i <= n; i++) cs.push(cell(keyDate(new Date(s0.getFullYear(), s0.getMonth(), i, 12)))); }
   else for (let i = 0; i < 7; i++) cs.push(cell(keyDate(new Date(s0.getTime() + i * 864e5 + 432e5))));
@@ -3328,7 +3328,7 @@ async function spLogsPaint(ctx) {
   const dl = parseKey(st.focus).toLocaleDateString(L, { weekday: 'long', day: 'numeric', month: 'long' });
   box.innerHTML = `<div class="lg">
     <div class="aev-seg two">${[['week', 'Semana'], ['month', 'Mes']].map(([k, n]) => `<button class="${st.mode === k ? 'on' : ''}" data-lg-mode="${k}">${n}</button>`).join('')}</div>
-    <div class="aev-nav"><button class="ckd-arr" data-lg-go="-1" aria-label="Anterior">‹</button><label class="aev-lbl"><span translate="no">${escapeHtml(lbl)}</span><input type="date" data-lg-pick="1" value="${st.focus}"></label><button class="ckd-arr" data-lg-go="1" aria-label="Siguiente">›</button></div>
+    <div class="aev-nav"><button class="ckd-arr" data-lg-go="-1" aria-label="Anterior">‹</button><label class="aev-lbl"><span translate="no">${escapeHtml(lbl)}</span><input type="date" data-lg-pick="1" value="${escapeHtml(st.focus)}"></label><button class="ckd-arr" data-lg-go="1" aria-label="Siguiente">›</button></div>
     <div class="aec">${head}<div class="aec-g">${cs.join('')}</div>
       <div class="aec-leg">${ctx.nutri ? (tg && tg.kcal ? '<span><i class="m ok"></i> En meta</span><span><i class="m under"></i> Abajo</span><span><i class="m over"></i> Arriba</span>' : '<span><i class="m n"></i> Comidas</span>') : ''}${ctx.gymR ? '<span><i class="g"></i> Entreno</span>' : ''}</div></div>
     <div class="lg-day"><div class="lg-dh"><button class="ckd-arr" data-lg-step="-1" aria-label="Día anterior">‹</button><b translate="no">${escapeHtml(dl.charAt(0).toUpperCase() + dl.slice(1))}</b><button class="ckd-arr" data-lg-step="1" aria-label="Día siguiente">›</button></div>${day}</div></div>`;
