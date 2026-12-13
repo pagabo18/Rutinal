@@ -57,6 +57,24 @@ with sync_playwright() as p:
     dims = [pg.evaluate(DIMS, x) for x in ph[1:9]]
     check('ninguna foto se pierde: siguen las 49, ahora de 200 px como máximo', len(ph) == 49 and all(x.startswith('data:image/jpeg') for x in ph) and all(0 < max(d) <= 200 for d in dims), [len(ph), dims[:3]])
     check('y en el servidor quedaron las mismas fotos', sum(1 for r in doc() for e in r.get('exercises', []) if str(e.get('photo', '')).startswith('data:image/jpeg')) == 49)
+    # 4) Si ni aligeradas caben, la lista queda pendiente; no se vuelven a revisar las mismas fotos en cada intento
+    pg.evaluate("""() => { const rs = gymRoutinesRaw(), slim = [...new Set(rs.flatMap(r => r.exercises.map(e => e.photo)).filter(Boolean))];
+      for (let r = 0; r < 3; r++) rs.push({ id: 'mas' + r, name: 'Otra ' + r,
+        exercises: Array.from({ length: 12 }, (_, i) => ({ id: 'm' + r + '_' + i, name: 'Ejercicio ' + i, photo: slim[(r + i) % slim.length], sets: [{ count: 3, reps: '10' }] })) });
+      saveGymRoutines(rs);
+      window.__slims = 0; const o = gymPhotoSlim; gymPhotoSlim = async u => { window.__slims++; return o(u); }; }""")
+    pg.evaluate("syncNow()"); pg.wait_for_timeout(3000)
+    c1 = pg.evaluate("window.__slims")
+    st = pg.evaluate("[localStorage.getItem('gym_routines').length, Object.keys(syncMeta().dirty||{}), (document.getElementById('btn-acct-sync')||{}).innerText||'']")
+    check('85 fotos ya ligeras no caben: se revisan una vez y la lista queda pendiente, con aviso', c1 > 0 and st[0] > 300000 and st[1] == ['gym_routines|'] and 'sin respaldar' in st[2].lower(), [c1, st])
+    pg.evaluate("syncNow()"); pg.wait_for_timeout(2500); pg.evaluate("syncNow()"); pg.wait_for_timeout(2500)
+    c2 = pg.evaluate("window.__slims")
+    check('los siguientes intentos de respaldo no vuelven a decodificar las fotos', c2 == c1, [c1, c2])
+    # …pero si la lista cambia (llega una foto de las de antes), sí se vuelve a revisar
+    pg.evaluate("u => { const rs = gymRoutinesRaw(); rs[rs.length - 1].exercises[0].photo = u; saveGymRoutines(rs); }", olds[0])
+    pg.evaluate("syncNow()"); pg.wait_for_timeout(3000)
+    last = pg.evaluate("gymRoutinesRaw().slice(-1)[0].exercises[0].photo")
+    check('si la lista cambia se vuelve a revisar', pg.evaluate("window.__slims") > c2 and max(pg.evaluate(DIMS, last)) <= 200, [pg.evaluate("window.__slims"), c2])
     check('sin errores', not errs, errs[:3])
     b.close()
 print('fotos ligeras:', sum(ok), '/', len(ok)); import sys; sys.exit(0 if all(ok) else 1)

@@ -10465,9 +10465,14 @@ function syncValueOf(id) {
   const v = S.get(k, null);
   return { key: k, sub: '', value: v === undefined ? null : v };
 }
+let _gymSlimLen = -1; // largo de la lista de rutinas ya revisada, para no decodificar las mismas fotos en cada intento
 async function syncPush() {
-  // Las rutinas no caben por sus fotos: primero se aligeran (las guardadas antes pesaban ~2× más)
-  if ((syncMeta().dirty || {})['gym_routines|'] && JSON.stringify(S.get('gym_routines', null)).length > SYNC_MAX_DOC) { try { await gymSlimStoredPhotos(); } catch (e) {} }
+  // Las rutinas no caben por sus fotos: primero se aligeran (las guardadas antes pesaban ~2× más).
+  // Si aun así no caben, la lista queda pendiente y esto se repite en cada intento: solo se revisa cuando cambió.
+  try {
+    const n = (syncMeta().dirty || {})['gym_routines|'] ? (lsRaw('gym_routines') || '').length : 0;
+    if (n > SYNC_MAX_DOC && n !== _gymSlimLen) { await gymSlimStoredPhotos(); _gymSlimLen = (lsRaw('gym_routines') || '').length; }
+  } catch (e) {}
   const m = syncMeta();
   const ids = Object.keys(m.dirty || {}), big = [];
   let sent = 0;
