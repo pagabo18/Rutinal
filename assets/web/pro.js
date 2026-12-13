@@ -2649,7 +2649,7 @@ function goalState(g) {
 function goalsCheck() {
   const all = goalsAll(); let ch = false;
   all.forEach(g => { const st = goalState(g);
-    if (g.type === 'sessions') { const wk = ckWeekOf(); if (st.pct >= 1 && !(g.weeks || []).includes(wk)) { g.weeks = (g.weeks || []).concat([wk]); ch = true; } }
+    if (g.type === 'sessions') { const wk = ckWeekOf(); if (!Array.isArray(g.weeks)) g.weeks = []; if (st.pct >= 1 && !g.weeks.includes(wk)) { g.weeks = g.weeks.concat([wk]); ch = true; } }
     else if (st.pct >= 1 && !g.done) { g.done = keyDate(); ch = true; }
     // Foto del avance: es lo que ve el especialista, sin recalcular con datos parciales
     const sn = { p: Math.round(st.pct * 100), c: st.curText, t: st.tgtText };
@@ -2674,7 +2674,7 @@ function goalCardHtml(g, i) {
       ${done ? `<span class="hd-badge ok">${g.type === 'sessions' ? 'Semana cumplida' : 'Logrado'}</span>` : `<span class="goal-pct" translate="no">${pct}%</span>`}</div>
     <div class="goal-v"><span><span>Ahora</span> <b translate="no">${escV(st.curText)}</b></span><span><span>Meta</span> <b translate="no">${escV(st.tgtText)}</b></span></div>
     <div class="goal-bar"><i style="width:${pct}%"></i></div>
-    <div class="goal-d">${g.done && g.type !== 'sessions' ? `<span>Logrado el</span> <span translate="no">${escapeHtml(antDate(g.done))}</span>` : ''}${g.type === 'sessions' && (g.weeks || []).length ? `<span translate="no">${g.weeks.length}</span> <span>${g.weeks.length === 1 ? 'semana cumplida' : 'semanas cumplidas'}</span> · ` : ''}${!g.done && st.hint ? (/^[+\-−\d]/.test(st.hint) ? `<span>Faltan</span> <span translate="no">${escV(st.hint.replace(/^[+\-−]/, ''))}</span>` : `<span>${escV(st.hint)}</span>`) : ''}${g.due && !g.done ? ` · <span>Fecha límite</span> <span translate="no">${escapeHtml(antDate(g.due))}</span>` : ''}</div>${g.assigned || g.by ? `<div class="goal-d"><span>De</span> <span translate="no">${escapeHtml((g.assigned && g.assigned.by) || g.by || '')}</span></div>` : ''}</div>`;
+    <div class="goal-d">${g.done && g.type !== 'sessions' ? `<span>Logrado el</span> <span translate="no">${escapeHtml(antDate(g.done))}</span>` : ''}${g.type === 'sessions' && arrLen(g.weeks) ? `<span translate="no">${arrLen(g.weeks)}</span> <span>${arrLen(g.weeks) === 1 ? 'semana cumplida' : 'semanas cumplidas'}</span> · ` : ''}${!g.done && st.hint ? (/^[+\-−\d]/.test(st.hint) ? `<span>Faltan</span> <span translate="no">${escV(st.hint.replace(/^[+\-−]/, ''))}</span>` : `<span>${escV(st.hint)}</span>`) : ''}${g.due && !g.done ? ` · <span>Fecha límite</span> <span translate="no">${escapeHtml(antDate(g.due))}</span>` : ''}</div>${g.assigned || g.by ? `<div class="goal-d"><span>De</span> <span translate="no">${escapeHtml((g.assigned && g.assigned.by) || g.by || '')}</span></div>` : ''}</div>`;
 }
 function goalsSummary() { const a = goalsAll(); if (!a.length) return ''; const d = a.filter(g => g.done).length; return `${a.length - d} ${a.length - d === 1 ? 'activo' : 'activos'} · ${d} ${d === 1 ? 'logrado' : 'logrados'}`; }
 function goalsHoyCard() {
@@ -3983,7 +3983,7 @@ function spfDaysHtml(D, asg) {
   const payOf = r => r.a ? r.a.payload || {} : (routines.find(x => x.id === (sched[r.wd] != null ? sched[r.wd] : sched[String(r.wd)])) || {});
   const tag = r => r.pending ? '<small class="pend">Se acomoda cuando abra la app</small>' : r.kind === 'own' ? '<small>Rutina suya</small>' : r.kind === 'other' ? '<small>De otro especialista</small>' : '';
   return `<div class="sp-card spf-days"><div class="sp-card-top"><div class="sp-card-n">Su semana</div><span class="sp-card-d" style="margin:0;">toca un día para cambiarlo</span></div>
-    ${rows.map(r => { const p = payOf(r), n = (p.exercises || []).length; return `<button class="spf-dw${r.kind === 'rest' ? ' rest' : ''}${r.wd === today ? ' today' : ''}" data-spf-dw="${r.wd}"><span class="spf-dw-d">${escapeHtml(dowName(r.wd))}</span><span class="spf-dw-b">${r.name ? `<b translate="no">${escapeHtml(r.name)}</b>` : '<b>Descanso</b>'}${r.name && n ? `<small><span translate="no">${n}</span> <span>${n === 1 ? 'ejercicio' : 'ejercicios'}</span></small>` : ''}${tag(r)}</span>${r.name ? spfThumbs(p) : '<span class="spf-dw-add">+</span>'}</button>`; }).join('')}</div>`;
+    ${rows.map(r => { const p = payOf(r), n = arrLen(p.exercises); return `<button class="spf-dw${r.kind === 'rest' ? ' rest' : ''}${r.wd === today ? ' today' : ''}" data-spf-dw="${r.wd}"><span class="spf-dw-d">${escapeHtml(dowName(r.wd))}</span><span class="spf-dw-b">${r.name ? `<b translate="no">${escapeHtml(r.name)}</b>` : '<b>Descanso</b>'}${r.name && n ? `<small><span translate="no">${n}</span> <span>${n === 1 ? 'ejercicio' : 'ejercicios'}</span></small>` : ''}${tag(r)}</span>${r.name ? spfThumbs(p) : '<span class="spf-dw-add">+</span>'}</button>`; }).join('')}</div>`;
 }
 // Hoja de un día: la rutina que tiene (editar, cargas, quitar) y con qué cambiarla — las ya asignadas,
 // tu biblioteca, descanso o una nueva. Un toque la deja puesta.

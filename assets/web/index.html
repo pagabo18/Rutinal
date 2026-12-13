@@ -10798,7 +10798,7 @@ async function sbRest(path, opt) {
 }
 function asgMealsKcal(meals) { let k = 0; ASG_MEALS.forEach(([m]) => ((meals || {})[m] || []).forEach(it => { k += calcItemMacros(it).kcal; })); return Math.round(k); }
 function asgSummary(kind, p) {
-  if (kind === 'routine') return `${(p.exercises || []).length} <span>${(p.exercises || []).length === 1 ? 'ejercicio' : 'ejercicios'}</span>`;
+  if (kind === 'routine') return `${arrLen(p.exercises)} <span>${arrLen(p.exercises) === 1 ? 'ejercicio' : 'ejercicios'}</span>`;
   if (kind === 'diet') return eqIsPlan(p) ? eqSummaryHtml(p.eq) : `${asgMealsKcal(p.meals)} kcal`;
   if (kind === 'targets') return `${escV(p.kcal)} kcal · P ${escV(p.protein || 0)} g · C ${escV(p.carbs || 0)} g · G ${escV(p.fat || 0)} g`;
   return escapeHtml(String(p.text || '').slice(0, 70));
@@ -12163,7 +12163,7 @@ async function spOpenClient(l, fresh) {
   // --- Plan: un solo «Asignar» y lo asignado agrupado; cada fila abre sus opciones ---
   const PL_GROUPS = [['routine', 'Entrenamiento'], ['diet', 'Alimentación'], ['goal', 'Objetivos'], ['phase', 'Fases del plan']];
   const plRow = a => { const p = a.payload || {}, dd = (Array.isArray(p.dows) ? p.dows.slice() : (asgDays[a.id] || [])).sort((x, y) => WD.indexOf(x) - WD.indexOf(y));
-    const what = a.kind === 'routine' ? `${(p.exercises || []).length} ${(p.exercises || []).length === 1 ? 'ejercicio' : 'ejercicios'}` : a.kind === 'diet' && p.kcal ? `${Math.round(+p.kcal).toLocaleString(_loc())} kcal` : '';
+    const what = a.kind === 'routine' ? `${arrLen(p.exercises)} ${arrLen(p.exercises) === 1 ? 'ejercicio' : 'ejercicios'}` : a.kind === 'diet' && p.kcal ? `${Math.round(+p.kcal).toLocaleString(_loc())} kcal` : '';
     const sub = [dd.length ? dd.map(wdName).join(', ') : '', what, a.expires_at ? asgUntilText(a.expires_at) : ''].filter(Boolean).join(' · ') || `${t('Asignado')}: ${cdFmtDay(String(a.created_at).slice(0, 10))}`;
     return `<button class="pl-row" data-pl-open="${a.id}"><span class="sp-row-b"><span class="sp-row-n" translate="no">${escapeHtml(a.name)}</span><span class="sp-row-d">${sub}</span></span><span class="sp-chev">›</span></button>
       <span hidden>${a.kind === 'routine' ? `<button data-asg-loads="${a.id}"></button><button data-asg-rt="${a.id}"></button>` : ''}${a.kind === 'diet' ? `<button data-asg-diet="${a.id}"></button>` : ''}${a.kind === 'goal' ? `<button data-asg-goal="${a.id}"></button>` : ''}${a.kind === 'phase' ? `<button data-asg-phase="${a.id}"></button>` : ''}<button data-asg-end="${a.id}"></button></span>`; };
@@ -12667,7 +12667,7 @@ function renderHoyDash() {
       const names = (r.exercises || []).slice(0, 3).map(e => escapeHtml(e.name || '')).join(' · ');
       gym = `<div class="hd-card hd-hero" style="${gymPhotoVar(r, true)}"><div class="hd-k"><span>Entrenamiento de hoy</span><span class="hd-badge plan">${started ? 'En curso' : 'Programado'}</span></div><div class="hd-t">${escapeHtml(r.name)}</div>
         <div class="hd-d">${names}${(r.exercises || []).length > 3 ? ' …' : ''}</div>
-        <div class="hd-row"><div class="hd-d"><span>${(r.exercises || []).length}</span> <span>ejercicios</span></div><button class="hd-btn" data-hd-start="${escapeHtml(r.id)}">${started ? 'Continuar' : 'Empezar'}</button></div></div>`;
+        <div class="hd-row"><div class="hd-d"><span>${arrLen(r.exercises)}</span> <span>ejercicios</span></div><button class="hd-btn" data-hd-start="${escapeHtml(r.id)}">${started ? 'Continuar' : 'Empezar'}</button></div></div>`;
     } else if (gymRoutines().length) {
       // Descanso: qué sigue en la semana
       const sch = gymSchedule(), nx = [1, 2, 3, 4, 5, 6, 7].map(i => new Date(Date.now() + i * 864e5)).find(d => sch[String(d.getDay())] && gymRoutineById(sch[String(d.getDay())]));
@@ -14424,6 +14424,8 @@ function escapeHtml(s) {
 function escV(v) { return v == null ? '' : escapeHtml(String(v)); }
 // Número mayor que cero, o 0: para metas y cantidades que pudo escribir otra cuenta
 function numPos(v) { const n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
+// Cuántos elementos trae una lista que pudo escribir otra cuenta: si no es una lista de verdad, 0
+function arrLen(a) { return Array.isArray(a) ? a.length : 0; }
 
 function openDishesList() {
   const list = dishesAll();
@@ -15381,7 +15383,7 @@ function openGymGroupEditor(id) {
   if (g) g.items.forEach(it => { sel[it.rid] = it.dows; });
   else { const s = gymSchedule(); Object.keys(s).forEach(d => { if (gymRoutineById(s[d])) (sel[s[d]] = sel[s[d]] || []).push(+d); }); }
   const wasAct = !!(g && gymGroupActive(g)), fromWeek = !g && Object.keys(sel).length > 0;
-  const rows = rs.slice().sort((a, b) => (sel[b.id] != null) - (sel[a.id] != null)).map(r => ({ id: r.id, name: r.name, sub: `<span translate="no">${r.exercises.length}</span> <span>${r.exercises.length === 1 ? 'ejercicio' : 'ejercicios'}</span>${r.assigned && r.assigned.by ? ` · <span translate="no">${escapeHtml(r.assigned.by)}</span>` : ''}` }));
+  const rows = rs.slice().sort((a, b) => (sel[b.id] != null) - (sel[a.id] != null)).map(r => ({ id: r.id, name: r.name, sub: `<span translate="no">${arrLen(r.exercises)}</span> <span>${r.exercises.length === 1 ? 'ejercicio' : 'ejercicios'}</span>${r.assigned && r.assigned.by ? ` · <span translate="no">${escapeHtml(r.assigned.by)}</span>` : ''}` }));
   openSheet(g ? t('Editar grupo') : t('Nuevo grupo'), `
     <label class="auth-field"><span>Nombre del grupo</span><input class="auth-in" id="gg-name" maxlength="50" value="${escapeHtml(g ? g.name : '')}" placeholder="${escapeHtml(t('Ej. Semana A, Fase 1, Volumen'))}"></label>
     <div class="sp-sub" style="margin:2px 0 10px;">${fromWeek ? 'Empieza con tu semana de ahora. Agrega o quita rutinas y marca sus días.' : 'Marca las rutinas del grupo y los días de cada una. Los días son opcionales.'}</div>
@@ -15954,7 +15956,7 @@ function renderGym() {
       ${gymMediaHtml(r.exercises[0] || {}, 44, gymIsSport(r))}
       <div class="gym-routine-body">
         <div class="gym-routine-name">${escapeHtml(r.name)}</div>${gymGroupChips(r, 2)}
-        <div class="gym-routine-meta">${r.exercises.length} ejercicios${days ? ' · ' + escapeHtml(days) : ''}${r.assigned && !oneBy ? ` · <span translate="no">${escapeHtml(r.assigned.by || '')}</span>` : ''}</div>
+        <div class="gym-routine-meta">${arrLen(r.exercises)} ejercicios${days ? ' · ' + escapeHtml(days) : ''}${r.assigned && !oneBy ? ` · <span translate="no">${escapeHtml(r.assigned.by || '')}</span>` : ''}</div>
         ${r.assigned && r.assigned.until ? `<div class="gym-routine-meta asg-until">${asgUntilText(r.assigned.until)}</div>` : ''}
         ${GYM_CLS.some(([k]) => (r.meta || {})[k]) ? `<div class="gym-routine-meta gym-cls" translate="no">${GYM_CLS.map(([k]) => (r.meta || {})[k]).filter(Boolean).map(escapeHtml).join(' · ')}</div>` : ''}
       </div>
@@ -16107,7 +16109,7 @@ function gymPickRoutine(title, cb, allowRest) {
   const rs = gymShownRoutines();
   const body = `<div class="gym-pick">
     ${allowRest ? '<div class="gym-pick-item" data-pick=""><b>Descanso</b></div>' : ''}
-    ${rs.map(r => `<div class="gym-pick-item" data-pick="${escapeHtml(r.id)}"><b>${escapeHtml(r.name)}</b><span>${r.exercises.length} ejercicios${r.meta && r.meta.musculos ? ' · ' + escapeHtml(r.meta.musculos) : ''}</span></div>`).join('')}
+    ${rs.map(r => `<div class="gym-pick-item" data-pick="${escapeHtml(r.id)}"><b>${escapeHtml(r.name)}</b><span>${arrLen(r.exercises)} ejercicios${r.meta && r.meta.musculos ? ' · ' + escapeHtml(r.meta.musculos) : ''}</span></div>`).join('')}
     ${rs.length ? '' : '<div class="empty">Aún no tienes rutinas.</div>'}
   </div>`;
   openSheet(title, body);
