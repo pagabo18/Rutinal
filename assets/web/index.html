@@ -10611,7 +10611,7 @@ async function syncPull(full) {
   syncSave(m2);
   // Si bajó la lista de rutinas (otra sesión pudo subirla sin las asignadas), se revisan las asignaciones
   // ya, sin esperar el intervalo: asgRefresh las repone y el respaldo se corrige en la siguiente subida.
-  if (seen.has('gym_routines|')) setTimeout(() => { try { asgRefresh(true); } catch (e) {} }, 0);
+  if (seen.has('gym_routines|') || seen.has('goals|') || seen.has('phases|')) setTimeout(() => { try { asgRefresh(true); } catch (e) {} }, 0);
   return { changed, seen };
 }
 function syncRefreshUi() {
@@ -11613,8 +11613,10 @@ async function asgRefresh(force) {
   // Las rutinas asignadas se reponen siempre, no solo cuando cambia la lista de asignaciones: otra sesión
   // del mismo atleta (o un respaldo bajado de otro dispositivo) pudo dejar la lista de rutinas sin ellas.
   const fixed = asgApplyRoutines();
-  if (same && !fixed) return;
-  if (!same && typeof asgApplyPro === 'function' && asgApplyPro()) { try { renderHoyDash(); } catch (e) {} }
+  // Igual con las metas y fases asignadas (antes solo cuando cambiaba la lista de asignaciones)
+  const pro = typeof asgApplyPro === 'function' && asgApplyPro();
+  if (same && !fixed && !pro) return;
+  if (pro) { try { renderHoyDash(); } catch (e) {} }
   asgRenderCard();
   syncRefreshUi();
 }
