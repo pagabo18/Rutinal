@@ -19158,7 +19158,9 @@ function openFoodEditor(existing, opts) {
   const isNew = !existing;
   const catChips = Object.keys(FOOD_CATS).map(id =>
     `<div class="chip${f.cat === id ? ' selected' : ''}" data-cat="${id}">${FOOD_CATS[id].label}</div>`).join('');
-  const num = v => (v === '' || v == null) ? '' : v;
+  const num = v => (v === '' || v == null) ? '' : escV(v);
+  // La foto va dentro de url("…") en un estilo: solo si es una dirección de imagen sin nada que la cierre
+  const fImg = /["'()\\\s<>]/.test(String(f.img || '')) ? '' : safeFoodImage(f.img);
   const body = `
     <div style="display:flex;flex-direction:column;gap:12px;">
       <div>
@@ -19172,9 +19174,9 @@ function openFoodEditor(existing, opts) {
       <div>
         <label class="fe-lbl">Foto (opcional)</label>
         <div style="display:flex;align-items:center;gap:10px;">
-          <div id="fe-photo-preview" style="width:52px;height:52px;border-radius:10px;background:var(--surface-2);background-size:cover;background-position:center;flex-shrink:0;${f.img ? `background-image:url(${f.img});` : ''}"></div>
-          <button class="btn-secondary" id="fe-photo-btn" style="flex:1;font-size:12px;">${f.img ? 'Cambiar foto' : '<svg class="mini-ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Añadir foto'}</button>
-          ${f.img ? '<button class="btn-secondary" id="fe-photo-del" style="font-size:12px;">Quitar</button>' : ''}
+          <div id="fe-photo-preview" style="width:52px;height:52px;border-radius:10px;background:var(--surface-2);background-size:cover;background-position:center;flex-shrink:0;${fImg ? `background-image:url(&quot;${escV(fImg)}&quot;);` : ''}"></div>
+          <button class="btn-secondary" id="fe-photo-btn" style="flex:1;font-size:12px;">${fImg ? 'Cambiar foto' : '<svg class="mini-ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Añadir foto'}</button>
+          ${fImg ? '<button class="btn-secondary" id="fe-photo-del" style="font-size:12px;">Quitar</button>' : ''}
           <input type="file" id="fe-photo-input" accept="image/*" style="display:none;"/>
         </div>
       </div>
@@ -19202,7 +19204,7 @@ function openFoodEditor(existing, opts) {
   openSheet(isNew ? 'Crear alimento' : 'Editar alimento', body);
 
   // Foto: leer, reescalar a 256px y guardar como dataURL (~15-25 KB)
-  let photoData = f.img || null;
+  let photoData = fImg || null;
   const phInput = document.getElementById('fe-photo-input');
   const phBtn = document.getElementById('fe-photo-btn');
   const phPrev = document.getElementById('fe-photo-preview');
@@ -19290,13 +19292,13 @@ function openMyFoodsList() {
   const foods = customFoods().slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
   const rows = foods.length ? foods.map(f => {
     const tint = foodTint({ name: f.n, cat: f.cat, per100g: f.per100g }, 0.14);
-    return `<div class="food-result-item" data-cfid="${f.id}" ${tint ? `style="background-image:${tint.bg};border-left:3px solid ${tint.border};"` : ''}>
+    return `<div class="food-result-item" data-cfid="${escV(f.id)}" ${tint ? `style="background-image:${tint.bg};border-left:3px solid ${tint.border};"` : ''}>
       ${foodThumbHtml({ image: f.img, name: f.n, cat: f.cat }, 'food-result-img')}
       <div class="food-result-info">
         <div class="food-result-name">${escapeHtml(f.n)} <span class="food-source-badge mine">MÍO</span></div>
         <div class="food-result-brand">${escapeHtml(f.brand || (f.cat && FOOD_CATS[f.cat] ? FOOD_CATS[f.cat].label : '—'))}</div>
       </div>
-      <div class="food-result-kcal">${f.per100g.kcal} kcal/100g</div>
+      <div class="food-result-kcal">${numPos((f.per100g || {}).kcal)} kcal/100g</div>
     </div>`;
   }).join('') : '<div class="food-loader">Aún no has creado alimentos. Crea el primero o importa los de un amigo.</div>';
   const body = `
@@ -19421,7 +19423,7 @@ function openFoodSearch(mealId) {
           <div class="food-result-brand">${escapeHtml(p.brand || '—')}</div>
         </div>
         ${p.source === 'custom' ? '<button class="food-edit-btn" title="Editar"><svg class="mini-ico" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></button>' : ''}
-        <div class="food-result-kcal">${p.per100g.kcal} kcal/100g</div>`;
+        <div class="food-result-kcal">${numPos((p.per100g || {}).kcal)} kcal/100g</div>`;
       el.addEventListener('click', () => {
         closeSheet();
         openPortionEditor({ ...p, grams: 100 }, _foodSearchMealId, -1);
@@ -19900,7 +19902,7 @@ function fitHtml(item, mealId, index, forMeal) {
     ${_fitAlts.map((a, i) => `<div class="fit-alt" data-fit-alt="${i}">
       <div class="fit-score sm ${a.lab.c}">${a.score}</div>
       <div class="fit-alt-body"><div class="fit-alt-n">${escapeHtml(a.item.name)}${a.item.brand ? ` <span class="fit-alt-b">${escapeHtml(a.item.brand)}</span>` : ''}</div>
-        <div class="fit-alt-m">${a.grams != null && a.grams < 300 ? `${a.item.per100g.kcal} kcal/100 g · hasta ${a.grams} g` : `${a.item.per100g.kcal} kcal/100 g · sin problema`}</div></div>
+        <div class="fit-alt-m">${a.grams != null && a.grams < 300 ? `${numPos(a.item.per100g.kcal)} kcal/100 g · hasta ${numPos(a.grams)} g` : `${numPos(a.item.per100g.kcal)} kcal/100 g · sin problema`}</div></div>
       <div class="fit-alt-c">›</div>
     </div>`).join('')}</div>` : '';
   const chip = (cls, t) => `<span class="fit-chip ${cls}">${escapeHtml(t)}</span>`;
