@@ -6,7 +6,7 @@
 #   · «guardado»: el dato ya está en el teléfono (localStorage) y no vuelve a pasar por la entrada: solo lo para
 #     el escape en el punto donde se pinta.
 # Un punto falla si se creó un elemento con el marcador data-pwn, si corrió su onerror o si la pantalla no se pintó.
-import sys, json, datetime
+import sys, os, json, datetime
 exec(open('fake_links.py').read())
 def X(tag): return '<img src=x data-pwn="%s" onerror="(window.__xss=window.__xss||[]).push(\'%s\')">' % (tag, tag)
 def Q(tag): return 'x" data-pwn="%s" onerror="(window.__xss=window.__xss||[]).push(\'%s\')' % (tag, tag)   # se sale de un atributo
@@ -109,12 +109,49 @@ with sync_playwright() as p:
       const c=Object.assign({},JSON.parse(JSON.stringify(a.payload)),{id:'asg_'+a.id,name:a.name,assigned:{by:'Carlos',role:'coach',sig:asgSig(a),until:null}});
       c.exercises.push({id:'mio',name:'Curl que añadió el atleta',sets:[{count:2,reps:'12'}]}); S.set('gym_routines',[c]);})()""" % json.dumps([r for r in server('m') if r['kind']=='routine']))
     CLEAN="(()=>{const r=gymRoutines().find(x=>x.id==='asg_a3'); return !!r&&r.exercises.length===3&&r.exercises.some(e=>e.id==='mio')&&r.exercises.every(e=>(!e.photo||/^data:image\\//.test(e.photo))&&/^[A-Za-z0-9_-]+$/.test(e.id)&&(e.circuit==null||Number.isInteger(e.circuit)))})()"
+    # NO_RESAN=1 apaga la limpieza en sitio, para comprobar que estos checks la prueban: con ella apagada deben fallar
+    if os.environ.get('NO_RESAN'): A.evaluate("window.asgResan=()=>{}")
     sb.net=False; A.evaluate("window.__xss=[]; asgRefresh(true)"); A.wait_for_timeout(800)   # sin recargar: un service worker serviría otra copia de la app
     v=A.evaluate(CLEAN); res.append(bool(v)); print(('ok    ' if v else 'FALLA ')+'guardado copia vieja de una asignación: se limpia al abrir sin conexión y conserva lo que editó el atleta')
+    # Todavía sin conexión: se pinta la copia (lista de Gym, entreno y editor). Si se limpió en sitio, en la página no queda ni
+    # rastro del marcador como atributo (data-pwn=…); sin esa limpieza el escape lo deja inofensivo, pero su texto sigue ahí.
+    A.evaluate("document.querySelector('nav button[data-tab=\"gym\"]').click()"); A.wait_for_timeout(900)
+    A.evaluate("(()=>{const b=document.querySelector('[data-gym-open=\"asg_a3\"]'); if(b) b.click()})()"); A.wait_for_timeout(900)
+    painted=A.evaluate("document.querySelectorAll('.gym-ex').length>=3"); left=[A.evaluate("/data-pwn=(?:&quot;|\")C[256]m/.test(document.documentElement.innerHTML)")]
+    A.evaluate("typeof closeGymWorkout==='function'&&closeGymWorkout(); openGymEditor('asg_a3')"); A.wait_for_timeout(700)
+    left.append(A.evaluate("/data-pwn=(?:&quot;|\")C[256]m/.test(document.documentElement.innerHTML)")); r=A.evaluate(PWN)
+    A.evaluate("_gymEdit=null"); A.evaluate("document.querySelector('nav button[data-tab=\"hoy\"]').click()"); A.wait_for_timeout(500)
+    v=painted and not any(left) and not [t for t in r['x']+r['n'] if t.endswith('m')]; res.append(v)
+    print(('ok    ' if v else 'FALLA ')+'guardado copia vieja de una asignación: pintada sin conexión, en la página no queda nada del valor hostil', '' if v else [painted, left])
     sb.net=True; sb.tables['assignments']=[r for r in server('m') if r['kind']=='routine']; A.evaluate("asgRefresh(true)"); A.wait_for_timeout(1500)
     v=A.evaluate(CLEAN); res.append(bool(v)); print(('ok    ' if v else 'FALLA ')+'guardado copia vieja de una asignación: al volver la conexión sigue limpia y con lo que editó el atleta')
-    A.evaluate("document.querySelector('nav button[data-tab=\"gym\"]').click()"); A.wait_for_timeout(900); r=A.evaluate(PWN)
-    v=not [t for t in r['x']+r['n'] if t.endswith('m')]; res.append(v); print(('ok    ' if v else 'FALLA ')+'guardado copia vieja de una asignación: al pintarla en Gym no se ejecuta nada')
+    # ---------- 4) La copia vuelve sucia por el respaldo (S2) ----------
+    # Otro teléfono del mismo atleta, todavía con la versión anterior, sube al respaldo sus copias sin limpiar. Este
+    # teléfono ya hizo su limpieza de una sola vez: al bajarlas tiene que limpiarlas otra vez. También el objetivo
+    # ya logrado, que conserva «by» pero ya no «assigned».
+    once=A.evaluate("localStorage.getItem('__asgv')")
+    def putdoc(key,value): sb.docs[(ANA,key,'')]={'value':value,'updated_at':sb.ts()}
+    AS={'by':'Carlos','role':'coach','sig':'zz','until':None}
+    putdoc('gym_routines',[{'id':'asg_a9','name':'Bajada','assigned':AS,'exercises':[{'id':QX('C5p'),'name':'Remo','photo':Q('C2p'),'circuit':X('C6p'),'sets':SETS}]},
+                           {'id':'mia','name':'Propia del atleta','exercises':[{'id':'m1','name':'Curl < 10 kg','sets':SETS}]}])
+    putdoc('goals',[{'id':'asg_a8','type':'custom','title':'Vigente','target':10,'unit':X('C1p'),'created':day(-9),'assigned':AS},
+                    {'id':'asg_a7','type':'custom','title':'Logrado','target':10,'unit':X('C1q'),'created':day(-9),'done':day(-1),'by':'Carlos','weeks':{'length':X('P4p')}}])
+    putdoc('phases',[{'id':'p9','type':'cut','name':X('C3p'),'start':day(-3),'end':day(30),'kcal':X('C3k'),'assigned':AS}])
+    A.evaluate("window.__xss=[]; syncEnable()"); A.wait_for_timeout(1500)
+    S2=A.evaluate("""(()=>{const tag=/<[A-Za-z\\/!?]/, o={};
+      const deep=v=>typeof v==='string'?tag.test(v):v&&typeof v==='object'?Object.keys(v).some(k=>tag.test(k)||deep(v[k])):false;
+      const rs=S.get('gym_routines',[])||[], r=rs.find(x=>x.id==='asg_a9'), mine=rs.find(x=>x.id==='mia'), g=S.get('goals',[])||[], gv=g.find(x=>x.id==='asg_a8'), gd=g.find(x=>x.id==='asg_a7'), ph=(S.get('phases',[])||[]).find(x=>x.id==='p9');
+      o['llegó la bajada']=!!r&&!!mine&&!!gv&&!!gd&&!!ph;
+      o['rutina asignada']=!!r&&!deep(r)&&r.exercises.every(e=>/^[A-Za-z0-9_-]+$/.test(e.id)&&!e.photo&&(e.circuit==null||Number.isInteger(e.circuit)));
+      o['la rutina propia del atleta no se toca']=!!mine&&mine.exercises[0].name==='Curl < 10 kg';
+      o['objetivo vigente']=!!gv&&!deep(gv)&&String(gv.unit||'').length<=12;
+      o['objetivo ya logrado']=!!gd&&!deep(gd)&&String(gd.unit||'').length<=12&&!(gd.weeks&&!Array.isArray(gd.weeks));
+      o['fase']=!!ph&&!deep(ph)&&(ph.kcal==null||typeof ph.kcal==='number');
+      const snap=()=>JSON.stringify([S.get('gym_routines',0),S.get('goals',0),S.get('phases',0)]), s0=snap(); try{asgResan(true)}catch(e){}
+      o['limpiar otra vez no cambia nada']=snap()===s0;
+      return o})()""")
+    res.append(once=='2'); print(('ok    ' if once=='2' else 'FALLA ')+'respaldo  la limpieza de una sola vez ya había corrido en este teléfono')
+    for k,v in S2.items(): res.append(bool(v)); print(('ok    ' if v else 'FALLA ')+'respaldo  copia sucia que baja del respaldo: '+k)
     sb.net=True
     print('errs', A.errs)
     b.close()

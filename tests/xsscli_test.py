@@ -51,6 +51,8 @@ def walk(C):
         if C.evaluate("!!document.querySelector('.hd-goal')"): seen['C11']=True
         if C.evaluate("[...document.querySelectorAll('.sp-card-n')].some(e=>/Perfil de atleta/.test(e.textContent))"): seen['C10']=True
         if C.evaluate("document.querySelectorAll('.spf-th .gym-media').length>0"): seen['C8']=True
+        # P1: la rutina que le asignó otro especialista tiene que haberse pintado, con la miniatura de su ejercicio
+        if C.evaluate("[...document.querySelectorAll('.spf-dw')].some(b=>/De otro especialista/.test(b.textContent)&&!!b.querySelector('.spf-th .gym-media'))"): seen['P1']=True
         if C.evaluate("!!document.getElementById('sp-gymcal') && !document.querySelector('#sp-logs input[data-lg-pick]')"): C.evaluate("document.getElementById('sp-gymcal').click()"); grab(900)
         if C.evaluate("!!document.querySelector('#sp-logs input[data-lg-pick]')"): seen['P2']=True
         if C.evaluate("!!document.getElementById('sp-ck-open')"):
@@ -71,7 +73,7 @@ def verdict(name, pref, hit, seen=True):
     ok=bool(seen) and not bad; res.append(ok)
     print(('ok    ' if ok else 'FALLA ')+name+('' if ok else ('  → se ejecutó/creó: '+', '.join(bad) if bad else '  → la pantalla no se pintó')))
 PTS=[('C8 foto de ejercicio del atleta (Plan)',['C8'],['C8']),('C9 datos del check-in (tarjetas, tabla y detalle)',['C9'],['C9','C9d']),('C10 perfil y actividad del atleta',['C10'],['C10']),
-     ('C11 progreso de un objetivo',['C11'],['C11']),('P1 rutina de otro especialista en los documentos del atleta',['P1'],['C8']),('P2 fecha del registro en un atributo',['P2'],['P2'])]
+     ('C11 progreso de un objetivo',['C11'],['C11']),('P1 rutina de otro especialista en los documentos del atleta',['P1'],['P1']),('P2 fecha del registro en un atributo',['P2'],['P2'])]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     C=new_ctx(b,'es',False); login(C,'carlos-coach','secreta2')
