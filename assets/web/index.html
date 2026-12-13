@@ -11331,7 +11331,14 @@ async function openAssign(tp, forClient) {
     let had = [], fresh = sel;
     try {
       if (tp.kind !== 'diet' && tp.kind !== 'targets') { had = await asgAlreadyHas(tpA, sel); fresh = sel.filter(l => !had.includes(l)); }
-      if (!fresh.length) { msg.textContent = asgNames(had) + ' ' + t(had.length === 1 ? 'ya tiene activa esta plantilla. No se duplicó.' : 'ya tienen activa esta plantilla. No se duplicó.'); return; }
+      // Nadie la necesita: se dice que no se duplicó y dónde se actualiza (ficha → Plan → tocar la fila)
+      if (!fresh.length) {
+        const one = had.length === 1;
+        msg.textContent = asgNames(had) + ' ' + t(tp.kind === 'routine'
+          ? (one ? 'ya tiene activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre su ficha y toca la rutina en el Plan.' : 'ya tienen activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre la ficha de cada uno y toca la rutina en el Plan.')
+          : (one ? 'ya tiene activa esta plantilla; no se duplicó. Para actualizarla, abre su ficha y tócala en el Plan.' : 'ya tienen activa esta plantilla; no se duplicó. Para actualizarla, abre la ficha de cada uno y tócala en el Plan.'));
+        return;
+      }
       await asgInsert(tpA, fresh, note, until);
     } catch (e) { msg.textContent = authErr(e.code); return; }
     // Aviso en el chat de cada atleta, con lo asignado adjunto (a uno mismo no)

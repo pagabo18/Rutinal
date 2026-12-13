@@ -10166,15 +10166,25 @@ window.__I18N_EXTRA = {
    "pt-BR": "já tinham",
    "fr": "l'avaient déjà"
   },
-  "ya tiene activa esta plantilla. No se duplicó.": {
-   "en": "already has this template active. It was not duplicated.",
-   "pt-BR": "já tem este modelo ativo. Não foi duplicado.",
-   "fr": "a déjà ce modèle actif. Il n'a pas été dupliqué."
+  "ya tiene activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre su ficha y toca la rutina en el Plan.": {
+   "en": "already has this template active; it was not duplicated. To update it or change its days, open their profile and tap the routine in the Plan.",
+   "pt-BR": "já tem este modelo ativo; não foi duplicado. Para atualizá-lo ou mudar os dias, abra a ficha e toque na rotina no Plano.",
+   "fr": "a déjà ce modèle actif ; il n'a pas été dupliqué. Pour le mettre à jour ou changer ses jours, ouvrez sa fiche et touchez la routine dans le Plan."
   },
-  "ya tienen activa esta plantilla. No se duplicó.": {
-   "en": "already have this template active. It was not duplicated.",
-   "pt-BR": "já têm este modelo ativo. Não foi duplicado.",
-   "fr": "ont déjà ce modèle actif. Il n'a pas été dupliqué."
+  "ya tienen activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre la ficha de cada uno y toca la rutina en el Plan.": {
+   "en": "already have this template active; it was not duplicated. To update it or change its days, open each one's profile and tap the routine in the Plan.",
+   "pt-BR": "já têm este modelo ativo; não foi duplicado. Para atualizá-lo ou mudar os dias, abra a ficha de cada um e toque na rotina no Plano.",
+   "fr": "ont déjà ce modèle actif ; il n'a pas été dupliqué. Pour le mettre à jour ou changer ses jours, ouvrez la fiche de chacun et touchez la routine dans le Plan."
+  },
+  "ya tiene activa esta plantilla; no se duplicó. Para actualizarla, abre su ficha y tócala en el Plan.": {
+   "en": "already has this template active; it was not duplicated. To update it, open their profile and tap it in the Plan.",
+   "pt-BR": "já tem este modelo ativo; não foi duplicado. Para atualizá-lo, abra a ficha e toque nele no Plano.",
+   "fr": "a déjà ce modèle actif ; il n'a pas été dupliqué. Pour le mettre à jour, ouvrez sa fiche et touchez-le dans le Plan."
+  },
+  "ya tienen activa esta plantilla; no se duplicó. Para actualizarla, abre la ficha de cada uno y tócala en el Plan.": {
+   "en": "already have this template active; it was not duplicated. To update it, open each one's profile and tap it in the Plan.",
+   "pt-BR": "já têm este modelo ativo; não foi duplicado. Para atualizá-lo, abra a ficha de cada um e toque nele no Plano.",
+   "fr": "ont déjà ce modèle actif ; il n'a pas été dupliqué. Pour le mettre à jour, ouvrez la fiche de chacun et touchez-le dans le Plan."
   },
   "ti": {
    "en": "you",
