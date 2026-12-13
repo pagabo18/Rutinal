@@ -10216,6 +10216,51 @@ window.__I18N_EXTRA = {
    "pt-BR": "já atribuídas, agora nos dias do grupo",
    "fr": "déjà attribuées, désormais aux jours du groupe"
   },
+  "Este PDF es una imagen escaneada: no trae texto que se pueda leer.": {
+   "en": "This PDF is a scanned image: it has no text that can be read.",
+   "pt-BR": "Este PDF é uma imagem digitalizada: não traz texto que possa ser lido.",
+   "fr": "Ce PDF est une image numérisée : il ne contient aucun texte lisible."
+  },
+  "Pasa con fotos y escaneos guardados como PDF. Si tienes el archivo original, expórtalo a PDF desde el programa donde se hizo.": {
+   "en": "This happens with photos and scans saved as PDF. If you have the original file, export it to PDF from the program it was made in.",
+   "pt-BR": "Acontece com fotos e digitalizações salvas como PDF. Se você tem o arquivo original, exporte-o para PDF a partir do programa em que foi feito.",
+   "fr": "Cela arrive avec les photos et les scans enregistrés en PDF. Si vous avez le fichier d'origine, exportez-le en PDF depuis le programme où il a été créé."
+  },
+  "No reconozco el formato de este PDF.": {
+   "en": "I don't recognize the format of this PDF.",
+   "pt-BR": "Não reconheço o formato deste PDF.",
+   "fr": "Je ne reconnais pas le format de ce PDF."
+  },
+  "Entiendo tablas con Ejercicio, Series y Repeticiones, listas como «Sentadilla 4x8-10» y frases como «Sentadilla: 4 series de 8 repeticiones».": {
+   "en": "I understand tables with Exercise, Sets and Reps, lists like “Squat 4x8-10” and sentences like “Squat: 4 sets of 8 reps”.",
+   "pt-BR": "Entendo tabelas com Exercício, Séries e Repetições, listas como «Agachamento 4x8-10» e frases como «Agachamento: 4 séries de 8 repetições».",
+   "fr": "Je comprends les tableaux avec Exercice, Séries et Répétitions, les listes comme « Squat 4x8-10 » et les phrases comme « Squat : 4 séries de 8 répétitions »."
+  },
+  "Crear la rutina a mano": {
+   "en": "Create the routine by hand",
+   "pt-BR": "Criar a rotina manualmente",
+   "fr": "Créer la routine à la main"
+  },
+  "Elegir otro PDF": {
+   "en": "Choose another PDF",
+   "pt-BR": "Escolher outro PDF",
+   "fr": "Choisir un autre PDF"
+  },
+  "1 renglón no se entendió:": {
+   "en": "1 line was not understood:",
+   "pt-BR": "1 linha não foi entendida:",
+   "fr": "1 ligne n'a pas été comprise :"
+  },
+  "renglones no se entendieron:": {
+   "en": "lines were not understood:",
+   "pt-BR": "linhas não foram entendidas:",
+   "fr": "lignes n'ont pas été comprises :"
+  },
+  "Si son ejercicios, agrégalos a mano.": {
+   "en": "If they are exercises, add them by hand.",
+   "pt-BR": "Se forem exercícios, adicione-os manualmente.",
+   "fr": "Si ce sont des exercices, ajoutez-les à la main."
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",
