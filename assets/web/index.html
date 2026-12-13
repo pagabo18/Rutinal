@@ -19126,7 +19126,8 @@ function importFoodsFromJson(raw) {
   foods.forEach(f => {
     if (!f || typeof f.n !== 'string' || !f.n.trim() || !f.per100g || !(+f.per100g.kcal > 0)) { skipped++; return; }
     const clean = {
-      id: (typeof f.id === 'string' && f.id.startsWith('cf_')) ? f.id : ('cf_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)),
+      // El id del archivo solo vale si tiene la forma de los que genera la app; si no, uno nuevo
+      id: (typeof f.id === 'string' && /^cf_[a-z0-9]+$/.test(f.id)) ? f.id : ('cf_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)),
       n: f.n.trim().slice(0, 80),
       brand: (f.brand || '').toString().slice(0, 60),
       cat: (f.cat && FOOD_CATS[f.cat]) ? f.cat : (classifyFoodName(f.n) || null),
