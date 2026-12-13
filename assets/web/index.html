@@ -4823,7 +4823,7 @@ function renderMas() {
       <span class="acct-id"><span class="acct-name" translate="no">${escapeHtml(s.name || s.user || '')}</span><span class="acct-sub"><span translate="no">@${escapeHtml(s.user || '')}</span> · ${authRolesHtml(s.specs, s.admin)}</span></span><span class="mas-chev">›</span></button>` : ''}
     ${logged && (s.specs || []).length ? `<div class="mas-card">${typeof spMode === 'function' && spMode() ? row('mode', I.people, 'Cambiar a mi perfil de atleta', 'Tus propios registros, rutinas y comidas') : row('mode', I.people, 'Cambiar a especialista', 'Tus atletas, plantillas y mensajes')}</div>` : ''}
     <div class="mas-card">${row('athlete', I.user, 'Perfil de atleta', (typeof athSummary === 'function' && athSummary()) || 'Tus deportes, nivel y marcas')}</div>
-    <div class="mas-card">${row('phases', I.flag, 'Fases del plan', (typeof phasesSummary === 'function' && phasesSummary()) || 'Volumen, definición, semana pico…')}</div>
+    <div class="mas-card">${row('phases', I.flag, 'Fases del plan', (typeof phasesSummary === 'function' && escapeHtml(phasesSummary())) || 'Volumen, definición, semana pico…')}</div>
     <div class="mas-card">${row('goals', I.trophy, 'Objetivos y logros', (typeof goalsSummary === 'function' && goalsSummary()) || 'Peso, récords, kilómetros y más')}</div>
     <h2>Herramientas</h2>
     <div class="mas-card">${row('pomo', I.clock, 'Reloj', 'Pomodoro y temporizador')}${row('cal', I.cal, 'Calendario', 'Tu día, semana y mes')}</div>
