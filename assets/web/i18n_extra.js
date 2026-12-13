@@ -10191,6 +10191,31 @@ window.__I18N_EXTRA = {
    "pt-BR": "você",
    "fr": "vous"
   },
+  "Ya tienes activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre tu ficha y toca la rutina en el Plan.": {
+   "en": "You already have this template active; it was not duplicated. To update it or change its days, open your profile and tap the routine in the Plan.",
+   "pt-BR": "Você já tem este modelo ativo; não foi duplicado. Para atualizá-lo ou mudar os dias, abra a sua ficha e toque na rotina no Plano.",
+   "fr": "Vous avez déjà ce modèle actif ; il n'a pas été dupliqué. Pour le mettre à jour ou changer ses jours, ouvrez votre fiche et touchez la routine dans le Plan."
+  },
+  "Ya tienes activa esta plantilla; no se duplicó. Para actualizarla, abre tu ficha y tócala en el Plan.": {
+   "en": "You already have this template active; it was not duplicated. To update it, open your profile and tap it in the Plan.",
+   "pt-BR": "Você já tem este modelo ativo; não foi duplicado. Para atualizá-lo, abra a sua ficha e toque nele no Plano.",
+   "fr": "Vous avez déjà ce modèle actif ; il n'a pas été dupliqué. Pour le mettre à jour, ouvrez votre fiche et touchez-le dans le Plan."
+  },
+  "ya la tenías": {
+   "en": "already had it",
+   "pt-BR": "já tinha",
+   "fr": "l'aviez déjà"
+  },
+  "Ya la tenías en tu modo Atleta; no se duplicó.": {
+   "en": "You already had it in your Athlete mode; it was not duplicated.",
+   "pt-BR": "Você já a tinha no seu modo Atleta; não foi duplicada.",
+   "fr": "Vous l'aviez déjà dans votre mode Athlète ; elle n'a pas été dupliquée."
+  },
+  "ya asignadas, ahora con los días del grupo": {
+   "en": "already assigned, now on the group's days",
+   "pt-BR": "já atribuídas, agora nos dias do grupo",
+   "fr": "déjà attribuées, désormais aux jours du groupe"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

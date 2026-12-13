@@ -4416,9 +4416,15 @@ try {
 // Preview mode: in-memory storage (persistence real solo en el APK)
 // Persistencia: intenta localStorage y cae a memoria si falla (sandbox, etc)
 const __mem = {};
+// Lleno al 100 % al abrir la app: no se puede escribir, pero lo guardado sí se lee. Eso no es «sin
+// almacenamiento» (antes se tomaba por tal y la app se veía vacía y sin sesión): se lee y se avisa.
+let __lsFullBoot = false;
 const __hasLS = (() => {
   try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return true; }
-  catch(e) { return false; }
+  catch(e) {
+    try { if (localStorage.length > 0) { localStorage.getItem('__t'); __lsFullBoot = true; return true; } } catch (e2) {}
+    return false;
+  }
 })();
 // Claves que persistimos en SharedPreferences para backup fiable
 const __WIDGET_KEYS = new Set(['cats','habits','habitLog','imprevistos','sch_weekday','sch_saturday','sch_sunday']);
@@ -4494,10 +4500,11 @@ function lsPut(k, raw) {
   try { localStorage.setItem(k, raw); if (k in __lsFail) { delete __lsFail[k]; storageWarn(); } return true; }
   catch (e) { __lsFail[k] = raw; storageWarn(); return false; }
 }
-function storageFull() { return Object.keys(__lsFail).length > 0; }
+function storageFull() { return __lsFullBoot || Object.keys(__lsFail).length > 0; }
 function storageWarn() { try { if (typeof appWarnRender === 'function') appWarnRender(); } catch (e) {} }
 // Vuelve a intentar lo que no cupo (al liberar espacio queda guardado de verdad)
 function storageRetry() {
+  if (__lsFullBoot) { try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); __lsFullBoot = false; } catch (e) {} }
   Object.keys(__lsFail).forEach(k => { try { localStorage.setItem(k, __lsFail[k]); delete __lsFail[k]; } catch (e) {} });
   storageWarn();
   return !storageFull();
@@ -9828,7 +9835,7 @@ async function authToken(forceRefresh) {
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.access_token) { authStoreTokens(j); return j.access_token; }
       if (r.status === 400 || r.status === 401 || r.status === 403) throw authErrObj('session');
-      throw authErrObj('network');
+      throw authErrObj('server'); // hubo respuesta: no es falla de conexión
     })().finally(() => { _authRefreshing = null; });
   }
   return _authRefreshing;
@@ -9848,7 +9855,7 @@ async function sbFetch(path, opt) {
 }
 async function authLoadProfile() {
   const r = await sbFetch('/rest/v1/profiles?select=username,display_name,specialties,is_admin,active');
-  if (!r.ok) throw authErrObj('network');
+  if (!r.ok) throw await sbRestErr(r);
   const rows = await r.json();
   return rows && rows.length ? rows[0] : null;
 }
@@ -10333,7 +10340,7 @@ function openAuthUserEditor(u) {
         const p = await authLoadProfile();
         if (!p || !p.active) { err = 'disabled'; authSet({ user }); }
         else authApplyProfile(p);
-      } catch (e) { err = e.code === 'session' ? 'disabled' : 'network'; authSet({ user }); }
+      } catch (e) { err = e.code === 'session' ? 'disabled' : (e.code || 'network'); authSet({ user }); }
     }
     btn.disabled = false; btn.textContent = 'Entrar';
     if (err) { msg.textContent = authErr(err); return; }
@@ -10497,7 +10504,7 @@ async function syncPush() {
     if (rows.length) {
       // El servidor devuelve la fecha con la que guardó cada documento: así la siguiente bajada sabe que ya lo tiene
       const res = await sbFetch('/rest/v1/user_docs?on_conflict=user_id,key,sub&select=key,sub,updated_at', { method: 'POST', body: rows, headers: { Prefer: 'resolution=merge-duplicates,return=representation' } });
-      if (!res.ok) throw authErrObj('network');
+      if (!res.ok) throw await sbRestErr(res);
       try { back = await res.json(); } catch (e) { back = []; }
     }
     const cur = syncMeta();
@@ -10560,7 +10567,7 @@ async function syncPull(full) {
     const out = []; let f = first;
     for (let page = 0; page < 60; page++) {
       const r = await sbFetch(base + '&select=' + select + f);
-      if (!r.ok) throw authErrObj('network');
+      if (!r.ok) throw await sbRestErr(r);
       const rows = await r.json();
       out.push.apply(out, rows);
       if (rows.length < 500) break;
@@ -10620,7 +10627,7 @@ async function syncPull(full) {
   syncSave(m2);
   // Si bajó la lista de rutinas (otra sesión pudo subirla sin las asignadas), se revisan las asignaciones
   // ya, sin esperar el intervalo: asgRefresh las repone y el respaldo se corrige en la siguiente subida.
-  if (seen.has('gym_routines|')) setTimeout(() => { try { asgRefresh(true); } catch (e) {} }, 0);
+  if (seen.has('gym_routines|') || seen.has('goals|') || seen.has('phases|')) setTimeout(() => { try { asgRefresh(true); } catch (e) {} }, 0);
   return { changed, seen };
 }
 function syncRefreshUi() {
@@ -10631,7 +10638,9 @@ function syncRefreshUi() {
     __syncWidgets();
   } catch (e) {}
 }
+let _syncErr = null; // código del último fallo del respaldo (null si salió bien o no llegó a intentarse)
 async function syncNow() {
+  _syncErr = null;
   if (!syncOn() || _syncBusy || navigator.onLine === false) return false;
   _syncBusy = true;
   let ok = false;
@@ -10643,6 +10652,7 @@ async function syncNow() {
     ok = true;
     asgRefresh(false);
   } catch (e) {
+    _syncErr = (e && e.code) || null;
     if (e && e.code === 'session') authVerify(true);
   }
   _syncBusy = false;
@@ -10711,7 +10721,8 @@ function openSyncSheet(first) {
     ev.target.disabled = true; msg.textContent = 'Sincronizando...';
     const ok = await syncNow();
     ev.target.disabled = false;
-    msg.textContent = !ok ? 'No se pudo conectar. Inténtalo más tarde.' : syncSkipped().length ? syncSkippedText() : 'Listo, todo está al día.';
+    // Si el servidor contestó (sin permiso, falló, pesa demasiado) se dice eso, no «no se pudo conectar»
+    msg.textContent = !ok ? (_syncErr && _syncErr !== 'network' && _syncErr !== 'session' ? authErr(_syncErr) : 'No se pudo conectar. Inténtalo más tarde.') : syncSkipped().length ? syncSkippedText() : 'Listo, todo está al día.';
   });
   if (q('sync-off')) q('sync-off').addEventListener('click', () => { if (confirm('¿Desactivar el respaldo en la nube? Tus datos se quedan en este dispositivo.')) { syncDisable(); closeSheet(); } });
 }
@@ -10891,7 +10902,7 @@ const ASG_MEALS = [['breakfast', 'Desayuno'], ['lunch', 'Comida'], ['dinner', 'C
 async function sbRestErr(r) {
   let b = null; try { b = await r.json(); } catch (e) {}
   const pg = String((b && b.code) || ''), msg = String((b && b.message) || '');
-  const code = r.status === 413 || (pg === '23514' && /payload/i.test(msg)) ? 'too_big' : r.status === 403 || pg === '42501' ? 'denied' : 'server';
+  const code = r.status === 413 || (pg === '23514' && /payload|_size/i.test(msg)) ? 'too_big' : r.status === 403 || pg === '42501' ? 'denied' : 'server';
   const e = authErrObj(code); e.status = r.status; e.pg = pg; return e;
 }
 async function sbRest(path, opt) {
@@ -11210,6 +11221,12 @@ async function asgAlreadyHas(tp, sel) {
 }
 // «Laura, Mario» (o «4 atletas» si son muchos) para los avisos de asignación
 function asgNames(ls) { return ls.length > 3 ? ls.length + ' ' + t('atletas') : ls.map(l => l.self ? t('ti') : (l.name || '')).join(', '); }
+// Lo mismo como sujeto de una frase: «Tú», «Tú y Laura», «Laura y Mario» (tú primero; con «y» en cada idioma)
+function asgSubj(ls) {
+  if (ls.length > 3) return ls.length + ' ' + t('atletas');
+  const ns = ls.filter(l => l.self).map(() => t('Tú')).concat(ls.filter(l => !l.self).map(l => l.name || ''));
+  try { return new Intl.ListFormat(_loc(), { type: 'conjunction' }).format(ns); } catch (e) { return ns.join(', '); }
+}
 // Tu propio vínculo de atleta (lo crea si aún no existe)
 async function asgSelfLink() {
   let r = await linkRpc('rutinal_my_links');
@@ -11232,9 +11249,14 @@ async function asgToSelf(tps) {
   const me = await asgSelfLink();
   if (!me) throw authErrObj('network');
   const ok = tps.filter(tp => asgRoleFor(me, tp.kind));
-  for (const tp of ok) await asgInsert(tp, [me], null, null);
+  let had = 0;
+  for (const tp of ok) {
+    // Lo que ya tienes activo no se te duplica (plan de comidas y metas reemplazan lo anterior)
+    if (tp.kind !== 'diet' && tp.kind !== 'targets' && (await asgAlreadyHas(tp, [me])).length) { had++; continue; }
+    await asgInsert(tp, [me], null, null);
+  }
   try { await asgRefresh(true); } catch (e) {}
-  return ok.length;
+  return { n: ok.length, had }; // n: las que puedes asignarte; had: de esas, las que ya tenías
 }
 // Botones «Para mí» de una lista de plantillas
 function tplWireMe(root, list) {
@@ -11242,9 +11264,10 @@ function tplWireMe(root, list) {
     const tp = list.find(x => x.id === b.dataset.tpMe);
     if (!tp || b.disabled) return;
     b.disabled = true;
-    try { if (!(await asgToSelf([tp]))) { alert(t('Tu cuenta no tiene la especialidad para asignarte esto.')); b.disabled = false; return; } }
+    let r;
+    try { r = await asgToSelf([tp]); if (!r.n) { alert(t('Tu cuenta no tiene la especialidad para asignarte esto.')); b.disabled = false; return; } }
     catch (e) { alert(authErr(e.code)); b.disabled = false; return; }
-    showToast(t('Listo: ya está en tu modo Atleta.'));
+    showToast(t(r.had ? 'Ya la tenías en tu modo Atleta; no se duplicó.' : 'Listo: ya está en tu modo Atleta.'));
     b.textContent = t('Asignada');
   }));
 }
@@ -11266,7 +11289,7 @@ function tplSaved(rows, forClient, back) {
     const b = e.currentTarget, msg = document.getElementById('ts-msg');
     b.disabled = true; msg.textContent = '';
     try {
-      const n = await asgToSelf(rows);
+      const n = (await asgToSelf(rows)).n;
       if (!n) { msg.textContent = t('Tu cuenta no tiene la especialidad para asignarte esto.'); b.disabled = false; return; }
     } catch (err) { msg.textContent = authErr(err.code); b.disabled = false; return; }
     showToast(t(one ? 'Listo: ya está en tu modo Atleta.' : 'Listo: ya están en tu modo Atleta.'));
@@ -11342,8 +11365,10 @@ async function openAssign(tp, forClient) {
       if (tp.kind !== 'diet' && tp.kind !== 'targets') { had = await asgAlreadyHas(tpA, sel); fresh = sel.filter(l => !had.includes(l)); }
       // Nadie la necesita: se dice que no se duplicó y dónde se actualiza (ficha → Plan → tocar la fila)
       if (!fresh.length) {
-        const one = had.length === 1;
-        msg.textContent = asgNames(had) + ' ' + t(tp.kind === 'routine'
+        const one = had.length === 1, rt = tp.kind === 'routine';
+        // Solo tú: en segunda persona
+        if (one && had[0].self) { msg.textContent = t(rt ? 'Ya tienes activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre tu ficha y toca la rutina en el Plan.' : 'Ya tienes activa esta plantilla; no se duplicó. Para actualizarla, abre tu ficha y tócala en el Plan.'); return; }
+        msg.textContent = asgSubj(had) + ' ' + t(rt
           ? (one ? 'ya tiene activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre su ficha y toca la rutina en el Plan.' : 'ya tienen activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre la ficha de cada uno y toca la rutina en el Plan.')
           : (one ? 'ya tiene activa esta plantilla; no se duplicó. Para actualizarla, abre su ficha y tócala en el Plan.' : 'ya tienen activa esta plantilla; no se duplicó. Para actualizarla, abre la ficha de cada uno y tócala en el Plan.'));
         return;
@@ -11354,7 +11379,7 @@ async function openAssign(tp, forClient) {
     for (const l of fresh) { if (l.id && !l.self) { try { await ntPost(l.id, note || t('Te dejé esto en tu app.'), { t: 'asg', kind: tp.kind, name: tp.name }); } catch (e) {} } }
     tplDone(forClient);
     // El especialista ve a quién quedó (antes la hoja se cerraba sin decir nada)
-    showToast(t(tp.kind === 'routine' ? 'Asignada a' : 'Se asignó a') + ' ' + asgNames(fresh) + (had.length ? ' · ' + asgNames(had) + ' ' + t(had.length === 1 ? 'ya la tenía' : 'ya la tenían') : ''));
+    showToast(t(tp.kind === 'routine' ? 'Asignada a' : 'Se asignó a') + ' ' + asgNames(fresh) + (had.length ? ' · ' + asgSubj(had) + ' ' + t(had.length > 1 ? 'ya la tenían' : had[0].self ? 'ya la tenías' : 'ya la tenía') : ''));
   });
   asgTtlWire('as-ttl'); dowPickWire('as-dows');
 }
@@ -11836,8 +11861,10 @@ async function asgRefresh(force) {
   // Las rutinas asignadas se reponen siempre, no solo cuando cambia la lista de asignaciones: otra sesión
   // del mismo atleta (o un respaldo bajado de otro dispositivo) pudo dejar la lista de rutinas sin ellas.
   const fixed = asgApplyRoutines();
-  if (same && !fixed) return;
-  if (!same && typeof asgApplyPro === 'function' && asgApplyPro()) { try { renderHoyDash(); } catch (e) {} }
+  // Igual con las metas y fases asignadas (antes solo cuando cambiaba la lista de asignaciones)
+  const pro = typeof asgApplyPro === 'function' && asgApplyPro();
+  if (same && !fixed && !pro) return;
+  if (pro) { try { renderHoyDash(); } catch (e) {} }
   asgRenderCard();
   syncRefreshUi();
 }
@@ -12448,7 +12475,7 @@ async function spOpenClient(l, fresh) {
     if (!fresh && _spDocs && _spDocs.k === ck && Date.now() - _spDocs.at < 120000) rows = _spDocs.rows;
     else {
       const r = await sbFetch('/rest/v1/user_docs?select=key,sub,value&user_id=eq.' + encodeURIComponent(l.client_id) + '&or=(sub.eq.,sub.gte.' + from + ')&limit=2000');
-      if (!r.ok) throw authErrObj('network');
+      if (!r.ok) throw await sbRestErr(r);
       rows = sanDocs(await r.json());
       _spDocs = { k: ck, at: Date.now(), rows };
     }
