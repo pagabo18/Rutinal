@@ -1,6 +1,6 @@
 // Service worker de Rutinal (PWA): app shell offline-first.
 // Sube la versión del caché en cada release para forzar actualización.
-const CACHE = 'rutinal-v2.6.0';
+const CACHE = 'rutinal-v2.6.1';
 const SHELL = [
   './',
   './index.html',
@@ -16,6 +16,9 @@ const SHELL = [
   './icon-512.png',
   './apple-touch-icon.png',
   './privacy.html',
+  // Lector de PDF (importar rutinas): sin esto, importar un PDF sin conexión fallaba
+  './lib/pdfjs/pdf.min.js',
+  './lib/pdfjs/pdf.worker.min.js',
   './img/ph-gym.jpg',
   './img/ph-squat.jpg',
   './img/ph-deadlift.jpg',
