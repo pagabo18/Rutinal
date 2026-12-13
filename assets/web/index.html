@@ -11483,6 +11483,38 @@ function sanAsg(rows) {
     return a;
   }).filter(a => a.id);
 }
+// Documentos de un atleta que lee su especialista (user_docs de otra cuenta): cada fila { key, sub, value }
+function sanDocs(rows) {
+  const list = v => (Array.isArray(v) ? v : []).filter(x => x && typeof x === 'object' && !Array.isArray(x));
+  return (Array.isArray(rows) ? rows : []).filter(x => x && typeof x === 'object' && !Array.isArray(x)).map(x => {
+    const r = sanDeep(x), k = r.key = sanKey(r.key == null ? '' : r.key); let v = r.value;
+    r.sub = sanKey(r.sub == null ? '' : r.sub);
+    if (v == null) return r;
+    if (k === 'gym_routines') v = list(v).map(sanRoutine);
+    else if (k === 'goals') v = list(v).map(g => sanGoal(g, true));
+    else if (k === 'phases') v = sanPhases(v);
+    else if (k === 'athlete_profile') {
+      const a = sanObj(v), d = sanNum(a.days); v = Object.assign({}, a, { sports: (Array.isArray(a.sports) ? a.sports : []).map(sanId).filter(Boolean), marks: sanObj(a.marks) });
+      if (typeof SPORT_LEVELS === 'undefined' || !SPORT_LEVELS.includes(a.level)) delete v.level;
+      if (d == null) delete v.days; else v.days = d;
+    } else if (k === 'act_log') {
+      const acts = l => list(l).map(a => { if (a.sport != null) a.sport = sanKey(a.sport).slice(0, 40); return a; });
+      if (Array.isArray(v)) v = acts(v); else { const o = sanObj(v); Object.keys(o).forEach(d => { o[d] = acts(o[d]); }); v = o; }
+    }
+    r.value = v;
+    return r;
+  });
+}
+// Check-ins de un atleta que lee su especialista: las cifras de la semana y las escalas, como números
+const SAN_CK_NUM = ['dietAdh', 'trainAdh', 'sleepH', 'steps', 'cardioMin', 'waist', 'energy', 'hunger', 'sleep', 'stress', 'digestion', 'recovery', 'mood'];
+function sanCheckins(rows) {
+  return (Array.isArray(rows) ? rows : []).filter(x => x && typeof x === 'object' && !Array.isArray(x)).map(x => {
+    const r = sanDeep(x), d = r.data = sanObj(r.data);
+    if (d.auto != null) { const a = d.auto = sanObj(d.auto); Object.keys(a).forEach(k => { a[k] = sanNum(a[k]); }); }
+    SAN_CK_NUM.forEach(k => { if (d[k] != null) { const n = sanNum(d[k]); if (n == null) delete d[k]; else d[k] = n; } });
+    return r;
+  });
+}
 // ---- Atleta: lo que le asignaron ----
 // Lo asignado ya vencido no cuenta, aunque la copia local aún no se haya refrescado del servidor.
 function asgLive(a) { return !a || !a.expires_at || Date.parse(a.expires_at) > Date.now(); }
@@ -12203,7 +12235,7 @@ async function spOpenClient(l, fresh) {
     else {
       const r = await sbFetch('/rest/v1/user_docs?select=key,sub,value&user_id=eq.' + encodeURIComponent(l.client_id) + '&or=(sub.eq.,sub.gte.' + from + ')&limit=2000');
       if (!r.ok) throw authErrObj('network');
-      rows = await r.json();
+      rows = sanDocs(await r.json());
       _spDocs = { k: ck, at: Date.now(), rows };
     }
     asg = await sbRest('assignments?select=id,kind,name,payload,created_at,expires_at&client_id=eq.' + encodeURIComponent(l.client_id) + '&specialist_id=eq.' + encodeURIComponent(me) + '&role=in.(' + linkRoles(l).join(',') + ')&status=eq.active&order=created_at.desc') || [];
@@ -17116,7 +17148,7 @@ async function spDaySummary(l, dk, mode, o) {
     const get = async q => { try { const r = await sbFetch('/rest/v1/user_docs?select=key,sub,value&user_id=eq.' + encodeURIComponent(clientId) + q + '&limit=2000'); return r.ok ? await r.json() : []; } catch (e) { return []; } };
     // Todo lo de los últimos 60 días y, para comparar y detectar récords, los entrenamientos de hasta un año
     const [rows, older] = await Promise.all([get('&or=(sub.eq.,and(sub.gte.' + from + ',sub.lte.' + keyDate() + '))'), get('&key=eq.gym_logs&sub=gte.' + old + '&sub=lt.' + from)]);
-    D = {}; rows.concat(Array.isArray(older) ? older : []).forEach(x => { if (!x || x.value === null) return; if (x.sub) (D[x.key] = D[x.key] || {})[x.sub] = x.value; else D[x.key] = x.value; });
+    D = {}; sanDocs((Array.isArray(rows) ? rows : []).concat(Array.isArray(older) ? older : [])).forEach(x => { if (!x || x.value === null) return; if (x.sub) (D[x.key] = D[x.key] || {})[x.sub] = x.value; else D[x.key] = x.value; });
     _spDay = { id: clientId, D, to: keyDate(), at: Date.now() };
   }
   if (!document.getElementById('sheet').classList.contains('show')) return;
