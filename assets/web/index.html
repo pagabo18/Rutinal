@@ -14419,6 +14419,9 @@ function renderDishesStrip() {
 function escapeHtml(s) {
   return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+// Para lo que debería ser un número, un id o una unidad pero pudo escribirlo otra cuenta (el especialista en una
+// asignación, el atleta en sus documentos): se escapa igual que un texto. A diferencia de escapeHtml, conserva el 0.
+function escV(v) { return v == null ? '' : escapeHtml(String(v)); }
 
 function openDishesList() {
   const list = dishesAll();
