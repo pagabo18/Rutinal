@@ -11325,11 +11325,22 @@ async function openNotes(linkId, name, back, opts) {
   const draw = (toEnd) => {
     const list = document.getElementById('nt-list'); if (!list) return;
     let prevDay = '';
+    // Lo adjunto lo escribió la otra parte: si no se puede pintar (una fecha que no lo es), el mensaje sale sin ello.
+    // Una fila mal formada nunca tumba la conversación.
+    const refChip = (n, i) => {
+      try {
+        const r = n.ref; if (!r || typeof r !== 'object') return '';
+        if (r.t === 'day') return `<div class="nt-refc" data-nt-ref="${i}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span><b>${r.mode === 'gym' ? 'Resumen del entrenamiento' : 'Resumen del día'}</b> · <span translate="no">${escapeHtml(new Intl.DateTimeFormat(_loc(), { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(r.date + 'T00:00:00')))}</span></span><span class="sp-chev">›</span></div>`;
+        if (r.t === 'asg') return `<div class="nt-refc" data-nt-ref="${i}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span><b>${(Object.prototype.hasOwnProperty.call(ASG_KINDS, r.kind) && ASG_KINDS[r.kind]) || 'Plan'}</b> · <span translate="no">${escapeHtml(typeof r.name === 'string' ? r.name : '')}</span></span></div>`;
+      } catch (e) {}
+      return '';
+    };
     list.innerHTML = rows.map((n, i) => {
+      if (!n || typeof n !== 'object') return '';
       const dk = keyDate(new Date(n.created_at)); let sep = '';
       if (dk !== prevDay) { prevDay = dk; sep = `<div class="chat-day"><span>${escapeHtml(dayLabel(n.created_at))}</span></div>`; }
       const mine = n.author_id === me;
-      const refc = n.ref && n.ref.t === 'day' ? `<div class="nt-refc" data-nt-ref="${i}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span><b>${n.ref.mode === 'gym' ? 'Resumen del entrenamiento' : 'Resumen del día'}</b> · <span translate="no">${escapeHtml(new Intl.DateTimeFormat(_loc(), { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(n.ref.date + 'T00:00:00')))}</span></span><span class="sp-chev">›</span></div>` : n.ref && n.ref.t === 'asg' ? `<div class="nt-refc" data-nt-ref="${i}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span><b>${ASG_KINDS[n.ref.kind] || 'Plan'}</b> · <span translate="no">${escapeHtml(n.ref.name || '')}</span></span></div>` : '';
+      const refc = refChip(n, i);
       return `${sep}<div class="nt-w ${mine ? 'me' : ''}"><div class="nt ${mine ? 'me' : ''}">${refc}<span translate="no">${escapeHtml(n.body)}</span></div><div class="nt-t" translate="no">${escapeHtml(hm(n.created_at))}</div></div>`;
     }).join('') || '<div class="chat-empty">Aún no hay mensajes. Escribe el primero.</div>';
     list.querySelectorAll('[data-nt-ref]').forEach(c => c.addEventListener('click', () => {
