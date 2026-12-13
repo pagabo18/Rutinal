@@ -28,7 +28,7 @@ with sync_playwright() as p:
     # 2) «Para mí» desde la lista
     I.wait_for_timeout(800); I.screenshot(path='/tmp/g/self_tab.png')
     n=len(mine()); I.click('#tab-sp-templates [data-tp-me]'); I.wait_for_timeout(1500)
-    check('«Para mí» la asigna en un toque', len(mine())==n+1, len(mine()))
+    check('«Para mí» sobre una que ya tienes no la duplica y lo dice', len(mine())==n and 'Ya la tenías' in I.evaluate("(document.getElementById('toast')||{}).textContent||''"), [len(mine()), I.evaluate("(document.getElementById('toast')||{}).textContent||''")])
     print('   botón:', I.evaluate("[...document.querySelectorAll('#tab-sp-templates [data-tp-me]')].map(b=>b.textContent+(b.disabled?' (off)':''))"))
     # 3) «Listo» no asigna
     n=len(mine()); I.click('#tab-sp-templates [data-tp-new="note"]'); I.wait_for_timeout(300); I.fill('#te-name','Metas'); I.fill('#te-text','Camina 30 min'); I.click('#sheet-save'); I.wait_for_timeout(900)

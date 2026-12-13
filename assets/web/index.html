@@ -11212,6 +11212,12 @@ async function asgAlreadyHas(tp, sel) {
 }
 // «Laura, Mario» (o «4 atletas» si son muchos) para los avisos de asignación
 function asgNames(ls) { return ls.length > 3 ? ls.length + ' ' + t('atletas') : ls.map(l => l.self ? t('ti') : (l.name || '')).join(', '); }
+// Lo mismo como sujeto de una frase: «Tú», «Tú y Laura», «Laura y Mario» (tú primero; con «y» en cada idioma)
+function asgSubj(ls) {
+  if (ls.length > 3) return ls.length + ' ' + t('atletas');
+  const ns = ls.filter(l => l.self).map(() => t('Tú')).concat(ls.filter(l => !l.self).map(l => l.name || ''));
+  try { return new Intl.ListFormat(_loc(), { type: 'conjunction' }).format(ns); } catch (e) { return ns.join(', '); }
+}
 // Tu propio vínculo de atleta (lo crea si aún no existe)
 async function asgSelfLink() {
   let r = await linkRpc('rutinal_my_links');
@@ -11234,9 +11240,14 @@ async function asgToSelf(tps) {
   const me = await asgSelfLink();
   if (!me) throw authErrObj('network');
   const ok = tps.filter(tp => asgRoleFor(me, tp.kind));
-  for (const tp of ok) await asgInsert(tp, [me], null, null);
+  let had = 0;
+  for (const tp of ok) {
+    // Lo que ya tienes activo no se te duplica (plan de comidas y metas reemplazan lo anterior)
+    if (tp.kind !== 'diet' && tp.kind !== 'targets' && (await asgAlreadyHas(tp, [me])).length) { had++; continue; }
+    await asgInsert(tp, [me], null, null);
+  }
   try { await asgRefresh(true); } catch (e) {}
-  return ok.length;
+  return { n: ok.length, had }; // n: las que puedes asignarte; had: de esas, las que ya tenías
 }
 // Botones «Para mí» de una lista de plantillas
 function tplWireMe(root, list) {
@@ -11244,9 +11255,10 @@ function tplWireMe(root, list) {
     const tp = list.find(x => x.id === b.dataset.tpMe);
     if (!tp || b.disabled) return;
     b.disabled = true;
-    try { if (!(await asgToSelf([tp]))) { alert(t('Tu cuenta no tiene la especialidad para asignarte esto.')); b.disabled = false; return; } }
+    let r;
+    try { r = await asgToSelf([tp]); if (!r.n) { alert(t('Tu cuenta no tiene la especialidad para asignarte esto.')); b.disabled = false; return; } }
     catch (e) { alert(authErr(e.code)); b.disabled = false; return; }
-    showToast(t('Listo: ya está en tu modo Atleta.'));
+    showToast(t(r.had ? 'Ya la tenías en tu modo Atleta; no se duplicó.' : 'Listo: ya está en tu modo Atleta.'));
     b.textContent = t('Asignada');
   }));
 }
@@ -11268,7 +11280,7 @@ function tplSaved(rows, forClient, back) {
     const b = e.currentTarget, msg = document.getElementById('ts-msg');
     b.disabled = true; msg.textContent = '';
     try {
-      const n = await asgToSelf(rows);
+      const n = (await asgToSelf(rows)).n;
       if (!n) { msg.textContent = t('Tu cuenta no tiene la especialidad para asignarte esto.'); b.disabled = false; return; }
     } catch (err) { msg.textContent = authErr(err.code); b.disabled = false; return; }
     showToast(t(one ? 'Listo: ya está en tu modo Atleta.' : 'Listo: ya están en tu modo Atleta.'));
@@ -11344,8 +11356,10 @@ async function openAssign(tp, forClient) {
       if (tp.kind !== 'diet' && tp.kind !== 'targets') { had = await asgAlreadyHas(tpA, sel); fresh = sel.filter(l => !had.includes(l)); }
       // Nadie la necesita: se dice que no se duplicó y dónde se actualiza (ficha → Plan → tocar la fila)
       if (!fresh.length) {
-        const one = had.length === 1;
-        msg.textContent = asgNames(had) + ' ' + t(tp.kind === 'routine'
+        const one = had.length === 1, rt = tp.kind === 'routine';
+        // Solo tú: en segunda persona
+        if (one && had[0].self) { msg.textContent = t(rt ? 'Ya tienes activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre tu ficha y toca la rutina en el Plan.' : 'Ya tienes activa esta plantilla; no se duplicó. Para actualizarla, abre tu ficha y tócala en el Plan.'); return; }
+        msg.textContent = asgSubj(had) + ' ' + t(rt
           ? (one ? 'ya tiene activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre su ficha y toca la rutina en el Plan.' : 'ya tienen activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre la ficha de cada uno y toca la rutina en el Plan.')
           : (one ? 'ya tiene activa esta plantilla; no se duplicó. Para actualizarla, abre su ficha y tócala en el Plan.' : 'ya tienen activa esta plantilla; no se duplicó. Para actualizarla, abre la ficha de cada uno y tócala en el Plan.'));
         return;
@@ -11356,7 +11370,7 @@ async function openAssign(tp, forClient) {
     for (const l of fresh) { if (l.id && !l.self) { try { await ntPost(l.id, note || t('Te dejé esto en tu app.'), { t: 'asg', kind: tp.kind, name: tp.name }); } catch (e) {} } }
     tplDone(forClient);
     // El especialista ve a quién quedó (antes la hoja se cerraba sin decir nada)
-    showToast(t(tp.kind === 'routine' ? 'Asignada a' : 'Se asignó a') + ' ' + asgNames(fresh) + (had.length ? ' · ' + asgNames(had) + ' ' + t(had.length === 1 ? 'ya la tenía' : 'ya la tenían') : ''));
+    showToast(t(tp.kind === 'routine' ? 'Asignada a' : 'Se asignó a') + ' ' + asgNames(fresh) + (had.length ? ' · ' + asgSubj(had) + ' ' + t(had.length > 1 ? 'ya la tenían' : had[0].self ? 'ya la tenías' : 'ya la tenía') : ''));
   });
   asgTtlWire('as-ttl'); dowPickWire('as-dows');
 }

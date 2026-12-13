@@ -4031,6 +4031,8 @@ async function spfPickDay(l, asg, D, wd, done, acts) {
   };
   // Dejarla puesta: la elegida gana ese día y las demás tuyas lo dejan libre
   const put = async ({ a, tp, rest }) => {
+    // Eligió de la biblioteca una rutina que ya le tienes asignada: es esa misma (se le suma el día), no otra copia
+    if (tp && tp.id && !a) { const ex = mine.find(b => (b.payload || {}).src === tp.id); if (ex) { a = ex; tp = null; } }
     const msg = document.getElementById('spf-pick-msg');
     if (a && cur.a && cur.a.id === a.id && !cur.pending) { closeSheet(); return; }
     if (rest && cur.kind !== 'mine') { if (cur.kind === 'rest') { closeSheet(); return; } if (msg) msg.textContent = t('Esa rutina es suya: solo él o ella puede quitarla de ese día.'); return; }
@@ -4253,17 +4255,27 @@ async function openPkgAssign(pkg, forClient) {
     const note = document.getElementById('pk-note').value.trim() || null, until = asgTtlValue('pk-ttl'), repl = document.getElementById('pk-repl').checked, me = (authGet() || {}).uid;
     if (until === 'bad') { msg.textContent = t('Elige una fecha y hora futuras.'); return; }
     const sv = document.getElementById('sheet-save'); if (sv) sv.disabled = true;
+    const kept = new Set(); // rutinas del grupo que alguien ya tenía: no se duplican, toman los días del grupo
     try {
       for (const l of sel) {
         const q = 'assignments?specialist_id=eq.' + encodeURIComponent(me) + '&client_id=eq.' + encodeURIComponent(l.client_id) + '&kind=eq.routine&status=eq.active';
+        let old = [];
+        const mineOf = it => it.tp.id ? old.find(a => (a.payload || {}).src === it.tp.id) : null;
         if (repl) await sbRest(q, { method: 'PATCH', body: { status: 'ended' }, headers: { Prefer: 'return=minimal' } });
         else {
           // Sus otras rutinas tuyas dejan libres los días del grupo
-          const old = await sbRest(q.replace('assignments?', 'assignments?select=id,payload&')) || [];
-          for (const a of old) { const ds = (a.payload || {}).dows; if (Array.isArray(ds) && ds.some(d => all.includes(+d))) await sbRest('assignments?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', body: { payload: Object.assign({}, a.payload, { dows: ds.filter(d => !all.includes(+d)) }) }, headers: { Prefer: 'return=minimal' } }); }
+          old = await sbRest(q.replace('assignments?', 'assignments?select=id,payload&')) || [];
+          const reuse = new Set(pkg.items.map(mineOf).filter(Boolean));
+          for (const a of old) { if (reuse.has(a)) continue; const ds = (a.payload || {}).dows; if (Array.isArray(ds) && ds.some(d => all.includes(+d))) await sbRest('assignments?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', body: { payload: Object.assign({}, a.payload, { dows: ds.filter(d => !all.includes(+d)) }) }, headers: { Prefer: 'return=minimal' } }); }
         }
         for (let i = 0; i < pkg.items.length; i++) {
           const it = pkg.items[i], pl = Object.assign({}, it.tp.payload || {}); if (days[i].length) pl.dows = days[i]; else delete pl.dows;
+          const ex = mineOf(it);
+          if (ex) {
+            const np = Object.assign({}, ex.payload || {}); if (days[i].length) np.dows = days[i]; else delete np.dows; if (pl.pkg) np.pkg = pl.pkg;
+            await sbRest('assignments?id=eq.' + encodeURIComponent(ex.id), { method: 'PATCH', body: { payload: np }, headers: { Prefer: 'return=minimal' } });
+            kept.add(it.tp.name || ''); continue;
+          }
           await asgInsert(Object.assign({}, it.tp, { payload: pl }), [l], note, until);
         }
       }
@@ -4271,7 +4283,7 @@ async function openPkgAssign(pkg, forClient) {
     const wk = pkg.items.map((it, i) => days[i].length ? `${days[i].slice().sort((a, b) => DOW_ORDER.indexOf(a) - DOW_ORDER.indexOf(b)).map(d => dowName(d)).join(', ')}: ${pkgStripOf(it.tp.name, pkg.name)}` : '').filter(Boolean).join('; ');
     for (const l of sel) { if (l.id && !l.self) { try { await ntPost(l.id, note || `${t('Te asigné el grupo')} ${pkg.name}. ${wk}`, { t: 'asg', kind: 'routine', name: pkg.name }); } catch (e) {} } }
     if (sv) sv.disabled = false;
-    showToast(t('Grupo asignado'));
+    showToast(t('Grupo asignado') + (kept.size ? ' · ' + t('ya asignadas, ahora con los días del grupo') + ': ' + Array.from(kept).join(', ') : ''));
     tplDone(forClient);
   });
   const sv = document.getElementById('sheet-save'); if (sv) { sv.textContent = t('Asignar'); sv.disabled = false; }

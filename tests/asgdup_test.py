@@ -20,7 +20,7 @@ TB['templates'] = [{'id': 't0', 'owner_id': G, 'kind': 'routine', 'name': 'Piern
                    {'id': 't2', 'owner_id': G, 'kind': 'note', 'name': 'Calentamiento', 'payload': {'text': 'Calienta 10 minutos antes de entrenar.'}, 'updated_at': K(3) + 'T12:00:00Z', 'created_at': K(3) + 'T12:00:00Z'}]
 # Lo que dice la hoja cuando nadie la necesita: que no se duplicó y dónde se actualiza
 YA1 = 'Laura ya tiene activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre su ficha y toca la rutina en el Plan.'
-YA2 = 'Laura, Mario ya tienen activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre la ficha de cada uno y toca la rutina en el Plan.'
+YA2 = 'Laura y Mario ya tienen activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre la ficha de cada uno y toca la rutina en el Plan.'
 YA3 = 'Laura ya tiene activa esta plantilla; no se duplicó. Para actualizarla, abre su ficha y tócala en el Plan.'
 act = lambda c, name='Pierna A': [a for a in TB['assignments'] if a['client_id'] == c and a['name'] == name and a.get('status', 'active') == 'active']
 TOAST = "(document.querySelector('#toast.show')||{}).textContent||''"

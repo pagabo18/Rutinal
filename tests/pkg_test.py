@@ -82,7 +82,7 @@ with sync_playwright() as p:
     pg.click('label.usr-check:has-text("Laura") input'); pg.click('#pk-repl'); pg.wait_for_timeout(100)
     pg.click('#sheet-save'); pg.wait_for_timeout(2000)
     act = sorted([(a['name'], sorted(a['payload'].get('dows', []))) for a in TB['assignments'] if a['kind'] == 'routine' and a['status'] == 'active'])
-    check('sin reemplazar: la anterior deja libre el miércoles', act == [('Full body · A', [1, 5]), ('Full body · A', [2]), ('Torso/Pierna · Pierna A', []), ('Torso/Pierna · Pierna A', [3])], act)
+    check('sin reemplazar: las rutinas del grupo que ya tenía no se duplican; toman los días del grupo', act == [('Full body · A', [2]), ('Torso/Pierna · Pierna A', [3])], act)
     msgs = [n for n in TB.get('notes', []) if 'Te asigné el grupo' in (n.get('body') or '')]
     check('le avisa por el chat', len(msgs) >= 1, [n.get('body') for n in msgs][:1])
     # Al crear un atleta, el grupo sale como programa con sus días
