@@ -2096,7 +2096,7 @@ function dayData(D, dk, opts) {
   if (day) {
     const tot = { kcal: 0, p: 0, c: 0, f: 0 }, meals = [];
     DAY_MEALS.forEach(([id, nm]) => {
-      const items = (day[id] || []).map(it => { const m = calcItemMacros(it); tot.kcal += m.kcal; tot.p += m.protein; tot.c += m.carbs; tot.f += m.fat; return { name: it.name || '', g: it.grams || 0, kcal: m.kcal }; });
+      const items = mealItems(day, id).map(it => { const m = calcItemMacros(it); tot.kcal += m.kcal; tot.p += m.protein; tot.c += m.carbs; tot.f += m.fat; return { name: it.name || '', g: it.grams || 0, kcal: m.kcal }; });
       if (items.length) meals.push({ name: nm, kcal: items.reduce((a, x) => a + x.kcal, 0), items });
     });
     if (meals.length) {
@@ -3310,7 +3310,7 @@ async function spLogsPaint(ctx) {
   const ph = (ctx.mp || []).filter(r => r.day === st.focus);
   if (ctx.nutri) {
     if (m || ph.length) {
-      const stt = spLogsStatus(m.k, tg), pc = tg && tg.kcal ? Math.min(100, m.k / tg.kcal * 100) : 0;
+      const stt = m ? spLogsStatus(m.k, tg) : 'n', pc = m && tg && tg.kcal ? Math.min(100, m.k / tg.kcal * 100) : 0;
       const mac = (n, v, goal, cv) => `<div class="lg-mac"><span>${n}</span><span class="lg-mb"><i style="width:${goal ? Math.min(100, v / goal * 100).toFixed(0) : 100}%;background:${cv}"></i></span><b translate="no">${Math.round(v)}${goal ? ` / ${Math.round(goal)}` : ''} g</b></div>`;
       if (m) day += `<div class="lg-sum"><div class="lg-k"><div><span>Calorías</span><b translate="no">${F(m.k)}${tg && tg.kcal ? ` <small>/ ${F(tg.kcal)} kcal</small>` : ' <small>kcal</small>'}</b></div>${tg && tg.kcal ? `<em class="lg-st ${stt}">${stt === 'ok' ? 'En meta' : stt === 'over' ? 'Arriba de la meta' : 'Abajo de la meta'}</em>` : ''}</div>
         ${tg && tg.kcal ? `<div class="lg-kb"><i class="${stt}" style="width:${pc.toFixed(0)}%"></i></div>` : ''}
@@ -3319,7 +3319,7 @@ async function spLogsPaint(ctx) {
       day += `<div class="lg-meals">${ml.map(x => { const mk = x.its.reduce((a, y) => a + y.m.kcal, 0), mph = ph.filter(r => r.meal === x.mid);
         if (!x.its.length && !mph.length) return `<div class="lg-meal empty"><div class="lg-mh"><b>${x.lab}</b><span>Sin registro</span></div></div>`;
         return `<div class="lg-meal"><div class="lg-mh"><b>${x.lab}</b><span translate="no">${F(mk)} kcal</span></div>
-          ${x.its.map(({ it, m: mm }) => { const gk = foodGroupOf(it); return `<div class="lg-it"><span class="lg-ic g-${gk}">${it.image ? `<img src="${escapeHtml(it.image)}" alt="" loading="lazy">` : FOOD_GLYPH[gk]}</span><div class="lg-in"><b translate="no">${escapeHtml(it.name || '')}</b><small translate="no">${Math.round(it.grams || 0)} g · P ${Math.round(mm.protein)} · C ${Math.round(mm.carbs)} · G ${Math.round(mm.fat)}</small></div><span class="lg-ik" translate="no">${F(mm.kcal)}</span></div>`; }).join('')}
+          ${x.its.map(({ it, m: mm }) => { const gk = foodGroupOf(it); return `<div class="lg-it"><span class="lg-ic g-${gk}">${safeFoodImage(it.image) ? `<img src="${escapeHtml(safeFoodImage(it.image))}" alt="" loading="lazy">` : FOOD_GLYPH[gk]}</span><div class="lg-in"><b translate="no">${escapeHtml(it.name || '')}</b><small translate="no">${Math.round(it.grams || 0)} g · P ${Math.round(mm.protein)} · C ${Math.round(mm.carbs)} · G ${Math.round(mm.fat)}</small></div><span class="lg-ik" translate="no">${F(mm.kcal)}</span></div>`; }).join('')}
           ${mph.length ? `<div class="lg-ph">${mph.map(r => `<button data-mp-open="${r.id}"><img data-mp-img="${escapeHtml(r.path)}" alt=""></button>`).join('')}</div>` : ''}</div>`; }).join('')}</div>`;
     } else day += `<div class="lg-none">${st.focus > today ? 'Este día todavía no llega.' : 'No registró comidas este día.'}</div>`;
   }
@@ -3402,7 +3402,7 @@ function ckDayKeys(row) {
 function ckMealDay(D, k) {
   const day = (D.meal_log || {})[k]; if (!day) return null;
   let kcal = 0, p = 0, n = 0;
-  ['breakfast', 'lunch', 'dinner', 'snack'].forEach(m => (day[m] || []).forEach(it => { const x = calcItemMacros(it); kcal += x.kcal; p += x.protein; n++; }));
+  ['breakfast', 'lunch', 'dinner', 'snack'].forEach(m => mealItems(day, m).forEach(it => { const x = calcItemMacros(it); kcal += x.kcal; p += x.protein; n++; }));
   return n ? { kcal: Math.round(kcal), p: Math.round(p), n } : null;
 }
 // Una fila por día con barra: valor contra la meta (verde si la cumple)

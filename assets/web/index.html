@@ -10796,7 +10796,7 @@ async function sbRest(path, opt) {
   if (r.status === 204 || r.status === 201 && !(r.headers.get('content-type') || '').includes('json')) return null;
   return r.json().catch(() => null);
 }
-function asgMealsKcal(meals) { let k = 0; ASG_MEALS.forEach(([m]) => ((meals || {})[m] || []).forEach(it => { k += calcItemMacros(it).kcal; })); return Math.round(k); }
+function asgMealsKcal(meals) { let k = 0; ASG_MEALS.forEach(([m]) => mealItems(meals, m).forEach(it => { k += calcItemMacros(it).kcal; })); return Math.round(k); }
 function asgSummary(kind, p) {
   if (kind === 'routine') return `${arrLen(p.exercises)} <span>${arrLen(p.exercises) === 1 ? 'ejercicio' : 'ejercicios'}</span>`;
   if (kind === 'diet') return eqIsPlan(p) ? eqSummaryHtml(p.eq) : `${asgMealsKcal(p.meals)} kcal`;
@@ -11483,7 +11483,10 @@ function sanFood(x) {
   it.name = String(it.name == null ? '' : it.name).slice(0, 120);
   ['brand', 'portion', 'unit'].forEach(k => { if (it[k] == null || it[k] === '') delete it[k]; else it[k] = String(it[k]).slice(0, 80); });
   ['food_id', 'cat', 'source', 'barcode'].forEach(k => { if (it[k] != null) it[k] = sanKey(typeof it[k] === 'object' ? '' : it[k]).slice(0, 80); });
-  ['qty', 'servings', 'units'].forEach(k => { if (it[k] != null) { const n = sanNum(it[k]); if (n == null) delete it[k]; else it[k] = n; } });
+  ['qty', 'servings', 'units', 'nova'].forEach(k => { if (it[k] != null) { const n = sanNum(it[k]); if (n == null) delete it[k]; else it[k] = n; } });
+  if (it.cats != null) it.cats = (Array.isArray(it.cats) ? it.cats : []).filter(c => typeof c === 'string').map(c => c.slice(0, 80));
+  if (it.nutriscore != null) it.nutriscore = sanId(it.nutriscore).slice(0, 12);
+  if (it.liquid != null) it.liquid = !!it.liquid;
   if (it.image != null) it.image = typeof it.image === 'string' && /^(?:https:\/\/[^\s"'<>`\\]+|data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+)$/.test(it.image) ? it.image : '';
   return it;
 }
@@ -11492,7 +11495,7 @@ function sanFood(x) {
 function sanDiet(p) {
   const d = Object.assign({}, sanObj(p)), num = o => { const r = Object.assign({}, sanObj(o)); Object.keys(r).forEach(k => { const n = sanNum(r[k]); if (n == null) delete r[k]; else r[k] = numPos(n); }); return r; };
   if (d.meals != null) { const m = sanObj(d.meals), out = {};
-    Object.keys(m).forEach(k => { out[k] = (Array.isArray(m[k]) ? m[k] : []).filter(x => x && typeof x === 'object' && !Array.isArray(x)).map(sanFood); }); d.meals = out; }
+    Object.keys(m).forEach(k => { out[k] = mealItems(m, k).map(sanFood); }); d.meals = out; }
   if (d.goal != null) d.goal = num(d.goal);
   ['kcal', 'protein', 'carbs', 'fat'].forEach(k => { if (d[k] != null) d[k] = numPos(sanNum(d[k])); });
   if (d.eq != null) { const e = sanObj(d.eq), out = {}; Object.keys(e).forEach(k => { out[k] = num(e[k]); }); d.eq = out; }
@@ -11520,7 +11523,11 @@ function sanDocs(rows) {
     if (k === 'gym_routines') v = list(v).map(sanRoutine);
     else if (k === 'goals') v = list(v).map(g => sanGoal(g, true));
     else if (k === 'phases') v = sanPhases(v);
-    else if (k === 'athlete_profile') {
+    else if (k === 'meal_log') {
+      // Un día (cuando la fila trae fecha) o el registro entero: cada comida, una lista de alimentos limpios
+      const dayOf = o => { const d = Object.assign({}, sanObj(o)); ASG_MEALS.forEach(([mid]) => { if (d[mid] != null) d[mid] = mealItems(d, mid).map(sanFood); }); return d; };
+      if (r.sub) v = dayOf(v); else { const o = sanObj(v), out = {}; Object.keys(o).forEach(d => { out[d] = dayOf(o[d]); }); v = out; }
+    } else if (k === 'athlete_profile') {
       const a = sanObj(v), d = sanNum(a.days); v = Object.assign({}, a, { sports: (Array.isArray(a.sports) ? a.sports : []).map(sanId).filter(Boolean), marks: sanObj(a.marks) });
       if (typeof SPORT_LEVELS === 'undefined' || !SPORT_LEVELS.includes(a.level)) delete v.level;
       if (d == null) delete v.days; else v.days = d;
@@ -12134,7 +12141,7 @@ function spClientReport(D, l, asg) {
     Object.keys(D.meal_log || {}).forEach(d => {
       const a = ago(d); if (a < 0 || a >= N) return;
       const day = D.meal_log[d] || {}; let k = 0, p = 0;
-      ASG_MEALS.forEach(([mid]) => (day[mid] || []).forEach(it => { const m = calcItemMacros(it); k += m.kcal; p += m.protein; }));
+      ASG_MEALS.forEach(([mid]) => mealItems(day, mid).forEach(it => { const m = calcItemMacros(it); k += m.kcal; p += m.protein; }));
       kc[N - 1 - a] = Math.round(k); pr[N - 1 - a] = Math.round(p);
     });
     const wk = arr => { const v = arr.filter(x => x > 0); return { n: v.length, avg: v.length ? v.reduce((x, y) => x + y, 0) / v.length : 0 }; };
@@ -12290,7 +12297,7 @@ async function spOpenClient(l, fresh) {
     Object.keys(D.meal_log || {}).sort().reverse().forEach(d => {
       const day = D.meal_log[d] || {};
       let k = 0, p = 0, c = 0, f = 0; const meals = [];
-      ASG_MEALS.forEach(([mid, lab]) => { const its = (day[mid] || []).map(it => { const m = calcItemMacros(it); k += m.kcal; p += m.protein; c += m.carbs; f += m.fat; return { it, m }; });
+      ASG_MEALS.forEach(([mid, lab]) => { const its = mealItems(day, mid).map(it => { const m = calcItemMacros(it); k += m.kcal; p += m.protein; c += m.carbs; f += m.fat; return { it, m }; });
         meals.push({ mid, lab, its }); });
       if (!meals.some(x => x.its.length)) return;
       if (d >= d7) { n7++; k7 += k; }
@@ -14603,6 +14610,8 @@ function escV(v) { return v == null ? '' : escapeHtml(String(v)); }
 function numPos(v) { const n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
 // Cuántos elementos trae una lista que pudo escribir otra cuenta: si no es una lista de verdad, 0
 function arrLen(a) { return Array.isArray(a) ? a.length : 0; }
+// Alimentos de una comida de un día del registro: siempre una lista de objetos (lo que no lo sea, fuera)
+function mealItems(day, mid) { const a = day && typeof day === 'object' ? day[mid] : null; return Array.isArray(a) ? a.filter(x => x && typeof x === 'object' && !Array.isArray(x)) : []; }
 
 function openDishesList() {
   const list = dishesAll();
@@ -19830,7 +19839,7 @@ function nomSellos(item) {
   const packaged = item.source === 'off' || !!item.barcode;
   if (!packaged || +item.nova === 1) return null;
   if (!(kcal > 0) && !(p.sodium > 0)) return null;
-  const liquid = !!item.liquid || (item.cats || []).includes('en:beverages') || foodCatOf(item) === 'bebida';
+  const liquid = !!item.liquid || (Array.isArray(item.cats) ? item.cats : []).includes('en:beverages') || foodCatOf(item) === 'bebida';
   const sug = p.addedSugars != null ? p.addedSugars : p.sugars;
   const naMg = (p.sodium || 0) * 1000;
   const out = [];
