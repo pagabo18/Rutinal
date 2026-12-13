@@ -3955,7 +3955,7 @@ function spfOpenSession(s, l, onAdjust) {
 // Rutina de cada día de la semana. Manda lo que el especialista eligió en sus asignaciones (payload.dows);
 // si no, lo que el atleta tiene en su semana de Gym. «pending»: ya lo cambiaste y se acomoda al abrir la app.
 function spfDayMap(D, asg) {
-  const routines = Array.isArray(D.gym_routines) ? D.gym_routines : [], sched = D.gym_schedule || {}, mine = (asg || []).filter(a => a.kind === 'routine');
+  const routines = Array.isArray(D.gym_routines) ? D.gym_routines : [], sched = D.gym_schedule || {}, mine = (asg || []).filter(a => a.kind === 'routine' && asgLive(a)); // una vencida ya no manda en su semana
   return DOW_ORDER.map(wd => {
     const a = mine.find(x => Array.isArray((x.payload || {}).dows) && x.payload.dows.map(Number).includes(wd));
     const sid = sched[wd] != null ? sched[wd] : sched[String(wd)], rt = sid ? routines.find(x => x.id === sid) : null;
@@ -3989,7 +3989,7 @@ function spfDaysHtml(D, asg) {
 // tu biblioteca, descanso o una nueva. Un toque la deja puesta.
 async function spfPickDay(l, asg, D, wd, done, acts) {
   acts = acts || {};
-  const rows = spfDayMap(D, asg), cur = rows.find(r => r.wd === wd), mine = (asg || []).filter(a => a.kind === 'routine');
+  const rows = spfDayMap(D, asg), cur = rows.find(r => r.wd === wd), mine = (asg || []).filter(a => a.kind === 'routine' && asgLive(a)); // las vencidas no cuentan: el atleta ya no las ve
   const sched = D.gym_schedule || {}, daysOf = a => Array.isArray((a.payload || {}).dows) ? a.payload.dows.map(Number) : DOW_ORDER.filter(d => (sched[d] != null ? sched[d] : sched[String(d)]) === 'asg_' + a.id);
   const title = dowName(wd, 'long');
   let lib = Array.isArray(typeof _tpls !== 'undefined' ? _tpls : null) && _tpls.length ? _tpls.filter(tp => tp.kind === 'routine') : null, q = '';
@@ -4260,11 +4260,12 @@ async function openPkgAssign(pkg, forClient) {
       for (const l of sel) {
         const q = 'assignments?specialist_id=eq.' + encodeURIComponent(me) + '&client_id=eq.' + encodeURIComponent(l.client_id) + '&kind=eq.routine&status=eq.active';
         let old = [];
-        const mineOf = it => it.tp.id ? old.find(a => (a.payload || {}).src === it.tp.id) : null;
+        // «Ya la tiene» solo si sigue viva: una vencida ya no la ve el atleta y reutilizarla lo dejaría sin nada
+        const mineOf = it => it.tp.id ? old.find(a => asgLive(a) && (a.payload || {}).src === it.tp.id) : null;
         if (repl) await sbRest(q, { method: 'PATCH', body: { status: 'ended' }, headers: { Prefer: 'return=minimal' } });
         else {
           // Sus otras rutinas tuyas dejan libres los días del grupo
-          old = await sbRest(q.replace('assignments?', 'assignments?select=id,payload&')) || [];
+          old = await sbRest(q.replace('assignments?', 'assignments?select=id,payload,expires_at&')) || [];
           const reuse = new Set(pkg.items.map(mineOf).filter(Boolean));
           for (const a of old) { if (reuse.has(a)) continue; const ds = (a.payload || {}).dows; if (Array.isArray(ds) && ds.some(d => all.includes(+d))) await sbRest('assignments?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', body: { payload: Object.assign({}, a.payload, { dows: ds.filter(d => !all.includes(+d)) }) }, headers: { Prefer: 'return=minimal' } }); }
         }
@@ -4273,7 +4274,8 @@ async function openPkgAssign(pkg, forClient) {
           const ex = mineOf(it);
           if (ex) {
             const np = Object.assign({}, ex.payload || {}); if (days[i].length) np.dows = days[i]; else delete np.dows; if (pl.pkg) np.pkg = pl.pkg;
-            await sbRest('assignments?id=eq.' + encodeURIComponent(ex.id), { method: 'PATCH', body: { payload: np }, headers: { Prefer: 'return=minimal' } });
+            // …y la vigencia elegida aquí (o permanente)
+            await sbRest('assignments?id=eq.' + encodeURIComponent(ex.id), { method: 'PATCH', body: { payload: np, expires_at: until || null }, headers: { Prefer: 'return=minimal' } });
             kept.add(it.tp.name || ''); continue;
           }
           await asgInsert(Object.assign({}, it.tp, { payload: pl }), [l], note, until);
