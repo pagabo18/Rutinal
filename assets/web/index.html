@@ -10800,7 +10800,7 @@ function asgMealsKcal(meals) { let k = 0; ASG_MEALS.forEach(([m]) => ((meals || 
 function asgSummary(kind, p) {
   if (kind === 'routine') return `${(p.exercises || []).length} <span>${(p.exercises || []).length === 1 ? 'ejercicio' : 'ejercicios'}</span>`;
   if (kind === 'diet') return eqIsPlan(p) ? eqSummaryHtml(p.eq) : `${asgMealsKcal(p.meals)} kcal`;
-  if (kind === 'targets') return `${p.kcal} kcal · P ${p.protein || 0} g · C ${p.carbs || 0} g · G ${p.fat || 0} g`;
+  if (kind === 'targets') return `${escV(p.kcal)} kcal · P ${escV(p.protein || 0)} g · C ${escV(p.carbs || 0)} g · G ${escV(p.fat || 0)} g`;
   return escapeHtml(String(p.text || '').slice(0, 70));
 }
 // ---- Tarjetas de plantilla con imagen y filtros (pestaña Plantillas y hoja «Asignar») ----
@@ -11513,7 +11513,7 @@ function openAssignmentView(a) {
         <div class="cd-items">${its.map(it => `${escapeHtml(it.name || '')} (${Math.round(it.grams || 0)} g)`).join('<br>')}</div>
         <button class="btn-secondary" data-av-log="${mid}" style="margin-top:8px;padding:8px 12px;">Registrar en hoy</button></div>`; }).join('');
   } else if (a.kind === 'targets') {
-    body = `<div class="lk-row"><div class="lk-n">${p.kcal} kcal</div><div class="lk-d">P ${p.protein || 0} g · C ${p.carbs || 0} g · G ${p.fat || 0} g</div></div>
+    body = `<div class="lk-row"><div class="lk-n">${escV(p.kcal)} kcal</div><div class="lk-d">P ${escV(p.protein || 0)} g · C ${escV(p.carbs || 0)} g · G ${escV(p.fat || 0)} g</div></div>
       <div class="fit-note" style="margin:10px 0;">Ya se usan como tu meta diaria en Comida.</div>`;
   } else body = `<div class="lk-row" style="white-space:pre-wrap;font-size:14px;line-height:1.5;" translate="no">${escapeHtml(p.text || '')}</div>`;
   openSheet(a.name, `<div class="lk-d" style="margin:0 0 10px;"><span class="usr-badge spec">${ASG_KINDS[a.kind] || a.kind}</span>${a.author_name ? ' · ' + escapeHtml(a.author_name) : ''}</div>
