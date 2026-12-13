@@ -16410,11 +16410,11 @@ function openGymWorkout(routineId, dateKey, focusId) {
     const best1rm = gymBestE1RM(ex.id, dateKey);
     const pr = gymRange(ex.pct1rm);
     const pctTxt = pr ? (best1rm ? `${ex.pct1rm}% ≈ ${gymFmtLoad(best1rm * pr[0] / 100, U)}${pr[1] !== pr[0] ? '–' + gymFmtLoad(best1rm * pr[1] / 100, U) : ''} ${U}` : `${ex.pct1rm}%`) : '';
-    const unitSw = `<span class="gym-unit gym-exunit" translate="no" role="group" aria-label="Unidad de este ejercicio"><button data-gym-exunit="${exOrig.id}" data-u="kg" class="${U === 'kg' ? 'on' : ''}">kg</button><button data-gym-exunit="${exOrig.id}" data-u="lb" class="${U === 'lb' ? 'on' : ''}">lb</button></span>`;
+    const unitSw = `<span class="gym-unit gym-exunit" translate="no" role="group" aria-label="Unidad de este ejercicio"><button data-gym-exunit="${escV(exOrig.id)}" data-u="kg" class="${U === 'kg' ? 'on' : ''}">kg</button><button data-gym-exunit="${escV(exOrig.id)}" data-u="lb" class="${U === 'lb' ? 'on' : ''}">lb</button></span>`;
     // Tempo: todos los ejercicios lo tienen; se toca para escribirlo o cambiarlo y queda en la rutina
     const tempoChip = tempoEd === exOrig.id
-      ? `<span class="gym-tempo-ed"><b>Tempo</b><input class="gym-tempo-in" data-gym-tempo-in="${exOrig.id}" value="${escapeHtml(exOrig.tempo || '')}" placeholder="${escapeHtml(r.tempo || '3-1-2')}" maxlength="12" autocomplete="off"><button class="gym-tempo-ok" data-gym-tempo-ok="${exOrig.id}">Listo</button></span>`
-      : `<button class="gym-chip gym-tempo${tempo ? '' : ' unset'}" data-gym-tempo="${exOrig.id}"><b>Tempo</b> ${tempo ? escapeHtml(tempo) : '+'}</button>`;
+      ? `<span class="gym-tempo-ed"><b>Tempo</b><input class="gym-tempo-in" data-gym-tempo-in="${escV(exOrig.id)}" value="${escapeHtml(exOrig.tempo || '')}" placeholder="${escapeHtml(r.tempo || '3-1-2')}" maxlength="12" autocomplete="off"><button class="gym-tempo-ok" data-gym-tempo-ok="${escV(exOrig.id)}">Listo</button></span>`
+      : `<button class="gym-chip gym-tempo${tempo ? '' : ' unset'}" data-gym-tempo="${escV(exOrig.id)}"><b>Tempo</b> ${tempo ? escapeHtml(tempo) : '+'}</button>`;
     const extra = sportR || timed ? [chip('Descanso', ex.rest)].join('') : [unitSw, chip('%1RM', pctTxt), tempoChip, chip('Descanso', ex.rest), best1rm ? chip('1RM est.', gymFmtLoad(best1rm, U) + ' ' + U) : ''].join('');
     const adv = sw || sportR || timed ? null : gymAdvice(r, ex, dateKey);
     const advHtml = adv ? `<div class="gym-adv ${adv.kind}"><b>${adv.title}</b> <span>${escapeHtml(adv.text)}</span></div>` : '';
@@ -16526,7 +16526,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
       if (ev.target.closest('[data-gym-info]') && h.closest('.gym-ex.open')) return;
       openId = openId === h.dataset.gymToggle ? null : h.dataset.gymToggle;
       draw();
-      const card = sb.querySelector(`[data-ex-card="${h.dataset.gymToggle}"]`);
+      const card = sb.querySelector(`[data-ex-card="${CSS.escape(String(h.dataset.gymToggle))}"]`);
       if (card && openId) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }));
     sb.querySelectorAll('.gym-ex.open [data-gym-info]').forEach(m2 => m2.addEventListener('click', ev => { ev.stopPropagation(); zoomOrInfo(m2); }));
@@ -16633,14 +16633,14 @@ function openGymWorkout(routineId, dateKey, focusId) {
     }));
     sb.querySelectorAll('[data-ex-note-open]').forEach(b => b.addEventListener('click', () => {
       exNoteEd = b.dataset.exNoteOpen; draw();
-      const ta = sb.querySelector(`[data-ex-note="${exNoteEd}"]`); if (ta) ta.focus();
+      const ta = sb.querySelector(`[data-ex-note="${CSS.escape(String(exNoteEd))}"]`); if (ta) ta.focus();
     }));
     sb.querySelectorAll('[data-gym-tempo]').forEach(b => b.addEventListener('click', () => {
       tempoEd = b.dataset.gymTempo; openId = tempoEd; draw();
       const inp = sb.querySelector('[data-gym-tempo-in]'); if (inp) { inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} }
     }));
     const tempoSave = id => {
-      const inp = sb.querySelector(`[data-gym-tempo-in="${id}"]`);
+      const inp = sb.querySelector(`[data-gym-tempo-in="${CSS.escape(String(id))}"]`);
       const v = inp ? inp.value.replace(/\s*[–—/,:]\s*|\s+/g, '-').replace(/[^0-9xX-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 12) : '';
       const ex = r.exercises.find(e => e.id === id);
       tempoEd = null;
@@ -16674,7 +16674,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
       const sw = lg.swap && lg.swap[exId];
       gymSetTimer(sw ? sw.name : ex.name, secs, got => {
         setVal(exId, i, 'sec', String(got));
-        const row2 = sb.querySelector(`.gym-set[data-ex="${exId}"][data-i="${i}"]`);
+        const row2 = sb.querySelector(`.gym-set[data-ex="${CSS.escape(String(exId))}"][data-i="${i}"]`);
         const in2 = row2 && row2.querySelector('[data-f="sec"]'); if (in2) in2.value = got;
         if (!((lg.ex[exId] || [])[i] || {}).done) { const c = row2 && row2.querySelector('.gym-check'); if (c) c.click(); else { setVal(exId, i, 'done', true); draw(); } }
         else draw();
@@ -16768,7 +16768,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
   document.getElementById('sheet-body').scrollTop = 0;
   draw();
   if (focusId) {
-    const card = document.querySelector(`[data-ex-card="${focusId}"]`);
+    const card = document.querySelector(`[data-ex-card="${CSS.escape(String(focusId))}"]`);
     const sb = document.getElementById('sheet-body');
     const bar = sb && sb.querySelector('.gym-wo-bar');
     if (card && sb) sb.scrollTop += card.getBoundingClientRect().top - sb.getBoundingClientRect().top - (bar ? bar.offsetHeight : 0) - 12;
@@ -17467,7 +17467,7 @@ function gymScaleHtml(kind, exId, val) {
   const label = kind === 'pain' ? (exId ? 'Dolor del ejercicio (NPRS)' : 'Dolor (NPRS)') : (exId ? 'Esfuerzo del ejercicio (RPE)' : 'Esfuerzo (RPE)');
   const btns = Array.from({ length: 11 }, (_, i) => {
     const cls = kind === 'pain' ? (i === 0 ? 'p0' : i <= 3 ? 'p1' : i <= 6 ? 'p2' : 'p3') : (i <= 4 ? 'r1' : i <= 7 ? 'r2' : 'r3');
-    return `<button class="gym-sc ${cls}${val === i ? ' on' : ''}" data-sc="${kind}" data-ex="${exId || ''}" data-v="${i}">${i}</button>`;
+    return `<button class="gym-sc ${cls}${val === i ? ' on' : ''}" data-sc="${kind}" data-ex="${escV(exId)}" data-v="${i}">${i}</button>`;
   }).join('');
   return `<div class="gym-scale"><div class="gym-scale-l">${label}</div><div class="gym-scale-b">${btns}</div></div>`;
 }
