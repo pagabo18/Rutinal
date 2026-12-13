@@ -31,6 +31,16 @@ class SB(FakeSB):
     def name(s,uid):
         for k,v in s.users.items():
             if v['id']==uid: return v['name'] or k
+    def pick(s,r,sel):   # select=col,alias:col,alias:col->>clave: solo esas columnas, como PostgREST
+        if not sel or sel=='*': return r
+        o={}
+        for it in sel.split(','):
+            al,ex=it.split(':',1) if ':' in it else (None,it)
+            txt='->>' in ex; parts=ex.replace('->>','->').split('->'); v=r.get(parts[0])
+            for p in parts[1:]: v=v.get(p) if isinstance(v,dict) else None
+            if txt and v is not None and not isinstance(v,str): v=json.dumps(v)
+            o[al or parts[-1]]=v
+        return o
     def rest(s,route,rq,base,qs,body,me):
         tbl=base.rsplit('/',1)[1]; myid=s.users[me]['id'] if me else None
         if not me: s.J(route,{'message':'jwt'},401); return True
@@ -54,7 +64,12 @@ class SB(FakeSB):
                 if v.startswith('lte.'): sel=[r for r in sel if str(r.get(k,''))<=v[4:]]
                 if v.startswith('lt.'): sel=[r for r in sel if str(r.get(k,''))<v[3:]]
                 if v=='not.is.null': sel=[r for r in sel if r.get(k) is not None]
-        if rq.method=='GET': s.J(route,sorted(sel,key=lambda r:(r.get('taken_on','') if tbl in('assessments','progress_photos') else r.get('week_of','') if tbl=='checkins' else '',r['created_at']),reverse='desc' in qs.get('order',[''])[0])); return True
+                if v.startswith('in.(') and v.endswith(')'): sel=[r for r in sel if str(r.get(k)) in [x.strip('"') for x in v[4:-1].split(',')]]
+        if rq.method=='GET':
+            out=sorted(sel,key=lambda r:(r.get('taken_on','') if tbl in('assessments','progress_photos') else r.get('week_of','') if tbl=='checkins' else '',r['created_at']),reverse='desc' in qs.get('order',[''])[0])
+            if getattr(s,'max_rows',None): out=out[:s.max_rows]   # el servidor corta sin avisar (max-rows de PostgREST)
+            if tbl=='assignments': out=[s.pick(r,qs.get('select',[''])[0]) for r in out]
+            s.J(route,out); return True
         if rq.method=='POST':
             made=[]
             for r in (body if isinstance(body,list) else [body]):

@@ -10096,6 +10096,101 @@ window.__I18N_EXTRA = {
    "pt-BR": "Todas as semanas e no grupo em uso.",
    "fr": "Toutes les semaines et dans le groupe en cours."
   },
+  "Arrastra aquí un PDF de rutina": {
+   "en": "Drag a routine PDF here",
+   "pt-BR": "Arraste aqui um PDF de rotina",
+   "fr": "Glissez ici un PDF de routine"
+  },
+  "o haz clic para elegirlo": {
+   "en": "or click to choose it",
+   "pt-BR": "ou clique para escolher",
+   "fr": "ou cliquez pour le choisir"
+  },
+  "Solo se pueden soltar archivos PDF.": {
+   "en": "Only PDF files can be dropped.",
+   "pt-BR": "Só é possível soltar arquivos PDF.",
+   "fr": "Seuls les fichiers PDF peuvent être déposés."
+  },
+  "Pesa demasiado para guardarse. Quita fotos o divídelo en partes más chicas.": {
+   "en": "It is too large to save. Remove photos or split it into smaller parts.",
+   "pt-BR": "É grande demais para salvar. Remova fotos ou divida em partes menores.",
+   "fr": "C'est trop lourd pour être enregistré. Retirez des photos ou divisez-le en parties plus petites."
+  },
+  "No tienes permiso para hacer esto. Si es con un atleta, revisa que su vínculo contigo siga activo.": {
+   "en": "You do not have permission to do this. If it involves an athlete, check that their link with you is still active.",
+   "pt-BR": "Você não tem permissão para fazer isso. Se for com um atleta, confira se o vínculo dele com você continua ativo.",
+   "fr": "Vous n'avez pas la permission de faire cela. S'il s'agit d'un athlète, vérifiez que son lien avec vous est toujours actif."
+  },
+  "El servidor no pudo completar esto. Inténtalo de nuevo en un momento.": {
+   "en": "The server could not complete this. Try again in a moment.",
+   "pt-BR": "O servidor não conseguiu concluir isso. Tente de novo em instantes.",
+   "fr": "Le serveur n'a pas pu terminer cette action. Réessayez dans un instant."
+  },
+  "El almacenamiento de este dispositivo está lleno. Lo que guardes ahora se pierde al cerrar la app: libera espacio (borra fotos de ejercicios o rutinas que ya no uses).": {
+   "en": "This device's storage is full. What you save now is lost when you close the app: free up space (delete exercise photos or routines you no longer use).",
+   "pt-BR": "O armazenamento deste dispositivo está cheio. O que você salvar agora se perde ao fechar o app: libere espaço (apague fotos de exercícios ou rotinas que não usa mais).",
+   "fr": "Le stockage de cet appareil est plein. Ce que vous enregistrez maintenant sera perdu à la fermeture de l'app : libérez de l'espace (supprimez des photos d'exercices ou des routines que vous n'utilisez plus)."
+  },
+  "Tus rutinas no se pudieron respaldar: pesan demasiado por las fotos de los ejercicios. Siguen solo en este dispositivo; quita fotos para aligerarlas.": {
+   "en": "Your routines could not be backed up: they are too large because of the exercise photos. They remain only on this device; remove photos to make them lighter.",
+   "pt-BR": "Suas rotinas não puderam ser salvas na nuvem: estão grandes demais por causa das fotos dos exercícios. Continuam só neste dispositivo; remova fotos para deixá-las mais leves.",
+   "fr": "Vos routines n'ont pas pu être sauvegardées : elles sont trop lourdes à cause des photos des exercices. Elles restent uniquement sur cet appareil ; retirez des photos pour les alléger."
+  },
+  "Algunos de tus datos no se pudieron respaldar porque pesan demasiado. Siguen solo en este dispositivo.": {
+   "en": "Some of your data could not be backed up because it is too large. It remains only on this device.",
+   "pt-BR": "Alguns dos seus dados não puderam ser salvos na nuvem porque estão grandes demais. Continuam só neste dispositivo.",
+   "fr": "Certaines de vos données n'ont pas pu être sauvegardées car elles sont trop lourdes. Elles restent uniquement sur cet appareil."
+  },
+  "sin respaldar": {
+   "en": "not backed up",
+   "pt-BR": "sem backup",
+   "fr": "non sauvegardé(s)"
+  },
+  "Asignada a": {
+   "en": "Assigned to",
+   "pt-BR": "Atribuída a",
+   "fr": "Assignée à"
+  },
+  "Se asignó a": {
+   "en": "Assigned to",
+   "pt-BR": "Atribuído a",
+   "fr": "Assigné à"
+  },
+  "ya la tenía": {
+   "en": "already had it",
+   "pt-BR": "já tinha",
+   "fr": "l'avait déjà"
+  },
+  "ya la tenían": {
+   "en": "already had it",
+   "pt-BR": "já tinham",
+   "fr": "l'avaient déjà"
+  },
+  "ya tiene activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre su ficha y toca la rutina en el Plan.": {
+   "en": "already has this template active; it was not duplicated. To update it or change its days, open their profile and tap the routine in the Plan.",
+   "pt-BR": "já tem este modelo ativo; não foi duplicado. Para atualizá-lo ou mudar os dias, abra a ficha e toque na rotina no Plano.",
+   "fr": "a déjà ce modèle actif ; il n'a pas été dupliqué. Pour le mettre à jour ou changer ses jours, ouvrez sa fiche et touchez la routine dans le Plan."
+  },
+  "ya tienen activa esta plantilla; no se duplicó. Para actualizarla o cambiarle los días, abre la ficha de cada uno y toca la rutina en el Plan.": {
+   "en": "already have this template active; it was not duplicated. To update it or change its days, open each one's profile and tap the routine in the Plan.",
+   "pt-BR": "já têm este modelo ativo; não foi duplicado. Para atualizá-lo ou mudar os dias, abra a ficha de cada um e toque na rotina no Plano.",
+   "fr": "ont déjà ce modèle actif ; il n'a pas été dupliqué. Pour le mettre à jour ou changer ses jours, ouvrez la fiche de chacun et touchez la routine dans le Plan."
+  },
+  "ya tiene activa esta plantilla; no se duplicó. Para actualizarla, abre su ficha y tócala en el Plan.": {
+   "en": "already has this template active; it was not duplicated. To update it, open their profile and tap it in the Plan.",
+   "pt-BR": "já tem este modelo ativo; não foi duplicado. Para atualizá-lo, abra a ficha e toque nele no Plano.",
+   "fr": "a déjà ce modèle actif ; il n'a pas été dupliqué. Pour le mettre à jour, ouvrez sa fiche et touchez-le dans le Plan."
+  },
+  "ya tienen activa esta plantilla; no se duplicó. Para actualizarla, abre la ficha de cada uno y tócala en el Plan.": {
+   "en": "already have this template active; it was not duplicated. To update it, open each one's profile and tap it in the Plan.",
+   "pt-BR": "já têm este modelo ativo; não foi duplicado. Para atualizá-lo, abra a ficha de cada um e toque nele no Plano.",
+   "fr": "ont déjà ce modèle actif ; il n'a pas été dupliqué. Pour le mettre à jour, ouvrez la fiche de chacun et touchez-le dans le Plan."
+  },
+  "ti": {
+   "en": "you",
+   "pt-BR": "você",
+   "fr": "vous"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",
