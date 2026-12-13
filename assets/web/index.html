@@ -4823,7 +4823,7 @@ function renderMas() {
       <span class="acct-id"><span class="acct-name" translate="no">${escapeHtml(s.name || s.user || '')}</span><span class="acct-sub"><span translate="no">@${escapeHtml(s.user || '')}</span> · ${authRolesHtml(s.specs, s.admin)}</span></span><span class="mas-chev">›</span></button>` : ''}
     ${logged && (s.specs || []).length ? `<div class="mas-card">${typeof spMode === 'function' && spMode() ? row('mode', I.people, 'Cambiar a mi perfil de atleta', 'Tus propios registros, rutinas y comidas') : row('mode', I.people, 'Cambiar a especialista', 'Tus atletas, plantillas y mensajes')}</div>` : ''}
     <div class="mas-card">${row('athlete', I.user, 'Perfil de atleta', (typeof athSummary === 'function' && athSummary()) || 'Tus deportes, nivel y marcas')}</div>
-    <div class="mas-card">${row('phases', I.flag, 'Fases del plan', (typeof phasesSummary === 'function' && phasesSummary()) || 'Volumen, definición, semana pico…')}</div>
+    <div class="mas-card">${row('phases', I.flag, 'Fases del plan', (typeof phasesSummary === 'function' && escapeHtml(phasesSummary())) || 'Volumen, definición, semana pico…')}</div>
     <div class="mas-card">${row('goals', I.trophy, 'Objetivos y logros', (typeof goalsSummary === 'function' && goalsSummary()) || 'Peso, récords, kilómetros y más')}</div>
     <h2>Herramientas</h2>
     <div class="mas-card">${row('pomo', I.clock, 'Reloj', 'Pomodoro y temporizador')}${row('cal', I.cal, 'Calendario', 'Tu día, semana y mes')}</div>
@@ -6214,7 +6214,7 @@ function renderHabitos() {
       <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
       <div class="info">
         <div class="name">${h.name}</div>
-        <div class="meta">${h.meta || ''}</div>
+        <div class="meta">${escapeHtml(h.meta || '')}</div>
         ${cat ? `<div class="cat-tag" style="color:${cat.color}">${cat.label}</div>` : ''}
       </div>
       <button class="edit-btn" title="Editar" aria-label="Editar hábito">
@@ -7038,6 +7038,10 @@ function maybeAutoBackup() {
 }
 setTimeout(maybeAutoBackup, 6000);
 
+// Un respaldo importado (o el estado que restaura «Deshacer importación») puede traer copias de lo asignado
+// guardadas antes de que existiera la limpieza: se limpian en sitio antes de recargar. La marca se quita primero
+// para que, si la limpieza no llega a terminar, vuelva a correr al abrir la app.
+function importResan() { try { localStorage.removeItem('__asgv'); } catch (e) {} try { asgResan(true); } catch (e) {} }
 // Archivos JSON abiertos/compartidos con la app (entrega el nativo)
 window.onImportFile = function(text) {
   try {
@@ -7060,6 +7064,7 @@ window.onImportFile = function(text) {
       const keep = ['theme', 'rutinal_lang', 'usda_api_key'];
       S.allKeys().forEach(k => { if (!k.startsWith('__') && !keep.includes(k)) S.del(k); });
       Object.keys(data).forEach(k => { if (!k.startsWith('__')) S.set(k, data[k]); });
+      importResan();
       alert('Respaldo importado. La app se recargará.');
       location.reload();
       return;
@@ -7206,6 +7211,7 @@ function bindAjustesOnce() {
           if (k.startsWith('__')) return;
           S.set(k, data[k]);
         });
+        importResan();
         alert('Datos importados. La app se recargará.');
         location.reload();
       } catch(err) {
@@ -7232,6 +7238,7 @@ function bindAjustesOnce() {
       S.allKeys().forEach(k => { if (!k.startsWith('__') && !keepUndo.includes(k)) S.del(k); });
       Object.keys(pre2.data).forEach(k => S.set(k, pre2.data[k]));
       S.del('__lastPreImportBackup');
+      importResan();
       alert('Estado restaurado. La app se recargará.');
       location.reload();
     });
@@ -7685,7 +7692,7 @@ function renderEditHabits() {
       </div>
       <div class="edit-row-body">
         <div class="edit-row-label">${h.name}</div>
-        <div class="edit-row-meta">${h.meta || 'Sin detalle'}${catBadge}</div>
+        <div class="edit-row-meta">${h.meta ? escapeHtml(h.meta) : 'Sin detalle'}${catBadge}</div>
       </div>
       <button class="edit-row-edit" title="Editar">
         <svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
@@ -8654,8 +8661,8 @@ function calcNutriTargets(pIn, foreign) {
   // Metas asignadas por el nutriólogo (solo para la cuenta propia, no al ver a un atleta)
   if (!foreign && typeof assignedTargets === 'function') {
     const a = assignedTargets();
-    if (a && a.kcal > 0) {
-      out.kcal = a.kcal; out.protein = a.protein || out.protein; out.carbs = a.carbs || out.carbs; out.fat = a.fat || out.fat;
+    if (a && numPos(a.kcal) > 0) {
+      out.kcal = numPos(a.kcal); out.protein = numPos(a.protein) || out.protein; out.carbs = numPos(a.carbs) || out.carbs; out.fat = numPos(a.fat) || out.fat;
       out.proteinKcal = out.protein * 4; out.carbKcal = out.carbs * 4; out.fatKcal = out.fat * 9; out.assigned = true;
     }
   }
@@ -8716,13 +8723,13 @@ function renderEditNutri() {
     </div>
 
     <div class="nutri-summary">
-      <div class="nutri-sum-num">${t.kcal}</div>
+      <div class="nutri-sum-num">${escV(t.kcal)}</div>
       <div class="nutri-sum-lbl">kcal / día objetivo${t.manual || p.manualKcal ? ' · <b style="color:#A855F7;">meta manual</b>' : ''}</div>
       <div class="nutri-sum-sub">BMR ${t.bmr} · TDEE ${t.tdee}${p.bodyFatPct ? ' · Katch-McArdle' : ' · Mifflin-St Jeor'}</div>
       <div class="nutri-sum-macros">
-        <div class="nutri-sum-macro" style="--mc:#E5484D;"><b>${t.protein}g</b><span>Proteína</span></div>
-        <div class="nutri-sum-macro" style="--mc:#F2A20C;"><b>${t.carbs}g</b><span>Carbos</span></div>
-        <div class="nutri-sum-macro" style="--mc:#6BA31A;"><b>${t.fat}g</b><span>Grasa</span></div>
+        <div class="nutri-sum-macro" style="--mc:#E5484D;"><b>${escV(t.protein)}g</b><span>Proteína</span></div>
+        <div class="nutri-sum-macro" style="--mc:#F2A20C;"><b>${escV(t.carbs)}g</b><span>Carbos</span></div>
+        <div class="nutri-sum-macro" style="--mc:#6BA31A;"><b>${escV(t.fat)}g</b><span>Grasa</span></div>
       </div>
     </div>
 
@@ -8782,9 +8789,9 @@ function renderEditNutri() {
         <label>Ajustar a tu gusto <span style="color:var(--text-3);font-weight:400;">(sobreescribe el cálculo automático)</span></label>
         <div class="nutri-mm" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px;">
           <div><span class="fe-lbl2">kcal</span><input type="number" id="nutri-manual" value="${p.manualKcal || ''}" min="800" max="8000" placeholder="${t.manual ? t.kcal : 'Auto'}"/></div>
-          <div><span class="fe-lbl2">Prot g</span><input type="number" id="nutri-mm-p" value="${p.manualMacros ? p.manualMacros.p : ''}" min="0" max="500" placeholder="${t.protein}"/></div>
-          <div><span class="fe-lbl2">Carb g</span><input type="number" id="nutri-mm-c" value="${p.manualMacros ? p.manualMacros.c : ''}" min="0" max="900" placeholder="${t.carbs}"/></div>
-          <div><span class="fe-lbl2">Grasa g</span><input type="number" id="nutri-mm-g" value="${p.manualMacros ? p.manualMacros.f : ''}" min="0" max="400" placeholder="${t.fat}"/></div>
+          <div><span class="fe-lbl2">Prot g</span><input type="number" id="nutri-mm-p" value="${p.manualMacros ? p.manualMacros.p : ''}" min="0" max="500" placeholder="${escV(t.protein)}"/></div>
+          <div><span class="fe-lbl2">Carb g</span><input type="number" id="nutri-mm-c" value="${p.manualMacros ? p.manualMacros.c : ''}" min="0" max="900" placeholder="${escV(t.carbs)}"/></div>
+          <div><span class="fe-lbl2">Grasa g</span><input type="number" id="nutri-mm-g" value="${p.manualMacros ? p.manualMacros.f : ''}" min="0" max="400" placeholder="${escV(t.fat)}"/></div>
         </div>
         <div id="nutri-mm-hint" style="font-size:11px;color:var(--text-3);margin-top:6px;">${p.manualMacros ? 'Usando tu meta manual. ' : 'Deja vacío lo que quieras en automático. '}Los gramos que escribas mandan sobre todo lo demás.</div>
         ${(p.manualKcal || p.manualMacros) ? '<button class="btn-secondary" id="nutri-mm-reset" style="width:100%;margin-top:8px;font-size:12px;padding:8px;">Restablecer cálculo automático</button>' : ''}
@@ -9042,9 +9049,9 @@ function startNutriWizard(initial) {
               <div class="wiz-sum-sub">BMR ${t.bmr} · TDEE ${t.tdee}</div>
             </div>
             <div class="wiz-sum-macros">
-              <div class="wiz-sum-macro" style="--mc:#E5484D;"><b>${t.protein}g</b><span>Proteína</span></div>
-              <div class="wiz-sum-macro" style="--mc:#F2A20C;"><b>${t.carbs}g</b><span>Carbos</span></div>
-              <div class="wiz-sum-macro" style="--mc:#6BA31A;"><b>${t.fat}g</b><span>Grasa</span></div>
+              <div class="wiz-sum-macro" style="--mc:#E5484D;"><b>${escV(t.protein)}g</b><span>Proteína</span></div>
+              <div class="wiz-sum-macro" style="--mc:#F2A20C;"><b>${escV(t.carbs)}g</b><span>Carbos</span></div>
+              <div class="wiz-sum-macro" style="--mc:#6BA31A;"><b>${escV(t.fat)}g</b><span>Grasa</span></div>
             </div>
             <div class="wiz-sum-recap">
               <div><span>Sexo</span><b>${draft.sex === 'M' ? 'Hombre' : 'Mujer'}</b></div>
@@ -10520,6 +10527,8 @@ async function syncPull(full) {
       }
     });
   } finally { _syncApplying = false; }
+  // Lo que bajó puede traer copias de asignaciones sin limpiar (las subió otro teléfono): se limpian aquí mismo
+  if (byKey.gym_routines || byKey.goals || byKey.phases) { try { asgResan(true); } catch (e) {} }
   const m2 = syncMeta();
   if (max) {
     m2.pulledAt = max;
@@ -10796,11 +10805,11 @@ async function sbRest(path, opt) {
   if (r.status === 204 || r.status === 201 && !(r.headers.get('content-type') || '').includes('json')) return null;
   return r.json().catch(() => null);
 }
-function asgMealsKcal(meals) { let k = 0; ASG_MEALS.forEach(([m]) => ((meals || {})[m] || []).forEach(it => { k += calcItemMacros(it).kcal; })); return Math.round(k); }
+function asgMealsKcal(meals) { let k = 0; ASG_MEALS.forEach(([m]) => mealItems(meals, m).forEach(it => { k += calcItemMacros(it).kcal; })); return Math.round(k); }
 function asgSummary(kind, p) {
-  if (kind === 'routine') return `${(p.exercises || []).length} <span>${(p.exercises || []).length === 1 ? 'ejercicio' : 'ejercicios'}</span>`;
+  if (kind === 'routine') return `${arrLen(p.exercises)} <span>${arrLen(p.exercises) === 1 ? 'ejercicio' : 'ejercicios'}</span>`;
   if (kind === 'diet') return eqIsPlan(p) ? eqSummaryHtml(p.eq) : `${asgMealsKcal(p.meals)} kcal`;
-  if (kind === 'targets') return `${p.kcal} kcal · P ${p.protein || 0} g · C ${p.carbs || 0} g · G ${p.fat || 0} g`;
+  if (kind === 'targets') return `${escV(p.kcal)} kcal · P ${escV(p.protein || 0)} g · C ${escV(p.carbs || 0)} g · G ${escV(p.fat || 0)} g`;
   return escapeHtml(String(p.text || '').slice(0, 70));
 }
 // ---- Tarjetas de plantilla con imagen y filtros (pestaña Plantillas y hoja «Asignar») ----
@@ -11022,7 +11031,7 @@ function openTemplateEditor(kind, forClient) {
   const today = keyDate();
   if (kind === 'routine') {
     const rs = gymRoutines().filter(r => !r.assigned);
-    body = `<button class="btn-primary" id="te-new-routine" style="width:100%;margin-bottom:14px;">Crear rutina nueva</button>` + (rs.length ? `<div class="lk-h" style="margin-top:0;">O copia una rutina que tú entrenas</div><label class="auth-field"><span>Tus rutinas</span><select class="auth-in" id="te-src">${rs.map(r => `<option value="${r.id}">${escapeHtml(r.name)}</option>`).join('')}</select></label>`
+    body = `<button class="btn-primary" id="te-new-routine" style="width:100%;margin-bottom:14px;">Crear rutina nueva</button>` + (rs.length ? `<div class="lk-h" style="margin-top:0;">O copia una rutina que tú entrenas</div><label class="auth-field"><span>Tus rutinas</span><select class="auth-in" id="te-src">${rs.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)}</option>`).join('')}</select></label>`
       : '');
   } else if (kind === 'diet') {
     body = `<p style="color:var(--text-2);font-size:14px;line-height:1.5;margin-bottom:10px;">Registra en tu pestaña Comida el menú de un día y guárdalo aquí como plan.</p>
@@ -11316,11 +11325,22 @@ async function openNotes(linkId, name, back, opts) {
   const draw = (toEnd) => {
     const list = document.getElementById('nt-list'); if (!list) return;
     let prevDay = '';
+    // Lo adjunto lo escribió la otra parte: si no se puede pintar (una fecha que no lo es), el mensaje sale sin ello.
+    // Una fila mal formada nunca tumba la conversación.
+    const refChip = (n, i) => {
+      try {
+        const r = n.ref; if (!r || typeof r !== 'object') return '';
+        if (r.t === 'day') return `<div class="nt-refc" data-nt-ref="${i}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span><b>${r.mode === 'gym' ? 'Resumen del entrenamiento' : 'Resumen del día'}</b> · <span translate="no">${escapeHtml(new Intl.DateTimeFormat(_loc(), { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(r.date + 'T00:00:00')))}</span></span><span class="sp-chev">›</span></div>`;
+        if (r.t === 'asg') return `<div class="nt-refc" data-nt-ref="${i}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span><b>${(Object.prototype.hasOwnProperty.call(ASG_KINDS, r.kind) && ASG_KINDS[r.kind]) || 'Plan'}</b> · <span translate="no">${escapeHtml(typeof r.name === 'string' ? r.name : '')}</span></span></div>`;
+      } catch (e) {}
+      return '';
+    };
     list.innerHTML = rows.map((n, i) => {
+      if (!n || typeof n !== 'object') return '';
       const dk = keyDate(new Date(n.created_at)); let sep = '';
       if (dk !== prevDay) { prevDay = dk; sep = `<div class="chat-day"><span>${escapeHtml(dayLabel(n.created_at))}</span></div>`; }
       const mine = n.author_id === me;
-      const refc = n.ref && n.ref.t === 'day' ? `<div class="nt-refc" data-nt-ref="${i}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span><b>${n.ref.mode === 'gym' ? 'Resumen del entrenamiento' : 'Resumen del día'}</b> · <span translate="no">${escapeHtml(new Intl.DateTimeFormat(_loc(), { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(n.ref.date + 'T00:00:00')))}</span></span><span class="sp-chev">›</span></div>` : n.ref && n.ref.t === 'asg' ? `<div class="nt-refc" data-nt-ref="${i}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span><b>${ASG_KINDS[n.ref.kind] || 'Plan'}</b> · <span translate="no">${escapeHtml(n.ref.name || '')}</span></span></div>` : '';
+      const refc = refChip(n, i);
       return `${sep}<div class="nt-w ${mine ? 'me' : ''}"><div class="nt ${mine ? 'me' : ''}">${refc}<span translate="no">${escapeHtml(n.body)}</span></div><div class="nt-t" translate="no">${escapeHtml(hm(n.created_at))}</div></div>`;
     }).join('') || '<div class="chat-empty">Aún no hay mensajes. Escribe el primero.</div>';
     list.querySelectorAll('[data-nt-ref]').forEach(c => c.addEventListener('click', () => {
@@ -11345,7 +11365,7 @@ async function openNotes(linkId, name, back, opts) {
       return;
     }
     if (!alive()) return;
-    rs = rs || [];
+    rs = sanNotes(rs);
     const sig = rs.length + ':' + (rs.length ? rs[rs.length - 1].id : '');
     const nearEnd = sb.scrollHeight - sb.scrollTop - sb.clientHeight < 80;
     if (sig !== lastSig) { lastSig = sig; rows = rs; draw(toEnd || nearEnd); }
@@ -11394,10 +11414,189 @@ async function openNotes(linkId, name, back, opts) {
 // Revisar mensajes nuevos al volver a la app y cada par de minutos
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') msgRefresh(false); });
 setInterval(() => { if (document.visibilityState === 'visible') msgRefresh(false); }, 120000);
+// ---- Datos de otra cuenta: se limpian al entrar ----
+// El servidor guarda el JSON que le manden. Lo que escribe la otra parte (el especialista en una asignación; el atleta
+// en sus documentos y check-ins) puede traer HTML donde la app espera un número, un id o una foto. Aquí se limpia una
+// vez, al entrar. Es la primera capa; la segunda es que cada punto donde se pinta escapa por su cuenta.
+// Texto: «<» solo abre una etiqueta si le sigue una letra, «/», «!» o «?»; ahí se cambia por «‹» ("peso < 80" no cambia).
+function sanText(s) { return String(s).replace(/<(?=[A-Za-z\/!?])/g, '‹'); }
+// Nombres de campo y fechas que hacen de clave: sin los caracteres que cierran un atributo o abren una etiqueta
+function sanKey(k) { return String(k).replace(/[<>"'`&]/g, ''); }
+// Id: solo letras, números, guion y guion bajo (así son los que genera la app)
+function sanId(v) { return String(v == null ? '' : v).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80); }
+// Número de verdad, o null: no adivina ("8,000" o "5 kg" no son números)
+function sanNum(v) { const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN; return isFinite(n) ? n : null; }
+function sanDate(v) { return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null; }
+// Foto: solo una imagen incrustada, que es lo que guarda la app al recortar o subir una foto
+function sanPhoto(v) { return typeof v === 'string' && /^data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(v) ? v : null; }
+function sanObj(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+// Copia limpia de cualquier JSON ajeno: textos y claves neutralizados, «photo» solo si es una imagen incrustada
+// e «id» sin comillas ni etiquetas. Encima van las reglas de cada tipo de dato (rutina, objetivo, fase, metas…).
+function sanDeep(v, d) {
+  d = d || 0;
+  if (typeof v === 'string') return sanText(v);
+  if (v == null || typeof v !== 'object') return v;
+  if (d > 40) return null;
+  if (Array.isArray(v)) return v.map(x => sanDeep(x, d + 1));
+  const o = {};
+  Object.keys(v).forEach(k => { const k2 = sanKey(k); if (k2 === '__proto__') return;
+    o[k2] = k2 === 'photo' ? sanPhoto(v[k]) : k2 === 'id' && typeof v[k] === 'string' ? sanKey(v[k]) : sanDeep(v[k], d + 1); });
+  return o;
+}
+// Ejercicios, calentamiento y cardio de una rutina: id solo con [A-Za-z0-9_-] y sin repetir; circuito, un entero
+function sanItems(list) {
+  const seen = {};
+  return (Array.isArray(list) ? list : []).filter(x => x && typeof x === 'object' && !Array.isArray(x)).map((x, i) => {
+    let id = sanId(x.id) || 'x' + i; if (seen[id]) id += '_' + i; seen[id] = 1; x.id = id;
+    if (x.circuit != null) { const c = sanNum(x.circuit); x.circuit = c == null ? null : Math.round(c); }
+    if (x.sets != null && !Array.isArray(x.sets)) x.sets = [];
+    if (x.loads != null && !Array.isArray(x.loads)) delete x.loads;
+    return x;
+  });
+}
+function sanRoutine(p) {
+  const r = sanObj(p);
+  if (r.id != null) r.id = sanId(r.id) || 'r';
+  r.exercises = sanItems(r.exercises);
+  ['warmup', 'cardio'].forEach(k => { if (r[k] != null) r[k] = sanItems(r[k]); });
+  return r;
+}
+const SAN_GOAL_T = ['weight', 'bodyfat', 'pr', 'dist', 'mark', 'sessions', 'custom'];
+// Objetivo. De una asignación solo pasa la definición (el avance lo calcula la app del atleta). keep = objetivo ya
+// guardado por el atleta, que el especialista lee con su avance: se conserva lo demás, con su tipo comprobado.
+function sanGoal(p, keep) {
+  const g = sanObj(p), o = keep ? Object.assign({}, g) : {};
+  o.type = SAN_GOAL_T.includes(g.type) ? g.type : 'custom';
+  ['target', 'start', 'cur', 'dist'].forEach(k => { const n = sanNum(g[k]); if (n == null) delete o[k]; else o[k] = n; });
+  if (o.target == null) o.target = 0;
+  ['title', 'exName'].forEach(k => { if (g[k] == null || g[k] === '') delete o[k]; else o[k] = String(g[k]).slice(0, 80); });
+  if (g.unit == null || g.unit === '') delete o.unit; else o.unit = String(g.unit).slice(0, 12);
+  ['sport', 'period'].forEach(k => { const s = sanId(g[k]); if (s) o[k] = s; else delete o[k]; });
+  o.due = sanDate(g.due);
+  if (keep) {
+    if (o.id != null) o.id = sanId(o.id) || 'g';
+    ['created', 'done'].forEach(k => { if (o[k] != null) { const d = sanDate(o[k]); if (d) o[k] = d; else delete o[k]; } });
+    if (o.weeks != null) o.weeks = (Array.isArray(o.weeks) ? o.weeks : []).map(sanDate).filter(Boolean);
+    if (o.snap != null) { const s = sanObj(o.snap), pn = sanNum(s.p); o.snap = { p: pn == null ? 0 : Math.max(0, Math.min(100, Math.round(pn))), c: String(s.c == null ? '—' : s.c).slice(0, 40), t: String(s.t == null ? '' : s.t).slice(0, 40) }; }
+  }
+  return o;
+}
+// Fase del plan: fechas con forma de fecha (si no, la fase no entra) y calorías, macros y ritmo como números
+function sanPhase(p, i) {
+  const ph = Object.assign({}, sanObj(p));
+  ph.start = sanDate(ph.start); ph.end = sanDate(ph.end); if (!ph.start || !ph.end) return null;
+  ph.id = sanId(ph.id) || 'p' + i; ph.type = sanId(ph.type) || 'maintain';
+  ['kcal', 'protein', 'carbs', 'fat', 'rate'].forEach(k => { const n = sanNum(ph[k]); if (n == null) delete ph[k]; else ph[k] = n; });
+  ['name', 'note'].forEach(k => { if (ph[k] == null || ph[k] === '') delete ph[k]; else ph[k] = String(ph[k]).slice(0, k === 'name' ? 50 : 400); });
+  return ph;
+}
+function sanPhases(list) { return (Array.isArray(list) ? list : []).map(sanPhase).filter(Boolean); }
+function sanTargets(p) { const o = Object.assign({}, sanObj(p)); ['kcal', 'protein', 'carbs', 'fat'].forEach(k => { o[k] = numPos(sanNum(o[k])); }); return o; }
+// Alimento de un plan de comidas (el atleta lo copia tal cual a su registro): gramos y valores por 100 g como
+// números, imagen solo si es una dirección https o una imagen incrustada bien formadas, y textos acotados
+function sanFood(x) {
+  const it = Object.assign({}, sanObj(x)), g = sanNum(it.grams);
+  it.grams = g != null && g > 0 ? Math.min(g, 100000) : 0;
+  const p = Object.assign({}, sanObj(it.per100g));
+  Object.keys(p).forEach(k => { const n = sanNum(p[k]); if (n == null) delete p[k]; else p[k] = n; });
+  it.per100g = p;
+  it.name = String(it.name == null ? '' : it.name).slice(0, 120);
+  ['brand', 'portion', 'unit'].forEach(k => { if (it[k] == null || it[k] === '') delete it[k]; else it[k] = String(it[k]).slice(0, 80); });
+  ['food_id', 'cat', 'source', 'barcode'].forEach(k => { if (it[k] != null) it[k] = sanKey(typeof it[k] === 'object' ? '' : it[k]).slice(0, 80); });
+  ['qty', 'servings', 'units', 'nova'].forEach(k => { if (it[k] != null) { const n = sanNum(it[k]); if (n == null) delete it[k]; else it[k] = n; } });
+  if (it.cats != null) it.cats = (Array.isArray(it.cats) ? it.cats : []).filter(c => typeof c === 'string').map(c => c.slice(0, 80));
+  if (it.nutriscore != null) it.nutriscore = sanId(it.nutriscore).slice(0, 12);
+  if (it.liquid != null) it.liquid = !!it.liquid;
+  if (it.image != null) it.image = typeof it.image === 'string' && /^(?:https:\/\/[^\s"'<>`\\]+|data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+)$/.test(it.image) ? it.image : '';
+  return it;
+}
+// Plan de comidas: cada comida es una lista de alimentos (lo que no sea lista queda vacío); la meta y los
+// equivalentes, números
+function sanDiet(p) {
+  const d = Object.assign({}, sanObj(p)), num = o => { const r = Object.assign({}, sanObj(o)); Object.keys(r).forEach(k => { const n = sanNum(r[k]); if (n == null) delete r[k]; else r[k] = numPos(n); }); return r; };
+  if (d.meals != null) { const m = sanObj(d.meals), out = {};
+    Object.keys(m).forEach(k => { out[k] = mealItems(m, k).map(sanFood); }); d.meals = out; }
+  if (d.goal != null) d.goal = num(d.goal);
+  ['kcal', 'protein', 'carbs', 'fat'].forEach(k => { if (d[k] != null) d[k] = numPos(sanNum(d[k])); });
+  if (d.eq != null) { const e = sanObj(d.eq), out = {}; Object.keys(e).forEach(k => { out[k] = num(e[k]); }); d.eq = out; }
+  if (d.note != null) d.note = String(d.note).slice(0, 4000);
+  return d;
+}
+// Asignaciones que recibe el atleta: lo que llega del servidor y la copia guardada en el teléfono (__asg)
+function sanAsg(rows) {
+  return (Array.isArray(rows) ? rows : []).filter(a => a && typeof a === 'object' && !Array.isArray(a)).map(row => {
+    const a = sanDeep(row), p = sanObj(a.payload);
+    a.id = sanId(a.id); a.kind = sanId(a.kind); a.role = sanId(a.role);
+    ['name', 'note', 'author_name'].forEach(k => { if (a[k] != null) a[k] = String(a[k]); });
+    a.payload = a.kind === 'routine' ? sanRoutine(p) : a.kind === 'goal' ? sanGoal(p) : a.kind === 'targets' ? sanTargets(p) : a.kind === 'diet' ? sanDiet(p)
+      : a.kind === 'phase' ? Object.assign(p, { phases: sanPhases(p.phases) }) : a.kind === 'note' ? Object.assign(p, { text: String(p.text == null ? '' : p.text) }) : p;
+    return a;
+  }).filter(a => a.id);
+}
+// Documentos de un atleta que lee su especialista (user_docs de otra cuenta): cada fila { key, sub, value }
+function sanDocs(rows) {
+  const list = v => (Array.isArray(v) ? v : []).filter(x => x && typeof x === 'object' && !Array.isArray(x));
+  return (Array.isArray(rows) ? rows : []).filter(x => x && typeof x === 'object' && !Array.isArray(x)).map(x => {
+    const r = sanDeep(x), k = r.key = sanKey(r.key == null ? '' : r.key); let v = r.value;
+    r.sub = sanKey(r.sub == null ? '' : r.sub);
+    if (v == null) return r;
+    if (k === 'gym_routines') v = list(v).map(sanRoutine);
+    else if (k === 'goals') v = list(v).map(g => sanGoal(g, true));
+    else if (k === 'phases') v = sanPhases(v);
+    else if (k === 'meal_log') {
+      // Un día (cuando la fila trae fecha) o el registro entero: cada comida, una lista de alimentos limpios
+      const dayOf = o => { const d = Object.assign({}, sanObj(o)); ASG_MEALS.forEach(([mid]) => { if (d[mid] != null) d[mid] = mealItems(d, mid).map(sanFood); }); return d; };
+      if (r.sub) v = dayOf(v); else { const o = sanObj(v), out = {}; Object.keys(o).forEach(d => { out[d] = dayOf(o[d]); }); v = out; }
+    } else if (k === 'athlete_profile') {
+      const a = sanObj(v), d = sanNum(a.days); v = Object.assign({}, a, { sports: (Array.isArray(a.sports) ? a.sports : []).map(sanId).filter(Boolean), marks: sanObj(a.marks) });
+      if (typeof SPORT_LEVELS === 'undefined' || !SPORT_LEVELS.includes(a.level)) delete v.level;
+      if (d == null) delete v.days; else v.days = d;
+    } else if (k === 'act_log') {
+      const acts = l => list(l).map(a => { if (a.sport != null) a.sport = sanKey(a.sport).slice(0, 40); return a; });
+      if (Array.isArray(v)) v = acts(v); else { const o = sanObj(v); Object.keys(o).forEach(d => { o[d] = acts(o[d]); }); v = o; }
+    }
+    r.value = v;
+    return r;
+  });
+}
+// Check-ins de un atleta que lee su especialista: las cifras de la semana y las escalas, como números
+const SAN_CK_NUM = ['dietAdh', 'trainAdh', 'sleepH', 'steps', 'cardioMin', 'waist', 'energy', 'hunger', 'sleep', 'stress', 'digestion', 'recovery', 'mood'];
+function sanCheckins(rows) {
+  return (Array.isArray(rows) ? rows : []).filter(x => x && typeof x === 'object' && !Array.isArray(x)).map(x => {
+    const r = sanDeep(x), d = r.data = sanObj(r.data);
+    if (d.auto != null) { const a = d.auto = sanObj(d.auto); Object.keys(a).forEach(k => { a[k] = sanNum(a[k]); }); }
+    SAN_CK_NUM.forEach(k => { if (d[k] != null) { const n = sanNum(d[k]); if (n == null) delete d[k]; else d[k] = n; } });
+    return r;
+  });
+}
+// Mensajes del chat: lo adjunto (`ref`) lo escribe quien manda el mensaje. Solo valen las dos formas que manda la app:
+// un día (con una fecha que de verdad lo sea) o algo asignado (tipo conocido y nombre de texto). Cualquier otra cosa se
+// quita y el mensaje se queda con su texto: una referencia mal formada no debe dejar a la otra parte sin conversación.
+function sanNoteRef(ref) {
+  if (!ref || typeof ref !== 'object' || Array.isArray(ref)) return null;
+  if (ref.t === 'day') { const d = sanDate(ref.date); return d && !isNaN(new Date(d + 'T00:00:00')) ? { t: 'day', date: d, mode: ref.mode === 'gym' ? 'gym' : 'day' } : null; }
+  if (ref.t === 'asg') {
+    const kind = typeof ref.kind === 'string' && Object.prototype.hasOwnProperty.call(ASG_KINDS, ref.kind) ? ref.kind : '', name = typeof ref.name === 'string' ? sanText(ref.name) : '';
+    return kind || name ? { t: 'asg', kind, name } : null;
+  }
+  return null;
+}
+function sanNotes(rows) {
+  return (Array.isArray(rows) ? rows : []).filter(x => x && typeof x === 'object' && !Array.isArray(x))
+    .map(x => Object.assign({}, x, { body: x.body == null ? '' : String(x.body), ref: sanNoteRef(x.ref) }));
+}
 // ---- Atleta: lo que le asignaron ----
 // Lo asignado ya vencido no cuenta, aunque la copia local aún no se haya refrescado del servidor.
 function asgLive(a) { return !a || !a.expires_at || Date.parse(a.expires_at) > Date.now(); }
-function asgList() { try { const a = JSON.parse(localStorage.getItem('__asg') || '[]'); return Array.isArray(a) ? a.filter(asgLive) : []; } catch (e) { return []; } }
+// La copia guardada pasa por la limpieza de entrada cada vez que cambia (también la que guardó una versión anterior)
+let _asgIn = null, _asgOut = '[]';
+function asgList() {
+  try {
+    const raw = localStorage.getItem('__asg') || '[]';
+    if (raw !== _asgIn) { _asgOut = JSON.stringify(sanAsg(JSON.parse(raw))); _asgIn = raw; }
+    return JSON.parse(_asgOut).filter(asgLive);
+  } catch (e) { return []; }
+}
 // Vigencia: opciones para el especialista y texto "vence en…".
 const ASG_TTL = [['', 'Permanente'], ['6h', '6 horas'], ['12h', '12 horas'], ['1d', '1 día'], ['3d', '3 días'], ['7d', '1 semana'], ['14d', '2 semanas'], ['28d', '4 semanas'], ['date', 'Hasta una fecha…']];
 function asgTtlHtml(id) { return `<label class="auth-field" style="margin-top:12px;"><span>Vigencia</span><select class="auth-in" id="${id}">${ASG_TTL.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></label>
@@ -11425,7 +11624,7 @@ function asgUntilText(iso) {
 }
 function assignedTargets() {
   const a = asgList().filter(x => x.kind === 'targets').sort((x, y) => String(y.created_at).localeCompare(String(x.created_at)))[0];
-  return a ? a.payload : null;
+  return a ? sanTargets(a.payload) : null;
 }
 // Firma corta del contenido de una asignación, para saber si cambió
 function asgSig(a) { const str = (a.name || '') + JSON.stringify(a.payload || {}); let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return String(h); }
@@ -11469,16 +11668,40 @@ function asgApplyRoutines() {
   return changed;
 }
 let _asgLast = 0;
+// Las rutinas, objetivos y fases que ya se habían copiado de una asignación pasan por la limpieza de entrada ahí
+// donde están guardadas (no espera a que haya conexión). Se limpian en sitio, no se vuelven a copiar: lo que el
+// atleta haya editado en su copia se conserva. Si la asignación guardada cambia al limpiarse, la firma de la copia
+// se pone al día para que la siguiente bajada no la reemplace.
+// Corre una vez por teléfono y, con again, cada vez que el respaldo trae rutinas, objetivos o fases: otro teléfono
+// del mismo atleta con una versión anterior puede haber subido sus copias sin limpiar. Limpiar dos veces da lo mismo.
+// Un objetivo ya logrado conserva quién lo puso (by) aunque ya no esté asignado: también se limpia.
+function asgResan(again) {
+  try {
+    if (!again && localStorage.getItem('__asgv') === '2') return;
+    const remap = {};
+    try { const raw = JSON.parse(localStorage.getItem('__asg') || '[]'); (Array.isArray(raw) ? raw : []).forEach(row => { const c = sanAsg([row])[0]; if (c && row) remap[asgSig(row)] = asgSig(c); }); } catch (e) {}
+    const fix = (key, fn) => {
+      const theirs = x => !!x && (!!x.assigned || (key === 'goals' && x.by != null));
+      const cur = S.get(key, null); if (!Array.isArray(cur) || !cur.some(theirs)) return;
+      const out = cur.map((x, i) => { if (!theirs(x)) return x; const c = fn(sanDeep(x), i); if (c && c.assigned && remap[c.assigned.sig]) c.assigned.sig = remap[c.assigned.sig]; return c; }).filter(Boolean);
+      if (JSON.stringify(out) !== JSON.stringify(cur)) S.set(key, out);
+    };
+    fix('gym_routines', sanRoutine); fix('goals', g => sanGoal(g, true)); fix('phases', sanPhase);
+    localStorage.setItem('__asgv', '2');
+  } catch (e) {}
+}
 setInterval(() => { try { if (gymRoutines().some(r => r.assigned && r.assigned.until && Date.parse(r.assigned.until) <= Date.now())) { asgApplyRoutines(); asgRenderCard(); try { renderGym(); } catch (e) {} try { renderHoyDash(); } catch (e) {} } } catch (e) {} }, 30000);
 async function asgRefresh(force) {
   const s = authGet();
-  if (!s || !s.refresh || !s.uid || navigator.onLine === false) return;
+  if (!s || !s.refresh || !s.uid) return;
+  asgResan();
+  if (navigator.onLine === false) return;
   if (!force && Date.now() - _asgLast < 120000) return;
   _asgLast = Date.now();
   let rows;
   try { rows = await sbRest('assignments?select=id,kind,name,payload,note,author_name,role,created_at,expires_at&client_id=eq.' + encodeURIComponent(s.uid) + '&status=eq.active&order=created_at.desc'); }
   catch (e) { return; }
-  const before = localStorage.getItem('__asg') || '[]', after = JSON.stringify(rows || []);
+  const before = localStorage.getItem('__asg') || '[]', after = JSON.stringify(sanAsg(rows || []));
   if (before === after) return;
   try { localStorage.setItem('__asg', after); } catch (e) {}
   asgApplyRoutines();
@@ -11507,13 +11730,13 @@ function openAssignmentView(a) {
     body = `<div class="lk-d" style="margin-bottom:10px;">${eqSummaryHtml(p.eq)}</div>` + EQ_MEALS.map(([mid, lab]) => +eqMealTotals(p.eq[mid]).kcal ? `<div class="lk-row"><div class="lk-top"><div class="lk-n">${lab}</div></div>${eqMealPlanHtml(p.eq[mid], mid)}</div>` : '').join('')
       + (p.note ? `<div class="fit-note" style="margin-top:10px;white-space:pre-wrap;" translate="no">${escapeHtml(p.note)}</div>` : '');
   } else if (a.kind === 'diet') {
-    body = ASG_MEALS.map(([mid, lab]) => { const its = (p.meals || {})[mid] || []; if (!its.length) return '';
+    body = ASG_MEALS.map(([mid, lab]) => { const its = Array.isArray((p.meals || {})[mid]) ? p.meals[mid] : []; if (!its.length) return '';
       const k = its.reduce((x, it) => x + calcItemMacros(it).kcal, 0);
       return `<div class="lk-row"><div class="lk-top"><div class="lk-n">${lab}</div><span class="cd-num">${Math.round(k)} kcal</span></div>
         <div class="cd-items">${its.map(it => `${escapeHtml(it.name || '')} (${Math.round(it.grams || 0)} g)`).join('<br>')}</div>
         <button class="btn-secondary" data-av-log="${mid}" style="margin-top:8px;padding:8px 12px;">Registrar en hoy</button></div>`; }).join('');
   } else if (a.kind === 'targets') {
-    body = `<div class="lk-row"><div class="lk-n">${p.kcal} kcal</div><div class="lk-d">P ${p.protein || 0} g · C ${p.carbs || 0} g · G ${p.fat || 0} g</div></div>
+    body = `<div class="lk-row"><div class="lk-n">${escV(p.kcal)} kcal</div><div class="lk-d">P ${escV(p.protein || 0)} g · C ${escV(p.carbs || 0)} g · G ${escV(p.fat || 0)} g</div></div>
       <div class="fit-note" style="margin:10px 0;">Ya se usan como tu meta diaria en Comida.</div>`;
   } else body = `<div class="lk-row" style="white-space:pre-wrap;font-size:14px;line-height:1.5;" translate="no">${escapeHtml(p.text || '')}</div>`;
   openSheet(a.name, `<div class="lk-d" style="margin:0 0 10px;"><span class="usr-badge spec">${ASG_KINDS[a.kind] || a.kind}</span>${a.author_name ? ' · ' + escapeHtml(a.author_name) : ''}</div>
@@ -11524,7 +11747,7 @@ function openAssignmentView(a) {
   document.querySelectorAll('[data-av-log]').forEach(b => b.addEventListener('click', () => {
     const log = mealLog(), day = log[keyDate()] || (log[keyDate()] = {});
     const mid = b.dataset.avLog;
-    day[mid] = (day[mid] || []).concat(JSON.parse(JSON.stringify((p.meals || {})[mid] || [])));
+    day[mid] = (day[mid] || []).concat(JSON.parse(JSON.stringify(Array.isArray((p.meals || {})[mid]) ? p.meals[mid] : [])));
     saveMealLog(log);
     b.textContent = t('Registrado'); b.disabled = true;
     syncRefreshUi();
@@ -11958,7 +12181,7 @@ function spClientReport(D, l, asg) {
     Object.keys(D.meal_log || {}).forEach(d => {
       const a = ago(d); if (a < 0 || a >= N) return;
       const day = D.meal_log[d] || {}; let k = 0, p = 0;
-      ASG_MEALS.forEach(([mid]) => (day[mid] || []).forEach(it => { const m = calcItemMacros(it); k += m.kcal; p += m.protein; }));
+      ASG_MEALS.forEach(([mid]) => mealItems(day, mid).forEach(it => { const m = calcItemMacros(it); k += m.kcal; p += m.protein; }));
       kc[N - 1 - a] = Math.round(k); pr[N - 1 - a] = Math.round(p);
     });
     const wk = arr => { const v = arr.filter(x => x > 0); return { n: v.length, avg: v.length ? v.reduce((x, y) => x + y, 0) / v.length : 0 }; };
@@ -12094,7 +12317,7 @@ async function spOpenClient(l, fresh) {
     else {
       const r = await sbFetch('/rest/v1/user_docs?select=key,sub,value&user_id=eq.' + encodeURIComponent(l.client_id) + '&or=(sub.eq.,sub.gte.' + from + ')&limit=2000');
       if (!r.ok) throw authErrObj('network');
-      rows = await r.json();
+      rows = sanDocs(await r.json());
       _spDocs = { k: ck, at: Date.now(), rows };
     }
     asg = await sbRest('assignments?select=id,kind,name,payload,created_at,expires_at&client_id=eq.' + encodeURIComponent(l.client_id) + '&specialist_id=eq.' + encodeURIComponent(me) + '&role=in.(' + linkRoles(l).join(',') + ')&status=eq.active&order=created_at.desc') || [];
@@ -12114,7 +12337,7 @@ async function spOpenClient(l, fresh) {
     Object.keys(D.meal_log || {}).sort().reverse().forEach(d => {
       const day = D.meal_log[d] || {};
       let k = 0, p = 0, c = 0, f = 0; const meals = [];
-      ASG_MEALS.forEach(([mid, lab]) => { const its = (day[mid] || []).map(it => { const m = calcItemMacros(it); k += m.kcal; p += m.protein; c += m.carbs; f += m.fat; return { it, m }; });
+      ASG_MEALS.forEach(([mid, lab]) => { const its = mealItems(day, mid).map(it => { const m = calcItemMacros(it); k += m.kcal; p += m.protein; c += m.carbs; f += m.fat; return { it, m }; });
         meals.push({ mid, lab, its }); });
       if (!meals.some(x => x.its.length)) return;
       if (d >= d7) { n7++; k7 += k; }
@@ -12163,7 +12386,7 @@ async function spOpenClient(l, fresh) {
   // --- Plan: un solo «Asignar» y lo asignado agrupado; cada fila abre sus opciones ---
   const PL_GROUPS = [['routine', 'Entrenamiento'], ['diet', 'Alimentación'], ['goal', 'Objetivos'], ['phase', 'Fases del plan']];
   const plRow = a => { const p = a.payload || {}, dd = (Array.isArray(p.dows) ? p.dows.slice() : (asgDays[a.id] || [])).sort((x, y) => WD.indexOf(x) - WD.indexOf(y));
-    const what = a.kind === 'routine' ? `${(p.exercises || []).length} ${(p.exercises || []).length === 1 ? 'ejercicio' : 'ejercicios'}` : a.kind === 'diet' && p.kcal ? `${Math.round(+p.kcal).toLocaleString(_loc())} kcal` : '';
+    const what = a.kind === 'routine' ? `${arrLen(p.exercises)} ${arrLen(p.exercises) === 1 ? 'ejercicio' : 'ejercicios'}` : a.kind === 'diet' && p.kcal ? `${Math.round(+p.kcal).toLocaleString(_loc())} kcal` : '';
     const sub = [dd.length ? dd.map(wdName).join(', ') : '', what, a.expires_at ? asgUntilText(a.expires_at) : ''].filter(Boolean).join(' · ') || `${t('Asignado')}: ${cdFmtDay(String(a.created_at).slice(0, 10))}`;
     return `<button class="pl-row" data-pl-open="${a.id}"><span class="sp-row-b"><span class="sp-row-n" translate="no">${escapeHtml(a.name)}</span><span class="sp-row-d">${sub}</span></span><span class="sp-chev">›</span></button>
       <span hidden>${a.kind === 'routine' ? `<button data-asg-loads="${a.id}"></button><button data-asg-rt="${a.id}"></button>` : ''}${a.kind === 'diet' ? `<button data-asg-diet="${a.id}"></button>` : ''}${a.kind === 'goal' ? `<button data-asg-goal="${a.id}"></button>` : ''}${a.kind === 'phase' ? `<button data-asg-phase="${a.id}"></button>` : ''}<button data-asg-end="${a.id}"></button></span>`; };
@@ -12667,7 +12890,7 @@ function renderHoyDash() {
       const names = (r.exercises || []).slice(0, 3).map(e => escapeHtml(e.name || '')).join(' · ');
       gym = `<div class="hd-card hd-hero" style="${gymPhotoVar(r, true)}"><div class="hd-k"><span>Entrenamiento de hoy</span><span class="hd-badge plan">${started ? 'En curso' : 'Programado'}</span></div><div class="hd-t">${escapeHtml(r.name)}</div>
         <div class="hd-d">${names}${(r.exercises || []).length > 3 ? ' …' : ''}</div>
-        <div class="hd-row"><div class="hd-d"><span>${(r.exercises || []).length}</span> <span>ejercicios</span></div><button class="hd-btn" data-hd-start="${escapeHtml(r.id)}">${started ? 'Continuar' : 'Empezar'}</button></div></div>`;
+        <div class="hd-row"><div class="hd-d"><span>${arrLen(r.exercises)}</span> <span>ejercicios</span></div><button class="hd-btn" data-hd-start="${escapeHtml(r.id)}">${started ? 'Continuar' : 'Empezar'}</button></div></div>`;
     } else if (gymRoutines().length) {
       // Descanso: qué sigue en la semana
       const sch = gymSchedule(), nx = [1, 2, 3, 4, 5, 6, 7].map(i => new Date(Date.now() + i * 864e5)).find(d => sch[String(d.getDay())] && gymRoutineById(sch[String(d.getDay())]));
@@ -13703,9 +13926,9 @@ function collectReviewData(period, offset) {
         const fk = String(it.name || '').trim().toLowerCase();
         if (fk) {
           const a = foods[fk] || (foods[fk] = { name: it.name, count: 0, grams: 0, kcal: 0 });
-          a.count++; a.grams += it.grams || 0; a.kcal += mm.kcal;
+          a.count++; a.grams += numPos(it.grams); a.kcal += mm.kcal;
         }
-        return { name: it.name || '', brand: it.brand || '', grams: Math.round(it.grams || 0), ...mm };
+        return { name: it.name || '', brand: it.brand || '', grams: Math.round(numPos(it.grams)), ...mm };
       });
       slotTot[m.id] += mt.kcal;
       meals[m.id] = { items: its, tot: mt };
@@ -13814,7 +14037,7 @@ function buildReviewDoc(data) {
   const n1 = v => (Math.round(v * 10) / 10).toString();
 
   const stat = (lbl, val, sub) => `<div class="rp-stat"><div class="rp-stat-v">${val}</div><div class="rp-stat-l">${lbl}</div>${sub ? `<div class="rp-stat-s">${sub}</div>` : ''}</div>`;
-  const goalSub = (v) => T ? `<span>/ ${v}</span>` : '';
+  const goalSub = (v) => T ? `<span>/ ${escV(v)}</span>` : '';
 
   // Reparto de macros (% de kcal)
   const pk = data.avg.protein * 4, ck = data.avg.carbs * 4, fk = data.avg.fat * 9;
@@ -14226,14 +14449,15 @@ function saveTodaysMeals(meals) {
 
 function calcItemMacros(item) {
   // item.grams * item.per100g / 100
-  const p100 = item.per100g || {};
-  const g = item.grams || 0;
+  // Siempre números: un registro ya guardado puede traer texto donde van los gramos o los valores por 100 g
+  const p100 = (item && typeof item.per100g === 'object' && item.per100g) || {}, n = v => { v = typeof v === 'number' ? v : parseFloat(v); return isFinite(v) ? v : 0; };
+  const g = n(item && item.grams);
   const f = g / 100;
   return {
-    kcal:    Math.round((p100.kcal    || 0) * f),
-    protein: Math.round((p100.protein || 0) * f * 10) / 10,
-    carbs:   Math.round((p100.carbs   || 0) * f * 10) / 10,
-    fat:     Math.round((p100.fat     || 0) * f * 10) / 10,
+    kcal:    Math.round(n(p100.kcal)    * f),
+    protein: Math.round(n(p100.protein) * f * 10) / 10,
+    carbs:   Math.round(n(p100.carbs)   * f * 10) / 10,
+    fat:     Math.round(n(p100.fat)     * f * 10) / 10,
   };
 }
 
@@ -14355,7 +14579,7 @@ function addDishToMeal(dishId, mealId, multiplier) {
       brand: it.brand || '',
       image: it.image || '',
       per100g: it.per100g || {},
-      grams: Math.round((it.grams || 0) * scale),
+      grams: Math.round(numPos(it.grams) * scale),
       source: it.source || 'dish',
       barcode: it.barcode || null,
       dish_id: dish.id,
@@ -14372,7 +14596,7 @@ function addDishToMeal(dishId, mealId, multiplier) {
 function saveMealAsDish(mealId, name, emoji) {
   const items = (todaysMeals()[mealId] || []).map(it => ({
     food_id: it.food_id, name: it.name, brand: it.brand,
-    image: it.image, per100g: it.per100g, grams: it.grams,
+    image: it.image, per100g: it.per100g, grams: numPos(it.grams),
     source: it.source, barcode: it.barcode,
   }));
   if (!items.length) return null;
@@ -14407,7 +14631,7 @@ function renderDishesStrip() {
     chip.className = 'dish-chip';
     chip.innerHTML = `
       <div class="dish-chip-head">
-        <div class="dish-chip-emoji">${d.icon || '🍽️'}</div>
+        <div class="dish-chip-emoji">${escV(d.icon || '🍽️')}</div>
         <div class="dish-chip-name">${escapeHtml(d.name)}</div>
       </div>
       <div class="dish-chip-meta"><b>${totals.kcal}</b> kcal · P${totals.protein} C${totals.carbs} G${totals.fat}</div>`;
@@ -14419,6 +14643,15 @@ function renderDishesStrip() {
 function escapeHtml(s) {
   return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+// Para lo que debería ser un número, un id o una unidad pero pudo escribirlo otra cuenta (el especialista en una
+// asignación, el atleta en sus documentos): se escapa igual que un texto. A diferencia de escapeHtml, conserva el 0.
+function escV(v) { return v == null ? '' : escapeHtml(String(v)); }
+// Número mayor que cero, o 0: para metas y cantidades que pudo escribir otra cuenta
+function numPos(v) { const n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
+// Cuántos elementos trae una lista que pudo escribir otra cuenta: si no es una lista de verdad, 0
+function arrLen(a) { return Array.isArray(a) ? a.length : 0; }
+// Alimentos de una comida de un día del registro: siempre una lista de objetos (lo que no lo sea, fuera)
+function mealItems(day, mid) { const a = day && typeof day === 'object' ? day[mid] : null; return Array.isArray(a) ? a.filter(x => x && typeof x === 'object' && !Array.isArray(x)) : []; }
 
 function openDishesList() {
   const list = dishesAll();
@@ -14437,8 +14670,8 @@ function openDishesList() {
       <div id="dishes-list-container">
         ${sorted.map(d => {
           const totals = dishTotals(d);
-          return `<div class="dishes-list-item" data-id="${d.id}">
-            <div class="dishes-list-emoji">${d.icon || '🍽️'}</div>
+          return `<div class="dishes-list-item" data-id="${escV(d.id)}">
+            <div class="dishes-list-emoji">${escV(d.icon || '🍽️')}</div>
             <div class="dishes-list-info">
               <div class="dishes-list-name">${escapeHtml(d.name)}</div>
               <div class="dishes-list-meta">${(d.items||[]).length} ${t('dish_ingredients') || 'ingredientes'} · ${totals.protein}g P · ${totals.carbs}g C · ${totals.fat}g G</div>
@@ -14484,7 +14717,7 @@ function openDishEditor(dishId, opts) {
   }
   const body = `
     <div class="dish-editor-head">
-      <div class="dish-editor-emoji-btn" id="dish-emoji">${_dishEditorState.icon}</div>
+      <div class="dish-editor-emoji-btn" id="dish-emoji">${escV(_dishEditorState.icon)}</div>
       <input type="text" class="dish-editor-name" id="dish-name" placeholder="${t('dish_name_ph') || 'Nombre del platillo'}" value="${escapeHtml(_dishEditorState.name)}"/>
     </div>
     <div class="dish-editor-ings" id="dish-ings"></div>
@@ -14493,7 +14726,7 @@ function openDishEditor(dishId, opts) {
     <div class="dish-editor-hint">${t('dish_hint_servings') || 'Los valores mostrados son por 1 porción'}</div>
     <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;">
       <label style="font-size:13px;color:var(--text-2);flex:1;">${t('dish_servings') || 'Rinde'}</label>
-      <input type="number" id="dish-servings" value="${_dishEditorState.servings}" min="1" step="1" style="width:80px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px;color:var(--text-1);text-align:center;"/>
+      <input type="number" id="dish-servings" value="${numPos(_dishEditorState.servings) || 1}" min="1" step="1" style="width:80px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px;color:var(--text-1);text-align:center;"/>
       <span style="font-size:13px;color:var(--text-3);">${t('dish_servings_unit') || 'porciones'}</span>
     </div>
     <div style="display:flex;gap:8px;">
@@ -14523,7 +14756,7 @@ function openDishEditor(dishId, opts) {
       row.innerHTML = `
         <div class="dish-editor-ing-info">
           <div class="dish-editor-ing-name">${escapeHtml(it.name)}</div>
-          <div class="dish-editor-ing-meta">${it.grams}g · ${mm.kcal} kcal · P${mm.protein} C${mm.carbs} G${mm.fat}</div>
+          <div class="dish-editor-ing-meta">${numPos(it.grams)}g · ${mm.kcal} kcal · P${mm.protein} C${mm.carbs} G${mm.fat}</div>
         </div>
         <button class="dish-editor-ing-del" data-i="${i}">×</button>`;
       row.addEventListener('click', (e) => {
@@ -14610,7 +14843,7 @@ function openDishIngEditor(index) {
       <div>
         <label style="font-size:12px;color:var(--text-3);display:block;margin-bottom:6px;">${t('quantity') || 'Cantidad'}</label>
         <div class="portion-row">
-          <input type="number" class="portion-input" id="ding-grams" value="${it.grams || 100}" min="1" step="1"/>
+          <input type="number" class="portion-input" id="ding-grams" value="${numPos(it.grams) || 100}" min="1" step="1"/>
           <div style="padding:12px;color:var(--text-3);">g</div>
         </div>
       </div>
@@ -14633,7 +14866,7 @@ function openDishIngEditor(index) {
   }
   upd(); gramsIn.addEventListener('input', upd);
   document.getElementById('ding-save').addEventListener('click', () => {
-    it.grams = parseFloat(gramsIn.value) || it.grams;
+    it.grams = numPos(gramsIn.value) || numPos(it.grams);
     closeSheet();
     openDishEditor(_dishEditorState.id, { keepState: true });
   });
@@ -14653,7 +14886,7 @@ function openAddDishSheet(dishId) {
   const t1 = dishTotals(dish);
   const body = `
     <div class="portion-header">
-      <div class="dish-editor-emoji-btn" style="pointer-events:none;">${dish.icon || '🍽️'}</div>
+      <div class="dish-editor-emoji-btn" style="pointer-events:none;">${escV(dish.icon || '🍽️')}</div>
       <div style="flex:1;min-width:0;">
         <div class="portion-title">${escapeHtml(dish.name)}</div>
         <div class="portion-brand">${(dish.items||[]).length} ${t('dish_ingredients') || 'ingredientes'} · ${t1.kcal} kcal / ${t('dish_serving_word') || 'porción'}</div>
@@ -14725,7 +14958,7 @@ function openSaveMealAsDish(mealId) {
   const meals = todaysMeals();
   const items = meals[mealId] || [];
   if (!items.length) return;
-  const preview = items.map(i => `• ${escapeHtml(i.name)} (${i.grams}g)`).join('<br>');
+  const preview = items.map(i => `• ${escV(i.name)} (${numPos(i.grams)}g)`).join('<br>');
   const body = `
     <p style="color:var(--text-2);font-size:13px;margin-bottom:12px;">${t('save_dish_hint') || 'Guardar esta comida como un platillo reutilizable'}</p>
     <div class="dish-editor-head">
@@ -14984,7 +15217,7 @@ function renderComida() {
   MEALS.forEach(m => {
     const items = meals[m.id] || [];
     const t = calcMealTotals(items);
-    const planIts = plan ? ((plan.payload || {}).meals || {})[m.id] || [] : [];
+    const planIts = plan && Array.isArray(((plan.payload || {}).meals || {})[m.id]) ? plan.payload.meals[m.id] : [];
     const planEq = plan && eqIsPlan(plan.payload) && eqMealTotals(plan.payload.eq[m.id]).kcal ? plan.payload.eq[m.id] : null;
     const grp = document.createElement('div');
     grp.className = 'meal-group mc' + (items.length ? '' : ' mc-none');
@@ -15050,7 +15283,7 @@ function renderComida() {
         ${foodThumbHtml(it, 'meal-item-img')}
         <div class="meal-item-info">
           <div class="meal-item-name">${escapeHtml(it.name || 'Alimento')}</div>
-          <div class="meal-item-meta">${it.portion ? escapeHtml(it.portion) : it.grams + 'g'}${it.brand ? ' · ' + escapeHtml(it.brand) : ''} · P${mm.protein} C${mm.carbs} G${mm.fat}</div>
+          <div class="meal-item-meta">${it.portion ? escV(it.portion) : numPos(it.grams) + 'g'}${it.brand ? ' · ' + escV(it.brand) : ''} · P${mm.protein} C${mm.carbs} G${mm.fat}</div>
         </div>
         <div class="meal-item-kcal">${mm.kcal}</div>`;
       li.addEventListener('click', () => { if (li._dragged) return; openPortionEditor(it, m.id, i); });
@@ -15376,7 +15609,7 @@ function openGymGroupEditor(id) {
   if (g) g.items.forEach(it => { sel[it.rid] = it.dows; });
   else { const s = gymSchedule(); Object.keys(s).forEach(d => { if (gymRoutineById(s[d])) (sel[s[d]] = sel[s[d]] || []).push(+d); }); }
   const wasAct = !!(g && gymGroupActive(g)), fromWeek = !g && Object.keys(sel).length > 0;
-  const rows = rs.slice().sort((a, b) => (sel[b.id] != null) - (sel[a.id] != null)).map(r => ({ id: r.id, name: r.name, sub: `<span translate="no">${r.exercises.length}</span> <span>${r.exercises.length === 1 ? 'ejercicio' : 'ejercicios'}</span>${r.assigned && r.assigned.by ? ` · <span translate="no">${escapeHtml(r.assigned.by)}</span>` : ''}` }));
+  const rows = rs.slice().sort((a, b) => (sel[b.id] != null) - (sel[a.id] != null)).map(r => ({ id: r.id, name: r.name, sub: `<span translate="no">${arrLen(r.exercises)}</span> <span>${r.exercises.length === 1 ? 'ejercicio' : 'ejercicios'}</span>${r.assigned && r.assigned.by ? ` · <span translate="no">${escapeHtml(r.assigned.by)}</span>` : ''}` }));
   openSheet(g ? t('Editar grupo') : t('Nuevo grupo'), `
     <label class="auth-field"><span>Nombre del grupo</span><input class="auth-in" id="gg-name" maxlength="50" value="${escapeHtml(g ? g.name : '')}" placeholder="${escapeHtml(t('Ej. Semana A, Fase 1, Volumen'))}"></label>
     <div class="sp-sub" style="margin:2px 0 10px;">${fromWeek ? 'Empieza con tu semana de ahora. Agrega o quita rutinas y marca sus días.' : 'Marca las rutinas del grupo y los días de cada una. Los días son opcionales.'}</div>
@@ -15514,7 +15747,7 @@ function gymPhotoVar(r, hero) {
 function gymMediaHtml(ex, size, sport) {
   const G = ` data-g="${gymExGroup(ex)}"`;
   const st = `width:${size}px;height:${size}px;`;
-  if (ex.photo) return `<img class="gym-media"${G} src="${ex.photo}" style="${st}" alt="">`;
+  if (ex.photo) return `<img class="gym-media"${G} src="${escapeHtml(ex.photo)}" style="${st}" alt="">`;
   const id = sport ? ex.dbId : gymAutoDbId(ex), fr = id ? gymDbFrames(id) : [];
   if (fr.length) return `<img class="gym-media gym-anim"${G} src="${fr[0]}" data-frames="${fr.join('|')}" style="${st}" alt="" loading="lazy" onerror="this.classList.add('gym-media-err')">`;
   // Sin base todavía: queda marcada para completarse cuando cargue
@@ -15945,15 +16178,15 @@ function renderGym() {
   const bys = [...new Set(routines.map(r => r.assigned ? (r.assigned.by || '') : '-'))], oneBy = bys.length === 1 && bys[0] !== '-' ? bys[0] : null;
   const row = r => {
     const days = order.filter(d => sched[String(d)] === r.id).map(d => dows[d]).join(', ');
-    return `<div class="gym-routine ph" style="${gymPhotoVar(r)}" data-gym-open="${r.id}">
+    return `<div class="gym-routine ph" style="${gymPhotoVar(r)}" data-gym-open="${escapeHtml(r.id)}">
       ${gymMediaHtml(r.exercises[0] || {}, 44, gymIsSport(r))}
       <div class="gym-routine-body">
         <div class="gym-routine-name">${escapeHtml(r.name)}</div>${gymGroupChips(r, 2)}
-        <div class="gym-routine-meta">${r.exercises.length} ejercicios${days ? ' · ' + escapeHtml(days) : ''}${r.assigned && !oneBy ? ` · <span translate="no">${escapeHtml(r.assigned.by || '')}</span>` : ''}</div>
+        <div class="gym-routine-meta">${arrLen(r.exercises)} ejercicios${days ? ' · ' + escapeHtml(days) : ''}${r.assigned && !oneBy ? ` · <span translate="no">${escapeHtml(r.assigned.by || '')}</span>` : ''}</div>
         ${r.assigned && r.assigned.until ? `<div class="gym-routine-meta asg-until">${asgUntilText(r.assigned.until)}</div>` : ''}
         ${GYM_CLS.some(([k]) => (r.meta || {})[k]) ? `<div class="gym-routine-meta gym-cls" translate="no">${GYM_CLS.map(([k]) => (r.meta || {})[k]).filter(Boolean).map(escapeHtml).join(' · ')}</div>` : ''}
       </div>
-      ${lock ? '' : `<button class="gym-icon-btn" data-gym-edit="${r.id}" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>`}
+      ${lock ? '' : `<button class="gym-icon-btn" data-gym-edit="${escapeHtml(r.id)}" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>`}
     </div>`;
   };
   // Con grupos, las rutinas salen dentro de su grupo (el que está en uso, abierto) y las demás en «Sin grupo»
@@ -16102,7 +16335,7 @@ function gymPickRoutine(title, cb, allowRest) {
   const rs = gymShownRoutines();
   const body = `<div class="gym-pick">
     ${allowRest ? '<div class="gym-pick-item" data-pick=""><b>Descanso</b></div>' : ''}
-    ${rs.map(r => `<div class="gym-pick-item" data-pick="${r.id}"><b>${escapeHtml(r.name)}</b><span>${r.exercises.length} ejercicios${r.meta && r.meta.musculos ? ' · ' + escapeHtml(r.meta.musculos) : ''}</span></div>`).join('')}
+    ${rs.map(r => `<div class="gym-pick-item" data-pick="${escapeHtml(r.id)}"><b>${escapeHtml(r.name)}</b><span>${arrLen(r.exercises)} ejercicios${r.meta && r.meta.musculos ? ' · ' + escapeHtml(r.meta.musculos) : ''}</span></div>`).join('')}
     ${rs.length ? '' : '<div class="empty">Aún no tienes rutinas.</div>'}
   </div>`;
   openSheet(title, body);
@@ -16152,11 +16385,11 @@ function openGymWorkout(routineId, dateKey, focusId) {
     const rec = i => (sw ? null : gymRecLoad(exOrig, i));
     // Abierto y con foto: la imagen va grande debajo del nombre (tocarla la abre a pantalla completa)
     const heroId = sportR ? ex.dbId : gymAutoDbId(ex), heroFr = isOpen && !ex.photo && heroId ? gymDbFrames(heroId) : [];
-    const hero = isOpen && (ex.photo || heroFr.length) ? `<button class="gym-ex-hero" ${sw ? `data-gym-zoom="${ex.id}"` : `data-gym-info="${ex.id}"`} aria-label="Ver instrucciones">
-        ${ex.photo ? `<img src="${ex.photo}" alt="">` : `<img class="gym-anim" src="${heroFr[0]}" data-frames="${heroFr.join('|')}" alt="" onerror="this.closest('.gym-ex-hero').style.display='none'">`}
+    const hero = isOpen && (ex.photo || heroFr.length) ? `<button class="gym-ex-hero" ${sw ? `data-gym-zoom="${escapeHtml(ex.id)}"` : `data-gym-info="${escapeHtml(ex.id)}"`} aria-label="Ver instrucciones">
+        ${ex.photo ? `<img src="${escapeHtml(ex.photo)}" alt="">` : `<img class="gym-anim" src="${heroFr[0]}" data-frames="${heroFr.join('|')}" alt="" onerror="this.closest('.gym-ex-hero').style.display='none'">`}
         ${sw ? '' : '<span class="gym-hero-zoom gym-hero-info"><span>Ver instrucciones</span></span>'}</button>` : '';
-    const head = `<div class="gym-ex-head${hero ? ' has-hero' : ''}" data-gym-toggle="${ex.id}">
-        ${hero ? '' : `<div class="gym-ex-media"${sw ? '' : ` data-gym-info="${ex.id}"`}>${gymMediaHtml(ex, isOpen ? 64 : 56, sportR)}</div>`}
+    const head = `<div class="gym-ex-head${hero ? ' has-hero' : ''}" data-gym-toggle="${escapeHtml(ex.id)}">
+        ${hero ? '' : `<div class="gym-ex-media"${sw ? '' : ` data-gym-info="${escapeHtml(ex.id)}"`}>${gymMediaHtml(ex, isOpen ? 64 : 56, sportR)}</div>`}
         <div class="gym-ex-body">
           <div class="gym-ex-name">${escapeHtml(ex.name)}</div>
           ${sw ? `<div class="gym-ex-swapped">⇄ <span>en lugar de</span> ${escapeHtml(exOrig.name)}</div>` : ''}
@@ -16165,60 +16398,60 @@ function openGymWorkout(routineId, dateKey, focusId) {
         </div>
         <div class="gym-ex-state${complete ? ' ok' : ''}">${complete ? '✓' : `${done}/${n}`}</div>
       </div>`;
-    if (typeof modOn === 'function' && modOn('gymSimple')) return `<div class="gym-ex simple${complete ? ' complete' : ''}" data-g="${gymExGroup(ex)}" data-ex-card="${ex.id}"><div class="gym-ex-head">
-        <div class="gym-ex-media" data-gym-info="${ex.id}">${gymMediaHtml(ex, 56)}</div>
+    if (typeof modOn === 'function' && modOn('gymSimple')) return `<div class="gym-ex simple${complete ? ' complete' : ''}" data-g="${gymExGroup(ex)}" data-ex-card="${escapeHtml(ex.id)}"><div class="gym-ex-head">
+        <div class="gym-ex-media" data-gym-info="${escapeHtml(ex.id)}">${gymMediaHtml(ex, 56)}</div>
         <div class="gym-ex-body"><div class="gym-ex-name">${escapeHtml(ex.name)}</div><div class="gym-ex-sets">${escapeHtml(gymSetsText(ex.sets))}</div></div>
-        <button class="gym-quick${complete ? ' on' : ''}" data-gym-quick="${ex.id}" aria-label="Hecho">✓</button></div></div>`;
-    if (!isOpen) return `<div class="gym-ex${complete ? ' complete' : ''}" data-ex-card="${ex.id}">${head}</div>`;
+        <button class="gym-quick${complete ? ' on' : ''}" data-gym-quick="${escapeHtml(ex.id)}" aria-label="Hecho">✓</button></div></div>`;
+    if (!isOpen) return `<div class="gym-ex${complete ? ' complete' : ''}" data-ex-card="${escapeHtml(ex.id)}">${head}</div>`;
     const timed = !sportR && gymIsTimed(ex);
     const rows = Array.from({ length: n }, (_, i) => {
       const s = cur[i] || {};
       const prev = last && last.sets[i];
       // Comentario de la serie: se escribe al tocar el número de la serie; si hay, se ve debajo
-      const noteIn = `<div class="set-note-ed"><input class="field-input" data-set-note="${ex.id}:${i}" maxlength="200" value="${escapeHtml(s.note || '')}" placeholder="Comentario de esta serie (opcional)"></div>`;
-      const noteView = s.note && String(s.note).trim() ? `<button class="set-note" data-set-tags="${ex.id}:${i}"><span>Nota</span> <span translate="no">${escapeHtml(String(s.note).trim())}</span></button>` : '';
-      if (sportR) return `<div class="gym-set${s.done ? ' done' : ''}" data-ex="${ex.id}" data-i="${i}">
-        <button class="gym-set-target" data-set-tags="${ex.id}:${i}" aria-label="Comentario de la serie"><b>${i + 1}</b><small translate="no">${i < base ? escapeHtml(gymSetRepsForIndex(ex, i)) : '+'}</small></button>
+      const noteIn = `<div class="set-note-ed"><input class="field-input" data-set-note="${escapeHtml(ex.id)}:${i}" maxlength="200" value="${escapeHtml(s.note || '')}" placeholder="Comentario de esta serie (opcional)"></div>`;
+      const noteView = s.note && String(s.note).trim() ? `<button class="set-note" data-set-tags="${escapeHtml(ex.id)}:${i}"><span>Nota</span> <span translate="no">${escapeHtml(String(s.note).trim())}</span></button>` : '';
+      if (sportR) return `<div class="gym-set${s.done ? ' done' : ''}" data-ex="${escapeHtml(ex.id)}" data-i="${i}">
+        <button class="gym-set-target" data-set-tags="${escapeHtml(ex.id)}:${i}" aria-label="Comentario de la serie"><b>${i + 1}</b><small translate="no">${i < base ? escapeHtml(gymSetRepsForIndex(ex, i)) : '+'}</small></button>
         <input class="gym-in" inputmode="text" data-f="time" value="${escapeHtml(s.time || '')}" placeholder="${prev && prev.time ? escapeHtml(prev.time) : 'mm:ss'}">
         <input class="gym-in" inputmode="decimal" data-f="reps" value="${escapeHtml(s.reps || '')}" placeholder="${escapeHtml(i < base ? String(gymSetRepsForIndex(ex, i)).split(' ')[0] : '')}">
         <input class="gym-in rir" inputmode="numeric" data-f="rpe" maxlength="2" value="${escapeHtml(s.rpe == null ? '' : s.rpe)}" placeholder="–">
         <button class="gym-check" aria-label="Hecho">✓</button>
       </div>${tagOpen === ex.id + ':' + i ? noteIn + gymSetPainHtml(ex.id, i, s, true) : noteView + gymSetPainHtml(ex.id, i, s, painAsk === ex.id + ':' + i)}`;
       const tg = (s.tags || []).filter(id => GYM_TECH_BY[id]), tOpen = tagOpen === ex.id + ':' + i;
-      if (timed) return `<div class="gym-set timed${s.done ? ' done' : ''}${tOpen ? ' tagging' : ''}" data-ex="${ex.id}" data-i="${i}">
-        <button class="gym-set-target" data-set-tags="${ex.id}:${i}" aria-label="Comentario de la serie"><b>${i + 1}</b><small translate="no">${i < base ? escapeHtml(gymSetRepsForIndex(ex, i)) : '+'}</small>${(s.note && String(s.note).trim()) || s.pain > 0 ? '' : '<span class="set-tech add">+ más</span>'}${s.pain > 0 ? `<span class="set-pain-v p${gymPainLvl(s.pain)}"><span>Dolor</span> ${s.pain}</span>` : ''}</button>
+      if (timed) return `<div class="gym-set timed${s.done ? ' done' : ''}${tOpen ? ' tagging' : ''}" data-ex="${escapeHtml(ex.id)}" data-i="${i}">
+        <button class="gym-set-target" data-set-tags="${escapeHtml(ex.id)}:${i}" aria-label="Comentario de la serie"><b>${i + 1}</b><small translate="no">${i < base ? escapeHtml(gymSetRepsForIndex(ex, i)) : '+'}</small>${(s.note && String(s.note).trim()) || s.pain > 0 ? '' : '<span class="set-tech add">+ más</span>'}${s.pain > 0 ? `<span class="set-pain-v p${gymPainLvl(s.pain)}"><span>Dolor</span> ${s.pain}</span>` : ''}</button>
         <input class="gym-in" inputmode="numeric" data-f="sec" maxlength="4" value="${escapeHtml(s.sec || '')}" placeholder="${escapeHtml(String(prev && prev.sec ? prev.sec : gymSetSec(ex, i)))}" aria-label="Segundos de la serie">
-        <button class="gym-tmr-go" data-gym-tmr="${ex.id}:${i}" aria-label="Iniciar temporizador"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Temporizador</span></button>
+        <button class="gym-tmr-go" data-gym-tmr="${escapeHtml(ex.id)}:${i}" aria-label="Iniciar temporizador"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Temporizador</span></button>
         <button class="gym-check" aria-label="Hecho">✓</button>
       </div>${tOpen ? noteIn + gymSetPainHtml(ex.id, i, s, true) : noteView + gymSetPainHtml(ex.id, i, s, painAsk === ex.id + ':' + i)}`;
-      return `<div class="gym-set${s.done ? ' done' : ''}${tOpen ? ' tagging' : ''}" data-ex="${ex.id}" data-i="${i}">
-        <button class="gym-set-target" data-set-tags="${ex.id}:${i}" aria-label="Técnica de la serie"><b>${i + 1}</b><small>${i < base ? escapeHtml(gymSetRepsForIndex(ex, i)) : '+'}</small>${tg.length ? `<span class="set-tech">${tg.map(id => gymTechIcon(id, 11)).join('')}</span>` : ''}${tg.length || (s.note && String(s.note).trim()) || s.pain > 0 ? '' : '<span class="set-tech add">+ más</span>'}${s.pain > 0 ? `<span class="set-pain-v p${gymPainLvl(s.pain)}"><span>Dolor</span> ${s.pain}</span>` : ''}</button>
+      return `<div class="gym-set${s.done ? ' done' : ''}${tOpen ? ' tagging' : ''}" data-ex="${escapeHtml(ex.id)}" data-i="${i}">
+        <button class="gym-set-target" data-set-tags="${escapeHtml(ex.id)}:${i}" aria-label="Técnica de la serie"><b>${i + 1}</b><small>${i < base ? escapeHtml(gymSetRepsForIndex(ex, i)) : '+'}</small>${tg.length ? `<span class="set-tech">${tg.map(id => gymTechIcon(id, 11)).join('')}</span>` : ''}${tg.length || (s.note && String(s.note).trim()) || s.pain > 0 ? '' : '<span class="set-tech add">+ más</span>'}${s.pain > 0 ? `<span class="set-pain-v p${gymPainLvl(s.pain)}"><span>Dolor</span> ${s.pain}</span>` : ''}</button>
         <input class="gym-in" inputmode="decimal" data-f="kg" value="${escapeHtml(gymDispW(s.kg, U))}" placeholder="${rec(i) ? escapeHtml(gymDispW(rec(i), U)) : prev && prev.kg ? escapeHtml(gymDispW(prev.kg, U)) : U}">
         <input class="gym-in" inputmode="numeric" data-f="reps" value="${escapeHtml(s.reps || '')}" placeholder="${prev && prev.reps ? escapeHtml(prev.reps) : 'reps'}">
         <input class="gym-in rir" inputmode="numeric" data-f="rir" maxlength="3" value="${escapeHtml(s.rir == null ? '' : s.rir)}" placeholder="${escapeHtml(String(ex.rir || '').split(/[-–]/)[0] || '–')}">
         <input class="gym-in tempo" inputmode="text" data-f="tempo" maxlength="12" autocomplete="off" value="${escapeHtml(s.tempo || '')}" placeholder="${escapeHtml(ex.tempo || r.tempo || 'tempo')}" aria-label="Tempo de la serie">
         <button class="gym-check" aria-label="Hecho">✓</button>
-      </div>${tOpen ? `${noteIn}<div class="set-tags-pick" data-ex="${ex.id}" data-i="${i}">${GYM_TECH.map(([id, n]) => `<button class="tech-chip${tg.includes(id) ? ' on' : ''}" data-tech="${id}">${gymTechIcon(id, 13)}<span>${n}</span></button>`).join('')}</div>${gymSetPainHtml(ex.id, i, s, true)}` : noteView + gymSetPainHtml(ex.id, i, s, painAsk === ex.id + ':' + i)}`;
+      </div>${tOpen ? `${noteIn}<div class="set-tags-pick" data-ex="${escapeHtml(ex.id)}" data-i="${i}">${GYM_TECH.map(([id, n]) => `<button class="tech-chip${tg.includes(id) ? ' on' : ''}" data-tech="${id}">${gymTechIcon(id, 13)}<span>${n}</span></button>`).join('')}</div>${gymSetPainHtml(ex.id, i, s, true)}` : noteView + gymSetPainHtml(ex.id, i, s, painAsk === ex.id + ':' + i)}`;
     }).join('');
     const tempo = ex.tempo || r.tempo;
     const best1rm = gymBestE1RM(ex.id, dateKey);
     const pr = gymRange(ex.pct1rm);
     const pctTxt = pr ? (best1rm ? `${ex.pct1rm}% ≈ ${gymFmtLoad(best1rm * pr[0] / 100, U)}${pr[1] !== pr[0] ? '–' + gymFmtLoad(best1rm * pr[1] / 100, U) : ''} ${U}` : `${ex.pct1rm}%`) : '';
-    const unitSw = `<span class="gym-unit gym-exunit" translate="no" role="group" aria-label="Unidad de este ejercicio"><button data-gym-exunit="${exOrig.id}" data-u="kg" class="${U === 'kg' ? 'on' : ''}">kg</button><button data-gym-exunit="${exOrig.id}" data-u="lb" class="${U === 'lb' ? 'on' : ''}">lb</button></span>`;
+    const unitSw = `<span class="gym-unit gym-exunit" translate="no" role="group" aria-label="Unidad de este ejercicio"><button data-gym-exunit="${escV(exOrig.id)}" data-u="kg" class="${U === 'kg' ? 'on' : ''}">kg</button><button data-gym-exunit="${escV(exOrig.id)}" data-u="lb" class="${U === 'lb' ? 'on' : ''}">lb</button></span>`;
     // Tempo: todos los ejercicios lo tienen; se toca para escribirlo o cambiarlo y queda en la rutina
     const tempoChip = tempoEd === exOrig.id
-      ? `<span class="gym-tempo-ed"><b>Tempo</b><input class="gym-tempo-in" data-gym-tempo-in="${exOrig.id}" value="${escapeHtml(exOrig.tempo || '')}" placeholder="${escapeHtml(r.tempo || '3-1-2')}" maxlength="12" autocomplete="off"><button class="gym-tempo-ok" data-gym-tempo-ok="${exOrig.id}">Listo</button></span>`
-      : `<button class="gym-chip gym-tempo${tempo ? '' : ' unset'}" data-gym-tempo="${exOrig.id}"><b>Tempo</b> ${tempo ? escapeHtml(tempo) : '+'}</button>`;
+      ? `<span class="gym-tempo-ed"><b>Tempo</b><input class="gym-tempo-in" data-gym-tempo-in="${escV(exOrig.id)}" value="${escapeHtml(exOrig.tempo || '')}" placeholder="${escapeHtml(r.tempo || '3-1-2')}" maxlength="12" autocomplete="off"><button class="gym-tempo-ok" data-gym-tempo-ok="${escV(exOrig.id)}">Listo</button></span>`
+      : `<button class="gym-chip gym-tempo${tempo ? '' : ' unset'}" data-gym-tempo="${escV(exOrig.id)}"><b>Tempo</b> ${tempo ? escapeHtml(tempo) : '+'}</button>`;
     const extra = sportR || timed ? [chip('Descanso', ex.rest)].join('') : [unitSw, chip('%1RM', pctTxt), tempoChip, chip('Descanso', ex.rest), best1rm ? chip('1RM est.', gymFmtLoad(best1rm, U) + ' ' + U) : ''].join('');
     const adv = sw || sportR || timed ? null : gymAdvice(r, ex, dateKey);
     const advHtml = adv ? `<div class="gym-adv ${adv.kind}"><b>${adv.title}</b> <span>${escapeHtml(adv.text)}</span></div>` : '';
     const ef = (lg.exFeel && lg.exFeel[ex.id]) || {};
     const feelHtml = done ? `<div class="gym-exfeel">${gymScaleHtml('pain', ex.id, ef.pain)}${gymScaleHtml('rpe', ex.id, ef.rpe)}</div>` : '';
     const swapBtn = sportR ? '' : sw
-      ? `<button class="gym-swap-btn" data-gym-unswap="${ex.id}">↺ Volver al original</button>`
-      : `<button class="gym-swap-btn" data-gym-swap="${ex.id}">⇄ Reemplazar ejercicio</button>`;
+      ? `<button class="gym-swap-btn" data-gym-unswap="${escapeHtml(ex.id)}">↺ Volver al original</button>`
+      : `<button class="gym-swap-btn" data-gym-swap="${escapeHtml(ex.id)}">⇄ Reemplazar ejercicio</button>`;
     const lastTxt = last && timed ? `<div class="gym-last"><span>Última vez</span> · ${escapeHtml(fmtD.format(new Date(last.date + 'T00:00:00')))}: <span translate="no">${escapeHtml(last.sets.filter(s => s.sec).map(s => gymFmtSec(s.sec)).join('  '))}</span></div>` : last && sportR ? `<div class="gym-last"><span>Última vez</span> · ${escapeHtml(fmtD.format(new Date(last.date + 'T00:00:00')))}: ${escapeHtml(last.sets.filter(s => s.time || s.reps).map(s => [s.reps, s.time].filter(Boolean).join(' en ')).join('  '))}</div>` : last ? `<div class="gym-last"><span>Última vez</span> · ${escapeHtml(fmtD.format(new Date(last.date + 'T00:00:00')))}: ${escapeHtml(last.sets.filter(s => s.kg || s.reps).map(s => `${gymDispW(s.kg, U) || '?'}×${s.reps || '?'}${s.rir !== undefined && s.rir !== '' ? ' @' + s.rir : ''}${s.tempo ? ' · ' + s.tempo : ''}`).join('  '))} ${U}</div>` : '';
-    return `<div class="gym-ex open${complete ? ' complete' : ''}" data-g="${gymExGroup(ex)}" data-ex-card="${ex.id}">${head}${hero}
+    return `<div class="gym-ex open${complete ? ' complete' : ''}" data-g="${gymExGroup(ex)}" data-ex-card="${escapeHtml(ex.id)}">${head}${hero}
       ${extra ? `<div class="gym-chips">${extra}</div>` : ''}
       ${tempoEd === exOrig.id ? '<div class="gym-tempo-hint">Segundos al bajar · pausa · al subir. Ej. 3-1-2. Vacío para quitarlo.</div>' : ''}
       ${ex.notes ? `<div class="gym-ex-notes">${escapeHtml(ex.notes)}</div>` : ''}
@@ -16226,11 +16459,11 @@ function openGymWorkout(routineId, dateKey, focusId) {
       ${advHtml}
       ${lastTxt}
       <div class="gym-sets"><div class="gym-set gym-set-h${timed ? ' timed' : ''}">${timed ? '<div>Serie</div><div>Segundos</div><div class="tm">5 s para acomodarte</div><div>Hecho</div>' : sportR ? '<div>Serie</div><div>Tiempo</div><div>Dist./reps</div><div translate="no">RPE</div><div>Hecho</div>' : `<div>Serie</div><div translate="no">${U}</div><div>Reps</div><div translate="no">RIR</div><div>Tempo</div><div>Hecho</div>`}</div>${rows}</div>
-      <div class="gym-setbtns"><button class="gym-addset" data-gym-addset="${ex.id}">+ Agregar serie</button>${cur.length > base ? `<button class="gym-addset rm" data-gym-rmset="${ex.id}">Quitar serie</button>` : ''}</div>
+      <div class="gym-setbtns"><button class="gym-addset" data-gym-addset="${escapeHtml(ex.id)}">+ Agregar serie</button>${cur.length > base ? `<button class="gym-addset rm" data-gym-rmset="${escapeHtml(ex.id)}">Quitar serie</button>` : ''}</div>
       ${sportR || timed ? '<div class="gym-set-hint">Toca el número de una serie para dejarle un comentario.</div>' : ''}
       ${(lg.exNote || {})[ex.id] || exNoteEd === ex.id
-        ? `<textarea class="field-input gym-ex-note" data-ex-note="${ex.id}" rows="2" maxlength="300" placeholder="Comentario del ejercicio (opcional): algo que haga falta explicar">${escapeHtml((lg.exNote || {})[ex.id] || '')}</textarea>`
-        : `<button class="gym-ex-note-add" data-ex-note-open="${ex.id}">+ Comentario del ejercicio</button>`}
+        ? `<textarea class="field-input gym-ex-note" data-ex-note="${escapeHtml(ex.id)}" rows="2" maxlength="300" placeholder="Comentario del ejercicio (opcional): algo que haga falta explicar">${escapeHtml((lg.exNote || {})[ex.id] || '')}</textarea>`
+        : `<button class="gym-ex-note-add" data-ex-note-open="${escapeHtml(ex.id)}">+ Comentario del ejercicio</button>`}
       ${feelHtml}
       ${swapBtn}
     </div>`;
@@ -16253,7 +16486,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
     const rs = restDefault, restTxt = Math.floor(rs / 60) + ':' + String(rs % 60).padStart(2, '0');
     const doneSets = r.exercises.reduce((a, ex) => a + exDoneCount(ex), 0);
     const body = groups.map(g => {
-      const head = g.circuit != null && g.items.length > 1 ? `<div class="gym-circ">${GYM_GROUP_IC}<span>${gymGroupName(g.items.length)}</span> <span translate="no">${g.circuit}</span> · <span>sin descanso entre ejercicios</span></div>` : '';
+      const head = g.circuit != null && g.items.length > 1 ? `<div class="gym-circ">${GYM_GROUP_IC}<span>${gymGroupName(g.items.length)}</span> <span translate="no">${escV(g.circuit)}</span> · <span>sin descanso entre ejercicios</span></div>` : '';
       return `<div class="gym-group${g.items.length > 1 ? ' multi' : ''}">${head}${g.items.map(exCard).join('')}</div>`;
     }).join('');
     const sb = document.getElementById('sheet-body');
@@ -16320,7 +16553,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
       if (ev.target.closest('[data-gym-info]') && h.closest('.gym-ex.open')) return;
       openId = openId === h.dataset.gymToggle ? null : h.dataset.gymToggle;
       draw();
-      const card = sb.querySelector(`[data-ex-card="${h.dataset.gymToggle}"]`);
+      const card = sb.querySelector(`[data-ex-card="${CSS.escape(String(h.dataset.gymToggle))}"]`);
       if (card && openId) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }));
     sb.querySelectorAll('.gym-ex.open [data-gym-info]').forEach(m2 => m2.addEventListener('click', ev => { ev.stopPropagation(); zoomOrInfo(m2); }));
@@ -16427,14 +16660,14 @@ function openGymWorkout(routineId, dateKey, focusId) {
     }));
     sb.querySelectorAll('[data-ex-note-open]').forEach(b => b.addEventListener('click', () => {
       exNoteEd = b.dataset.exNoteOpen; draw();
-      const ta = sb.querySelector(`[data-ex-note="${exNoteEd}"]`); if (ta) ta.focus();
+      const ta = sb.querySelector(`[data-ex-note="${CSS.escape(String(exNoteEd))}"]`); if (ta) ta.focus();
     }));
     sb.querySelectorAll('[data-gym-tempo]').forEach(b => b.addEventListener('click', () => {
       tempoEd = b.dataset.gymTempo; openId = tempoEd; draw();
       const inp = sb.querySelector('[data-gym-tempo-in]'); if (inp) { inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} }
     }));
     const tempoSave = id => {
-      const inp = sb.querySelector(`[data-gym-tempo-in="${id}"]`);
+      const inp = sb.querySelector(`[data-gym-tempo-in="${CSS.escape(String(id))}"]`);
       const v = inp ? inp.value.replace(/\s*[–—/,:]\s*|\s+/g, '-').replace(/[^0-9xX-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 12) : '';
       const ex = r.exercises.find(e => e.id === id);
       tempoEd = null;
@@ -16468,7 +16701,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
       const sw = lg.swap && lg.swap[exId];
       gymSetTimer(sw ? sw.name : ex.name, secs, got => {
         setVal(exId, i, 'sec', String(got));
-        const row2 = sb.querySelector(`.gym-set[data-ex="${exId}"][data-i="${i}"]`);
+        const row2 = sb.querySelector(`.gym-set[data-ex="${CSS.escape(String(exId))}"][data-i="${i}"]`);
         const in2 = row2 && row2.querySelector('[data-f="sec"]'); if (in2) in2.value = got;
         if (!((lg.ex[exId] || [])[i] || {}).done) { const c = row2 && row2.querySelector('.gym-check'); if (c) c.click(); else { setVal(exId, i, 'done', true); draw(); } }
         else draw();
@@ -16562,7 +16795,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
   document.getElementById('sheet-body').scrollTop = 0;
   draw();
   if (focusId) {
-    const card = document.querySelector(`[data-ex-card="${focusId}"]`);
+    const card = document.querySelector(`[data-ex-card="${CSS.escape(String(focusId))}"]`);
     const sb = document.getElementById('sheet-body');
     const bar = sb && sb.querySelector('.gym-wo-bar');
     if (card && sb) sb.scrollTop += card.getBoundingClientRect().top - sb.getBoundingClientRect().top - (bar ? bar.offsetHeight : 0) - 12;
@@ -17000,7 +17233,7 @@ async function spDaySummary(l, dk, mode, o) {
     const get = async q => { try { const r = await sbFetch('/rest/v1/user_docs?select=key,sub,value&user_id=eq.' + encodeURIComponent(clientId) + q + '&limit=2000'); return r.ok ? await r.json() : []; } catch (e) { return []; } };
     // Todo lo de los últimos 60 días y, para comparar y detectar récords, los entrenamientos de hasta un año
     const [rows, older] = await Promise.all([get('&or=(sub.eq.,and(sub.gte.' + from + ',sub.lte.' + keyDate() + '))'), get('&key=eq.gym_logs&sub=gte.' + old + '&sub=lt.' + from)]);
-    D = {}; rows.concat(Array.isArray(older) ? older : []).forEach(x => { if (!x || x.value === null) return; if (x.sub) (D[x.key] = D[x.key] || {})[x.sub] = x.value; else D[x.key] = x.value; });
+    D = {}; sanDocs((Array.isArray(rows) ? rows : []).concat(Array.isArray(older) ? older : [])).forEach(x => { if (!x || x.value === null) return; if (x.sub) (D[x.key] = D[x.key] || {})[x.sub] = x.value; else D[x.key] = x.value; });
     _spDay = { id: clientId, D, to: keyDate(), at: Date.now() };
   }
   if (!document.getElementById('sheet').classList.contains('show')) return;
@@ -17090,7 +17323,7 @@ function openGymExerciseInfo(routineId, exId, back) {
     openSheet(ex.name, `
       <div class="gym-info-sheet">
         <div class="gym-big-media">
-          ${ex.photo ? `<img src="${ex.photo}" alt="">` : ''}
+          ${ex.photo ? `<img src="${escapeHtml(ex.photo)}" alt="">` : ''}
           ${fr.length ? `<img class="gym-anim" src="${fr[0]}" data-frames="${fr.join('|')}" alt="">` : ''}
           ${!ex.photo && !fr.length ? '<div class="empty">Sin imagen</div>' : ''}
         </div>
@@ -17261,7 +17494,7 @@ function gymScaleHtml(kind, exId, val) {
   const label = kind === 'pain' ? (exId ? 'Dolor del ejercicio (NPRS)' : 'Dolor (NPRS)') : (exId ? 'Esfuerzo del ejercicio (RPE)' : 'Esfuerzo (RPE)');
   const btns = Array.from({ length: 11 }, (_, i) => {
     const cls = kind === 'pain' ? (i === 0 ? 'p0' : i <= 3 ? 'p1' : i <= 6 ? 'p2' : 'p3') : (i <= 4 ? 'r1' : i <= 7 ? 'r2' : 'r3');
-    return `<button class="gym-sc ${cls}${val === i ? ' on' : ''}" data-sc="${kind}" data-ex="${exId || ''}" data-v="${i}">${i}</button>`;
+    return `<button class="gym-sc ${cls}${val === i ? ' on' : ''}" data-sc="${kind}" data-ex="${escV(exId)}" data-v="${i}">${i}</button>`;
   }).join('');
   return `<div class="gym-scale"><div class="gym-scale-l">${label}</div><div class="gym-scale-b">${btns}</div></div>`;
 }
@@ -17271,7 +17504,7 @@ function gymSetPainHtml(exId, i, s, open) {
   const v = s.pain == null ? null : +s.pain;
   const warn = v >= 7 ? `<div class="set-pain-warn"><b>Dolor alto en esta serie.</b> <span>Baja la carga o detén el ejercicio, y coméntalo con tu especialista.</span></div>` : '';
   if (!open) return warn;
-  const btns = Array.from({ length: 11 }, (_, n) => `<button class="gym-sc p${gymPainLvl(n)}${v === n ? ' on' : ''}" data-set-pain="${exId}:${i}" data-v="${n}">${n}</button>`).join('');
+  const btns = Array.from({ length: 11 }, (_, n) => `<button class="gym-sc p${gymPainLvl(n)}${v === n ? ' on' : ''}" data-set-pain="${escapeHtml(exId)}:${i}" data-v="${n}">${n}</button>`).join('');
   return `<div class="set-pain"><div class="set-pain-h"><span>Dolor en la serie <b>${i + 1}</b></span><small>${v == null ? '0 = sin dolor · 10 = el peor' : escapeHtml(gymPainLabel(v))}</small>${s.done && v == null ? '<button class="set-pain-x" data-set-pain-x="1">Ahora no</button>' : ''}</div><div class="gym-scale-b">${btns}</div></div>${warn}`;
 }
 function gymPainLabel(v) { return v == null ? '' : v === 0 ? 'Sin dolor' : v <= 3 ? 'Leve' : v <= 6 ? 'Moderado' : 'Severo'; }
@@ -17673,28 +17906,28 @@ function gymDrawEditor(isNew) {
   const dows = GYM_DOW();
   const order = [1, 2, 3, 4, 5, 6, 0];
   const exRows = e.exercises.map((ex, i) => ex.id !== e._open ? `
-    <div class="ge-ex ge-mini" data-id="${ex.id}" data-ge-open="${ex.id}">
+    <div class="ge-ex ge-mini" data-id="${escapeHtml(ex.id)}" data-ge-open="${escapeHtml(ex.id)}">
       ${gymMediaHtml(ex, 40)}
       <div class="ge-mini-body">
-        <div class="ge-mini-name">${ex.circuit != null ? `<span class="ge-circ">${ex.circuit}</span>` : ''}${escapeHtml(ex.name || '—')}</div>
+        <div class="ge-mini-name">${ex.circuit != null ? `<span class="ge-circ">${escV(ex.circuit)}</span>` : ''}${escapeHtml(ex.name || '—')}</div>
         <div class="ge-mini-meta">${escapeHtml(gymSetsText(ex.sets) || '—')}${(ex.tech || []).length ? ' · ' + escapeHtml(gymTechText(ex.tech)) : ''}${ex.rir ? ' · RIR ' + escapeHtml(ex.rir) : ''}${ex.rpe ? ' · RPE ' + escapeHtml(ex.rpe) : ''}${ex.loads && ex.loads.length ? ' · ' + escapeHtml(gymLoadsText(ex)) + ' ' + gymUnitOf(ex) : ''}</div>
       </div>
       <div class="gym-routine-chev">›</div>
     </div>` : `
-    <div class="ge-ex" data-id="${ex.id}">
+    <div class="ge-ex" data-id="${escapeHtml(ex.id)}">
       <div class="ge-ex-top">
-        <div class="ge-ex-media" data-ge-link="${ex.id}">${gymMediaHtml(ex, 52)}</div>
+        <div class="ge-ex-media" data-ge-link="${escapeHtml(ex.id)}">${gymMediaHtml(ex, 52)}</div>
         <input class="field-input" data-f="name" value="${escapeHtml(ex.name)}" placeholder="Nombre del ejercicio">
       </div>
       <div class="ge-grid">
-        <label><span>Circuito</span><input class="field-input" data-f="circuit" inputmode="numeric" value="${ex.circuit == null ? '' : ex.circuit}"></label>
+        <label><span>Circuito</span><input class="field-input" data-f="circuit" inputmode="numeric" value="${escV(ex.circuit)}"></label>
         <label class="ge-wide"><span>${gymIsSport(e) ? 'Series × distancia o tiempo' : 'Series × reps'}</span><input class="field-input" data-f="sets" value="${escapeHtml(gymSetsText(ex.sets).replace(/ · /g, ', ').replace(/×/g, 'x'))}" placeholder="${gymIsSport(e) ? '8x400 m, 1x10 min' : '2x10-15, 1x15-20'}"></label>
         <label><span>RIR</span><input class="field-input" data-f="rir" value="${escapeHtml(ex.rir || '')}"></label>
         <label><span>RPE</span><input class="field-input" data-f="rpe" value="${escapeHtml(ex.rpe || '')}"></label>
         <label><span>%1RM</span><input class="field-input" data-f="pct1rm" inputmode="numeric" value="${escapeHtml(ex.pct1rm || '')}" placeholder="70-75"></label>
         <label><span>Tempo</span><input class="field-input" data-f="tempo" value="${escapeHtml(ex.tempo || '')}" placeholder="${escapeHtml(e.tempo || '3-1-2')}"></label>
         <label><span>Descanso</span><input class="field-input" data-f="rest" value="${escapeHtml(ex.rest || '')}" placeholder="90 s"></label>
-        <label><span>Unidad</span><select class="field-input" data-f="unit" data-ge-unit="${ex.id}"><option value="kg"${gymUnitOf(ex) === 'kg' ? ' selected' : ''}>kg</option><option value="lb"${gymUnitOf(ex) === 'lb' ? ' selected' : ''}>lb</option></select></label>
+        <label><span>Unidad</span><select class="field-input" data-f="unit" data-ge-unit="${escapeHtml(ex.id)}"><option value="kg"${gymUnitOf(ex) === 'kg' ? ' selected' : ''}>kg</option><option value="lb"${gymUnitOf(ex) === 'lb' ? ' selected' : ''}>lb</option></select></label>
         <label class="ge-full"><span>Carga recomendada por serie</span><input class="field-input" data-f="loads" value="${escapeHtml(gymLoadsText(ex))}" placeholder="${gymUnitOf(ex) === 'lb' ? '135, 135, 145' : '60, 60, 62.5'} (${gymUnitOf(ex)})"></label>
         <label class="ge-full"><span>Notas</span><input class="field-input" data-f="notes" value="${escapeHtml(ex.notes || '')}"></label>
         <div class="ge-full"><span class="ge-lbl">Técnicas</span><div class="ge-tech">${GYM_TECH.map(([id, n]) => `<button type="button" class="tech-chip${(ex.tech || []).includes(id) ? ' on' : ''}" data-ge-tech="${id}">${gymTechIcon(id, 13)}<span>${n}</span></button>`).join('')}</div></div>
@@ -17703,7 +17936,7 @@ function gymDrawEditor(isNew) {
       <div class="ge-ex-btns">
         <button class="food-edit-btn" data-ge-mv="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''}>↑</button>
         <button class="food-edit-btn" data-ge-mv="${i}" data-d="1" ${i === e.exercises.length - 1 ? 'disabled' : ''}>↓</button>
-        <button class="food-edit-btn" data-ge-link="${ex.id}">${gymAutoDbId(ex) ? 'Cambiar imagen' : 'Vincular'}</button>
+        <button class="food-edit-btn" data-ge-link="${escapeHtml(ex.id)}">${gymAutoDbId(ex) ? 'Cambiar imagen' : 'Vincular'}</button>
         <button class="food-edit-btn ge-del" data-ge-del="${i}">Quitar</button>
         <button class="food-edit-btn ge-done" data-ge-close="1">Listo</button>
       </div>
@@ -17810,7 +18043,7 @@ function gymDrawEditor(isNew) {
   }));
   sb.querySelectorAll('[data-ge-open]').forEach(r => r.addEventListener('click', () => {
     gymEditorSync(); _gymEdit._open = r.dataset.geOpen; gymDrawEditor(isNew);
-    const el = document.querySelector(`.ge-ex[data-id="${r.dataset.geOpen}"]`);
+    const el = document.querySelector(`.ge-ex[data-id="${CSS.escape(r.dataset.geOpen)}"]`);
     if (el) el.scrollIntoView({ block: 'nearest' });
   }));
   sb.querySelectorAll('[data-ge-tech]').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')));
@@ -18942,7 +19175,8 @@ function importFoodsFromJson(raw) {
   foods.forEach(f => {
     if (!f || typeof f.n !== 'string' || !f.n.trim() || !f.per100g || !(+f.per100g.kcal > 0)) { skipped++; return; }
     const clean = {
-      id: (typeof f.id === 'string' && f.id.startsWith('cf_')) ? f.id : ('cf_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)),
+      // El id del archivo solo vale si tiene la forma de los que genera la app; si no, uno nuevo
+      id: (typeof f.id === 'string' && /^cf_[a-z0-9]+$/.test(f.id)) ? f.id : ('cf_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)),
       n: f.n.trim().slice(0, 80),
       brand: (f.brand || '').toString().slice(0, 60),
       cat: (f.cat && FOOD_CATS[f.cat]) ? f.cat : (classifyFoodName(f.n) || null),
@@ -18974,7 +19208,9 @@ function openFoodEditor(existing, opts) {
   const isNew = !existing;
   const catChips = Object.keys(FOOD_CATS).map(id =>
     `<div class="chip${f.cat === id ? ' selected' : ''}" data-cat="${id}">${FOOD_CATS[id].label}</div>`).join('');
-  const num = v => (v === '' || v == null) ? '' : v;
+  const num = v => (v === '' || v == null) ? '' : escV(v);
+  // La foto va dentro de url("…") en un estilo: solo si es una dirección de imagen sin nada que la cierre
+  const fImg = /["'()\\\s<>]/.test(String(f.img || '')) ? '' : safeFoodImage(f.img);
   const body = `
     <div style="display:flex;flex-direction:column;gap:12px;">
       <div>
@@ -18988,9 +19224,9 @@ function openFoodEditor(existing, opts) {
       <div>
         <label class="fe-lbl">Foto (opcional)</label>
         <div style="display:flex;align-items:center;gap:10px;">
-          <div id="fe-photo-preview" style="width:52px;height:52px;border-radius:10px;background:var(--surface-2);background-size:cover;background-position:center;flex-shrink:0;${f.img ? `background-image:url(${f.img});` : ''}"></div>
-          <button class="btn-secondary" id="fe-photo-btn" style="flex:1;font-size:12px;">${f.img ? 'Cambiar foto' : '<svg class="mini-ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Añadir foto'}</button>
-          ${f.img ? '<button class="btn-secondary" id="fe-photo-del" style="font-size:12px;">Quitar</button>' : ''}
+          <div id="fe-photo-preview" style="width:52px;height:52px;border-radius:10px;background:var(--surface-2);background-size:cover;background-position:center;flex-shrink:0;${fImg ? `background-image:url(&quot;${escV(fImg)}&quot;);` : ''}"></div>
+          <button class="btn-secondary" id="fe-photo-btn" style="flex:1;font-size:12px;">${fImg ? 'Cambiar foto' : '<svg class="mini-ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Añadir foto'}</button>
+          ${fImg ? '<button class="btn-secondary" id="fe-photo-del" style="font-size:12px;">Quitar</button>' : ''}
           <input type="file" id="fe-photo-input" accept="image/*" style="display:none;"/>
         </div>
       </div>
@@ -19018,7 +19254,7 @@ function openFoodEditor(existing, opts) {
   openSheet(isNew ? 'Crear alimento' : 'Editar alimento', body);
 
   // Foto: leer, reescalar a 256px y guardar como dataURL (~15-25 KB)
-  let photoData = f.img || null;
+  let photoData = fImg || null;
   const phInput = document.getElementById('fe-photo-input');
   const phBtn = document.getElementById('fe-photo-btn');
   const phPrev = document.getElementById('fe-photo-preview');
@@ -19106,13 +19342,13 @@ function openMyFoodsList() {
   const foods = customFoods().slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
   const rows = foods.length ? foods.map(f => {
     const tint = foodTint({ name: f.n, cat: f.cat, per100g: f.per100g }, 0.14);
-    return `<div class="food-result-item" data-cfid="${f.id}" ${tint ? `style="background-image:${tint.bg};border-left:3px solid ${tint.border};"` : ''}>
+    return `<div class="food-result-item" data-cfid="${escV(f.id)}" ${tint ? `style="background-image:${tint.bg};border-left:3px solid ${tint.border};"` : ''}>
       ${foodThumbHtml({ image: f.img, name: f.n, cat: f.cat }, 'food-result-img')}
       <div class="food-result-info">
         <div class="food-result-name">${escapeHtml(f.n)} <span class="food-source-badge mine">MÍO</span></div>
         <div class="food-result-brand">${escapeHtml(f.brand || (f.cat && FOOD_CATS[f.cat] ? FOOD_CATS[f.cat].label : '—'))}</div>
       </div>
-      <div class="food-result-kcal">${f.per100g.kcal} kcal/100g</div>
+      <div class="food-result-kcal">${numPos((f.per100g || {}).kcal)} kcal/100g</div>
     </div>`;
   }).join('') : '<div class="food-loader">Aún no has creado alimentos. Crea el primero o importa los de un amigo.</div>';
   const body = `
@@ -19237,7 +19473,7 @@ function openFoodSearch(mealId) {
           <div class="food-result-brand">${escapeHtml(p.brand || '—')}</div>
         </div>
         ${p.source === 'custom' ? '<button class="food-edit-btn" title="Editar"><svg class="mini-ico" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></button>' : ''}
-        <div class="food-result-kcal">${p.per100g.kcal} kcal/100g</div>`;
+        <div class="food-result-kcal">${numPos((p.per100g || {}).kcal)} kcal/100g</div>`;
       el.addEventListener('click', () => {
         closeSheet();
         openPortionEditor({ ...p, grams: 100 }, _foodSearchMealId, -1);
@@ -19323,7 +19559,7 @@ function fitGoalInfo() {
   if (!t) {
     const k = parseInt(S.get('food_goal_kcal', 0)) || 2000;
     t = { kcal: k, protein: Math.round(k * 0.3 / 4), carbs: Math.round(k * 0.4 / 4), fat: Math.round(k * 0.3 / 9) };
-    try { const a = typeof assignedTargets === 'function' ? assignedTargets() : null; if (a && a.kcal > 0) t = { kcal: a.kcal, protein: a.protein || t.protein, carbs: a.carbs || t.carbs, fat: a.fat || t.fat }; } catch (e) {}
+    try { const a = typeof assignedTargets === 'function' ? assignedTargets() : null; if (a && numPos(a.kcal) > 0) t = { kcal: numPos(a.kcal), protein: numPos(a.protein) || t.protein, carbs: numPos(a.carbs) || t.carbs, fat: numPos(a.fat) || t.fat }; } catch (e) {}
     try { const ph = typeof phaseTargets === 'function' ? phaseTargets() : null; if (ph) t = { kcal: ph.kcal, protein: ph.protein || t.protein, carbs: ph.carbs || t.carbs, fat: ph.fat || t.fat }; } catch (e) {}
   }
   const kind = goal === 'cut' ? 'cut' : (goal === 'gain_lean' || goal === 'gain_fast') ? 'bulk' : 'maintain';
@@ -19643,7 +19879,7 @@ function nomSellos(item) {
   const packaged = item.source === 'off' || !!item.barcode;
   if (!packaged || +item.nova === 1) return null;
   if (!(kcal > 0) && !(p.sodium > 0)) return null;
-  const liquid = !!item.liquid || (item.cats || []).includes('en:beverages') || foodCatOf(item) === 'bebida';
+  const liquid = !!item.liquid || (Array.isArray(item.cats) ? item.cats : []).includes('en:beverages') || foodCatOf(item) === 'bebida';
   const sug = p.addedSugars != null ? p.addedSugars : p.sugars;
   const naMg = (p.sodium || 0) * 1000;
   const out = [];
@@ -19716,7 +19952,7 @@ function fitHtml(item, mealId, index, forMeal) {
     ${_fitAlts.map((a, i) => `<div class="fit-alt" data-fit-alt="${i}">
       <div class="fit-score sm ${a.lab.c}">${a.score}</div>
       <div class="fit-alt-body"><div class="fit-alt-n">${escapeHtml(a.item.name)}${a.item.brand ? ` <span class="fit-alt-b">${escapeHtml(a.item.brand)}</span>` : ''}</div>
-        <div class="fit-alt-m">${a.grams != null && a.grams < 300 ? `${a.item.per100g.kcal} kcal/100 g · hasta ${a.grams} g` : `${a.item.per100g.kcal} kcal/100 g · sin problema`}</div></div>
+        <div class="fit-alt-m">${a.grams != null && a.grams < 300 ? `${numPos(a.item.per100g.kcal)} kcal/100 g · hasta ${numPos(a.grams)} g` : `${numPos(a.item.per100g.kcal)} kcal/100 g · sin problema`}</div></div>
       <div class="fit-alt-c">›</div>
     </div>`).join('')}</div>` : '';
   const chip = (cls, t) => `<span class="fit-chip ${cls}">${escapeHtml(t)}</span>`;
@@ -19821,7 +20057,7 @@ function openPortionEditor(item, mealId, index) {
       <div>
         <label style="font-size:12px;color:var(--text-3);display:block;margin-bottom:6px;">Cantidad</label>
         <div class="portion-row">
-          <input type="number" class="portion-input" id="portion-grams" inputmode="decimal" aria-label="Cantidad" value="${item.grams || 100}" min="1" step="1"/>
+          <input type="number" class="portion-input" id="portion-grams" inputmode="decimal" aria-label="Cantidad" value="${numPos(item.grams) || 100}" min="1" step="1"/>
           <select class="portion-select" id="portion-unit" aria-label="Unidad">
             <option value="1">g</option>
             ${naturalUnits(item).map(u => `<option value="${u.g}">${u.label} (${u.g}g)</option>`).join('')}
