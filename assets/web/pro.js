@@ -989,7 +989,7 @@ function actClientHtml(D) {
   if (sports.length || ap.goal || ap.level) {
     const marks = sports.map(id => { const sp = SPORT_BY[id], m = (ap.marks || {})[id] || {}, rows = (sp.prof || []).filter(([k]) => m[k]); return rows.length ? `<tr class="ref"><td colspan="2"><b>${sp.name}</b></td></tr>` + rows.map(([k, n, u]) => `<tr><td><span>${n}</span></td><td translate="no">${escapeHtml(m[k])}${u && !u.includes(':') && u !== 'fecha' ? ' ' + u : ''}</td></tr>`).join('') : ''; }).join('');
     prof = `<div class="sp-card"><div class="sp-card-n">Perfil de atleta</div><div class="gym-gs" style="margin:8px 0;">${sports.map(id => `<span class="eq-chip" style="--ec:var(--text-3)">${SPORT_BY[id].name}</span>`).join('')}</div>
-      <div class="sp-card-d">${ap.level ? `<span>${ap.level}</span>` : ''}${ap.days ? ` · <span translate="no">${ap.days}</span> <span>días por semana</span>` : ''}</div>${ap.goal ? `<div class="sp-card-d" style="color:var(--text);margin-top:4px;" translate="no">${escapeHtml(ap.goal)}</div>` : ''}
+      <div class="sp-card-d">${ap.level ? `<span>${escV(ap.level)}</span>` : ''}${ap.days ? ` · <span translate="no">${escV(ap.days)}</span> <span>días por semana</span>` : ''}</div>${ap.goal ? `<div class="sp-card-d" style="color:var(--text);margin-top:4px;" translate="no">${escapeHtml(ap.goal)}</div>` : ''}
       ${marks ? `<table class="ant-t"><tbody>${marks}</tbody></table>` : ''}</div>`;
   }
   const rows = []; Object.keys(log).sort().reverse().slice(0, 30).forEach(k => (log[k] || []).forEach(a => rows.push([k, a])));
@@ -997,7 +997,7 @@ function actClientHtml(D) {
   if (rows.length) {
     const wk = { n: 0, sec: 0, km: 0 }; rows.forEach(([k, a]) => { if ((Date.now() - parseKey(k)) / 864e5 < 7) { wk.n++; wk.sec += +a.time || 0; wk.km += (+a.dist_km || 0) + (+a.dist_m || 0) / 1000; } });
     acts = `<div class="sp-card"><div class="sp-card-top"><div class="sp-card-n">Cardio y otros deportes</div><span class="cd-num" translate="no">${wk.n} · ${actFmtTime(wk.sec) || '0:00'}${wk.km ? ' · ' + (Math.round(wk.km * 10) / 10) + ' km' : ''}</span></div><div class="sp-card-d">Últimos 7 días</div>
-      <table class="ant-t"><tbody>${rows.slice(0, 12).map(([k, a]) => `<tr><td><span>${(SPORT_BY[a.sport] || { name: a.sport }).name}</span>${a.type ? ` <span style="color:var(--text-3)">· ${escapeHtml(a.type)}</span>` : ''}<small translate="no">${escapeHtml(actLine(a))}${a.notes ? ' — ' + escapeHtml(a.notes) : ''}</small></td><td translate="no">${escapeHtml(cdFmtDay(k))}</td></tr>`).join('')}</tbody></table></div>`;
+      <table class="ant-t"><tbody>${rows.slice(0, 12).map(([k, a]) => `<tr><td><span>${escV((SPORT_BY[a.sport] || { name: a.sport }).name)}</span>${a.type ? ` <span style="color:var(--text-3)">· ${escapeHtml(a.type)}</span>` : ''}<small translate="no">${escapeHtml(actLine(a))}${a.notes ? ' — ' + escapeHtml(a.notes) : ''}</small></td><td translate="no">${escapeHtml(cdFmtDay(k))}</td></tr>`).join('')}</tbody></table></div>`;
   }
   return prof + acts;
 }
@@ -1893,7 +1893,7 @@ function cardioClientHtml(D) {
   const rows = [];
   if (w.stepsDays) rows.push(row('Pasos por día (promedio)', F(w.stepsAvg), `${g.steps ? `<span>Meta</span> <span translate="no">${F(g.steps)}</span> · ${met(w.stepsOk)}` : ''}${w.stepsDays < 7 ? `${g.steps ? ' · ' : ''}<span translate="no">${w.stepsDays}</span> <span>días con registro</span>` : ''}`));
   else rows.push(row('Pasos por día (promedio)', '—', '<span>Sin pasos registrados esta semana</span>'));
-  rows.push(row('Minutos de cardio', `${w.min} min`, g.min ? `<span>Meta</span> <span translate="no">${g.min} min</span> <span>al día</span> · ${met(w.minOk)}` : ''));
+  rows.push(row('Minutos de cardio', `${w.min} min`, g.min ? `<span>Meta</span> <span translate="no">${escV(g.min)} min</span> <span>al día</span> · ${met(w.minOk)}` : ''));
   let chart = '';
   if (m.stepsDays >= 3) {
     const vals = m.days.map(d => d.steps || null), series = [{ vals, col: 'currentColor', w: 2 }];
