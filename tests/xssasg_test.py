@@ -137,6 +137,9 @@ with sync_playwright() as p:
     putdoc('goals',[{'id':'asg_a8','type':'custom','title':'Vigente','target':10,'unit':X('C1p'),'created':day(-9),'assigned':AS},
                     {'id':'asg_a7','type':'custom','title':'Logrado','target':10,'unit':X('C1q'),'created':day(-9),'done':day(-1),'by':'Carlos','weeks':{'length':X('P4p')}}])
     putdoc('phases',[{'id':'p9','type':'cut','name':X('C3p'),'start':day(-3),'end':day(30),'kcal':X('C3k'),'assigned':AS}])
+    # En ese momento las asignaciones no se pueden leer (falla esa petición): así se ve que lo que baja del respaldo se
+    # limpia por sí mismo. Con las asignaciones legibles, el bloque 1 además retira la copia que ya no tiene asignación viva.
+    NOASG=lambda r: r.abort(); A.route('**/rest/v1/assignments*', NOASG)
     A.evaluate("window.__xss=[]; syncEnable()"); A.wait_for_timeout(1500)
     S2=A.evaluate("""(()=>{const tag=/<[A-Za-z\\/!?]/, o={};
       const deep=v=>typeof v==='string'?tag.test(v):v&&typeof v==='object'?Object.keys(v).some(k=>tag.test(k)||deep(v[k])):false;
@@ -152,6 +155,12 @@ with sync_playwright() as p:
       return o})()""")
     res.append(once=='2'); print(('ok    ' if once=='2' else 'FALLA ')+'respaldo  la limpieza de una sola vez ya había corrido en este teléfono')
     for k,v in S2.items(): res.append(bool(v)); print(('ok    ' if v else 'FALLA ')+'respaldo  copia sucia que baja del respaldo: '+k)
+    A.unroute('**/rest/v1/assignments*', NOASG); A.evaluate("asgRefresh(true)"); A.wait_for_timeout(1500)
+    v=A.evaluate("""(()=>{const tag=/<[A-Za-z\\/!?]/;
+      const deep=v=>typeof v==='string'?tag.test(v):v&&typeof v==='object'?Object.keys(v).some(k=>tag.test(k)||deep(v[k])):false;
+      const rs=S.get('gym_routines',[])||[], g=S.get('goals',[])||[], ph=S.get('phases',[])||[];
+      return !rs.concat(g,ph).some(x=>x&&(x.assigned||x.by)&&deep(x)) && rs.some(x=>x.id==='mia')})()""")
+    res.append(v); print(('ok    ' if v else 'FALLA ')+'respaldo  con las asignaciones legibles: lo asignado queda limpio o se retira, lo propio se queda')
     sb.net=True
     v=not A.errs; res.append(v); print(('ok    ' if v else 'FALLA ')+'sin errores de página', '' if v else A.errs[:2])
     b.close()
