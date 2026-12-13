@@ -101,6 +101,15 @@ with sync_playwright() as p:
         verdict('guardado '+pt, tags, hit, seen[sk] and seen.get('C5e',True))
     A.evaluate("""(()=>{window.__xss=[]; const a={kind:'targets',name:'Metas',payload:%s}; openAssignmentView(a); document.getElementById('sheet-body').insertAdjacentHTML('beforeend','<div id=sumx>'+asgSummary('targets',a.payload)+'</div>')})()""" % json.dumps({'kcal':X('C7s'),'protein':X('C7ps'),'carbs':1,'fat':1})); A.wait_for_timeout(500)
     r=A.evaluate(PWN); verdict('guardado C7 kcal en el visor de la asignación', ['C7s','C7ps'], set(r['x'])|set(r['n']), A.evaluate("!!document.getElementById('sumx')"))
+    # ---------- 3) Copia hecha antes del arreglo, sin conexión ----------
+    # El teléfono ya tenía la asignación hostil guardada tal cual (__asg) y copiada a sus rutinas. Al abrir la app,
+    # aunque no haya red, la copia debe volver a pasar por la limpieza de entrada.
+    A.evaluate("""(()=>{const rows=%s, a=rows.find(x=>x.kind==='routine'); localStorage.removeItem('__asgv'); localStorage.setItem('__asg',JSON.stringify(rows));
+      S.set('gym_routines',[Object.assign({},JSON.parse(JSON.stringify(a.payload)),{id:'asg_'+a.id,name:a.name,assigned:{by:'Carlos',role:'coach',sig:'123',until:null}})]);})()""" % json.dumps(server('m')))
+    sb.net=False; A.reload(); A.wait_for_timeout(1500); A.evaluate("asgRefresh(true)"); A.wait_for_timeout(800)
+    v=A.evaluate("(()=>{const r=gymRoutines().find(x=>x.id==='asg_a3'); return !!r&&r.exercises.length===2&&r.exercises.every(e=>(!e.photo||/^data:image\\//.test(e.photo))&&/^[A-Za-z0-9_-]+$/.test(e.id)&&(e.circuit==null||Number.isInteger(e.circuit)))})()")
+    res.append(bool(v)); print(('ok    ' if v else 'FALLA ')+'guardado copia vieja de una asignación: se vuelve a limpiar al abrir, sin conexión')
+    sb.net=True
     print('errs', A.errs)
     b.close()
 print('%d/%d'%(sum(res),len(res)))

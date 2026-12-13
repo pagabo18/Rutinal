@@ -11394,10 +11394,107 @@ async function openNotes(linkId, name, back, opts) {
 // Revisar mensajes nuevos al volver a la app y cada par de minutos
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') msgRefresh(false); });
 setInterval(() => { if (document.visibilityState === 'visible') msgRefresh(false); }, 120000);
+// ---- Datos de otra cuenta: se limpian al entrar ----
+// El servidor guarda el JSON que le manden. Lo que escribe la otra parte (el especialista en una asignación; el atleta
+// en sus documentos y check-ins) puede traer HTML donde la app espera un número, un id o una foto. Aquí se limpia una
+// vez, al entrar. Es la primera capa; la segunda es que cada punto donde se pinta escapa por su cuenta.
+// Texto: «<» solo abre una etiqueta si le sigue una letra, «/», «!» o «?»; ahí se cambia por «‹» ("peso < 80" no cambia).
+function sanText(s) { return String(s).replace(/<(?=[A-Za-z\/!?])/g, '‹'); }
+// Nombres de campo y fechas que hacen de clave: sin los caracteres que cierran un atributo o abren una etiqueta
+function sanKey(k) { return String(k).replace(/[<>"'`&]/g, ''); }
+// Id: solo letras, números, guion y guion bajo (así son los que genera la app)
+function sanId(v) { return String(v == null ? '' : v).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80); }
+// Número de verdad, o null: no adivina ("8,000" o "5 kg" no son números)
+function sanNum(v) { const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN; return isFinite(n) ? n : null; }
+function sanDate(v) { return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null; }
+// Foto: solo una imagen incrustada, que es lo que guarda la app al recortar o subir una foto
+function sanPhoto(v) { return typeof v === 'string' && /^data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(v) ? v : null; }
+function sanObj(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+// Copia limpia de cualquier JSON ajeno: textos y claves neutralizados, «photo» solo si es una imagen incrustada
+// e «id» sin comillas ni etiquetas. Encima van las reglas de cada tipo de dato (rutina, objetivo, fase, metas…).
+function sanDeep(v, d) {
+  d = d || 0;
+  if (typeof v === 'string') return sanText(v);
+  if (v == null || typeof v !== 'object') return v;
+  if (d > 40) return null;
+  if (Array.isArray(v)) return v.map(x => sanDeep(x, d + 1));
+  const o = {};
+  Object.keys(v).forEach(k => { const k2 = sanKey(k); if (k2 === '__proto__') return;
+    o[k2] = k2 === 'photo' ? sanPhoto(v[k]) : k2 === 'id' && typeof v[k] === 'string' ? sanKey(v[k]) : sanDeep(v[k], d + 1); });
+  return o;
+}
+// Ejercicios, calentamiento y cardio de una rutina: id solo con [A-Za-z0-9_-] y sin repetir; circuito, un entero
+function sanItems(list) {
+  const seen = {};
+  return (Array.isArray(list) ? list : []).filter(x => x && typeof x === 'object' && !Array.isArray(x)).map((x, i) => {
+    let id = sanId(x.id) || 'x' + i; if (seen[id]) id += '_' + i; seen[id] = 1; x.id = id;
+    if (x.circuit != null) { const c = sanNum(x.circuit); x.circuit = c == null ? null : Math.round(c); }
+    if (x.sets != null && !Array.isArray(x.sets)) x.sets = [];
+    if (x.loads != null && !Array.isArray(x.loads)) delete x.loads;
+    return x;
+  });
+}
+function sanRoutine(p) {
+  const r = sanObj(p);
+  if (r.id != null) r.id = sanId(r.id) || 'r';
+  r.exercises = sanItems(r.exercises);
+  ['warmup', 'cardio'].forEach(k => { if (r[k] != null) r[k] = sanItems(r[k]); });
+  return r;
+}
+const SAN_GOAL_T = ['weight', 'bodyfat', 'pr', 'dist', 'mark', 'sessions', 'custom'];
+// Objetivo. De una asignación solo pasa la definición (el avance lo calcula la app del atleta). keep = objetivo ya
+// guardado por el atleta, que el especialista lee con su avance: se conserva lo demás, con su tipo comprobado.
+function sanGoal(p, keep) {
+  const g = sanObj(p), o = keep ? Object.assign({}, g) : {};
+  o.type = SAN_GOAL_T.includes(g.type) ? g.type : 'custom';
+  ['target', 'start', 'cur', 'dist'].forEach(k => { const n = sanNum(g[k]); if (n == null) delete o[k]; else o[k] = n; });
+  if (o.target == null) o.target = 0;
+  ['title', 'exName'].forEach(k => { if (g[k] == null || g[k] === '') delete o[k]; else o[k] = String(g[k]).slice(0, 80); });
+  if (g.unit == null || g.unit === '') delete o.unit; else o.unit = String(g.unit).slice(0, 12);
+  ['sport', 'period'].forEach(k => { const s = sanId(g[k]); if (s) o[k] = s; else delete o[k]; });
+  o.due = sanDate(g.due);
+  if (keep) {
+    if (o.id != null) o.id = sanId(o.id) || 'g';
+    ['created', 'done'].forEach(k => { if (o[k] != null) { const d = sanDate(o[k]); if (d) o[k] = d; else delete o[k]; } });
+    if (o.weeks != null) o.weeks = (Array.isArray(o.weeks) ? o.weeks : []).map(sanDate).filter(Boolean);
+    if (o.snap != null) { const s = sanObj(o.snap), pn = sanNum(s.p); o.snap = { p: pn == null ? 0 : Math.max(0, Math.min(100, Math.round(pn))), c: String(s.c == null ? '—' : s.c).slice(0, 40), t: String(s.t == null ? '' : s.t).slice(0, 40) }; }
+  }
+  return o;
+}
+// Fase del plan: fechas con forma de fecha (si no, la fase no entra) y calorías, macros y ritmo como números
+function sanPhase(p, i) {
+  const ph = Object.assign({}, sanObj(p));
+  ph.start = sanDate(ph.start); ph.end = sanDate(ph.end); if (!ph.start || !ph.end) return null;
+  ph.id = sanId(ph.id) || 'p' + i; ph.type = sanId(ph.type) || 'maintain';
+  ['kcal', 'protein', 'carbs', 'fat', 'rate'].forEach(k => { const n = sanNum(ph[k]); if (n == null) delete ph[k]; else ph[k] = n; });
+  ['name', 'note'].forEach(k => { if (ph[k] == null || ph[k] === '') delete ph[k]; else ph[k] = String(ph[k]).slice(0, k === 'name' ? 50 : 400); });
+  return ph;
+}
+function sanPhases(list) { return (Array.isArray(list) ? list : []).map(sanPhase).filter(Boolean); }
+function sanTargets(p) { const o = Object.assign({}, sanObj(p)); ['kcal', 'protein', 'carbs', 'fat'].forEach(k => { o[k] = numPos(sanNum(o[k])); }); return o; }
+// Asignaciones que recibe el atleta: lo que llega del servidor y la copia guardada en el teléfono (__asg)
+function sanAsg(rows) {
+  return (Array.isArray(rows) ? rows : []).filter(a => a && typeof a === 'object' && !Array.isArray(a)).map(row => {
+    const a = sanDeep(row), p = sanObj(a.payload);
+    a.id = sanId(a.id); a.kind = sanId(a.kind); a.role = sanId(a.role);
+    ['name', 'note', 'author_name'].forEach(k => { if (a[k] != null) a[k] = String(a[k]); });
+    a.payload = a.kind === 'routine' ? sanRoutine(p) : a.kind === 'goal' ? sanGoal(p) : a.kind === 'targets' ? sanTargets(p)
+      : a.kind === 'phase' ? Object.assign(p, { phases: sanPhases(p.phases) }) : p;
+    return a;
+  }).filter(a => a.id);
+}
 // ---- Atleta: lo que le asignaron ----
 // Lo asignado ya vencido no cuenta, aunque la copia local aún no se haya refrescado del servidor.
 function asgLive(a) { return !a || !a.expires_at || Date.parse(a.expires_at) > Date.now(); }
-function asgList() { try { const a = JSON.parse(localStorage.getItem('__asg') || '[]'); return Array.isArray(a) ? a.filter(asgLive) : []; } catch (e) { return []; } }
+// La copia guardada pasa por la limpieza de entrada cada vez que cambia (también la que guardó una versión anterior)
+let _asgIn = null, _asgOut = '[]';
+function asgList() {
+  try {
+    const raw = localStorage.getItem('__asg') || '[]';
+    if (raw !== _asgIn) { _asgOut = JSON.stringify(sanAsg(JSON.parse(raw))); _asgIn = raw; }
+    return JSON.parse(_asgOut).filter(asgLive);
+  } catch (e) { return []; }
+}
 // Vigencia: opciones para el especialista y texto "vence en…".
 const ASG_TTL = [['', 'Permanente'], ['6h', '6 horas'], ['12h', '12 horas'], ['1d', '1 día'], ['3d', '3 días'], ['7d', '1 semana'], ['14d', '2 semanas'], ['28d', '4 semanas'], ['date', 'Hasta una fecha…']];
 function asgTtlHtml(id) { return `<label class="auth-field" style="margin-top:12px;"><span>Vigencia</span><select class="auth-in" id="${id}">${ASG_TTL.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select></label>
@@ -11425,10 +11522,11 @@ function asgUntilText(iso) {
 }
 function assignedTargets() {
   const a = asgList().filter(x => x.kind === 'targets').sort((x, y) => String(y.created_at).localeCompare(String(x.created_at)))[0];
-  return a ? a.payload : null;
+  return a ? sanTargets(a.payload) : null;
 }
 // Firma corta del contenido de una asignación, para saber si cambió
-function asgSig(a) { const str = (a.name || '') + JSON.stringify(a.payload || {}); let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return String(h); }
+// (el prefijo cambia cuando cambia la limpieza de entrada: así lo ya copiado se vuelve a copiar, limpio)
+function asgSig(a) { const str = (a.name || '') + JSON.stringify(a.payload || {}); let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return 's2.' + h; }
 // Programa una rutina asignada en los días que eligió el especialista (getDay). Quita la rutina de los días
 // que ya no van y la pone en los nuevos (lo que el especialista eligió manda sobre ese día). Si la asignación
 // no trae días, la semana del atleta no se toca.
@@ -11469,16 +11567,27 @@ function asgApplyRoutines() {
   return changed;
 }
 let _asgLast = 0;
+// Una vez por teléfono: las rutinas, objetivos y fases que ya se habían copiado de una asignación se vuelven a
+// copiar pasando por la limpieza de entrada (no espera a que haya conexión ni a que el especialista cambie algo).
+function asgResan() {
+  try {
+    if (localStorage.getItem('__asgv') === '2') return;
+    asgApplyRoutines(); if (typeof asgApplyPro === 'function') asgApplyPro();
+    localStorage.setItem('__asgv', '2');
+  } catch (e) {}
+}
 setInterval(() => { try { if (gymRoutines().some(r => r.assigned && r.assigned.until && Date.parse(r.assigned.until) <= Date.now())) { asgApplyRoutines(); asgRenderCard(); try { renderGym(); } catch (e) {} try { renderHoyDash(); } catch (e) {} } } catch (e) {} }, 30000);
 async function asgRefresh(force) {
   const s = authGet();
-  if (!s || !s.refresh || !s.uid || navigator.onLine === false) return;
+  if (!s || !s.refresh || !s.uid) return;
+  asgResan();
+  if (navigator.onLine === false) return;
   if (!force && Date.now() - _asgLast < 120000) return;
   _asgLast = Date.now();
   let rows;
   try { rows = await sbRest('assignments?select=id,kind,name,payload,note,author_name,role,created_at,expires_at&client_id=eq.' + encodeURIComponent(s.uid) + '&status=eq.active&order=created_at.desc'); }
   catch (e) { return; }
-  const before = localStorage.getItem('__asg') || '[]', after = JSON.stringify(rows || []);
+  const before = localStorage.getItem('__asg') || '[]', after = JSON.stringify(sanAsg(rows || []));
   if (before === after) return;
   try { localStorage.setItem('__asg', after); } catch (e) {}
   asgApplyRoutines();
