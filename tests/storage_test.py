@@ -79,6 +79,8 @@ with sync_playwright() as p:
     pg.evaluate("(async()=>{ saveGymRoutines(gymRoutines().filter(r=>r.id!=='pdf1')); await syncNow(); })()"); pg.wait_for_timeout(1500)
     st = pg.evaluate(STATUS)
     check('al aligerar se respalda y el aviso se quita', doc() == ['Pierna A', 'RUTINA NUEVA'] and pg.evaluate("Object.keys(syncMeta().dirty||{}).length") == 0 and 'sin respaldar' not in st.lower() and not pg.evaluate(WARN), [doc(), st, pg.evaluate(WARN)])
+    # una clave que se llame como algo heredado de Object no se toma por «pendiente de guardar»
+    check('claves con nombre heredado (constructor, toString) no cuentan como pendientes', pg.evaluate("lsRaw('constructor') === null && lsRaw('toString') === null"))
     check('sin errores', not errs, errs[:3])
     b.close()
 print('avisos de guardado y respaldo:', sum(ok), '/', len(ok)); import sys; sys.exit(0 if all(ok) else 1)

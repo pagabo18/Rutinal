@@ -4488,7 +4488,7 @@ function _mn(a) { return (window.i18n && window.i18n.monthNames) ? window.i18n.m
 function _loc() { return (window.i18n && window.i18n.locale) ? window.i18n.locale() : 'es-MX'; }
 // Escrituras que no cupieron porque el almacenamiento está lleno: clave → texto guardado. Mientras estén
 // aquí se leen de aquí (lo guardado no se pierde durante la sesión), se avisa y se vuelven a intentar.
-const __lsFail = {};
+const __lsFail = Object.create(null); // sin prototipo: «constructor» o «toString» no cuentan como claves pendientes
 function lsRaw(k) { return k in __lsFail ? __lsFail[k] : localStorage.getItem(k); }
 function lsPut(k, raw) {
   try { localStorage.setItem(k, raw); if (k in __lsFail) { delete __lsFail[k]; storageWarn(); } return true; }
