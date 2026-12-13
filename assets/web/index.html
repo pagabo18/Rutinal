@@ -7038,6 +7038,10 @@ function maybeAutoBackup() {
 }
 setTimeout(maybeAutoBackup, 6000);
 
+// Un respaldo importado (o el estado que restaura «Deshacer importación») puede traer copias de lo asignado
+// guardadas antes de que existiera la limpieza: se limpian en sitio antes de recargar. La marca se quita primero
+// para que, si la limpieza no llega a terminar, vuelva a correr al abrir la app.
+function importResan() { try { localStorage.removeItem('__asgv'); } catch (e) {} try { asgResan(true); } catch (e) {} }
 // Archivos JSON abiertos/compartidos con la app (entrega el nativo)
 window.onImportFile = function(text) {
   try {
@@ -7060,6 +7064,7 @@ window.onImportFile = function(text) {
       const keep = ['theme', 'rutinal_lang', 'usda_api_key'];
       S.allKeys().forEach(k => { if (!k.startsWith('__') && !keep.includes(k)) S.del(k); });
       Object.keys(data).forEach(k => { if (!k.startsWith('__')) S.set(k, data[k]); });
+      importResan();
       alert('Respaldo importado. La app se recargará.');
       location.reload();
       return;
@@ -7206,6 +7211,7 @@ function bindAjustesOnce() {
           if (k.startsWith('__')) return;
           S.set(k, data[k]);
         });
+        importResan();
         alert('Datos importados. La app se recargará.');
         location.reload();
       } catch(err) {
@@ -7232,6 +7238,7 @@ function bindAjustesOnce() {
       S.allKeys().forEach(k => { if (!k.startsWith('__') && !keepUndo.includes(k)) S.del(k); });
       Object.keys(pre2.data).forEach(k => S.set(k, pre2.data[k]));
       S.del('__lastPreImportBackup');
+      importResan();
       alert('Estado restaurado. La app se recargará.');
       location.reload();
     });
