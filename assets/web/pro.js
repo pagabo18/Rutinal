@@ -260,7 +260,7 @@ function antKeyHtml(row, prev) {
     return `<div class="spf-tile"><span>${n}</span><b translate="no">${antN(v, 1, u)}</b><small class="${good}" translate="no">${dd == null ? '' : `${dd > 0 ? '+' : dd < 0 ? '−' : '±'}${antN(Math.abs(dd), 1)}`}</small></div>`; }).join('')}</div>`;
 }
 function antCard(label, value, sub, delta) {
-  return `<div class="ant-c"><span>${label}</span><b translate="no">${value}</b>${sub ? `<small>${sub}</small>` : ''}${delta || ''}</div>`;
+  return `<div class="ant-c"><span>${label}</span><b translate="no">${escV(value)}</b>${sub ? `<small>${sub}</small>` : ''}${delta || ''}</div>`;
 }
 // Hacia dónde es mejor que vaya cada medida (para pintar el cambio): true = bajar, false = subir, null = depende
 const ANT_GOOD_DOWN = { grasa: true, cintura: true, pliegues: true, visceral: true, ffm: false, musculo: false };
@@ -989,7 +989,7 @@ function actClientHtml(D) {
   if (sports.length || ap.goal || ap.level) {
     const marks = sports.map(id => { const sp = SPORT_BY[id], m = (ap.marks || {})[id] || {}, rows = (sp.prof || []).filter(([k]) => m[k]); return rows.length ? `<tr class="ref"><td colspan="2"><b>${sp.name}</b></td></tr>` + rows.map(([k, n, u]) => `<tr><td><span>${n}</span></td><td translate="no">${escapeHtml(m[k])}${u && !u.includes(':') && u !== 'fecha' ? ' ' + u : ''}</td></tr>`).join('') : ''; }).join('');
     prof = `<div class="sp-card"><div class="sp-card-n">Perfil de atleta</div><div class="gym-gs" style="margin:8px 0;">${sports.map(id => `<span class="eq-chip" style="--ec:var(--text-3)">${SPORT_BY[id].name}</span>`).join('')}</div>
-      <div class="sp-card-d">${ap.level ? `<span>${ap.level}</span>` : ''}${ap.days ? ` · <span translate="no">${ap.days}</span> <span>días por semana</span>` : ''}</div>${ap.goal ? `<div class="sp-card-d" style="color:var(--text);margin-top:4px;" translate="no">${escapeHtml(ap.goal)}</div>` : ''}
+      <div class="sp-card-d">${ap.level ? `<span>${escV(ap.level)}</span>` : ''}${ap.days ? ` · <span translate="no">${escV(ap.days)}</span> <span>días por semana</span>` : ''}</div>${ap.goal ? `<div class="sp-card-d" style="color:var(--text);margin-top:4px;" translate="no">${escapeHtml(ap.goal)}</div>` : ''}
       ${marks ? `<table class="ant-t"><tbody>${marks}</tbody></table>` : ''}</div>`;
   }
   const rows = []; Object.keys(log).sort().reverse().slice(0, 30).forEach(k => (log[k] || []).forEach(a => rows.push([k, a])));
@@ -997,7 +997,7 @@ function actClientHtml(D) {
   if (rows.length) {
     const wk = { n: 0, sec: 0, km: 0 }; rows.forEach(([k, a]) => { if ((Date.now() - parseKey(k)) / 864e5 < 7) { wk.n++; wk.sec += +a.time || 0; wk.km += (+a.dist_km || 0) + (+a.dist_m || 0) / 1000; } });
     acts = `<div class="sp-card"><div class="sp-card-top"><div class="sp-card-n">Cardio y otros deportes</div><span class="cd-num" translate="no">${wk.n} · ${actFmtTime(wk.sec) || '0:00'}${wk.km ? ' · ' + (Math.round(wk.km * 10) / 10) + ' km' : ''}</span></div><div class="sp-card-d">Últimos 7 días</div>
-      <table class="ant-t"><tbody>${rows.slice(0, 12).map(([k, a]) => `<tr><td><span>${(SPORT_BY[a.sport] || { name: a.sport }).name}</span>${a.type ? ` <span style="color:var(--text-3)">· ${escapeHtml(a.type)}</span>` : ''}<small translate="no">${escapeHtml(actLine(a))}${a.notes ? ' — ' + escapeHtml(a.notes) : ''}</small></td><td translate="no">${escapeHtml(cdFmtDay(k))}</td></tr>`).join('')}</tbody></table></div>`;
+      <table class="ant-t"><tbody>${rows.slice(0, 12).map(([k, a]) => `<tr><td><span>${escV((SPORT_BY[a.sport] || { name: a.sport }).name)}</span>${a.type ? ` <span style="color:var(--text-3)">· ${escapeHtml(a.type)}</span>` : ''}<small translate="no">${escapeHtml(actLine(a))}${a.notes ? ' — ' + escapeHtml(a.notes) : ''}</small></td><td translate="no">${escapeHtml(cdFmtDay(k))}</td></tr>`).join('')}</tbody></table></div>`;
   }
   return prof + acts;
 }
@@ -1893,7 +1893,7 @@ function cardioClientHtml(D) {
   const rows = [];
   if (w.stepsDays) rows.push(row('Pasos por día (promedio)', F(w.stepsAvg), `${g.steps ? `<span>Meta</span> <span translate="no">${F(g.steps)}</span> · ${met(w.stepsOk)}` : ''}${w.stepsDays < 7 ? `${g.steps ? ' · ' : ''}<span translate="no">${w.stepsDays}</span> <span>días con registro</span>` : ''}`));
   else rows.push(row('Pasos por día (promedio)', '—', '<span>Sin pasos registrados esta semana</span>'));
-  rows.push(row('Minutos de cardio', `${w.min} min`, g.min ? `<span>Meta</span> <span translate="no">${g.min} min</span> <span>al día</span> · ${met(w.minOk)}` : ''));
+  rows.push(row('Minutos de cardio', `${w.min} min`, g.min ? `<span>Meta</span> <span translate="no">${escV(g.min)} min</span> <span>al día</span> · ${met(w.minOk)}` : ''));
   let chart = '';
   if (m.stepsDays >= 3) {
     const vals = m.days.map(d => d.steps || null), series = [{ vals, col: 'currentColor', w: 2 }];
@@ -2096,7 +2096,7 @@ function dayData(D, dk, opts) {
   if (day) {
     const tot = { kcal: 0, p: 0, c: 0, f: 0 }, meals = [];
     DAY_MEALS.forEach(([id, nm]) => {
-      const items = (day[id] || []).map(it => { const m = calcItemMacros(it); tot.kcal += m.kcal; tot.p += m.protein; tot.c += m.carbs; tot.f += m.fat; return { name: it.name || '', g: it.grams || 0, kcal: m.kcal }; });
+      const items = mealItems(day, id).map(it => { const m = calcItemMacros(it); tot.kcal += m.kcal; tot.p += m.protein; tot.c += m.carbs; tot.f += m.fat; return { name: it.name || '', g: it.grams || 0, kcal: m.kcal }; });
       if (items.length) meals.push({ name: nm, kcal: items.reduce((a, x) => a + x.kcal, 0), items });
     });
     if (meals.length) {
@@ -2649,7 +2649,7 @@ function goalState(g) {
 function goalsCheck() {
   const all = goalsAll(); let ch = false;
   all.forEach(g => { const st = goalState(g);
-    if (g.type === 'sessions') { const wk = ckWeekOf(); if (st.pct >= 1 && !(g.weeks || []).includes(wk)) { g.weeks = (g.weeks || []).concat([wk]); ch = true; } }
+    if (g.type === 'sessions') { const wk = ckWeekOf(); if (!Array.isArray(g.weeks)) g.weeks = []; if (st.pct >= 1 && !g.weeks.includes(wk)) { g.weeks = g.weeks.concat([wk]); ch = true; } }
     else if (st.pct >= 1 && !g.done) { g.done = keyDate(); ch = true; }
     // Foto del avance: es lo que ve el especialista, sin recalcular con datos parciales
     const sn = { p: Math.round(st.pct * 100), c: st.curText, t: st.tgtText };
@@ -2672,16 +2672,16 @@ function goalCardHtml(g, i) {
   const st = goalState(g), done = g.type === 'sessions' ? st.pct >= 1 : !!g.done, pct = Math.round(st.pct * 100);
   return `<div class="goal${done ? ' done' : ''}" data-goal="${i}"><div class="goal-top"><div><div class="goal-k">${goalKicker(g)}</div><div class="goal-t"${g.title || g.type === 'pr' ? ' translate="no"' : ''}>${escapeHtml(goalTitle(g))}</div></div>
       ${done ? `<span class="hd-badge ok">${g.type === 'sessions' ? 'Semana cumplida' : 'Logrado'}</span>` : `<span class="goal-pct" translate="no">${pct}%</span>`}</div>
-    <div class="goal-v"><span><span>Ahora</span> <b translate="no">${st.curText}</b></span><span><span>Meta</span> <b translate="no">${st.tgtText}</b></span></div>
+    <div class="goal-v"><span><span>Ahora</span> <b translate="no">${escV(st.curText)}</b></span><span><span>Meta</span> <b translate="no">${escV(st.tgtText)}</b></span></div>
     <div class="goal-bar"><i style="width:${pct}%"></i></div>
-    <div class="goal-d">${g.done && g.type !== 'sessions' ? `<span>Logrado el</span> <span translate="no">${escapeHtml(antDate(g.done))}</span>` : ''}${g.type === 'sessions' && (g.weeks || []).length ? `<span translate="no">${g.weeks.length}</span> <span>${g.weeks.length === 1 ? 'semana cumplida' : 'semanas cumplidas'}</span> · ` : ''}${!g.done && st.hint ? (/^[+\-−\d]/.test(st.hint) ? `<span>Faltan</span> <span translate="no">${st.hint.replace(/^[+\-−]/, '')}</span>` : `<span>${st.hint}</span>`) : ''}${g.due && !g.done ? ` · <span>Fecha límite</span> <span translate="no">${escapeHtml(antDate(g.due))}</span>` : ''}</div>${g.assigned || g.by ? `<div class="goal-d"><span>De</span> <span translate="no">${escapeHtml((g.assigned && g.assigned.by) || g.by || '')}</span></div>` : ''}</div>`;
+    <div class="goal-d">${g.done && g.type !== 'sessions' ? `<span>Logrado el</span> <span translate="no">${escapeHtml(antDate(g.done))}</span>` : ''}${g.type === 'sessions' && arrLen(g.weeks) ? `<span translate="no">${arrLen(g.weeks)}</span> <span>${arrLen(g.weeks) === 1 ? 'semana cumplida' : 'semanas cumplidas'}</span> · ` : ''}${!g.done && st.hint ? (/^[+\-−\d]/.test(st.hint) ? `<span>Faltan</span> <span translate="no">${escV(st.hint.replace(/^[+\-−]/, ''))}</span>` : `<span>${escV(st.hint)}</span>`) : ''}${g.due && !g.done ? ` · <span>Fecha límite</span> <span translate="no">${escapeHtml(antDate(g.due))}</span>` : ''}</div>${g.assigned || g.by ? `<div class="goal-d"><span>De</span> <span translate="no">${escapeHtml((g.assigned && g.assigned.by) || g.by || '')}</span></div>` : ''}</div>`;
 }
 function goalsSummary() { const a = goalsAll(); if (!a.length) return ''; const d = a.filter(g => g.done).length; return `${a.length - d} ${a.length - d === 1 ? 'activo' : 'activos'} · ${d} ${d === 1 ? 'logrado' : 'logrados'}`; }
 function goalsHoyCard() {
   const all = goalsCheck(), act = all.filter(g => !g.done).slice(0, 3);
   if (!act.length) return '';
   return `<div class="hd-card" data-hd-goals="1" style="cursor:pointer;"><div class="hd-k"><span>Objetivos</span><span class="hd-badge" translate="no">${all.filter(g => g.done).length} ${all.filter(g => g.done).length === 1 ? 'logrado' : 'logrados'}</span></div>
-    ${act.map(g => { const st = goalState(g), pct = Math.round(st.pct * 100); return `<div class="hd-goal"><div class="goal-v"><span><b${g.title || g.type === 'pr' ? ' translate="no"' : ''}>${escapeHtml(goalTitle(g))}</b></span><span translate="no">${st.curText} / ${st.tgtText}</span></div><div class="goal-bar"><i style="width:${pct}%"></i></div></div>`; }).join('')}</div>`;
+    ${act.map(g => { const st = goalState(g), pct = Math.round(st.pct * 100); return `<div class="hd-goal"><div class="goal-v"><span><b${g.title || g.type === 'pr' ? ' translate="no"' : ''}>${escapeHtml(goalTitle(g))}</b></span><span translate="no">${escV(st.curText)} / ${escV(st.tgtText)}</span></div><div class="goal-bar"><i style="width:${pct}%"></i></div></div>`; }).join('')}</div>`;
 }
 function openGoals() {
   const all = goalsCheck(), act = all.filter(g => !g.done), done = all.filter(g => g.done);
@@ -2712,7 +2712,7 @@ function openGoalForm(g0, idx, ctx) {
   else body = `<label class="ant-f col"><span>Nombre del objetivo</span><input class="act-tx" id="gl-title" maxlength="60" value="${escapeHtml(g.title || '')}" placeholder="Ej. Dominadas seguidas"></label>` + inp('gl-start', 'Valor inicial', '', g.start == null ? '' : g.start) + inp('gl-cur', 'Valor actual', '', g.cur == null ? '' : g.cur) + inp('gl-target', 'Meta', '', g.target || '') + `<label class="ant-f"><span>Unidad</span><span class="ant-in"><input id="gl-unit" maxlength="12" value="${escapeHtml(g.unit || '')}" placeholder="reps, min, cm…"></span></label>`;
   const st = isNew || ctx ? null : goalState(g);
   openSheet(isNew ? (GOAL_TYPES.find(x => x[0] === g.type) || [])[1] : 'Editar objetivo', `<div class="ant-ed act-ed">
-    ${st ? `<div class="ant-live" style="grid-template-columns:1fr 1fr 1fr;position:static;"><div><span>Ahora</span><b translate="no">${st.curText}</b></div><div><span>Meta</span><b translate="no">${st.tgtText}</b></div><div><span>Avance</span><b translate="no">${Math.round(st.pct * 100)}%</b></div></div>` : ''}
+    ${st ? `<div class="ant-live" style="grid-template-columns:1fr 1fr 1fr;position:static;"><div><span>Ahora</span><b translate="no">${escV(st.curText)}</b></div><div><span>Meta</span><b translate="no">${escV(st.tgtText)}</b></div><div><span>Avance</span><b translate="no">${Math.round(st.pct * 100)}%</b></div></div>` : ''}
     ${body}
     ${g.type !== 'sessions' ? `<label class="ant-f"><span>Fecha límite (opcional)</span><span class="ant-in"><input type="date" id="gl-due" value="${escapeHtml(g.due || '')}"></span></label>` : ''}
     ${g.assigned ? '<div class="fit-note" style="margin-top:12px;">Este objetivo te lo puso tu especialista; solo él puede quitarlo.</div>' : ''}${!isNew && !g.assigned && !ctx ? '<button class="btn-secondary" id="gl-del" style="width:100%;margin-top:12px;color:#DC2626;">Eliminar objetivo</button>' : ''}<p class="auth-msg" id="gl-msg"></p></div>`, async () => {
@@ -2766,9 +2766,10 @@ function asgApplyGoals() {
 function goalsClientHtml(D) {
   const all = Array.isArray(D.goals) ? D.goals : [];
   if (!all.length) return '';
-  const row = g => { const sn = g.snap || { p: g.done ? 100 : 0, c: '—', t: '' }, done = !!g.done || (g.type === 'sessions' && sn.p >= 100);
-    return `<div class="hd-goal${done ? ' done' : ''}"><div class="goal-v"><span><b${g.title || g.type === 'pr' ? ' translate="no"' : ''}>${escapeHtml(goalTitle(g))}</b>${g.assigned ? ' <span class="gym-tag">Tuyo</span>' : ''}</span><span translate="no">${escapeHtml(sn.c)} / ${escapeHtml(sn.t)}</span></div><div class="goal-bar"><i style="width:${sn.p}%"></i></div>
-      <div class="goal-d"><span>${goalKicker(g)}</span>${g.done ? ` · <span>Logrado el</span> <span translate="no">${escapeHtml(antDate(g.done))}</span>` : ` · <span translate="no">${sn.p}%</span>`}${g.due && !g.done ? ` · <span>Fecha límite</span> <span translate="no">${escapeHtml(antDate(g.due))}</span>` : ''}</div></div>`; };
+  // El avance lo calcula y lo guarda la app del atleta: aquí entra como porcentaje entre 0 y 100, nunca como texto
+  const row = g => { const sn = g.snap || { p: g.done ? 100 : 0, c: '—', t: '' }, pc = Math.min(100, Math.round(numPos(sn.p))), done = !!g.done || (g.type === 'sessions' && pc >= 100);
+    return `<div class="hd-goal${done ? ' done' : ''}"><div class="goal-v"><span><b${g.title || g.type === 'pr' ? ' translate="no"' : ''}>${escapeHtml(goalTitle(g))}</b>${g.assigned ? ' <span class="gym-tag">Tuyo</span>' : ''}</span><span translate="no">${escapeHtml(sn.c)} / ${escapeHtml(sn.t)}</span></div><div class="goal-bar"><i style="width:${pc}%"></i></div>
+      <div class="goal-d"><span>${goalKicker(g)}</span>${g.done ? ` · <span>Logrado el</span> <span translate="no">${escapeHtml(antDate(g.done))}</span>` : ` · <span translate="no">${pc}%</span>`}${g.due && !g.done ? ` · <span>Fecha límite</span> <span translate="no">${escapeHtml(antDate(g.due))}</span>` : ''}</div></div>`; };
   return `<div class="sp-card"><div class="sp-card-n">Objetivos</div>${all.filter(g => !g.done).map(row).join('')}${all.filter(g => g.done).map(row).join('')}</div>`;
 }
 
@@ -3250,17 +3251,17 @@ function ckViewHtml(row, prev, reviews, names) {
   const lb = bwUnit() === 'lb', kg = v => v == null ? null : (lb ? v * GYM_LB : v);
   const dl = (x, y) => (x == null || y == null) ? '' : ` <i class="ant-d">${x - y > 0 ? '▲' : x - y < 0 ? '▼' : '='} ${x - y ? Math.abs(Math.round((x - y) * 10) / 10) : ''}</i>`;
   const cells = [];
-  if (a.wAvg != null) cells.push(antCard('Peso promedio', antN(kg(a.wAvg), 1, bwUnit()), `<span translate="no">${a.wN}</span> <span>${a.wN === 1 ? 'registro' : 'registros'}</span>${a.wRate != null ? ` · <span translate="no">${a.wRate > 0 ? '+' : ''}${a.wRate} %</span> <span>por semana</span>` : ''}`));
-  if (a.workouts != null) cells.push(antCard('Entrenamientos', a.planned ? `${a.workouts}/${a.planned}` : String(a.workouts), a.painMax != null ? `<span>Dolor máximo</span> <span translate="no">${a.painMax}/10</span>` : ''));
-  if (a.acts) cells.push(antCard('Cardio y otros deportes', `${a.acts} ${a.acts === 1 ? 'sesión' : 'sesiones'}`, `${a.actKm ? `<span translate="no">${a.actKm} km</span> · ` : ''}<span translate="no">${a.actMin} min</span>`));
-  if (a.mealDays != null) cells.push(antCard('Días con comidas', `${a.mealDays}/7`, a.kcalAvg ? `<span translate="no">${a.kcalAvg} kcal</span>${a.kcalGoal ? ` · <span translate="no">${Math.round(a.kcalAvg / a.kcalGoal * 100)}%</span> <span>de la meta</span>` : ''}` : ''));
+  if (a.wAvg != null) cells.push(antCard('Peso promedio', antN(kg(a.wAvg), 1, bwUnit()), `<span translate="no">${escV(a.wN)}</span> <span>${a.wN === 1 ? 'registro' : 'registros'}</span>${a.wRate != null ? ` · <span translate="no">${a.wRate > 0 ? '+' : ''}${escV(a.wRate)} %</span> <span>por semana</span>` : ''}`));
+  if (a.workouts != null) cells.push(antCard('Entrenamientos', a.planned ? `${a.workouts}/${a.planned}` : String(a.workouts), a.painMax != null ? `<span>Dolor máximo</span> <span translate="no">${escV(a.painMax)}/10</span>` : ''));
+  if (a.acts) cells.push(antCard('Cardio y otros deportes', `${a.acts} ${a.acts === 1 ? 'sesión' : 'sesiones'}`, `${a.actKm ? `<span translate="no">${escV(a.actKm)} km</span> · ` : ''}<span translate="no">${escV(a.actMin)} min</span>`));
+  if (a.mealDays != null) cells.push(antCard('Días con comidas', `${a.mealDays}/7`, a.kcalAvg ? `<span translate="no">${escV(a.kcalAvg)} kcal</span>${a.kcalGoal ? ` · <span translate="no">${Math.round(a.kcalAvg / a.kcalGoal * 100)}%</span> <span>de la meta</span>` : ''}` : ''));
   if (a.protAvg) cells.push(antCard('Proteína promedio', `${a.protAvg} g`, a.protGoal ? `<span translate="no">${Math.round(a.protAvg / a.protGoal * 100)}%</span> <span>de la meta</span>` : ''));
   if (d.dietAdh != null) cells.push(antCard('Cumplimiento de dieta', d.dietAdh + ' %', '', dl(d.dietAdh, pd.dietAdh)));
   if (d.trainAdh != null) cells.push(antCard('Cumplimiento de entreno', d.trainAdh + ' %', '', dl(d.trainAdh, pd.trainAdh)));
   if (d.sleepH) cells.push(antCard('Horas de sueño', antN(d.sleepH, 1, 'h'), '', dl(d.sleepH, pd.sleepH)));
   // Pasos y cardio: lo que escribió en el check-in o, si lo dejó en blanco, lo que registró la app
   const stp = +d.steps || a.stepsAvg || 0, pstp = +pd.steps || pa.stepsAvg || null, cmin = +d.cardioMin || a.cardioMin || 0, pcmin = +pd.cardioMin || pa.cardioMin || null;
-  const metSub = (goal, ok, unit) => goal ? `<span>Meta</span> <span translate="no">${(+goal).toLocaleString(_loc())}${unit}</span> · <span>cumplida</span> <span translate="no">${ok || 0}/7</span>` : '';
+  const metSub = (goal, ok, unit) => goal ? `<span>Meta</span> <span translate="no">${(+goal).toLocaleString(_loc())}${unit}</span> · <span>cumplida</span> <span translate="no">${escV(ok || 0)}/7</span>` : '';
   if (stp) cells.push(antCard('Pasos por día', stp.toLocaleString(_loc()), d.steps ? '' : metSub(a.stepsGoal, a.stepsOk, ''), pstp ? dl(stp, pstp) : ''));
   if (cmin) cells.push(antCard('Cardio en la semana', cmin + ' min', d.cardioMin ? '' : metSub(a.cardioGoal, a.cardioOk, ' min'), pcmin ? dl(cmin, pcmin) : ''));
   if (d.waist) cells.push(antCard('Cintura', antN(d.waist, 1, 'cm'), '', dl(d.waist, pd.waist)));
@@ -3270,7 +3271,7 @@ function ckViewHtml(row, prev, reviews, names) {
   if (d.dietAdh != null) ks.push('dietAdh'); if (d.trainAdh != null) ks.push('trainAdh'); if (d.sleepH) ks.push('sleepH');
   if (+d.steps || a.stepsAvg) ks.push('steps'); if (+d.cardioMin || a.cardioMin) ks.push('cardioMin'); if (d.waist) ks.push('waist');
   for (let i = 0; i < cells.length && i < ks.length; i++) cells[i] = cells[i].replace('<div class="ant-c">', `<div class="ant-c ck-tap" data-ckd="${ks[i]}" role="button" tabindex="0">`);
-  const scales = CK_SCALES.filter(([k]) => d[k]).map(([k, n]) => `<div class="ck-sc ck-tap" data-ckd="${k}" role="button" tabindex="0"><span>${n}</span>${ckScaleBar(+d[k])}<b translate="no">${d[k]}/5</b>${pd[k] ? dl(+d[k], +pd[k]) : '<i></i>'}</div>`).join('');
+  const scales = CK_SCALES.filter(([k]) => d[k]).map(([k, n]) => `<div class="ck-sc ck-tap" data-ckd="${k}" role="button" tabindex="0"><span>${n}</span>${ckScaleBar(+d[k])}<b translate="no">${escV(d[k])}/5</b>${pd[k] ? dl(+d[k], +pd[k]) : '<i></i>'}</div>`).join('');
   const texts = CK_TEXTS.filter(([k]) => d[k]).map(([k, n]) => `<div class="ck-tx"><span>${n}</span><p translate="no">${escapeHtml(d[k])}</p></div>`).join('');
   const rv = (reviews || []).map(r => `<div class="ck-rv"><span><b translate="no">${escapeHtml((names && (names[r.reviewer_id] || names._)) || '')}</b> <span translate="no">${escapeHtml(cdFmtDay(String(r.created_at).slice(0, 10)))}</span></span><p translate="no">${escapeHtml(r.body)}</p></div>`).join('');
   return `${cells.length || scales ? '<div class="ck-tap-hint">Toca una tarjeta para ver su detalle</div>' : ''}${cells.length ? `<div class="ant-grid">${cells.join('')}</div>` : ''}${scales ? `<div class="sp-card"><div class="sp-card-n">Cómo se sintió</div>${scales}</div>` : ''}${texts ? `<div class="sp-card">${texts}</div>` : ''}${rv ? `<div class="sp-card"><div class="sp-card-n">Respuesta</div>${rv}</div>` : ''}`;
@@ -3296,7 +3297,7 @@ async function spLogsPaint(ctx) {
   // --- calendario ---
   const cell = k => { const d = parseKey(k), m = ctx.meals[k], g = ctx.gym[k];
     const hp = !m && (ctx.mp || []).some(r => r.day === k);
-    return `<button class="aec-d${k === st.focus ? ' on' : ''}${k === today ? ' today' : ''}${k > today ? ' fut' : ''}" data-lg-day="${k}"><b translate="no">${d.getDate()}</b><span>${m ? `<i class="m ${spLogsStatus(m.k, tg)}"></i>` : hp ? '<i class="m n"></i>' : ''}${g ? '<i class="g"></i>' : ''}</span></button>`; };
+    return `<button class="aec-d${k === st.focus ? ' on' : ''}${k === today ? ' today' : ''}${k > today ? ' fut' : ''}" data-lg-day="${escapeHtml(k)}"><b translate="no">${d.getDate()}</b><span>${m ? `<i class="m ${spLogsStatus(m.k, tg)}"></i>` : hp ? '<i class="m n"></i>' : ''}${g ? '<i class="g"></i>' : ''}</span></button>`; };
   const s0 = parseKey(R.a), cs = [];
   if (st.mode === 'month') { const lead = (s0.getDay() + 6) % 7, n = parseKey(R.b).getDate(); for (let i = 0; i < lead; i++) cs.push('<span class="aec-e"></span>'); for (let i = 1; i <= n; i++) cs.push(cell(keyDate(new Date(s0.getFullYear(), s0.getMonth(), i, 12)))); }
   else for (let i = 0; i < 7; i++) cs.push(cell(keyDate(new Date(s0.getTime() + i * 864e5 + 432e5))));
@@ -3309,7 +3310,7 @@ async function spLogsPaint(ctx) {
   const ph = (ctx.mp || []).filter(r => r.day === st.focus);
   if (ctx.nutri) {
     if (m || ph.length) {
-      const stt = spLogsStatus(m.k, tg), pc = tg && tg.kcal ? Math.min(100, m.k / tg.kcal * 100) : 0;
+      const stt = m ? spLogsStatus(m.k, tg) : 'n', pc = m && tg && tg.kcal ? Math.min(100, m.k / tg.kcal * 100) : 0;
       const mac = (n, v, goal, cv) => `<div class="lg-mac"><span>${n}</span><span class="lg-mb"><i style="width:${goal ? Math.min(100, v / goal * 100).toFixed(0) : 100}%;background:${cv}"></i></span><b translate="no">${Math.round(v)}${goal ? ` / ${Math.round(goal)}` : ''} g</b></div>`;
       if (m) day += `<div class="lg-sum"><div class="lg-k"><div><span>Calorías</span><b translate="no">${F(m.k)}${tg && tg.kcal ? ` <small>/ ${F(tg.kcal)} kcal</small>` : ' <small>kcal</small>'}</b></div>${tg && tg.kcal ? `<em class="lg-st ${stt}">${stt === 'ok' ? 'En meta' : stt === 'over' ? 'Arriba de la meta' : 'Abajo de la meta'}</em>` : ''}</div>
         ${tg && tg.kcal ? `<div class="lg-kb"><i class="${stt}" style="width:${pc.toFixed(0)}%"></i></div>` : ''}
@@ -3318,7 +3319,7 @@ async function spLogsPaint(ctx) {
       day += `<div class="lg-meals">${ml.map(x => { const mk = x.its.reduce((a, y) => a + y.m.kcal, 0), mph = ph.filter(r => r.meal === x.mid);
         if (!x.its.length && !mph.length) return `<div class="lg-meal empty"><div class="lg-mh"><b>${x.lab}</b><span>Sin registro</span></div></div>`;
         return `<div class="lg-meal"><div class="lg-mh"><b>${x.lab}</b><span translate="no">${F(mk)} kcal</span></div>
-          ${x.its.map(({ it, m: mm }) => { const gk = foodGroupOf(it); return `<div class="lg-it"><span class="lg-ic g-${gk}">${it.image ? `<img src="${escapeHtml(it.image)}" alt="" loading="lazy">` : FOOD_GLYPH[gk]}</span><div class="lg-in"><b translate="no">${escapeHtml(it.name || '')}</b><small translate="no">${Math.round(it.grams || 0)} g · P ${Math.round(mm.protein)} · C ${Math.round(mm.carbs)} · G ${Math.round(mm.fat)}</small></div><span class="lg-ik" translate="no">${F(mm.kcal)}</span></div>`; }).join('')}
+          ${x.its.map(({ it, m: mm }) => { const gk = foodGroupOf(it); return `<div class="lg-it"><span class="lg-ic g-${gk}">${safeFoodImage(it.image) ? `<img src="${escapeHtml(safeFoodImage(it.image))}" alt="" loading="lazy">` : FOOD_GLYPH[gk]}</span><div class="lg-in"><b translate="no">${escapeHtml(it.name || '')}</b><small translate="no">${Math.round(it.grams || 0)} g · P ${Math.round(mm.protein)} · C ${Math.round(mm.carbs)} · G ${Math.round(mm.fat)}</small></div><span class="lg-ik" translate="no">${F(mm.kcal)}</span></div>`; }).join('')}
           ${mph.length ? `<div class="lg-ph">${mph.map(r => `<button data-mp-open="${r.id}"><img data-mp-img="${escapeHtml(r.path)}" alt=""></button>`).join('')}</div>` : ''}</div>`; }).join('')}</div>`;
     } else day += `<div class="lg-none">${st.focus > today ? 'Este día todavía no llega.' : 'No registró comidas este día.'}</div>`;
   }
@@ -3327,7 +3328,7 @@ async function spLogsPaint(ctx) {
   const dl = parseKey(st.focus).toLocaleDateString(L, { weekday: 'long', day: 'numeric', month: 'long' });
   box.innerHTML = `<div class="lg">
     <div class="aev-seg two">${[['week', 'Semana'], ['month', 'Mes']].map(([k, n]) => `<button class="${st.mode === k ? 'on' : ''}" data-lg-mode="${k}">${n}</button>`).join('')}</div>
-    <div class="aev-nav"><button class="ckd-arr" data-lg-go="-1" aria-label="Anterior">‹</button><label class="aev-lbl"><span translate="no">${escapeHtml(lbl)}</span><input type="date" data-lg-pick="1" value="${st.focus}"></label><button class="ckd-arr" data-lg-go="1" aria-label="Siguiente">›</button></div>
+    <div class="aev-nav"><button class="ckd-arr" data-lg-go="-1" aria-label="Anterior">‹</button><label class="aev-lbl"><span translate="no">${escapeHtml(lbl)}</span><input type="date" data-lg-pick="1" value="${escapeHtml(st.focus)}"></label><button class="ckd-arr" data-lg-go="1" aria-label="Siguiente">›</button></div>
     <div class="aec">${head}<div class="aec-g">${cs.join('')}</div>
       <div class="aec-leg">${ctx.nutri ? (tg && tg.kcal ? '<span><i class="m ok"></i> En meta</span><span><i class="m under"></i> Abajo</span><span><i class="m over"></i> Arriba</span>' : '<span><i class="m n"></i> Comidas</span>') : ''}${ctx.gymR ? '<span><i class="g"></i> Entreno</span>' : ''}</div></div>
     <div class="lg-day"><div class="lg-dh"><button class="ckd-arr" data-lg-step="-1" aria-label="Día anterior">‹</button><b translate="no">${escapeHtml(dl.charAt(0).toUpperCase() + dl.slice(1))}</b><button class="ckd-arr" data-lg-step="1" aria-label="Día siguiente">›</button></div>${day}</div></div>`;
@@ -3401,7 +3402,7 @@ function ckDayKeys(row) {
 function ckMealDay(D, k) {
   const day = (D.meal_log || {})[k]; if (!day) return null;
   let kcal = 0, p = 0, n = 0;
-  ['breakfast', 'lunch', 'dinner', 'snack'].forEach(m => (day[m] || []).forEach(it => { const x = calcItemMacros(it); kcal += x.kcal; p += x.protein; n++; }));
+  ['breakfast', 'lunch', 'dinner', 'snack'].forEach(m => mealItems(day, m).forEach(it => { const x = calcItemMacros(it); kcal += x.kcal; p += x.protein; n++; }));
   return n ? { kcal: Math.round(kcal), p: Math.round(p), n } : null;
 }
 // Una fila por día con barra: valor contra la meta (verde si la cumple)
@@ -3423,19 +3424,19 @@ function ckDetailDays(key, row, D) {
       if (!sets && !lg.done) return;
       const r = rs.find(x => x.id === lg.routineId), min = lg.start && lg.end ? Math.round((lg.end - lg.start) / 60000) : null, f = lg.feel || {};
       out.push(`<div class="ckd-ses"><div><b translate="no">${escapeHtml(r ? r.name : t('Entrenamiento'))}</b><small><span translate="no">${escapeHtml(cdFmtDay(k))}</span>${min ? ` · <span translate="no">${min} min</span>` : ''}</small></div>
-        <div class="ckd-ses-n"><span><b translate="no">${sets}</b> <small>series</small></span>${vol ? `<span><b translate="no">${F(lbU ? vol * GYM_LB : vol)}</b> <small translate="no">${bwUnit()}</small></span>` : ''}${f.rpe != null ? `<span><b translate="no">${f.rpe}</b> <small>RPE</small></span>` : ''}${f.pain != null ? `<span class="${f.pain >= 4 ? 'bad' : ''}"><b translate="no">${f.pain}</b> <small>dolor</small></span>` : ''}</div></div>`);
+        <div class="ckd-ses-n"><span><b translate="no">${sets}</b> <small>series</small></span>${vol ? `<span><b translate="no">${F(lbU ? vol * GYM_LB : vol)}</b> <small translate="no">${bwUnit()}</small></span>` : ''}${f.rpe != null ? `<span><b translate="no">${escV(f.rpe)}</b> <small>RPE</small></span>` : ''}${f.pain != null ? `<span class="${f.pain >= 4 ? 'bad' : ''}"><b translate="no">${escV(f.pain)}</b> <small>dolor</small></span>` : ''}</div></div>`);
     });
     return out.length ? H('Sesiones de la semana') + out.join('') + '</div>' : H('Sesiones de la semana') + '<div class="sp-sub">No hay sesiones registradas en esos días.</div></div>';
   };
   const meals = (what) => {
     const g = what === 'p' ? a.protGoal : a.kcalGoal;
     return H(what === 'p' ? 'Proteína por día' : 'Calorías por día') + ckDayRows(days, k => { const m = ckMealDay(D, k); return m ? (what === 'p' ? m.p : m.kcal) : null; }, v => what === 'p' ? v + ' g' : F(v) + ' kcal', g, what === 'p' ? null : (v, x) => Math.abs(v - x) <= x * .1)
-      + (g ? `<div class="ckd-leg"><em></em> <span>Meta</span> <span translate="no">${what === 'p' ? g + ' g' : F(g) + ' kcal'}</span>${what === 'p' ? '' : ' · <span>✓ a ±10 % de la meta</span>'}</div>` : '') + '</div>';
+      + (g ? `<div class="ckd-leg"><em></em> <span>Meta</span> <span translate="no">${what === 'p' ? escV(g) + ' g' : F(g) + ' kcal'}</span>${what === 'p' ? '' : ' · <span>✓ a ±10 % de la meta</span>'}</div>` : '') + '</div>';
   };
   const acts = () => {
     const out = [];
     days.forEach(k => ((D.act_log || {})[k] || []).forEach(x => { const min = Math.round((x.time || 0) / 60), pace = x.dist_km && x.time ? x.time / 60 / x.dist_km : null;
-      out.push(`<div class="ckd-ses"><div><b translate="no">${escapeHtml(x.type || x.sport || t('Actividad'))}</b><small translate="no">${escapeHtml(cdFmtDay(k))}</small></div><div class="ckd-ses-n">${x.dist_km ? `<span><b translate="no">${x.dist_km}</b> <small>km</small></span>` : ''}<span><b translate="no">${min}</b> <small>min</small></span>${pace ? `<span><b translate="no">${Math.floor(pace)}:${String(Math.round(pace % 1 * 60)).padStart(2, '0')}</b> <small>min/km</small></span>` : ''}</div></div>`); }));
+      out.push(`<div class="ckd-ses"><div><b translate="no">${escapeHtml(x.type || x.sport || t('Actividad'))}</b><small translate="no">${escapeHtml(cdFmtDay(k))}</small></div><div class="ckd-ses-n">${x.dist_km ? `<span><b translate="no">${escV(x.dist_km)}</b> <small>km</small></span>` : ''}<span><b translate="no">${min}</b> <small>min</small></span>${pace ? `<span><b translate="no">${Math.floor(pace)}:${String(Math.round(pace % 1 * 60)).padStart(2, '0')}</b> <small>min/km</small></span>` : ''}</div></div>`); }));
     return out.length ? H('Actividades') + out.join('') + '</div>' : '';
   };
   switch (key) {
@@ -3449,8 +3450,8 @@ function ckDetailDays(key, row, D) {
           return `<div class="ckd-row ckd-row-w"><span translate="no">${escapeHtml(cdFmtDay(k))}</span><i translate="no">${dd ? (dd > 0 ? '+' : '') + dd : ''}</i><b translate="no">${w != null ? antN(lbU ? w * GYM_LB : w, 1, bwUnit()) : '—'}</b></div>`; }).join('')}</div>`
         + (vs.length > 1 ? `<div class="ckd-leg"><span>Rango</span> <span translate="no">${antN(lbU ? Math.min(...vs) * GYM_LB : Math.min(...vs), 1)} – ${antN(lbU ? Math.max(...vs) * GYM_LB : Math.max(...vs), 1, bwUnit())}</span></div>` : '') + '</div>';
     }
-    case 'workouts': case 'trainAdh': return (key === 'trainAdh' && a.workouts != null ? `<div class="ckd-ref"><span>Registrado en la app</span><b translate="no">${a.planned ? a.workouts + '/' + a.planned : a.workouts}</b><small>sesiones</small></div>` : '') + gym();
-    case 'mealDays': case 'dietAdh': return (key === 'dietAdh' && a.mealDays != null ? `<div class="ckd-ref"><span>Registrado en la app</span><b translate="no">${a.mealDays}/7</b><small>días con comidas${a.kcalAvg && a.kcalGoal ? ` · <span translate="no">${Math.round(a.kcalAvg / a.kcalGoal * 100)}%</span> <span>de la meta de calorías</span>` : ''}</small></div>` : '') + meals('k');
+    case 'workouts': case 'trainAdh': return (key === 'trainAdh' && a.workouts != null ? `<div class="ckd-ref"><span>Registrado en la app</span><b translate="no">${escV(a.planned ? a.workouts + '/' + a.planned : a.workouts)}</b><small>sesiones</small></div>` : '') + gym();
+    case 'mealDays': case 'dietAdh': return (key === 'dietAdh' && a.mealDays != null ? `<div class="ckd-ref"><span>Registrado en la app</span><b translate="no">${escV(a.mealDays)}/7</b><small>días con comidas${a.kcalAvg && a.kcalGoal ? ` · <span translate="no">${Math.round(a.kcalAvg / a.kcalGoal * 100)}%</span> <span>de la meta de calorías</span>` : ''}</small></div>` : '') + meals('k');
     case 'protAvg': return meals('p');
     case 'steps': case 'cardioMin': {
       const cw = cardioWeek(D, 7, days[days.length - 1]);
@@ -3463,7 +3464,7 @@ function ckDetailDays(key, row, D) {
 }
 function ckDetailHtml(key, rows, idx, D) {
   const I = CK_INFO[key], row = rows[idx], prev = rows[idx + 1]; if (!I || !row) return '';
-  const v = I.v(row), pv = prev ? I.v(prev) : null, u = I.u(), fmt = x => x == null ? '—' : (I.scale ? x + '/5' : u === '/7' ? x + '/7' : antN(x, I.dec, u === '/5' || u === '/7' ? '' : u));
+  const v = I.v(row), pv = prev ? I.v(prev) : null, u = I.u(), fmt = x => x == null ? '—' : (I.scale ? escV(x) + '/5' : u === '/7' ? escV(x) + '/7' : antN(x, I.dec, u === '/5' || u === '/7' ? '' : u));
   const dv = v != null && pv != null ? Math.round((v - pv) * 10) / 10 : null;
   const hist = rows.slice(idx, idx + 12).reverse(), pts = hist.map((r, i) => ({ r, v: I.v(r), i })).filter(p => p.v != null && isFinite(p.v));
   let chart = '';
@@ -3481,10 +3482,10 @@ function ckDetailHtml(key, rows, idx, D) {
       <div class="ckd-st"><span><small>Promedio</small><b translate="no">${fmt(Math.round(avg * 10) / 10)}</b></span><span><small>Mínimo</small><b translate="no">${fmt(Math.min(...vs))}</b></span><span><small>Máximo</small><b translate="no">${fmt(Math.max(...vs))}</b></span></div></div>`;
   }
   const weeks = rows.slice(0, 12).map((r, i) => { const x = I.v(r), y = rows[i + 1] ? I.v(rows[i + 1]) : null, dd = x != null && y != null ? Math.round((x - y) * 10) / 10 : null;
-    return `<div class="ckd-wk${i === idx ? ' on' : ''}" data-ckd-i="${i}"><span translate="no">${escapeHtml(ckWeekLabel(r.week_of))}</span><b translate="no">${I.hero && I.hero(r) || fmt(x)}</b><i translate="no">${dd ? (dd > 0 ? '▲ ' : '▼ ') + Math.abs(dd) : ''}</i></div>`; }).join('');
+    return `<div class="ckd-wk${i === idx ? ' on' : ''}" data-ckd-i="${i}"><span translate="no">${escapeHtml(ckWeekLabel(r.week_of))}</span><b translate="no">${(I.hero && escV(I.hero(r))) || fmt(x)}</b><i translate="no">${dd ? (dd > 0 ? '▲ ' : '▼ ') + Math.abs(dd) : ''}</i></div>`; }).join('');
   return `<div class="ckd" style="--mc:${I.col}">
     <div class="ckd-nav"><button class="ckd-arr" data-ckd-go="1" ${idx >= rows.length - 1 ? 'disabled' : ''} aria-label="Semana anterior">‹</button><span translate="no">${escapeHtml(ckWeekLabel(row.week_of))}</span><button class="ckd-arr" data-ckd-go="-1" ${idx <= 0 ? 'disabled' : ''} aria-label="Semana siguiente">›</button></div>
-    <div class="ckd-hero"><b translate="no">${I.hero && I.hero(row) || fmt(v)}</b>${I.scale && v ? ckScaleBar(+v) : ''}${dv ? `<span class="ckd-dl"><span translate="no">${dv > 0 ? '▲' : '▼'} ${Math.abs(dv)}</span> <span>vs. semana anterior</span></span>` : prev && v != null && pv != null ? '<span class="ckd-dl">Igual que la semana anterior</span>' : ''}</div>
+    <div class="ckd-hero"><b translate="no">${(I.hero && escV(I.hero(row))) || fmt(v)}</b>${I.scale && v ? ckScaleBar(+v) : ''}${dv ? `<span class="ckd-dl"><span translate="no">${dv > 0 ? '▲' : '▼'} ${Math.abs(dv)}</span> <span>vs. semana anterior</span></span>` : prev && v != null && pv != null ? '<span class="ckd-dl">Igual que la semana anterior</span>' : ''}</div>
     <p class="ckd-desc">${I.d}</p>
     ${ckDetailDays(key, row, D)}${chart}
     ${rows.length > 1 ? `<div class="sp-card"><div class="sp-card-n">Todas las semanas</div>${weeks}</div>` : ''}</div>`;
@@ -3586,7 +3587,7 @@ async function ckRenderFor(l, el) {
   el.innerHTML = '<div class="skel" aria-busy="true"><i class="a"></i><i></i><i></i><i class="s"></i></div>';
   const me = (authGet() || {}).uid; let rows = [], reviews = [];
   try {
-    rows = await sbRest('checkins?select=id,week_of,data,created_at,updated_at&client_id=eq.' + encodeURIComponent(l.client_id) + '&order=week_of.desc&limit=26') || [];
+    rows = sanCheckins(await sbRest('checkins?select=id,week_of,data,created_at,updated_at&client_id=eq.' + encodeURIComponent(l.client_id) + '&order=week_of.desc&limit=26') || []);
     reviews = rows.length ? await sbRest('checkin_reviews?select=id,checkin_id,reviewer_id,body,created_at&client_id=eq.' + encodeURIComponent(l.client_id) + '&order=created_at.asc&limit=200') || [] : [];
   } catch (e) { el.innerHTML = `<p class="auth-msg">${escapeHtml(authErr(e.code))}</p>`; return; }
   if (!document.body.contains(el)) return;
@@ -3604,7 +3605,7 @@ async function ckRenderFor(l, el) {
       const asc = rows.slice(0, 8).reverse();
       trend = `<div class="sp-card"><div class="sp-card-n">Últimas semanas</div><div class="ck-tr"><div class="ck-trh"><span></span>${asc.map(r => `<span translate="no">${parseKey(r.week_of).toLocaleDateString(_loc(), { day: 'numeric', month: 'numeric' })}</span>`).join('')}</div>
         ${[['wAvg', 'Peso', r => { const v = ((r.data || {}).auto || {}).wAvg; return v == null ? '·' : bwDisp(v); }], ['dietAdh', 'Dieta %', r => (r.data || {}).dietAdh || '·'], ['trainAdh', 'Entreno %', r => (r.data || {}).trainAdh || '·']].concat(CK_SCALES.map(([k, n]) => [k, n, r => (r.data || {})[k] || '·']))
-          .map(([k, n, f]) => `<div class="ck-trr"><span>${n}</span>${asc.map(r => `<b translate="no" class="${CK_SCALES.some(x => x[0] === k) && (r.data || {})[k] ? 'v' + (r.data || {})[k] : ''}">${f(r)}</b>`).join('')}</div>`).join('')}</div></div>`;
+          .map(([k, n, f]) => `<div class="ck-trr"><span>${n}</span>${asc.map(r => `<b translate="no" class="${CK_SCALES.some(x => x[0] === k) && (r.data || {})[k] ? 'v' + escV((r.data || {})[k]) : ''}">${escV(f(r))}</b>`).join('')}</div>`).join('')}</div></div>`;
     }
     el.innerHTML = row ? `<div class="ant-h"><b translate="no">${escapeHtml(ckWeekLabel(row.week_of))}</b><span>${mine(row.id) ? 'Ya respondiste' : 'Sin responder'} · <span>enviado</span> <span translate="no">${escapeHtml(cdFmtDay(String(row.created_at).slice(0, 10)))}</span></span></div>
       ${ckViewHtml(row, prev, reviews.filter(r => r.checkin_id === row.id), names)}
@@ -3983,7 +3984,7 @@ function spfDaysHtml(D, asg) {
   const payOf = r => r.a ? r.a.payload || {} : (routines.find(x => x.id === (sched[r.wd] != null ? sched[r.wd] : sched[String(r.wd)])) || {});
   const tag = r => r.pending ? '<small class="pend">Se acomoda cuando abra la app</small>' : r.kind === 'own' ? '<small>Rutina suya</small>' : r.kind === 'other' ? '<small>De otro especialista</small>' : '';
   return `<div class="sp-card spf-days"><div class="sp-card-top"><div class="sp-card-n">Su semana</div><span class="sp-card-d" style="margin:0;">toca un día para cambiarlo</span></div>
-    ${rows.map(r => { const p = payOf(r), n = (p.exercises || []).length; return `<button class="spf-dw${r.kind === 'rest' ? ' rest' : ''}${r.wd === today ? ' today' : ''}" data-spf-dw="${r.wd}"><span class="spf-dw-d">${escapeHtml(dowName(r.wd))}</span><span class="spf-dw-b">${r.name ? `<b translate="no">${escapeHtml(r.name)}</b>` : '<b>Descanso</b>'}${r.name && n ? `<small><span translate="no">${n}</span> <span>${n === 1 ? 'ejercicio' : 'ejercicios'}</span></small>` : ''}${tag(r)}</span>${r.name ? spfThumbs(p) : '<span class="spf-dw-add">+</span>'}</button>`; }).join('')}</div>`;
+    ${rows.map(r => { const p = payOf(r), n = arrLen(p.exercises); return `<button class="spf-dw${r.kind === 'rest' ? ' rest' : ''}${r.wd === today ? ' today' : ''}" data-spf-dw="${r.wd}"><span class="spf-dw-d">${escapeHtml(dowName(r.wd))}</span><span class="spf-dw-b">${r.name ? `<b translate="no">${escapeHtml(r.name)}</b>` : '<b>Descanso</b>'}${r.name && n ? `<small><span translate="no">${n}</span> <span>${n === 1 ? 'ejercicio' : 'ejercicios'}</span></small>` : ''}${tag(r)}</span>${r.name ? spfThumbs(p) : '<span class="spf-dw-add">+</span>'}</button>`; }).join('')}</div>`;
 }
 // Hoja de un día: la rutina que tiene (editar, cargas, quitar) y con qué cambiarla — las ya asignadas,
 // tu biblioteca, descanso o una nueva. Un toque la deja puesta.
