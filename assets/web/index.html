@@ -11354,7 +11354,7 @@ async function openNotes(linkId, name, back, opts) {
       return;
     }
     if (!alive()) return;
-    rs = rs || [];
+    rs = sanNotes(rs);
     const sig = rs.length + ':' + (rs.length ? rs[rs.length - 1].id : '');
     const nearEnd = sb.scrollHeight - sb.scrollTop - sb.clientHeight < 80;
     if (sig !== lastSig) { lastSig = sig; rows = rs; draw(toEnd || nearEnd); }
@@ -11557,6 +11557,22 @@ function sanCheckins(rows) {
     SAN_CK_NUM.forEach(k => { if (d[k] != null) { const n = sanNum(d[k]); if (n == null) delete d[k]; else d[k] = n; } });
     return r;
   });
+}
+// Mensajes del chat: lo adjunto (`ref`) lo escribe quien manda el mensaje. Solo valen las dos formas que manda la app:
+// un día (con una fecha que de verdad lo sea) o algo asignado (tipo conocido y nombre de texto). Cualquier otra cosa se
+// quita y el mensaje se queda con su texto: una referencia mal formada no debe dejar a la otra parte sin conversación.
+function sanNoteRef(ref) {
+  if (!ref || typeof ref !== 'object' || Array.isArray(ref)) return null;
+  if (ref.t === 'day') { const d = sanDate(ref.date); return d && !isNaN(new Date(d + 'T00:00:00')) ? { t: 'day', date: d, mode: ref.mode === 'gym' ? 'gym' : 'day' } : null; }
+  if (ref.t === 'asg') {
+    const kind = typeof ref.kind === 'string' && Object.prototype.hasOwnProperty.call(ASG_KINDS, ref.kind) ? ref.kind : '', name = typeof ref.name === 'string' ? sanText(ref.name) : '';
+    return kind || name ? { t: 'asg', kind, name } : null;
+  }
+  return null;
+}
+function sanNotes(rows) {
+  return (Array.isArray(rows) ? rows : []).filter(x => x && typeof x === 'object' && !Array.isArray(x))
+    .map(x => Object.assign({}, x, { body: x.body == null ? '' : String(x.body), ref: sanNoteRef(x.ref) }));
 }
 // ---- Atleta: lo que le asignaron ----
 // Lo asignado ya vencido no cuenta, aunque la copia local aún no se haya refrescado del servidor.
