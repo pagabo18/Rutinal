@@ -15517,7 +15517,7 @@ function gymPhotoVar(r, hero) {
 function gymMediaHtml(ex, size, sport) {
   const G = ` data-g="${gymExGroup(ex)}"`;
   const st = `width:${size}px;height:${size}px;`;
-  if (ex.photo) return `<img class="gym-media"${G} src="${ex.photo}" style="${st}" alt="">`;
+  if (ex.photo) return `<img class="gym-media"${G} src="${escapeHtml(ex.photo)}" style="${st}" alt="">`;
   const id = sport ? ex.dbId : gymAutoDbId(ex), fr = id ? gymDbFrames(id) : [];
   if (fr.length) return `<img class="gym-media gym-anim"${G} src="${fr[0]}" data-frames="${fr.join('|')}" style="${st}" alt="" loading="lazy" onerror="this.classList.add('gym-media-err')">`;
   // Sin base todavía: queda marcada para completarse cuando cargue
@@ -16156,7 +16156,7 @@ function openGymWorkout(routineId, dateKey, focusId) {
     // Abierto y con foto: la imagen va grande debajo del nombre (tocarla la abre a pantalla completa)
     const heroId = sportR ? ex.dbId : gymAutoDbId(ex), heroFr = isOpen && !ex.photo && heroId ? gymDbFrames(heroId) : [];
     const hero = isOpen && (ex.photo || heroFr.length) ? `<button class="gym-ex-hero" ${sw ? `data-gym-zoom="${ex.id}"` : `data-gym-info="${ex.id}"`} aria-label="Ver instrucciones">
-        ${ex.photo ? `<img src="${ex.photo}" alt="">` : `<img class="gym-anim" src="${heroFr[0]}" data-frames="${heroFr.join('|')}" alt="" onerror="this.closest('.gym-ex-hero').style.display='none'">`}
+        ${ex.photo ? `<img src="${escapeHtml(ex.photo)}" alt="">` : `<img class="gym-anim" src="${heroFr[0]}" data-frames="${heroFr.join('|')}" alt="" onerror="this.closest('.gym-ex-hero').style.display='none'">`}
         ${sw ? '' : '<span class="gym-hero-zoom gym-hero-info"><span>Ver instrucciones</span></span>'}</button>` : '';
     const head = `<div class="gym-ex-head${hero ? ' has-hero' : ''}" data-gym-toggle="${ex.id}">
         ${hero ? '' : `<div class="gym-ex-media"${sw ? '' : ` data-gym-info="${ex.id}"`}>${gymMediaHtml(ex, isOpen ? 64 : 56, sportR)}</div>`}
@@ -17093,7 +17093,7 @@ function openGymExerciseInfo(routineId, exId, back) {
     openSheet(ex.name, `
       <div class="gym-info-sheet">
         <div class="gym-big-media">
-          ${ex.photo ? `<img src="${ex.photo}" alt="">` : ''}
+          ${ex.photo ? `<img src="${escapeHtml(ex.photo)}" alt="">` : ''}
           ${fr.length ? `<img class="gym-anim" src="${fr[0]}" data-frames="${fr.join('|')}" alt="">` : ''}
           ${!ex.photo && !fr.length ? '<div class="empty">Sin imagen</div>' : ''}
         </div>
