@@ -5,10 +5,12 @@ Pruebas de extremo a extremo: abren la app en Chrome (Playwright), con el respal
 ## Cómo correrlas
 
 ```bash
-pip install playwright          # una vez
+pip install playwright reportlab pillow   # una vez
 ./tests/run_all.sh              # todas (unos 15 minutos)
 ./tests/run_all.sh wo cd arch   # solo algunas: wo_test.py, cd_test.py, arch_test.py
 ```
+
+`reportlab` y `pillow` hacen falta para las pruebas que fabrican sus propios archivos: `reportlab` arma los PDFs de `drop_test`, `programa_pdf_test`, `pdfformatos_test` y `rutina_pdf_test`, y `pillow` las imágenes de `pdfformatos_test`, `rutina_pdf_test` y `scan_ios_test`. Sin ellos esas pruebas truenan al importar (`ModuleNotFoundError`), antes de abrir la app.
 
 `run_all.sh` levanta la app en `http://localhost:8765` (sirviendo `assets/web`) si no está ya arriba. Cada prueba imprime lo que va viendo y termina con `errs []` / `errors []` (errores de JavaScript en la página); una prueba falla si truena o si esa lista no viene vacía.
 
