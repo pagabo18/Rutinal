@@ -11683,7 +11683,7 @@ function openAssignmentView(a) {
     body = `<div class="lk-d" style="margin-bottom:10px;">${eqSummaryHtml(p.eq)}</div>` + EQ_MEALS.map(([mid, lab]) => +eqMealTotals(p.eq[mid]).kcal ? `<div class="lk-row"><div class="lk-top"><div class="lk-n">${lab}</div></div>${eqMealPlanHtml(p.eq[mid], mid)}</div>` : '').join('')
       + (p.note ? `<div class="fit-note" style="margin-top:10px;white-space:pre-wrap;" translate="no">${escapeHtml(p.note)}</div>` : '');
   } else if (a.kind === 'diet') {
-    body = ASG_MEALS.map(([mid, lab]) => { const its = (p.meals || {})[mid] || []; if (!its.length) return '';
+    body = ASG_MEALS.map(([mid, lab]) => { const its = Array.isArray((p.meals || {})[mid]) ? p.meals[mid] : []; if (!its.length) return '';
       const k = its.reduce((x, it) => x + calcItemMacros(it).kcal, 0);
       return `<div class="lk-row"><div class="lk-top"><div class="lk-n">${lab}</div><span class="cd-num">${Math.round(k)} kcal</span></div>
         <div class="cd-items">${its.map(it => `${escapeHtml(it.name || '')} (${Math.round(it.grams || 0)} g)`).join('<br>')}</div>
@@ -11700,7 +11700,7 @@ function openAssignmentView(a) {
   document.querySelectorAll('[data-av-log]').forEach(b => b.addEventListener('click', () => {
     const log = mealLog(), day = log[keyDate()] || (log[keyDate()] = {});
     const mid = b.dataset.avLog;
-    day[mid] = (day[mid] || []).concat(JSON.parse(JSON.stringify((p.meals || {})[mid] || [])));
+    day[mid] = (day[mid] || []).concat(JSON.parse(JSON.stringify(Array.isArray((p.meals || {})[mid]) ? p.meals[mid] : [])));
     saveMealLog(log);
     b.textContent = t('Registrado'); b.disabled = true;
     syncRefreshUi();
@@ -14402,14 +14402,15 @@ function saveTodaysMeals(meals) {
 
 function calcItemMacros(item) {
   // item.grams * item.per100g / 100
-  const p100 = item.per100g || {};
-  const g = item.grams || 0;
+  // Siempre números: un registro ya guardado puede traer texto donde van los gramos o los valores por 100 g
+  const p100 = (item && typeof item.per100g === 'object' && item.per100g) || {}, n = v => { v = typeof v === 'number' ? v : parseFloat(v); return isFinite(v) ? v : 0; };
+  const g = n(item && item.grams);
   const f = g / 100;
   return {
-    kcal:    Math.round((p100.kcal    || 0) * f),
-    protein: Math.round((p100.protein || 0) * f * 10) / 10,
-    carbs:   Math.round((p100.carbs   || 0) * f * 10) / 10,
-    fat:     Math.round((p100.fat     || 0) * f * 10) / 10,
+    kcal:    Math.round(n(p100.kcal)    * f),
+    protein: Math.round(n(p100.protein) * f * 10) / 10,
+    carbs:   Math.round(n(p100.carbs)   * f * 10) / 10,
+    fat:     Math.round(n(p100.fat)     * f * 10) / 10,
   };
 }
 
@@ -14908,7 +14909,7 @@ function openSaveMealAsDish(mealId) {
   const meals = todaysMeals();
   const items = meals[mealId] || [];
   if (!items.length) return;
-  const preview = items.map(i => `• ${escapeHtml(i.name)} (${i.grams}g)`).join('<br>');
+  const preview = items.map(i => `• ${escV(i.name)} (${numPos(i.grams)}g)`).join('<br>');
   const body = `
     <p style="color:var(--text-2);font-size:13px;margin-bottom:12px;">${t('save_dish_hint') || 'Guardar esta comida como un platillo reutilizable'}</p>
     <div class="dish-editor-head">
@@ -15167,7 +15168,7 @@ function renderComida() {
   MEALS.forEach(m => {
     const items = meals[m.id] || [];
     const t = calcMealTotals(items);
-    const planIts = plan ? ((plan.payload || {}).meals || {})[m.id] || [] : [];
+    const planIts = plan && Array.isArray(((plan.payload || {}).meals || {})[m.id]) ? plan.payload.meals[m.id] : [];
     const planEq = plan && eqIsPlan(plan.payload) && eqMealTotals(plan.payload.eq[m.id]).kcal ? plan.payload.eq[m.id] : null;
     const grp = document.createElement('div');
     grp.className = 'meal-group mc' + (items.length ? '' : ' mc-none');
@@ -15233,7 +15234,7 @@ function renderComida() {
         ${foodThumbHtml(it, 'meal-item-img')}
         <div class="meal-item-info">
           <div class="meal-item-name">${escapeHtml(it.name || 'Alimento')}</div>
-          <div class="meal-item-meta">${it.portion ? escapeHtml(it.portion) : it.grams + 'g'}${it.brand ? ' · ' + escapeHtml(it.brand) : ''} · P${mm.protein} C${mm.carbs} G${mm.fat}</div>
+          <div class="meal-item-meta">${it.portion ? escV(it.portion) : numPos(it.grams) + 'g'}${it.brand ? ' · ' + escV(it.brand) : ''} · P${mm.protein} C${mm.carbs} G${mm.fat}</div>
         </div>
         <div class="meal-item-kcal">${mm.kcal}</div>`;
       li.addEventListener('click', () => { if (li._dragged) return; openPortionEditor(it, m.id, i); });
@@ -20004,7 +20005,7 @@ function openPortionEditor(item, mealId, index) {
       <div>
         <label style="font-size:12px;color:var(--text-3);display:block;margin-bottom:6px;">Cantidad</label>
         <div class="portion-row">
-          <input type="number" class="portion-input" id="portion-grams" inputmode="decimal" aria-label="Cantidad" value="${item.grams || 100}" min="1" step="1"/>
+          <input type="number" class="portion-input" id="portion-grams" inputmode="decimal" aria-label="Cantidad" value="${numPos(item.grams) || 100}" min="1" step="1"/>
           <select class="portion-select" id="portion-unit" aria-label="Unidad">
             <option value="1">g</option>
             ${naturalUnits(item).map(u => `<option value="${u.g}">${u.label} (${u.g}g)</option>`).join('')}
