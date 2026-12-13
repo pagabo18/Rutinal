@@ -18009,7 +18009,7 @@ function gymDrawEditor(isNew) {
   }));
   sb.querySelectorAll('[data-ge-open]').forEach(r => r.addEventListener('click', () => {
     gymEditorSync(); _gymEdit._open = r.dataset.geOpen; gymDrawEditor(isNew);
-    const el = document.querySelector(`.ge-ex[data-id="${r.dataset.geOpen}"]`);
+    const el = document.querySelector(`.ge-ex[data-id="${CSS.escape(r.dataset.geOpen)}"]`);
     if (el) el.scrollIntoView({ block: 'nearest' });
   }));
   sb.querySelectorAll('[data-ge-tech]').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')));

@@ -153,7 +153,7 @@ with sync_playwright() as p:
     res.append(once=='2'); print(('ok    ' if once=='2' else 'FALLA ')+'respaldo  la limpieza de una sola vez ya había corrido en este teléfono')
     for k,v in S2.items(): res.append(bool(v)); print(('ok    ' if v else 'FALLA ')+'respaldo  copia sucia que baja del respaldo: '+k)
     sb.net=True
-    print('errs', A.errs)
+    v=not A.errs; res.append(v); print(('ok    ' if v else 'FALLA ')+'sin errores de página', '' if v else A.errs[:2])
     b.close()
 print('%d/%d'%(sum(res),len(res)))
 sys.exit(0 if all(res) else 1)
