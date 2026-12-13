@@ -9828,7 +9828,7 @@ async function authToken(forceRefresh) {
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.access_token) { authStoreTokens(j); return j.access_token; }
       if (r.status === 400 || r.status === 401 || r.status === 403) throw authErrObj('session');
-      throw authErrObj('network');
+      throw authErrObj('server'); // hubo respuesta: no es falla de conexión
     })().finally(() => { _authRefreshing = null; });
   }
   return _authRefreshing;
@@ -9848,7 +9848,7 @@ async function sbFetch(path, opt) {
 }
 async function authLoadProfile() {
   const r = await sbFetch('/rest/v1/profiles?select=username,display_name,specialties,is_admin,active');
-  if (!r.ok) throw authErrObj('network');
+  if (!r.ok) throw await sbRestErr(r);
   const rows = await r.json();
   return rows && rows.length ? rows[0] : null;
 }
@@ -10333,7 +10333,7 @@ function openAuthUserEditor(u) {
         const p = await authLoadProfile();
         if (!p || !p.active) { err = 'disabled'; authSet({ user }); }
         else authApplyProfile(p);
-      } catch (e) { err = e.code === 'session' ? 'disabled' : 'network'; authSet({ user }); }
+      } catch (e) { err = e.code === 'session' ? 'disabled' : (e.code || 'network'); authSet({ user }); }
     }
     btn.disabled = false; btn.textContent = 'Entrar';
     if (err) { msg.textContent = authErr(err); return; }
@@ -10497,7 +10497,7 @@ async function syncPush() {
     if (rows.length) {
       // El servidor devuelve la fecha con la que guardó cada documento: así la siguiente bajada sabe que ya lo tiene
       const res = await sbFetch('/rest/v1/user_docs?on_conflict=user_id,key,sub&select=key,sub,updated_at', { method: 'POST', body: rows, headers: { Prefer: 'resolution=merge-duplicates,return=representation' } });
-      if (!res.ok) throw authErrObj('network');
+      if (!res.ok) throw await sbRestErr(res);
       try { back = await res.json(); } catch (e) { back = []; }
     }
     const cur = syncMeta();
@@ -10560,7 +10560,7 @@ async function syncPull(full) {
     const out = []; let f = first;
     for (let page = 0; page < 60; page++) {
       const r = await sbFetch(base + '&select=' + select + f);
-      if (!r.ok) throw authErrObj('network');
+      if (!r.ok) throw await sbRestErr(r);
       const rows = await r.json();
       out.push.apply(out, rows);
       if (rows.length < 500) break;
@@ -10629,7 +10629,9 @@ function syncRefreshUi() {
     __syncWidgets();
   } catch (e) {}
 }
+let _syncErr = null; // código del último fallo del respaldo (null si salió bien o no llegó a intentarse)
 async function syncNow() {
+  _syncErr = null;
   if (!syncOn() || _syncBusy || navigator.onLine === false) return false;
   _syncBusy = true;
   let ok = false;
@@ -10641,6 +10643,7 @@ async function syncNow() {
     ok = true;
     asgRefresh(false);
   } catch (e) {
+    _syncErr = (e && e.code) || null;
     if (e && e.code === 'session') authVerify(true);
   }
   _syncBusy = false;
@@ -10709,7 +10712,8 @@ function openSyncSheet(first) {
     ev.target.disabled = true; msg.textContent = 'Sincronizando...';
     const ok = await syncNow();
     ev.target.disabled = false;
-    msg.textContent = !ok ? 'No se pudo conectar. Inténtalo más tarde.' : syncSkipped().length ? syncSkippedText() : 'Listo, todo está al día.';
+    // Si el servidor contestó (sin permiso, falló, pesa demasiado) se dice eso, no «no se pudo conectar»
+    msg.textContent = !ok ? (_syncErr && _syncErr !== 'network' && _syncErr !== 'session' ? authErr(_syncErr) : 'No se pudo conectar. Inténtalo más tarde.') : syncSkipped().length ? syncSkippedText() : 'Listo, todo está al día.';
   });
   if (q('sync-off')) q('sync-off').addEventListener('click', () => { if (confirm('¿Desactivar el respaldo en la nube? Tus datos se quedan en este dispositivo.')) { syncDisable(); closeSheet(); } });
 }
@@ -10889,7 +10893,7 @@ const ASG_MEALS = [['breakfast', 'Desayuno'], ['lunch', 'Comida'], ['dinner', 'C
 async function sbRestErr(r) {
   let b = null; try { b = await r.json(); } catch (e) {}
   const pg = String((b && b.code) || ''), msg = String((b && b.message) || '');
-  const code = r.status === 413 || (pg === '23514' && /payload/i.test(msg)) ? 'too_big' : r.status === 403 || pg === '42501' ? 'denied' : 'server';
+  const code = r.status === 413 || (pg === '23514' && /payload|_size/i.test(msg)) ? 'too_big' : r.status === 403 || pg === '42501' ? 'denied' : 'server';
   const e = authErrObj(code); e.status = r.status; e.pg = pg; return e;
 }
 async function sbRest(path, opt) {
@@ -12234,7 +12238,7 @@ async function spOpenClient(l, fresh) {
     if (!fresh && _spDocs && _spDocs.k === ck && Date.now() - _spDocs.at < 120000) rows = _spDocs.rows;
     else {
       const r = await sbFetch('/rest/v1/user_docs?select=key,sub,value&user_id=eq.' + encodeURIComponent(l.client_id) + '&or=(sub.eq.,sub.gte.' + from + ')&limit=2000');
-      if (!r.ok) throw authErrObj('network');
+      if (!r.ok) throw await sbRestErr(r);
       rows = await r.json();
       _spDocs = { k: ck, at: Date.now(), rows };
     }
