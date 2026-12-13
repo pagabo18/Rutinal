@@ -1824,6 +1824,7 @@
   .gym-photo-btn { display: block; text-align: center; box-sizing: border-box; }
   .gym-editor h2 { margin-top: 20px; }
   .gym-import-ok { background: rgba(34,197,94,.12); color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
+  .gym-import-warn { background: rgba(245,158,11,.14); color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
   .ge-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
   .ge-grid label { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .ge-grid label span { font-size: 11px; color: var(--text-3); }
@@ -15953,11 +15954,17 @@ function gymTechText(ids) { return (ids || []).filter(id => GYM_TECH_BY[id]).map
 function gymGroupName(n) { return n === 2 ? 'Biserie' : n === 3 ? 'Triserie' : 'Circuito'; }
 const GYM_GROUP_IC = '<svg class="tech-ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
 function gymSetsText(sets) { return (sets || []).map(s => `${s.count}×${s.reps}${s.note ? ' ' + s.note : ''}`).join(' · '); }
+// Serie sin número de repeticiones, con una sola forma de escribirla: «al fallo», «F» → fallo; «máximo» → máx; AMRAP
+function gymRepsWord(x) {
+  const k = String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  return /^amrap$/.test(k) ? 'AMRAP' : /^(al )?fallo$|^f$/.test(k) ? 'fallo' : /^max/.test(k) ? 'máx' : '';
+}
 function gymParseSetsText(txt) {
   const out = [];
   String(txt || '').split(/[,;\n·]+/).forEach(part => {
-    const m = part.trim().match(/^(\d{1,2})\s*[x×X]\s*(\d{1,5}(?:\.\d+)?(?:\s*[-–]\s*\d{1,5}(?:\.\d+)?)?)\s*(.*)$/);
-    if (m) out.push({ count: parseInt(m[1], 10), reps: m[2].replace(/\s+/g, '').replace('–', '-'), note: m[3].trim() });
+    // Las repeticiones son un número o un rango, o una serie sin número: AMRAP, fallo, máx
+    const m = part.trim().match(/^(\d{1,2})\s*[x×X]\s*(\d{1,5}(?:\.\d+)?(?:\s*[-–]\s*\d{1,5}(?:\.\d+)?)?|(?:AMRAP|fallo|m[aá]x)(?![A-Za-zÁÉÍÓÚáéíóúñÑ]))\s*(.*)$/i);
+    if (m) out.push({ count: parseInt(m[1], 10), reps: /^\d/.test(m[2]) ? m[2].replace(/\s+/g, '').replace('–', '-') : gymRepsWord(m[2]), note: m[3].trim() });
   });
   return out;
 }
@@ -18120,6 +18127,7 @@ async function gymImportPdf(file, ctx) {
     // Formatos sencillos: cuando no es la tabla «de coach» (o esta juntó todo en un solo ejercicio)
     let simple = null; try { simple = gymParsePdfSimple(pages); } catch (e) { simple = null; }
     if (simple && simple.exercises.length && (!parsed.exercises.length || (!parsed.table && simple.exercises.length > parsed.exercises.length))) parsed = simple;
+    const missed = parsed === simple ? (simple.missed || []) : [];
     // Nada que importar: un PDF sin texto es un escaneo; con texto, un formato que no se entiende
     if (!parsed.exercises.length) return gymPdfNoMatch(file, ctx, pages.reduce((n, pg) => n + pg.items.reduce((k, it) => k + String(it.str || '').replace(/\s+/g, '').length, 0), 0) < 12);
     // Fotos del PDF: renderizar cada página una vez y recortar la celda del ejercicio
@@ -18158,7 +18166,8 @@ async function gymImportPdf(file, ctx) {
     };
     gymPdfOpenDraft(draft, ctx);
     const sb = document.getElementById('sheet-body');
-    if (sb) sb.insertAdjacentHTML('afterbegin', `<div class="gym-import-ok">${t('Revisa lo que encontré en el PDF y guarda.')} <b>${draft.exercises.length}</b> ${t('ejercicios')}.</div>`);
+    if (sb) sb.insertAdjacentHTML('afterbegin', `<div class="gym-import-ok">${t('Revisa lo que encontré en el PDF y guarda.')} <b>${draft.exercises.length}</b> ${t('ejercicios')}.</div>`
+      + (missed.length ? `<div class="gym-import-warn"><b>${missed.length === 1 ? t('1 renglón no se entendió:') : missed.length + ' ' + t('renglones no se entendieron:')}</b> <span translate="no">${missed.slice(0, 5).map(x => '«' + escapeHtml(x.slice(0, 70)) + '»').join(', ')}${missed.length > 5 ? '…' : ''}</span>. ${t('Si son ejercicios, agrégalos a mano.')}</div>` : ''));
   } catch (e) {
     openSheet('Importar PDF', `<div class="empty">No se pudo leer el PDF.</div><div class="fe-lbl">${escapeHtml(String(e && e.message || e))}</div>`);
   }
@@ -18431,17 +18440,18 @@ function gymParsePdfSimple(pages) {
   const isHeader = r => { const ks = r.segs.map(colOf); return ks.includes('name') && ks.includes('sets') && ks.includes('reps'); };
   // «8 a 10» → «8-10»; «30 seg» → «30 s»; lo que no es número se deja como viene («al fallo»)
   const repsOf = (x, unit) => {
+    if (gymRepsWord(x)) return gymRepsWord(x);
     const m = norm(x).match(/^(\d{1,3})(?:\s*(?:-|–|—|a|al)\s*(\d{1,3}))?\s*(.*)$/i); if (!m) return norm(x);
     const base = m[1] + (m[2] ? '-' + m[2] : ''), u = fold(unit != null ? unit : m[3]);
     if (/^(s|seg(undos?|s)?|sec(onds?|s)?)\.?$/.test(u) || u === '"' || u === "''") return base + ' s';
     if (/^min(utos?|utes?|s)?\.?$/.test(u) || u === "'") return base + ' min';
     return base;
   };
-  const rows = gymPdfRows(pages), exercises = [], extra = [], meta = {};
+  const rows = gymPdfRows(pages), exercises = [], extra = [], meta = {}, missed = [];
   const META = { objetivo: 'objetivo', periodo: 'periodo', musculos: 'musculos', 'grupo muscular': 'musculos', calentamiento: 'calentamiento', descanso: 'descanso', notas: 'notas', nota: 'notas' };
   // Un renglón que es un ejercicio: «Sentadilla con barra 4x8-10», «- Remo: 3 x 10 (RIR 2), descanso 90 s»
-  const NUM = '(\\d{1,3}(?:\\s*(?:[-–]|a)\\s*\\d{1,3})?)', SEP = '(?:^|[\\s:,;(\\-–—])', SEC = 'seg(?:undos?|s)?\\b\\.?|s\\b|min(?:utos?|s)?\\b\\.?|"|\'\'';
-  const LIST_RE = new RegExp('^(.*?)' + SEP + '(\\d{1,2})\\s*[x×X]\\s*' + NUM + '\\s*(' + SEC + ')?(.*)$');
+  const NUM = '(\\d{1,3}(?:\\s*(?:[-–]|a)\\s*\\d{1,3})?|AMRAP\\b|(?:al\\s+)?fallo\\b|m[aá]x(?:imo|imas?)?(?![a-zñ])\\.?|F\\b)', SEP = '(?:^|[\\s:,;(\\-–—])', SEC = 'seg(?:undos?|s)?\\b\\.?|s\\b|min(?:utos?|s)?\\b\\.?|"|\'\'';
+  const LIST_RE = new RegExp('^(.*?)' + SEP + '(\\d{1,2})\\s*[x×X]\\s*' + NUM + '\\s*(' + SEC + ')?(.*)$', 'i');
   // …o una frase: «Sentadilla: 4 series de 8-10 repeticiones», «Plancha, 3 series de 30 segundos»
   const PROSE_RE = new RegExp('^(.*?)' + SEP + '(\\d{1,2})\\s*(?:series?|sets?|vueltas|rondas)\\s*(?:de|x|×|por|con|[,:])?\\s*' + NUM + '\\s*(' + SEC + '|repeticiones|repes|reps?\\b\\.?)?(.*)$', 'i');
   const LETTERS = /[A-Za-zÁÉÍÓÚáéíóúñÑ]{2}/;
@@ -18483,6 +18493,8 @@ function gymParsePdfSimple(pages) {
       // nombre en dos renglones: se une al ejercicio de arriba (solo si va pegado debajo)
       const last = exercises[exercises.length - 1];
       if (last && !right.length && r.y - last._y < 14 && !/^[•·\-*▪●]/.test(r.text)) { last.name = norm(last.name + ' ' + r.text); last._y = r.y; return; }
+      // fila de la tabla con nombre y algo en las columnas, pero sin series o repeticiones que se entiendan
+      if (name && right.length && !cands[i]) missed.push(r.text);
     }
     // Lista: un ejercicio por renglón, con sus series al lado
     const c = cands[i];
@@ -18497,11 +18509,15 @@ function gymParsePdfSimple(pages) {
     // Lo demás: campos conocidos («Calentamiento: …») o indicaciones generales
     const mm = r.text.match(/^([A-Za-zÁÉÍÓÚáéíóúñÑ ]{3,20}):\s*(.+)$/), mk = mm ? META[fold(mm[1])] : null;
     if (mk) meta[mk] = (meta[mk] ? meta[mk] + ' ' : '') + mm[2];
-    else if (r.text.length > 2 && !/^(p[aá]g(ina|\.)?\s*)?\d+(\s*(de|\/)\s*\d+)?$/i.test(r.text)) extra.push(r.text);
+    else if (r.text.length > 2 && !/^(p[aá]g(ina|\.)?\s*)?\d+(\s*(de|\/)\s*\d+)?$/i.test(r.text)) {
+      extra.push(r.text);
+      // Tiene forma de ejercicio («3 x …», «… series de …») pero no se entendió: se avisa, no se calla
+      if (!missed.includes(r.text) && (/\d\s*[x×]\s*\S/i.test(r.text) || /\b(series|sets|repeticiones|reps?)\b/i.test(r.text))) missed.push(r.text);
+    }
   });
   exercises.forEach(ex => { delete ex._y; });
   meta.extra = extra.join('\n').slice(0, 1500);
-  return { meta, exercises };
+  return { meta, exercises, missed };
 }
 
 

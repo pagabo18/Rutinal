@@ -10246,6 +10246,21 @@ window.__I18N_EXTRA = {
    "pt-BR": "Escolher outro PDF",
    "fr": "Choisir un autre PDF"
   },
+  "1 renglón no se entendió:": {
+   "en": "1 line was not understood:",
+   "pt-BR": "1 linha não foi entendida:",
+   "fr": "1 ligne n'a pas été comprise :"
+  },
+  "renglones no se entendieron:": {
+   "en": "lines were not understood:",
+   "pt-BR": "linhas não foram entendidas:",
+   "fr": "lignes n'ont pas été comprises :"
+  },
+  "Si son ejercicios, agrégalos a mano.": {
+   "en": "If they are exercises, add them by hand.",
+   "pt-BR": "Se forem exercícios, adicione-os manualmente.",
+   "fr": "Si ce sont des exercices, ajoutez-les à la main."
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

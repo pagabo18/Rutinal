@@ -2067,6 +2067,9 @@ MAP = [
 ("Entiendo tablas con Ejercicio, Series y Repeticiones, listas como «Sentadilla 4x8-10» y frases como «Sentadilla: 4 series de 8 repeticiones».", "I understand tables with Exercise, Sets and Reps, lists like “Squat 4x8-10” and sentences like “Squat: 4 sets of 8 reps”.", "Entendo tabelas com Exercício, Séries e Repetições, listas como «Agachamento 4x8-10» e frases como «Agachamento: 4 séries de 8 repetições».", "Je comprends les tableaux avec Exercice, Séries et Répétitions, les listes comme « Squat 4x8-10 » et les phrases comme « Squat : 4 séries de 8 répétitions »."),
 ("Crear la rutina a mano", "Create the routine by hand", "Criar a rotina manualmente", "Créer la routine à la main"),
 ("Elegir otro PDF", "Choose another PDF", "Escolher outro PDF", "Choisir un autre PDF"),
+("1 renglón no se entendió:", "1 line was not understood:", "1 linha não foi entendida:", "1 ligne n'a pas été comprise :"),
+("renglones no se entendieron:", "lines were not understood:", "linhas não foram entendidas:", "lignes n'ont pas été comprises :"),
+("Si son ejercicios, agrégalos a mano.", "If they are exercises, add them by hand.", "Se forem exercícios, adicione-os manualmente.", "Si ce sont des exercices, ajoutez-les à la main."),
 # --- Acceso / inicio de sesión ---
 ("Perfil de atleta", "Athlete profile", "Perfil de atleta", "Profil d'athlète"),
 ("Tus deportes, nivel y marcas", "Your sports, level and personal bests", "Seus esportes, nível e marcas", "Vos sports, niveau et records"),
