@@ -11472,14 +11472,41 @@ function sanPhase(p, i) {
 }
 function sanPhases(list) { return (Array.isArray(list) ? list : []).map(sanPhase).filter(Boolean); }
 function sanTargets(p) { const o = Object.assign({}, sanObj(p)); ['kcal', 'protein', 'carbs', 'fat'].forEach(k => { o[k] = numPos(sanNum(o[k])); }); return o; }
+// Alimento de un plan de comidas (el atleta lo copia tal cual a su registro): gramos y valores por 100 g como
+// números, imagen solo si es una dirección https o una imagen incrustada bien formadas, y textos acotados
+function sanFood(x) {
+  const it = Object.assign({}, sanObj(x)), g = sanNum(it.grams);
+  it.grams = g != null && g > 0 ? Math.min(g, 100000) : 0;
+  const p = Object.assign({}, sanObj(it.per100g));
+  Object.keys(p).forEach(k => { const n = sanNum(p[k]); if (n == null) delete p[k]; else p[k] = n; });
+  it.per100g = p;
+  it.name = String(it.name == null ? '' : it.name).slice(0, 120);
+  ['brand', 'portion', 'unit'].forEach(k => { if (it[k] == null || it[k] === '') delete it[k]; else it[k] = String(it[k]).slice(0, 80); });
+  ['food_id', 'cat', 'source', 'barcode'].forEach(k => { if (it[k] != null) it[k] = sanKey(typeof it[k] === 'object' ? '' : it[k]).slice(0, 80); });
+  ['qty', 'servings', 'units'].forEach(k => { if (it[k] != null) { const n = sanNum(it[k]); if (n == null) delete it[k]; else it[k] = n; } });
+  if (it.image != null) it.image = typeof it.image === 'string' && /^(?:https:\/\/[^\s"'<>`\\]+|data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+)$/.test(it.image) ? it.image : '';
+  return it;
+}
+// Plan de comidas: cada comida es una lista de alimentos (lo que no sea lista queda vacío); la meta y los
+// equivalentes, números
+function sanDiet(p) {
+  const d = Object.assign({}, sanObj(p)), num = o => { const r = Object.assign({}, sanObj(o)); Object.keys(r).forEach(k => { const n = sanNum(r[k]); if (n == null) delete r[k]; else r[k] = numPos(n); }); return r; };
+  if (d.meals != null) { const m = sanObj(d.meals), out = {};
+    Object.keys(m).forEach(k => { out[k] = (Array.isArray(m[k]) ? m[k] : []).filter(x => x && typeof x === 'object' && !Array.isArray(x)).map(sanFood); }); d.meals = out; }
+  if (d.goal != null) d.goal = num(d.goal);
+  ['kcal', 'protein', 'carbs', 'fat'].forEach(k => { if (d[k] != null) d[k] = numPos(sanNum(d[k])); });
+  if (d.eq != null) { const e = sanObj(d.eq), out = {}; Object.keys(e).forEach(k => { out[k] = num(e[k]); }); d.eq = out; }
+  if (d.note != null) d.note = String(d.note).slice(0, 4000);
+  return d;
+}
 // Asignaciones que recibe el atleta: lo que llega del servidor y la copia guardada en el teléfono (__asg)
 function sanAsg(rows) {
   return (Array.isArray(rows) ? rows : []).filter(a => a && typeof a === 'object' && !Array.isArray(a)).map(row => {
     const a = sanDeep(row), p = sanObj(a.payload);
     a.id = sanId(a.id); a.kind = sanId(a.kind); a.role = sanId(a.role);
     ['name', 'note', 'author_name'].forEach(k => { if (a[k] != null) a[k] = String(a[k]); });
-    a.payload = a.kind === 'routine' ? sanRoutine(p) : a.kind === 'goal' ? sanGoal(p) : a.kind === 'targets' ? sanTargets(p)
-      : a.kind === 'phase' ? Object.assign(p, { phases: sanPhases(p.phases) }) : p;
+    a.payload = a.kind === 'routine' ? sanRoutine(p) : a.kind === 'goal' ? sanGoal(p) : a.kind === 'targets' ? sanTargets(p) : a.kind === 'diet' ? sanDiet(p)
+      : a.kind === 'phase' ? Object.assign(p, { phases: sanPhases(p.phases) }) : a.kind === 'note' ? Object.assign(p, { text: String(p.text == null ? '' : p.text) }) : p;
     return a;
   }).filter(a => a.id);
 }
