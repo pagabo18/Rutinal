@@ -18463,15 +18463,18 @@ function gymParsePdfSimple(pages) {
     const m = s.match(PROSE_RE) || s.match(LIST_RE); if (!m) return null;
     const cnt = +m[2]; if (!(cnt > 0 && cnt < 20)) return null;
     const ex = { name: m[1].replace(/[\s:,;(\-–—.]+$/, ''), sets: [{ count: cnt, reps: repsOf(m[3], m[4] || ''), note: '' }], rir: '', rpe: '', rest: '', tempo: '', notes: '', _ss: s0.ss };
-    let tail = m[5] || '';
+    let tail = m[5] || '', load = '';
     const take = (re, f) => { const x = tail.match(re); if (x) { f(x); tail = tail.replace(x[0], ' '); } };
     const RNG = '(\\d+(?:[.,]\\d+)?(?:\\s*[-–]\\s*\\d+(?:[.,]\\d+)?)?)';
     take(new RegExp('\\bRIR\\s*[:=]?\\s*' + RNG, 'i'), x => { ex.rir = x[1].replace(/\s+/g, ''); });
     take(new RegExp('\\bRPE\\s*[:=]?\\s*' + RNG, 'i'), x => { ex.rpe = x[1].replace(/\s+/g, ''); });
     take(/(?:descans[oa]r?|pausa)s?\s*(?:de\s*)?[:=]?\s*(\d+(?:[:.,]\d+)?)\s*(min(?:utos?|s)?\b|seg(?:undos?|s)?\b|s\b|''|"|')?/i, x => { ex.rest = x[1] + (/^(min|'$)/i.test(x[2] || '') ? ' min' : x[1].includes(':') ? '' : ' s'); });
     take(/(?:tempo|cadencia)\s*[:=]?\s*(\d)\s*[-–:\/ ]\s*(\d)\s*[-–:\/ ]\s*(\d)(?:\s*[-–:\/ ]\s*(\d))?/i, x => { ex.tempo = [x[1], x[2], x[3], x[4]].filter(Boolean).join('-'); });
+    // El peso junto a las series («@ 60 kg», «(40kg)», «/ 20 kg») va a las notas, como en la tabla
+    take(/(?:[@\/]|\bcon\b)?\s*\(?\s*(\d+(?:[.,]\d+)?)\s*(kg|kgs|kilos|lbs?)\b\s*\)?/i, x => { load = x[1] + ' ' + (/^lb/i.test(x[2]) ? 'lb' : 'kg'); });
     const note = norm(tail.replace(/^\s*(?:repeticiones|repes|reps?\b\.?)/i, ' ').replace(/[()\[\]]/g, ' ')).replace(/^[\s,;:.\-–—·]+|[\s,;:.\-–—·]+$/g, '');
     if (LETTERS.test(note)) ex.notes = note;
+    ex._load = load;
     if (ex.name.length > 90 || /^(haz|hacer|realiza|realizar|completa|completar|son|total|en total)$/.test(fold(ex.name))) return null;
     return ex;
   };
@@ -18525,7 +18528,8 @@ function gymParsePdfSimple(pages) {
   // Superseries: los ejercicios que comparten letra (A1, A2…) van en el mismo circuito; el que va solo, en ninguno
   const letters = []; exercises.forEach(ex => { if (ex._ss && exercises.filter(o => o._ss === ex._ss).length > 1 && !letters.includes(ex._ss)) letters.push(ex._ss); });
   exercises.forEach(ex => { const k = letters.indexOf(ex._ss); if (k >= 0) ex.circuit = k + 1;
-    delete ex._ss; delete ex._y; });
+    if (ex._load) ex.notes = ['Peso: ' + ex._load, ex.notes].filter(Boolean).join(' · ');
+    delete ex._ss; delete ex._y; delete ex._load; });
   meta.extra = extra.join('\n').slice(0, 1500);
   return { meta, exercises, missed };
 }
