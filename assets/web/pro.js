@@ -2766,9 +2766,10 @@ function asgApplyGoals() {
 function goalsClientHtml(D) {
   const all = Array.isArray(D.goals) ? D.goals : [];
   if (!all.length) return '';
-  const row = g => { const sn = g.snap || { p: g.done ? 100 : 0, c: '—', t: '' }, done = !!g.done || (g.type === 'sessions' && sn.p >= 100);
-    return `<div class="hd-goal${done ? ' done' : ''}"><div class="goal-v"><span><b${g.title || g.type === 'pr' ? ' translate="no"' : ''}>${escapeHtml(goalTitle(g))}</b>${g.assigned ? ' <span class="gym-tag">Tuyo</span>' : ''}</span><span translate="no">${escapeHtml(sn.c)} / ${escapeHtml(sn.t)}</span></div><div class="goal-bar"><i style="width:${sn.p}%"></i></div>
-      <div class="goal-d"><span>${goalKicker(g)}</span>${g.done ? ` · <span>Logrado el</span> <span translate="no">${escapeHtml(antDate(g.done))}</span>` : ` · <span translate="no">${sn.p}%</span>`}${g.due && !g.done ? ` · <span>Fecha límite</span> <span translate="no">${escapeHtml(antDate(g.due))}</span>` : ''}</div></div>`; };
+  // El avance lo calcula y lo guarda la app del atleta: aquí entra como porcentaje entre 0 y 100, nunca como texto
+  const row = g => { const sn = g.snap || { p: g.done ? 100 : 0, c: '—', t: '' }, pc = Math.min(100, Math.round(numPos(sn.p))), done = !!g.done || (g.type === 'sessions' && pc >= 100);
+    return `<div class="hd-goal${done ? ' done' : ''}"><div class="goal-v"><span><b${g.title || g.type === 'pr' ? ' translate="no"' : ''}>${escapeHtml(goalTitle(g))}</b>${g.assigned ? ' <span class="gym-tag">Tuyo</span>' : ''}</span><span translate="no">${escapeHtml(sn.c)} / ${escapeHtml(sn.t)}</span></div><div class="goal-bar"><i style="width:${pc}%"></i></div>
+      <div class="goal-d"><span>${goalKicker(g)}</span>${g.done ? ` · <span>Logrado el</span> <span translate="no">${escapeHtml(antDate(g.done))}</span>` : ` · <span translate="no">${pc}%</span>`}${g.due && !g.done ? ` · <span>Fecha límite</span> <span translate="no">${escapeHtml(antDate(g.due))}</span>` : ''}</div></div>`; };
   return `<div class="sp-card"><div class="sp-card-n">Objetivos</div>${all.filter(g => !g.done).map(row).join('')}${all.filter(g => g.done).map(row).join('')}</div>`;
 }
 
