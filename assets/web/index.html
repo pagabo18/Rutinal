@@ -18434,8 +18434,8 @@ function gymPdfRows(pages) {
 function gymParsePdfSimple(pages) {
   const norm = x => String(x || '').replace(/\s+/g, ' ').trim();
   const fold = x => norm(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const COLS = [['name', /^(ejercicios?|movimientos?|nombre)$/], ['sets', /^(series|sets)$/], ['reps', /^(reps?\.?|repes|repeticiones)$/], ['rir', /^rir$/], ['rpe', /^rpe$/],
-    ['rest', /^(descansos?|desc\.?|pausa)$/], ['tempo', /^(tempo|cadencia)$/], ['load', /^(peso|carga|kg)$/], ['notes', /^(notas?|observaciones|indicaciones|comentarios?)$/]];
+  const COLS = [['name', /^(ejercicios?|movimientos?|nombre|exercises?|movements?|name)$/], ['sets', /^(series|sets)$/], ['reps', /^(reps?\.?|repes|repeticiones|repetitions?)$/], ['rir', /^rir$/], ['rpe', /^rpe$/],
+    ['rest', /^(descansos?|desc\.?|pausa|rest|break)$/], ['tempo', /^(tempo|cadencia)$/], ['load', /^(peso|carga|kg|weight|load|lbs?)$/], ['notes', /^(notas?|observaciones|indicaciones|comentarios?|notes?|comments?)$/]];
   const colOf = sg => { const k = fold(sg.str), c = COLS.find(x => x[1].test(k)); return c ? c[0] : null; };
   const isHeader = r => { const ks = r.segs.map(colOf); return ks.includes('name') && ks.includes('sets') && ks.includes('reps'); };
   // «8 a 10» → «8-10»; «30 seg» → «30 s»; lo que no es número se deja como viene («al fallo»)
