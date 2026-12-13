@@ -10520,6 +10520,8 @@ async function syncPull(full) {
       }
     });
   } finally { _syncApplying = false; }
+  // Lo que bajó puede traer copias de asignaciones sin limpiar (las subió otro teléfono): se limpian aquí mismo
+  if (byKey.gym_routines || byKey.goals || byKey.phases) { try { asgResan(true); } catch (e) {} }
   const m2 = syncMeta();
   if (max) {
     m2.pulledAt = max;
@@ -11632,18 +11634,22 @@ function asgApplyRoutines() {
   return changed;
 }
 let _asgLast = 0;
-// Una vez por teléfono: las rutinas, objetivos y fases que ya se habían copiado de una asignación pasan por la
-// limpieza de entrada ahí donde están guardadas (no espera a que haya conexión). Se limpian en sitio, no se vuelven
-// a copiar: lo que el atleta haya editado en su copia se conserva. Si la asignación guardada cambia al limpiarse,
-// la firma de la copia se pone al día para que la siguiente bajada no la reemplace.
-function asgResan() {
+// Las rutinas, objetivos y fases que ya se habían copiado de una asignación pasan por la limpieza de entrada ahí
+// donde están guardadas (no espera a que haya conexión). Se limpian en sitio, no se vuelven a copiar: lo que el
+// atleta haya editado en su copia se conserva. Si la asignación guardada cambia al limpiarse, la firma de la copia
+// se pone al día para que la siguiente bajada no la reemplace.
+// Corre una vez por teléfono y, con again, cada vez que el respaldo trae rutinas, objetivos o fases: otro teléfono
+// del mismo atleta con una versión anterior puede haber subido sus copias sin limpiar. Limpiar dos veces da lo mismo.
+// Un objetivo ya logrado conserva quién lo puso (by) aunque ya no esté asignado: también se limpia.
+function asgResan(again) {
   try {
-    if (localStorage.getItem('__asgv') === '2') return;
+    if (!again && localStorage.getItem('__asgv') === '2') return;
     const remap = {};
     try { const raw = JSON.parse(localStorage.getItem('__asg') || '[]'); (Array.isArray(raw) ? raw : []).forEach(row => { const c = sanAsg([row])[0]; if (c && row) remap[asgSig(row)] = asgSig(c); }); } catch (e) {}
     const fix = (key, fn) => {
-      const cur = S.get(key, null); if (!Array.isArray(cur) || !cur.some(x => x && x.assigned)) return;
-      const out = cur.map((x, i) => { if (!x || !x.assigned) return x; const c = fn(sanDeep(x), i); if (c && c.assigned && remap[c.assigned.sig]) c.assigned.sig = remap[c.assigned.sig]; return c; }).filter(Boolean);
+      const theirs = x => !!x && (!!x.assigned || (key === 'goals' && x.by != null));
+      const cur = S.get(key, null); if (!Array.isArray(cur) || !cur.some(theirs)) return;
+      const out = cur.map((x, i) => { if (!theirs(x)) return x; const c = fn(sanDeep(x), i); if (c && c.assigned && remap[c.assigned.sig]) c.assigned.sig = remap[c.assigned.sig]; return c; }).filter(Boolean);
       if (JSON.stringify(out) !== JSON.stringify(cur)) S.set(key, out);
     };
     fix('gym_routines', sanRoutine); fix('goals', g => sanGoal(g, true)); fix('phases', sanPhase);
