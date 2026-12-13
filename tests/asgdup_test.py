@@ -70,6 +70,17 @@ with sync_playwright() as p:
     pg.click('#sheet-save'); pg.wait_for_timeout(1300)
     m = pg.evaluate(MSG)
     check('desde la ficha tampoco se duplica', len(act(U)) == 1 and 'ya tiene' in m, [len(act(U)), m])
+    # 7) Con muchos atletas el servidor corta la respuesta (max-rows) sin avisar: la consulta de «ya la tiene»
+    #    pregunta solo por los atletas elegidos, así que la fila de Laura no se queda fuera
+    pg.evaluate("try{closeSheet()}catch(e){}"); pg.wait_for_timeout(400)
+    for i in range(3):
+        TB['assignments'].append({'id': 'z%d' % i, 'specialist_id': G, 'client_id': 'otro%d' % i, 'role': 'coach', 'kind': 'routine', 'name': 'Otra', 'payload': {'src': 't9'}, 'status': 'active', 'created_at': '2026-01-0%dT10:00:00+00:00' % (i + 1)})
+    pg.click('nav button[data-tab="sp-templates"]'); pg.wait_for_timeout(1200)
+    sb.max_rows = 2
+    assign('t0', ['Laura'])
+    sb.max_rows = None
+    m = pg.evaluate(MSG)
+    check('con la respuesta del servidor recortada tampoco se duplica', len(act(U)) == 1 and 'ya tiene' in m, [len(act(U)), m])
     check('sin errores', not errs, errs[:3])
     b.close()
 print('asignar sin duplicar:', sum(ok), '/', len(ok)); import sys; sys.exit(0 if all(ok) else 1)

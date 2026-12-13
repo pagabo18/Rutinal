@@ -11182,11 +11182,16 @@ async function asgInsert(tp, sel, note, until) {
 // algo que no sea la conexión, no se bloquea el asignar: se sigue como antes.
 async function asgAlreadyHas(tp, sel) {
   if (!tp.id || typeof tp.id !== 'string' || /^asg_/.test(tp.id)) return [];
-  const s = authGet() || {};
-  let rows = [];
-  try { rows = await sbRest('assignments?select=client_id,expires_at,src:payload->>src&specialist_id=eq.' + encodeURIComponent(s.uid) + '&kind=eq.' + encodeURIComponent(tp.kind) + '&status=eq.active') || []; }
-  catch (e) { if (e && (e.code === 'network' || e.code === 'session')) throw e; return []; }
-  const has = new Set(rows.filter(x => asgLive(x) && String(x.src !== undefined ? x.src : (x.payload || {}).src) === tp.id).map(x => x.client_id));
+  const s = authGet() || {}, has = new Set();
+  try {
+    // Se pregunta solo por los atletas elegidos, de 50 en 50: el servidor corta las respuestas largas sin
+    // avisar (max-rows) y, pidiendo todas las asignaciones del especialista, la fila que importa podía no venir.
+    for (let i = 0; i < sel.length; i += 50) {
+      const ids = sel.slice(i, i + 50).map(l => encodeURIComponent(l.client_id)).join(',');
+      const rows = await sbRest('assignments?select=client_id,expires_at,src:payload->>src&specialist_id=eq.' + encodeURIComponent(s.uid) + '&kind=eq.' + encodeURIComponent(tp.kind) + '&status=eq.active&client_id=in.(' + ids + ')') || [];
+      rows.forEach(x => { if (asgLive(x) && String(x.src) === tp.id) has.add(x.client_id); });
+    }
+  } catch (e) { if (e && (e.code === 'network' || e.code === 'session')) throw e; return []; }
   return sel.filter(l => has.has(l.client_id));
 }
 // «Laura, Mario» (o «4 atletas» si son muchos) para los avisos de asignación
