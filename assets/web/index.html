@@ -14532,7 +14532,7 @@ function addDishToMeal(dishId, mealId, multiplier) {
       brand: it.brand || '',
       image: it.image || '',
       per100g: it.per100g || {},
-      grams: Math.round((it.grams || 0) * scale),
+      grams: Math.round(numPos(it.grams) * scale),
       source: it.source || 'dish',
       barcode: it.barcode || null,
       dish_id: dish.id,
@@ -14549,7 +14549,7 @@ function addDishToMeal(dishId, mealId, multiplier) {
 function saveMealAsDish(mealId, name, emoji) {
   const items = (todaysMeals()[mealId] || []).map(it => ({
     food_id: it.food_id, name: it.name, brand: it.brand,
-    image: it.image, per100g: it.per100g, grams: it.grams,
+    image: it.image, per100g: it.per100g, grams: numPos(it.grams),
     source: it.source, barcode: it.barcode,
   }));
   if (!items.length) return null;
@@ -14584,7 +14584,7 @@ function renderDishesStrip() {
     chip.className = 'dish-chip';
     chip.innerHTML = `
       <div class="dish-chip-head">
-        <div class="dish-chip-emoji">${d.icon || '🍽️'}</div>
+        <div class="dish-chip-emoji">${escV(d.icon || '🍽️')}</div>
         <div class="dish-chip-name">${escapeHtml(d.name)}</div>
       </div>
       <div class="dish-chip-meta"><b>${totals.kcal}</b> kcal · P${totals.protein} C${totals.carbs} G${totals.fat}</div>`;
@@ -14621,8 +14621,8 @@ function openDishesList() {
       <div id="dishes-list-container">
         ${sorted.map(d => {
           const totals = dishTotals(d);
-          return `<div class="dishes-list-item" data-id="${d.id}">
-            <div class="dishes-list-emoji">${d.icon || '🍽️'}</div>
+          return `<div class="dishes-list-item" data-id="${escV(d.id)}">
+            <div class="dishes-list-emoji">${escV(d.icon || '🍽️')}</div>
             <div class="dishes-list-info">
               <div class="dishes-list-name">${escapeHtml(d.name)}</div>
               <div class="dishes-list-meta">${(d.items||[]).length} ${t('dish_ingredients') || 'ingredientes'} · ${totals.protein}g P · ${totals.carbs}g C · ${totals.fat}g G</div>
@@ -14668,7 +14668,7 @@ function openDishEditor(dishId, opts) {
   }
   const body = `
     <div class="dish-editor-head">
-      <div class="dish-editor-emoji-btn" id="dish-emoji">${_dishEditorState.icon}</div>
+      <div class="dish-editor-emoji-btn" id="dish-emoji">${escV(_dishEditorState.icon)}</div>
       <input type="text" class="dish-editor-name" id="dish-name" placeholder="${t('dish_name_ph') || 'Nombre del platillo'}" value="${escapeHtml(_dishEditorState.name)}"/>
     </div>
     <div class="dish-editor-ings" id="dish-ings"></div>
@@ -14677,7 +14677,7 @@ function openDishEditor(dishId, opts) {
     <div class="dish-editor-hint">${t('dish_hint_servings') || 'Los valores mostrados son por 1 porción'}</div>
     <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;">
       <label style="font-size:13px;color:var(--text-2);flex:1;">${t('dish_servings') || 'Rinde'}</label>
-      <input type="number" id="dish-servings" value="${_dishEditorState.servings}" min="1" step="1" style="width:80px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px;color:var(--text-1);text-align:center;"/>
+      <input type="number" id="dish-servings" value="${numPos(_dishEditorState.servings) || 1}" min="1" step="1" style="width:80px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px;color:var(--text-1);text-align:center;"/>
       <span style="font-size:13px;color:var(--text-3);">${t('dish_servings_unit') || 'porciones'}</span>
     </div>
     <div style="display:flex;gap:8px;">
@@ -14707,7 +14707,7 @@ function openDishEditor(dishId, opts) {
       row.innerHTML = `
         <div class="dish-editor-ing-info">
           <div class="dish-editor-ing-name">${escapeHtml(it.name)}</div>
-          <div class="dish-editor-ing-meta">${it.grams}g · ${mm.kcal} kcal · P${mm.protein} C${mm.carbs} G${mm.fat}</div>
+          <div class="dish-editor-ing-meta">${numPos(it.grams)}g · ${mm.kcal} kcal · P${mm.protein} C${mm.carbs} G${mm.fat}</div>
         </div>
         <button class="dish-editor-ing-del" data-i="${i}">×</button>`;
       row.addEventListener('click', (e) => {
@@ -14794,7 +14794,7 @@ function openDishIngEditor(index) {
       <div>
         <label style="font-size:12px;color:var(--text-3);display:block;margin-bottom:6px;">${t('quantity') || 'Cantidad'}</label>
         <div class="portion-row">
-          <input type="number" class="portion-input" id="ding-grams" value="${it.grams || 100}" min="1" step="1"/>
+          <input type="number" class="portion-input" id="ding-grams" value="${numPos(it.grams) || 100}" min="1" step="1"/>
           <div style="padding:12px;color:var(--text-3);">g</div>
         </div>
       </div>
@@ -14817,7 +14817,7 @@ function openDishIngEditor(index) {
   }
   upd(); gramsIn.addEventListener('input', upd);
   document.getElementById('ding-save').addEventListener('click', () => {
-    it.grams = parseFloat(gramsIn.value) || it.grams;
+    it.grams = numPos(gramsIn.value) || numPos(it.grams);
     closeSheet();
     openDishEditor(_dishEditorState.id, { keepState: true });
   });
@@ -14837,7 +14837,7 @@ function openAddDishSheet(dishId) {
   const t1 = dishTotals(dish);
   const body = `
     <div class="portion-header">
-      <div class="dish-editor-emoji-btn" style="pointer-events:none;">${dish.icon || '🍽️'}</div>
+      <div class="dish-editor-emoji-btn" style="pointer-events:none;">${escV(dish.icon || '🍽️')}</div>
       <div style="flex:1;min-width:0;">
         <div class="portion-title">${escapeHtml(dish.name)}</div>
         <div class="portion-brand">${(dish.items||[]).length} ${t('dish_ingredients') || 'ingredientes'} · ${t1.kcal} kcal / ${t('dish_serving_word') || 'porción'}</div>
