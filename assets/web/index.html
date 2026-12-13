@@ -4416,9 +4416,15 @@ try {
 // Preview mode: in-memory storage (persistence real solo en el APK)
 // Persistencia: intenta localStorage y cae a memoria si falla (sandbox, etc)
 const __mem = {};
+// Lleno al 100 % al abrir la app: no se puede escribir, pero lo guardado sí se lee. Eso no es «sin
+// almacenamiento» (antes se tomaba por tal y la app se veía vacía y sin sesión): se lee y se avisa.
+let __lsFullBoot = false;
 const __hasLS = (() => {
   try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return true; }
-  catch(e) { return false; }
+  catch(e) {
+    try { if (localStorage.length > 0) { localStorage.getItem('__t'); __lsFullBoot = true; return true; } } catch (e2) {}
+    return false;
+  }
 })();
 // Claves que persistimos en SharedPreferences para backup fiable
 const __WIDGET_KEYS = new Set(['cats','habits','habitLog','imprevistos','sch_weekday','sch_saturday','sch_sunday']);
@@ -4494,10 +4500,11 @@ function lsPut(k, raw) {
   try { localStorage.setItem(k, raw); if (k in __lsFail) { delete __lsFail[k]; storageWarn(); } return true; }
   catch (e) { __lsFail[k] = raw; storageWarn(); return false; }
 }
-function storageFull() { return Object.keys(__lsFail).length > 0; }
+function storageFull() { return __lsFullBoot || Object.keys(__lsFail).length > 0; }
 function storageWarn() { try { if (typeof appWarnRender === 'function') appWarnRender(); } catch (e) {} }
 // Vuelve a intentar lo que no cupo (al liberar espacio queda guardado de verdad)
 function storageRetry() {
+  if (__lsFullBoot) { try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); __lsFullBoot = false; } catch (e) {} }
   Object.keys(__lsFail).forEach(k => { try { localStorage.setItem(k, __lsFail[k]); delete __lsFail[k]; } catch (e) {} });
   storageWarn();
   return !storageFull();
