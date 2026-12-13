@@ -2560,6 +2560,9 @@
   }
 
   .empty { text-align: center; padding: 30px 16px; color: var(--text-3); font-size: 13px; }
+  .pdf-none { padding: 22px 8px 18px; }
+  .pdf-none b { display: block; color: var(--text); font-size: 15px; margin-bottom: 6px; }
+  .pdf-none p { margin: 0; line-height: 1.45; }
 
   /* ---------- PLAN ---------- */
   .plan-progress { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
@@ -18117,10 +18120,8 @@ async function gymImportPdf(file, ctx) {
     // Formatos sencillos: cuando no es la tabla «de coach» (o esta juntó todo en un solo ejercicio)
     let simple = null; try { simple = gymParsePdfSimple(pages); } catch (e) { simple = null; }
     if (simple && simple.exercises.length && (!parsed.exercises.length || (!parsed.table && simple.exercises.length > parsed.exercises.length))) parsed = simple;
-    if (!parsed.exercises.length) {
-      openSheet('Importar PDF', `<div class="empty">No encontré ejercicios en este PDF. Puedes crear la rutina a mano.</div>`);
-      return;
-    }
+    // Nada que importar: un PDF sin texto es un escaneo; con texto, un formato que no se entiende
+    if (!parsed.exercises.length) return gymPdfNoMatch(file, ctx, pages.reduce((n, pg) => n + pg.items.reduce((k, it) => k + String(it.str || '').replace(/\s+/g, '').length, 0), 0) < 12);
     // Fotos del PDF: renderizar cada página una vez y recortar la celda del ejercicio
     document.getElementById('sheet-body').innerHTML = '<div class="food-loader">Extrayendo fotos de los ejercicios…</div>';
     const canvases = {};
@@ -18155,17 +18156,32 @@ async function gymImportPdf(file, ctx) {
       })),
       _days: [],
     };
-    if (ctx && ctx.spec) {
-      delete draft._days;
-      openRoutineEditorFor(draft, { title: 'Nueva plantilla', onSave: async (r) => {
-        try { const row = await sbRest('templates?select=id,kind,name,payload', { method: 'POST', body: { kind: 'routine', name: r.name, payload: r }, headers: { Prefer: 'return=representation' } }); return tplSaved(row, ctx.forClient); }
-        catch (e) { alert(authErr(e.code)); } } });
-    } else openGymEditor(null, draft);
+    gymPdfOpenDraft(draft, ctx);
     const sb = document.getElementById('sheet-body');
     if (sb) sb.insertAdjacentHTML('afterbegin', `<div class="gym-import-ok">${t('Revisa lo que encontré en el PDF y guarda.')} <b>${draft.exercises.length}</b> ${t('ejercicios')}.</div>`);
   } catch (e) {
     openSheet('Importar PDF', `<div class="empty">No se pudo leer el PDF.</div><div class="fe-lbl">${escapeHtml(String(e && e.message || e))}</div>`);
   }
+}
+// Abre el editor con lo que salió del PDF (o con una rutina vacía): en la biblioteca del especialista o en el Gym del atleta
+function gymPdfOpenDraft(draft, ctx) {
+  if (ctx && ctx.spec) {
+    delete draft._days;
+    openRoutineEditorFor(draft, { title: 'Nueva plantilla', onSave: async (r) => {
+      try { const row = await sbRest('templates?select=id,kind,name,payload', { method: 'POST', body: { kind: 'routine', name: r.name, payload: r }, headers: { Prefer: 'return=representation' } }); return tplSaved(row, ctx.forClient); }
+      catch (e) { alert(authErr(e.code)); } } });
+  } else openGymEditor(null, draft);
+}
+// El PDF no se pudo convertir: decir por qué (escaneado o formato que no se entiende) y dejar seguir —
+// crear la rutina a mano con el nombre del PDF ya puesto, o elegir otro PDF
+function gymPdfNoMatch(file, ctx, scanned) {
+  openSheet('Importar PDF', `<div class="empty pdf-none"><b>${scanned ? 'Este PDF es una imagen escaneada: no trae texto que se pueda leer.' : 'No reconozco el formato de este PDF.'}</b>
+    <p>${scanned ? 'Pasa con fotos y escaneos guardados como PDF. Si tienes el archivo original, expórtalo a PDF desde el programa donde se hizo.' : 'Entiendo tablas con Ejercicio, Series y Repeticiones, listas como «Sentadilla 4x8-10» y frases como «Sentadilla: 4 series de 8 repeticiones».'}</p></div>
+    <button class="btn-primary" id="pdf-manual" style="width:100%;">Crear la rutina a mano</button>
+    <button class="btn-secondary" id="pdf-other" style="width:100%;margin-top:8px;">Elegir otro PDF</button>`);
+  document.getElementById('pdf-manual').addEventListener('click', () => gymPdfOpenDraft({ id: uid(), name: (file.name || '').replace(/\.pdf$/i, '').replace(/_/g, ' ').trim(),
+    source: 'manual', createdAt: Date.now(), tempo: '', meta: {}, exercises: [], _days: [] }, ctx));
+  document.getElementById('pdf-other').addEventListener('click', () => gymPickPdf(ctx));
 }
 // Recorta la celda del ejercicio y quita márgenes blancos; devuelve JPEG pequeño
 function gymCropPhoto(cv, c, scale) {

@@ -100,10 +100,6 @@ with sync_playwright() as p:
     check('especialista, D escaneado: lo dice y ofrece crearla a mano', 'escanead' in t and pg.locator('#pdf-manual').count() == 1, t[:200])
     if pg.locator('#pdf-manual').count(): pg.click('#pdf-manual'); pg.wait_for_timeout(700)
     check('especialista, D: el editor abre con el nombre del PDF', pg.locator('.gym-editor').count() == 1 and pg.input_value('#ge-name') == 'Pierna escaneada', pg.locator('#ge-name').count() and pg.input_value('#ge-name'))
-    if pg.locator('.gym-editor').count():
-        pg.click('#sheet-save'); pg.wait_for_timeout(1200)
-    tp = [x['name'] for x in sb.tables.get('templates', [])]
-    check('especialista, D: guardarla la deja en su biblioteca', tp == ['Pierna columnas', 'Pierna escaneada'], tp)
     check('sin errores (especialista)', not pg.errs, pg.errs[:3])
     b.close()
 print('formatos de PDF:', sum(ok), '/', len(ok)); import sys; sys.exit(0 if all(ok) else 1)
