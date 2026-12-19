@@ -3078,6 +3078,39 @@
   /* Planes del atleta: acciones arriba, filtros y orden */
   .pl-acts { margin-bottom: 12px; } .pl-acts > .sp-act { width: 100%; } .pl-acts .sp-actions { margin-top: 8px; }
   .pl-f { display: grid; gap: 8px; margin: 4px 0 12px; padding: 10px 0 12px; border-bottom: 1px solid var(--border); }
+  /* Recetas y plan de alimentación (recipes.js) */
+  .rc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 14px 6px; margin-bottom: 20px; }
+  .rc-card-h { display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; }
+  .rc-card-s { font-size: 13px; color: var(--text-3); margin: 4px 0 10px; }
+  .rc-card-b { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-bottom: 8px; } .rc-card-b .btn-primary, .rc-card-b .btn-secondary { width: 100%; padding: 11px 8px; font-size: 14px; border-radius: 10px; }
+  .rc-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 0; background: none; border: 0; border-top: 1px solid var(--border); font: inherit; color: var(--text); text-align: left; cursor: pointer; min-height: 56px; }
+  .rc-row-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .rc-row-t small { font-size: 12px; color: var(--text-3); } .rc-row-t small i { font-style: normal; color: var(--success); font-weight: 600; }
+  .rc-row-t > b { font-size: 15px; font-weight: 600; line-height: 1.25; }
+  .rc-mac { font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; } .rc-mac b { color: var(--text); font-weight: 600; }
+  .rc-ph { position: relative; flex: 0 0 56px; width: 56px; height: 56px; border-radius: 12px; overflow: hidden; background: var(--surface-2); color: var(--text-4); display: flex; align-items: center; justify-content: center; }
+  .rc-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .rc-ph.hero { width: 100%; height: auto; aspect-ratio: 16 / 10; flex: none; border-radius: 14px; }
+  .rc-ph.hero.empty { display: none; } .rc-ph.hero.empty + .rc-credit { display: none; }
+  .rc-name { font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; margin: 2px 0 4px; }
+  .rc-credit { font-size: 11px; color: var(--text-3); min-height: 14px; margin: 4px 2px 8px; text-align: right; } .rc-credit a { color: inherit; }
+  .rc-meta { font-size: 13px; color: var(--text-3); }
+  .rc-fit, .rc-tot, .rc-prev { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin: 10px 0 12px; display: flex; flex-direction: column; gap: 6px; }
+  .rc-fit > div, .rc-tot > div, .rc-prev-h, .rc-prev-r { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; }
+  .rc-fit > div > span:first-child, .rc-tot > div > span:first-child, .rc-prev-r > span:first-child { color: var(--text-3); }
+  .rc-prev { margin-top: 16px; } .rc-prev-h { font-weight: 600; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .rc-sec { font-size: 12px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--text-3); margin: 16px 0 8px; }
+  .rc-ing { list-style: none; margin: 0; padding: 0; } .rc-ing li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 15px; } .rc-ing li b { font-weight: 600; font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rc-steps { margin: 0; padding-left: 22px; font-size: 15px; line-height: 1.5; } .rc-steps li { margin-bottom: 8px; }
+  .rc-note { font-size: 12px; color: var(--text-3); margin-top: 8px; }
+  .rc-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; } .rc-acts.col { grid-template-columns: 1fr; margin-top: 18px; } .rc-acts > :only-child { grid-column: 1 / -1; } .rc-acts .btn-primary { width: 100%; } .rc-acts .btn-primary:disabled { opacity: .45; }
+  .rc-slot { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--border); } .rc-slot .rc-row { border-top: 0; }
+  .rc-swap { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .rc-row.done .rc-row-t > b { color: var(--text-2); }
+  .rc-days { margin-bottom: 6px; }
+  .rc-tog { display: flex; align-items: center; gap: 10px; font-size: 14px; margin-top: 12px; min-height: 44px; } .rc-tog input { width: 20px; height: 20px; flex: none; }
+  .rc-shop { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 15px; min-height: 44px; } .rc-shop input { width: 20px; height: 20px; flex: none; } .rc-shop span { flex: 1; } .rc-shop b { font-weight: 600; font-size: 13px; color: var(--text-2); white-space: nowrap; } .rc-shop input:checked ~ span { color: var(--text-3); text-decoration: line-through; }
+  .rc-link { background: none; border: 0; color: var(--text-3); font: inherit; font-size: 13px; text-decoration: underline; padding: 10px; cursor: pointer; }
   .pl-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } .pl-chips::-webkit-scrollbar { display: none; }
   .pl-chips button { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
   .pl-chips button small { font-size: 11px; color: var(--text-3); margin-left: 2px; } .pl-chips button.on { background: var(--text); color: var(--bg, #fff); border-color: var(--text); } .pl-chips button.on small { color: inherit; opacity: .7; }
@@ -4106,6 +4139,9 @@ try {
       <div class="dishes-strip-row" id="dishes-strip-row"></div>
     </div>
 
+    <!-- Plan de alimentación y recetas a la medida (recipes.js) -->
+    <div id="rc-card"></div>
+
     <!-- Comidas del día -->
     <div class="mc-title"><h2 style="margin:0;">Comidas</h2><span class="food-inline-link" id="food-goals-link">Editar metas</span></div>
     <div id="food-meals"></div>
@@ -4446,6 +4482,7 @@ try {
 <script src="i18n_extra.js"></script>
 <script src="i18n.js"></script>
 <script src="pro.js"></script>
+<script src="recipes.js"></script>
 <script>
 // ============================================================
 // STORAGE
@@ -10624,7 +10661,7 @@ function openAuthUserEditor(u) {
 const SYNC_DATED = ['meal_log', 'gym_logs', 'habitLog', 'weight_log', 'hydration_log', 'act_log', 'steps_log'];
 const SYNC_WHOLE = ['goals', 'phases', 'cardio_goal', 'athlete_profile', 'app_prefs', 'nutri_profile', 'food_goal_kcal', 'gym_routines', 'gym_schedule', 'gym_groups', 'gym_week', 'gym_sched_since', 'gym_missed_skip', 'habits', 'habitTimes', 'cats', 'catGoals',
   'sch_weekday', 'sch_saturday', 'sch_sunday', 'imprevistos', 'plan', 'planTasks', 'plan_start', 'hydration_settings',
-  'custom_foods', 'dishes', 'diary', 'gym_unit', 'body_unit', 'achievements', 'bestStreak', 'streak_pauses', 'pomo_settings', 'pomo_sessions'];
+  'custom_foods', 'dishes', 'meal_prefs', 'meal_plan', 'diary', 'gym_unit', 'body_unit', 'achievements', 'bestStreak', 'streak_pauses', 'pomo_settings', 'pomo_sessions'];
 const SYNC_MAX_DOC = 300000; // caracteres; documentos más grandes (p. ej. con fotos) no se suben
 function syncMeta() { try { return JSON.parse(localStorage.getItem('__sync') || '{}') || {}; } catch (e) { return {}; } }
 function syncSave(m) { try { localStorage.setItem('__sync', JSON.stringify(m)); } catch (e) {} }
@@ -15208,6 +15245,8 @@ function updateMacroRings(current, targets, suggested) {
 }
 
 function renderComida() {
+  // Tarjeta del plan de alimentación (recipes.js), ya con el día visible actualizado
+  Promise.resolve().then(() => { try { if (typeof rcRenderCard === 'function') rcRenderCard(); } catch (e) {} });
   const meals = todaysMeals();
   // Totales
   let totalK = 0, totalP = 0, totalC = 0, totalG = 0;

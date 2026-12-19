@@ -10911,6 +10911,2006 @@ window.__I18N_EXTRA = {
    "pt-BR": "rotinas prontas. Escolha o equipamento que tem e o tipo de treino; ficam em Minhas rotinas, programadas na sua semana, e você pode editar tudo.",
    "fr": "routines prêtes. Choisissez votre matériel et le type d'entraînement ; elles vont dans Mes routines, planifiées dans votre semaine, et tout est modifiable."
   },
+  "Avena con plátano y proteína": {
+   "en": "Oatmeal with banana and protein",
+   "pt-BR": "Aveia com banana e proteína",
+   "fr": "Porridge à la banane et à la protéine"
+  },
+  "Avena con proteína vegetal y frutos rojos": {
+   "en": "Oatmeal with plant protein and berries",
+   "pt-BR": "Aveia com proteína vegetal e frutas vermelhas",
+   "fr": "Porridge à la protéine végétale et aux fruits rouges"
+  },
+  "Avena fría con yogur griego y fresas": {
+   "en": "Overnight oats with Greek yogurt and strawberries",
+   "pt-BR": "Aveia adormecida com iogurte grego e morangos",
+   "fr": "Porridge froid au yaourt grec et aux fraises"
+  },
+  "Omelette de claras con espinaca y panela": {
+   "en": "Egg-white omelette with spinach and panela cheese",
+   "pt-BR": "Omelete de claras com espinafre e queijo panela",
+   "fr": "Omelette de blancs d'œufs aux épinards et au fromage panela"
+  },
+  "Huevos a la mexicana con frijoles": {
+   "en": "Mexican-style scrambled eggs with beans",
+   "pt-BR": "Ovos à mexicana com feijão",
+   "fr": "Œufs à la mexicaine avec haricots"
+  },
+  "Huevos rancheros ligeros": {
+   "en": "Light huevos rancheros",
+   "pt-BR": "Huevos rancheros leves",
+   "fr": "Huevos rancheros légers"
+  },
+  "Chilaquiles verdes horneados con pollo": {
+   "en": "Baked green chilaquiles with chicken",
+   "pt-BR": "Chilaquiles verdes assados com frango",
+   "fr": "Chilaquiles verts au four avec poulet"
+  },
+  "Molletes con pavo y pico de gallo": {
+   "en": "Molletes with turkey and pico de gallo",
+   "pt-BR": "Molletes com peru e pico de gallo",
+   "fr": "Molletes à la dinde et au pico de gallo"
+  },
+  "Hot cakes de avena y plátano": {
+   "en": "Oat and banana pancakes",
+   "pt-BR": "Panquecas de aveia e banana",
+   "fr": "Pancakes à l'avoine et à la banane"
+  },
+  "Licuado de plátano, avena y proteína": {
+   "en": "Banana, oat and protein smoothie",
+   "pt-BR": "Vitamina de banana, aveia e proteína",
+   "fr": "Smoothie banane, avoine et protéine"
+  },
+  "Yogur griego con fruta y granola": {
+   "en": "Greek yogurt with fruit and granola",
+   "pt-BR": "Iogurte grego com frutas e granola",
+   "fr": "Yaourt grec aux fruits et au granola"
+  },
+  "Sándwich de huevo y pavo": {
+   "en": "Egg and turkey sandwich",
+   "pt-BR": "Sanduíche de ovo e peru",
+   "fr": "Sandwich à l'œuf et à la dinde"
+  },
+  "Burrito de huevo con frijoles": {
+   "en": "Egg and bean burrito",
+   "pt-BR": "Burrito de ovo com feijão",
+   "fr": "Burrito aux œufs et aux haricots"
+  },
+  "Tofu revuelto a la mexicana": {
+   "en": "Mexican-style tofu scramble",
+   "pt-BR": "Tofu mexido à mexicana",
+   "fr": "Tofu brouillé à la mexicaine"
+  },
+  "Pan francés con yogur y fresas": {
+   "en": "French toast with yogurt and strawberries",
+   "pt-BR": "Rabanada com iogurte e morangos",
+   "fr": "Pain perdu au yaourt et aux fraises"
+  },
+  "Machaca con huevo": {
+   "en": "Machaca with eggs",
+   "pt-BR": "Machaca com ovos",
+   "fr": "Machaca aux œufs"
+  },
+  "Pan tostado con aguacate, huevo y cottage": {
+   "en": "Avocado toast with egg and cottage cheese",
+   "pt-BR": "Torrada com abacate, ovo e cottage",
+   "fr": "Toast à l'avocat, œuf et cottage cheese"
+  },
+  "Pudín de chía con yogur y mango": {
+   "en": "Chia pudding with yogurt and mango",
+   "pt-BR": "Pudim de chia com iogurte e manga",
+   "fr": "Pudding de chia au yaourt et à la mangue"
+  },
+  "Enfrijoladas con panela": {
+   "en": "Enfrijoladas with panela cheese",
+   "pt-BR": "Enfrijoladas com queijo panela",
+   "fr": "Enfrijoladas au fromage panela"
+  },
+  "Quesadillas de panela con champiñones": {
+   "en": "Panela cheese quesadillas with mushrooms",
+   "pt-BR": "Quesadillas de queijo panela com cogumelos",
+   "fr": "Quesadillas au fromage panela et aux champignons"
+  },
+  "Cottage con papaya, amaranto y nuez": {
+   "en": "Cottage cheese with papaya, amaranth and walnuts",
+   "pt-BR": "Cottage com mamão, amaranto e nozes",
+   "fr": "Cottage cheese à la papaye, à l'amarante et aux noix"
+  },
+  "Claras con nopales": {
+   "en": "Egg whites with nopales",
+   "pt-BR": "Claras com nopales",
+   "fr": "Blancs d'œufs aux nopales"
+  },
+  "Licuado vegano de avena, plátano y proteína": {
+   "en": "Vegan oat, banana and protein smoothie",
+   "pt-BR": "Vitamina vegana de aveia, banana e proteína",
+   "fr": "Smoothie végan avoine, banane et protéine"
+  },
+  "Molletes de frijol con tofu": {
+   "en": "Bean molletes with tofu",
+   "pt-BR": "Molletes de feijão com tofu",
+   "fr": "Molletes aux haricots et au tofu"
+  },
+  "Tacos de soya con nopales": {
+   "en": "Soy tacos with nopales",
+   "pt-BR": "Tacos de soja com nopales",
+   "fr": "Tacos de soja aux nopales"
+  },
+  "Pudín de chía con leche de soya y mango": {
+   "en": "Chia pudding with soy milk and mango",
+   "pt-BR": "Pudim de chia com leite de soja e manga",
+   "fr": "Pudding de chia au lait de soja et à la mangue"
+  },
+  "Pechuga a la plancha con arroz y brócoli": {
+   "en": "Grilled chicken breast with rice and broccoli",
+   "pt-BR": "Peito de frango grelhado com arroz e brócolis",
+   "fr": "Blanc de poulet grillé avec riz et brocoli"
+  },
+  "Tostadas de tinga de pollo": {
+   "en": "Chicken tinga tostadas",
+   "pt-BR": "Tostadas de tinga de frango",
+   "fr": "Tostadas de tinga de poulet"
+  },
+  "Fajitas de pollo con pimientos": {
+   "en": "Chicken fajitas with peppers",
+   "pt-BR": "Fajitas de frango com pimentões",
+   "fr": "Fajitas de poulet aux poivrons"
+  },
+  "Bistec a la mexicana con arroz y frijoles": {
+   "en": "Mexican-style steak with rice and beans",
+   "pt-BR": "Bife à mexicana com arroz e feijão",
+   "fr": "Steak à la mexicaine avec riz et haricots"
+  },
+  "Picadillo de res con papa y arroz": {
+   "en": "Beef picadillo with potato and rice",
+   "pt-BR": "Picadinho de carne com batata e arroz",
+   "fr": "Picadillo de bœuf avec pomme de terre et riz"
+  },
+  "Salmón al horno con papa y espárragos": {
+   "en": "Baked salmon with potato and asparagus",
+   "pt-BR": "Salmão assado com batata e aspargos",
+   "fr": "Saumon au four avec pomme de terre et asperges"
+  },
+  "Tacos de pescado a la plancha": {
+   "en": "Grilled fish tacos",
+   "pt-BR": "Tacos de peixe grelhado",
+   "fr": "Tacos de poisson grillé"
+  },
+  "Ceviche de pescado con tostadas": {
+   "en": "Fish ceviche with tostadas",
+   "pt-BR": "Ceviche de peixe com tostadas",
+   "fr": "Ceviche de poisson avec tostadas"
+  },
+  "Camarones al ajillo con arroz": {
+   "en": "Garlic shrimp with rice",
+   "pt-BR": "Camarões ao alho com arroz",
+   "fr": "Crevettes à l'ail avec riz"
+  },
+  "Ensalada de atún con garbanzos": {
+   "en": "Tuna salad with chickpeas",
+   "pt-BR": "Salada de atum com grão-de-bico",
+   "fr": "Salade de thon aux pois chiches"
+  },
+  "Tostadas de atún con aguacate": {
+   "en": "Tuna tostadas with avocado",
+   "pt-BR": "Tostadas de atum com abacate",
+   "fr": "Tostadas de thon à l'avocat"
+  },
+  "Espagueti a la boloñesa": {
+   "en": "Spaghetti bolognese",
+   "pt-BR": "Espaguete à bolonhesa",
+   "fr": "Spaghetti à la bolognaise"
+  },
+  "Pasta con pollo, espinaca y champiñones": {
+   "en": "Pasta with chicken, spinach and mushrooms",
+   "pt-BR": "Macarrão com frango, espinafre e cogumelos",
+   "fr": "Pâtes au poulet, aux épinards et aux champignons"
+  },
+  "Bowl de pollo con arroz y frijoles": {
+   "en": "Chicken bowl with rice and beans",
+   "pt-BR": "Bowl de frango com arroz e feijão",
+   "fr": "Bol de poulet avec riz et haricots"
+  },
+  "Arroz frito con pollo y verduras": {
+   "en": "Fried rice with chicken and vegetables",
+   "pt-BR": "Arroz frito com frango e legumes",
+   "fr": "Riz sauté au poulet et aux légumes"
+  },
+  "Caldo de pollo con verduras y arroz": {
+   "en": "Chicken soup with vegetables and rice",
+   "pt-BR": "Caldo de frango com legumes e arroz",
+   "fr": "Bouillon de poulet aux légumes et au riz"
+  },
+  "Enchiladas verdes con pollo": {
+   "en": "Green enchiladas with chicken",
+   "pt-BR": "Enchiladas verdes com frango",
+   "fr": "Enchiladas vertes au poulet"
+  },
+  "Albóndigas en caldillo con arroz": {
+   "en": "Meatballs in tomato broth with rice",
+   "pt-BR": "Almôndegas em caldo de tomate com arroz",
+   "fr": "Boulettes en bouillon de tomate avec riz"
+  },
+  "Hamburguesa casera con papa al horno": {
+   "en": "Homemade burger with baked potato",
+   "pt-BR": "Hambúrguer caseiro com batata assada",
+   "fr": "Burger maison avec pomme de terre au four"
+  },
+  "Tacos de pavo molido": {
+   "en": "Ground turkey tacos",
+   "pt-BR": "Tacos de peru moído",
+   "fr": "Tacos de dinde hachée"
+  },
+  "Lomo de cerdo en salsa verde con nopales": {
+   "en": "Pork loin in green salsa with nopales",
+   "pt-BR": "Lombo de porco em molho verde com nopales",
+   "fr": "Filet de porc en sauce verte aux nopales"
+  },
+  "Arrachera con nopales y guacamole": {
+   "en": "Skirt steak with nopales and guacamole",
+   "pt-BR": "Fraldinha com nopales e guacamole",
+   "fr": "Bavette aux nopales et au guacamole"
+  },
+  "Pollo al horno con camote y ejotes": {
+   "en": "Baked chicken with sweet potato and green beans",
+   "pt-BR": "Frango assado com batata-doce e vagens",
+   "fr": "Poulet au four avec patate douce et haricots verts"
+  },
+  "Pollo teriyaki con arroz y verduras": {
+   "en": "Teriyaki chicken with rice and vegetables",
+   "pt-BR": "Frango teriyaki com arroz e legumes",
+   "fr": "Poulet teriyaki avec riz et légumes"
+  },
+  "Bowl de atún fresco con arroz": {
+   "en": "Fresh tuna bowl with rice",
+   "pt-BR": "Bowl de atum fresco com arroz",
+   "fr": "Bol de thon frais avec riz"
+  },
+  "Pechuga de pavo con puré de papa y ejotes": {
+   "en": "Turkey breast with mashed potato and green beans",
+   "pt-BR": "Peito de peru com purê de batata e vagens",
+   "fr": "Blanc de dinde avec purée et haricots verts"
+  },
+  "Chili con carne": {
+   "en": "Chili con carne",
+   "pt-BR": "Chili com carne",
+   "fr": "Chili con carne"
+  },
+  "Wrap de pollo con verduras": {
+   "en": "Chicken wrap with vegetables",
+   "pt-BR": "Wrap de frango com legumes",
+   "fr": "Wrap au poulet et aux légumes"
+  },
+  "Ensalada de pollo con aguacate y elote": {
+   "en": "Chicken salad with avocado and corn",
+   "pt-BR": "Salada de frango com abacate e milho",
+   "fr": "Salade de poulet à l'avocat et au maïs"
+  },
+  "Ensalada César con pollo": {
+   "en": "Caesar salad with chicken",
+   "pt-BR": "Salada Caesar com frango",
+   "fr": "Salade César au poulet"
+  },
+  "Sincronizadas de pavo y panela": {
+   "en": "Turkey and panela cheese sincronizadas",
+   "pt-BR": "Sincronizadas de peru e queijo panela",
+   "fr": "Sincronizadas à la dinde et au fromage panela"
+  },
+  "Sándwich de atún con manzana": {
+   "en": "Tuna sandwich with apple",
+   "pt-BR": "Sanduíche de atum com maçã",
+   "fr": "Sandwich au thon avec pomme"
+  },
+  "Sopa de tortilla con pollo": {
+   "en": "Tortilla soup with chicken",
+   "pt-BR": "Sopa de tortilha com frango",
+   "fr": "Soupe de tortilla au poulet"
+  },
+  "Tacos de bistec con nopales": {
+   "en": "Steak tacos with nopales",
+   "pt-BR": "Tacos de bife com nopales",
+   "fr": "Tacos de steak aux nopales"
+  },
+  "Omelette de champiñones con ensalada": {
+   "en": "Mushroom omelette with salad",
+   "pt-BR": "Omelete de cogumelos com salada",
+   "fr": "Omelette aux champignons avec salade"
+  },
+  "Pescado a la veracruzana con arroz": {
+   "en": "Veracruz-style fish with rice",
+   "pt-BR": "Peixe à veracruzana com arroz",
+   "fr": "Poisson à la veracruzana avec riz"
+  },
+  "Calabacitas con elote, pollo y queso": {
+   "en": "Zucchini with corn, chicken and cheese",
+   "pt-BR": "Abobrinha com milho, frango e queijo",
+   "fr": "Courgettes au maïs, poulet et fromage"
+  },
+  "Salpicón de res con tostadas": {
+   "en": "Shredded beef salad with tostadas",
+   "pt-BR": "Salpicão de carne com tostadas",
+   "fr": "Salpicón de bœuf avec tostadas"
+  },
+  "Lentejas guisadas con verduras y arroz": {
+   "en": "Stewed lentils with vegetables and rice",
+   "pt-BR": "Lentilhas refogadas com legumes e arroz",
+   "fr": "Lentilles mijotées aux légumes et au riz"
+  },
+  "Tacos de soya al pastor": {
+   "en": "Soy al pastor tacos",
+   "pt-BR": "Tacos de soja al pastor",
+   "fr": "Tacos de soja al pastor"
+  },
+  "Tofu salteado con verduras y arroz": {
+   "en": "Stir-fried tofu with vegetables and rice",
+   "pt-BR": "Tofu salteado com legumes e arroz",
+   "fr": "Tofu sauté aux légumes et au riz"
+  },
+  "Curry de garbanzos con arroz": {
+   "en": "Chickpea curry with rice",
+   "pt-BR": "Curry de grão-de-bico com arroz",
+   "fr": "Curry de pois chiches avec riz"
+  },
+  "Bowl de quinoa, frijoles y edamame": {
+   "en": "Quinoa, bean and edamame bowl",
+   "pt-BR": "Bowl de quinoa, feijão e edamame",
+   "fr": "Bol de quinoa, haricots et edamame"
+  },
+  "Tempeh a la plancha con camote y brócoli": {
+   "en": "Grilled tempeh with sweet potato and broccoli",
+   "pt-BR": "Tempeh grelhado com batata-doce e brócolis",
+   "fr": "Tempeh grillé avec patate douce et brocoli"
+  },
+  "Fajitas de seitán": {
+   "en": "Seitan fajitas",
+   "pt-BR": "Fajitas de seitan",
+   "fr": "Fajitas de seitan"
+  },
+  "Enchiladas verdes de panela": {
+   "en": "Green enchiladas with panela cheese",
+   "pt-BR": "Enchiladas verdes de queijo panela",
+   "fr": "Enchiladas vertes au fromage panela"
+  },
+  "Chili de frijol y soya": {
+   "en": "Bean and soy chili",
+   "pt-BR": "Chili de feijão e soja",
+   "fr": "Chili aux haricots et au soja"
+  },
+  "Pasta con lentejas y jitomate": {
+   "en": "Pasta with lentils and tomato",
+   "pt-BR": "Macarrão com lentilhas e tomate",
+   "fr": "Pâtes aux lentilles et à la tomate"
+  },
+  "Rajas con elote y panela": {
+   "en": "Poblano strips with corn and panela cheese",
+   "pt-BR": "Rajas com milho e queijo panela",
+   "fr": "Rajas au maïs et au fromage panela"
+  },
+  "Ensalada griega con garbanzos y huevo": {
+   "en": "Greek salad with chickpeas and egg",
+   "pt-BR": "Salada grega com grão-de-bico e ovo",
+   "fr": "Salade grecque aux pois chiches et à l'œuf"
+  },
+  "Yogur griego con fresas y nuez": {
+   "en": "Greek yogurt with strawberries and walnuts",
+   "pt-BR": "Iogurte grego com morangos e nozes",
+   "fr": "Yaourt grec aux fraises et aux noix"
+  },
+  "Licuado de proteína con plátano": {
+   "en": "Protein smoothie with banana",
+   "pt-BR": "Vitamina de proteína com banana",
+   "fr": "Smoothie protéiné à la banane"
+  },
+  "Licuado vegano de proteína y frutos rojos": {
+   "en": "Vegan protein and berry smoothie",
+   "pt-BR": "Vitamina vegana de proteína e frutas vermelhas",
+   "fr": "Smoothie végan protéine et fruits rouges"
+  },
+  "Edamame con mandarina": {
+   "en": "Edamame with mandarin",
+   "pt-BR": "Edamame com tangerina",
+   "fr": "Edamame et mandarine"
+  },
+  "Hummus con verduras y pan pita": {
+   "en": "Hummus with vegetables and pita bread",
+   "pt-BR": "Homus com legumes e pão pita",
+   "fr": "Houmous avec légumes et pain pita"
+  },
+  "Cottage con piña y almendras": {
+   "en": "Cottage cheese with pineapple and almonds",
+   "pt-BR": "Cottage com abacaxi e amêndoas",
+   "fr": "Cottage cheese à l'ananas et aux amandes"
+  },
+  "Medio sándwich de pavo y panela": {
+   "en": "Half turkey and panela cheese sandwich",
+   "pt-BR": "Meio sanduíche de peru e queijo panela",
+   "fr": "Demi-sandwich à la dinde et au fromage panela"
+  },
+  "Atún con galletas saladas": {
+   "en": "Tuna with crackers",
+   "pt-BR": "Atum com bolachas salgadas",
+   "fr": "Thon avec crackers"
+  },
+  "Huevos cocidos con manzana": {
+   "en": "Boiled eggs with apple",
+   "pt-BR": "Ovos cozidos com maçã",
+   "fr": "Œufs durs avec pomme"
+  },
+  "Jícama y pepino con cacahuates": {
+   "en": "Jicama and cucumber with peanuts",
+   "pt-BR": "Jicama e pepino com amendoins",
+   "fr": "Jicama et concombre aux cacahuètes"
+  },
+  "Quesadilla de panela": {
+   "en": "Panela cheese quesadilla",
+   "pt-BR": "Quesadilla de queijo panela",
+   "fr": "Quesadilla au fromage panela"
+  },
+  "Yogur de soya con proteína, amaranto y fresas": {
+   "en": "Soy yogurt with protein, amaranth and strawberries",
+   "pt-BR": "Iogurte de soja com proteína, amaranto e morangos",
+   "fr": "Yaourt de soja avec protéine, amarante et fraises"
+  },
+  "Rollitos de pavo con queso y uvas": {
+   "en": "Turkey roll-ups with cheese and grapes",
+   "pt-BR": "Rolinhos de peru com queijo e uvas",
+   "fr": "Roulés de dinde au fromage et aux raisins"
+  },
+  "Cuece la avena con la leche a fuego bajo 5 minutos, sin dejar de mover.": {
+   "en": "Cook the oats with the milk over low heat for 5 minutes, stirring constantly.",
+   "pt-BR": "Cozinhe a aveia com o leite em fogo baixo por 5 minutos, mexendo sempre.",
+   "fr": "Faites cuire les flocons d'avoine avec le lait à feu doux 5 minutes, sans cesser de remuer."
+  },
+  "Retira del fuego y mezcla la proteína.": {
+   "en": "Remove from the heat and stir in the protein.",
+   "pt-BR": "Retire do fogo e misture a proteína.",
+   "fr": "Retirez du feu et incorporez la protéine."
+  },
+  "Sirve con el plátano en rodajas y la crema de cacahuate.": {
+   "en": "Serve with the sliced banana and the peanut butter.",
+   "pt-BR": "Sirva com a banana em rodelas e a pasta de amendoim.",
+   "fr": "Servez avec la banane en rondelles et le beurre de cacahuète."
+  },
+  "Cuece la avena con la leche de soya a fuego bajo 5 minutos.": {
+   "en": "Cook the oats with the soy milk over low heat for 5 minutes.",
+   "pt-BR": "Cozinhe a aveia com o leite de soja em fogo baixo por 5 minutos.",
+   "fr": "Faites cuire les flocons d'avoine avec le lait de soja à feu doux 5 minutes."
+  },
+  "Sirve con los frutos rojos y las almendras picadas.": {
+   "en": "Serve with the berries and the chopped almonds.",
+   "pt-BR": "Sirva com as frutas vermelhas e as amêndoas picadas.",
+   "fr": "Servez avec les fruits rouges et les amandes hachées."
+  },
+  "Mezcla la avena, el yogur, la leche y la chía en un frasco.": {
+   "en": "Mix the oats, yogurt, milk and chia in a jar.",
+   "pt-BR": "Misture a aveia, o iogurte, o leite e a chia em um pote.",
+   "fr": "Mélangez l'avoine, le yaourt, le lait et le chia dans un bocal."
+  },
+  "Refrigera toda la noche, o al menos 4 horas.": {
+   "en": "Refrigerate overnight, or at least 4 hours.",
+   "pt-BR": "Leve à geladeira durante a noite, ou pelo menos 4 horas.",
+   "fr": "Réfrigérez toute la nuit, ou au moins 4 heures."
+  },
+  "Sirve con las fresas y la miel.": {
+   "en": "Serve with the strawberries and the honey.",
+   "pt-BR": "Sirva com os morangos e o mel.",
+   "fr": "Servez avec les fraises et le miel."
+  },
+  "Bate los huevos con las claras y una pizca de sal.": {
+   "en": "Beat the eggs with the egg whites and a pinch of salt.",
+   "pt-BR": "Bata os ovos com as claras e uma pitada de sal.",
+   "fr": "Battez les œufs avec les blancs et une pincée de sel."
+  },
+  "Saltea la espinaca con el aceite, vierte el huevo y cocina a fuego medio.": {
+   "en": "Sauté the spinach with the oil, pour in the egg and cook over medium heat.",
+   "pt-BR": "Refogue o espinafre com o azeite, despeje o ovo e cozinhe em fogo médio.",
+   "fr": "Faites revenir les épinards avec l'huile, versez l'œuf et faites cuire à feu moyen."
+  },
+  "Agrega el queso, dobla el omelette y sirve con el pan tostado.": {
+   "en": "Add the cheese, fold the omelette and serve with the toast.",
+   "pt-BR": "Adicione o queijo, dobre a omelete e sirva com o pão tostado.",
+   "fr": "Ajoutez le fromage, pliez l'omelette et servez avec le pain grillé."
+  },
+  "Sofríe la cebolla, el chile y el jitomate picados con el aceite.": {
+   "en": "Sauté the chopped onion, chili and tomato with the oil.",
+   "pt-BR": "Refogue a cebola, a pimenta e o tomate picados com o óleo.",
+   "fr": "Faites revenir l'oignon, le piment et la tomate hachés avec l'huile."
+  },
+  "Agrega los huevos y las claras; revuelve hasta que cuajen.": {
+   "en": "Add the eggs and egg whites; stir until set.",
+   "pt-BR": "Adicione os ovos e as claras; mexa até firmarem.",
+   "fr": "Ajoutez les œufs et les blancs ; remuez jusqu'à ce qu'ils prennent."
+  },
+  "Sirve con los frijoles y las tortillas calientes.": {
+   "en": "Serve with the beans and warm tortillas.",
+   "pt-BR": "Sirva com o feijão e as tortilhas quentes.",
+   "fr": "Servez avec les haricots et les tortillas chaudes."
+  },
+  "Calienta las tortillas en un comal y la salsa en una olla pequeña.": {
+   "en": "Warm the tortillas on a griddle and the salsa in a small pot.",
+   "pt-BR": "Aqueça as tortilhas em uma chapa e o molho em uma panela pequena.",
+   "fr": "Réchauffez les tortillas sur une plaque et la sauce dans une petite casserole."
+  },
+  "Cocina los huevos y las claras en un sartén antiadherente.": {
+   "en": "Cook the eggs and egg whites in a non-stick pan.",
+   "pt-BR": "Cozinhe os ovos e as claras em uma frigideira antiaderente.",
+   "fr": "Faites cuire les œufs et les blancs dans une poêle antiadhésive."
+  },
+  "Monta los huevos sobre las tortillas, baña con la salsa y acompaña con frijoles, queso y aguacate.": {
+   "en": "Place the eggs on the tortillas, cover with the salsa and serve with beans, cheese and avocado.",
+   "pt-BR": "Coloque os ovos sobre as tortilhas, cubra com o molho e acompanhe com feijão, queijo e abacate.",
+   "fr": "Posez les œufs sur les tortillas, nappez de sauce et accompagnez de haricots, de fromage et d'avocat."
+  },
+  "Calienta la salsa verde y rompe las tostadas en trozos.": {
+   "en": "Heat the green salsa and break the tostadas into pieces.",
+   "pt-BR": "Aqueça o molho verde e quebre as tostadas em pedaços.",
+   "fr": "Réchauffez la sauce verte et cassez les tostadas en morceaux."
+  },
+  "Mezcla las tostadas con la salsa justo antes de servir, para que no se ablanden.": {
+   "en": "Mix the tostadas with the salsa just before serving so they don't go soft.",
+   "pt-BR": "Misture as tostadas com o molho pouco antes de servir, para não amolecerem.",
+   "fr": "Mélangez les tostadas avec la sauce juste avant de servir pour qu'elles ne ramollissent pas."
+  },
+  "Sirve con el pollo deshebrado, el queso, la crema, la cebolla y los frijoles.": {
+   "en": "Serve with the shredded chicken, cheese, cream, onion and beans.",
+   "pt-BR": "Sirva com o frango desfiado, o queijo, o creme, a cebola e o feijão.",
+   "fr": "Servez avec le poulet effiloché, le fromage, la crème, l'oignon et les haricots."
+  },
+  "Abre el bolillo, unta los frijoles y cubre con el jamón y el queso.": {
+   "en": "Split the roll, spread the beans and top with the ham and cheese.",
+   "pt-BR": "Abra o pão, passe o feijão e cubra com o presunto e o queijo.",
+   "fr": "Ouvrez le petit pain, tartinez les haricots et couvrez de jambon et de fromage."
+  },
+  "Hornea o gratina 5 minutos, hasta que el queso se dore.": {
+   "en": "Bake or broil for 5 minutes, until the cheese browns.",
+   "pt-BR": "Asse ou gratine por 5 minutos, até o queijo dourar.",
+   "fr": "Enfournez ou gratinez 5 minutes, jusqu'à ce que le fromage dore."
+  },
+  "Sirve con el jitomate, la cebolla y el cilantro picados, y el aguacate.": {
+   "en": "Serve with the chopped tomato, onion and cilantro, and the avocado.",
+   "pt-BR": "Sirva com o tomate, a cebola e o coentro picados, e o abacate.",
+   "fr": "Servez avec la tomate, l'oignon et la coriandre hachés, et l'avocat."
+  },
+  "Licúa la avena, el plátano, el huevo y las claras hasta tener una mezcla tersa.": {
+   "en": "Blend the oats, banana, egg and egg whites until smooth.",
+   "pt-BR": "Bata a aveia, a banana, o ovo e as claras até ficar homogêneo.",
+   "fr": "Mixez l'avoine, la banane, l'œuf et les blancs jusqu'à obtenir une pâte lisse."
+  },
+  "Cocina porciones pequeñas en un sartén antiadherente, 2 minutos por lado.": {
+   "en": "Cook small portions in a non-stick pan, 2 minutes per side.",
+   "pt-BR": "Cozinhe porções pequenas em frigideira antiaderente, 2 minutos de cada lado.",
+   "fr": "Faites cuire de petites portions dans une poêle antiadhésive, 2 minutes par face."
+  },
+  "Sirve con el yogur griego y la miel.": {
+   "en": "Serve with the Greek yogurt and the honey.",
+   "pt-BR": "Sirva com o iogurte grego e o mel.",
+   "fr": "Servez avec le yaourt grec et le miel."
+  },
+  "Pon todos los ingredientes en la licuadora con hielo.": {
+   "en": "Put all the ingredients in the blender with ice.",
+   "pt-BR": "Coloque todos os ingredientes no liquidificador com gelo.",
+   "fr": "Mettez tous les ingrédients dans le blender avec de la glace."
+  },
+  "Licúa 30 segundos y sirve de inmediato.": {
+   "en": "Blend for 30 seconds and serve right away.",
+   "pt-BR": "Bata por 30 segundos e sirva na hora.",
+   "fr": "Mixez 30 secondes et servez aussitôt."
+  },
+  "Sirve el yogur en un tazón.": {
+   "en": "Serve the yogurt in a bowl.",
+   "pt-BR": "Sirva o iogurte em uma tigela.",
+   "fr": "Servez le yaourt dans un bol."
+  },
+  "Agrega la fruta picada, la granola, las nueces y la miel.": {
+   "en": "Add the chopped fruit, granola, walnuts and honey.",
+   "pt-BR": "Adicione a fruta picada, a granola, as nozes e o mel.",
+   "fr": "Ajoutez les fruits coupés, le granola, les noix et le miel."
+  },
+  "Cocina el huevo y las claras en un sartén antiadherente.": {
+   "en": "Cook the egg and egg whites in a non-stick pan.",
+   "pt-BR": "Cozinhe o ovo e as claras em uma frigideira antiaderente.",
+   "fr": "Faites cuire l'œuf et les blancs dans une poêle antiadhésive."
+  },
+  "Tuesta el pan y unta el aguacate.": {
+   "en": "Toast the bread and spread the avocado.",
+   "pt-BR": "Toste o pão e passe o abacate.",
+   "fr": "Grillez le pain et tartinez l'avocat."
+  },
+  "Arma el sándwich con el huevo, el jamón, el jitomate y la espinaca.": {
+   "en": "Build the sandwich with the egg, ham, tomato and spinach.",
+   "pt-BR": "Monte o sanduíche com o ovo, o presunto, o tomate e o espinafre.",
+   "fr": "Montez le sandwich avec l'œuf, le jambon, la tomate et les épinards."
+  },
+  "Revuelve los huevos y las claras en un sartén hasta que cuajen.": {
+   "en": "Scramble the eggs and egg whites in a pan until set.",
+   "pt-BR": "Mexa os ovos e as claras em uma frigideira até firmarem.",
+   "fr": "Brouillez les œufs et les blancs dans une poêle jusqu'à ce qu'ils prennent."
+  },
+  "Calienta las tortillas y los frijoles.": {
+   "en": "Warm the tortillas and the beans.",
+   "pt-BR": "Aqueça as tortilhas e o feijão.",
+   "fr": "Réchauffez les tortillas et les haricots."
+  },
+  "Rellena las tortillas con el huevo, los frijoles, el queso y la salsa; enrolla.": {
+   "en": "Fill the tortillas with the egg, beans, cheese and salsa; roll up.",
+   "pt-BR": "Recheie as tortilhas com o ovo, o feijão, o queijo e o molho; enrole.",
+   "fr": "Garnissez les tortillas d'œuf, de haricots, de fromage et de sauce ; roulez."
+  },
+  "Desmorona el tofu con un tenedor.": {
+   "en": "Crumble the tofu with a fork.",
+   "pt-BR": "Esfarele o tofu com um garfo.",
+   "fr": "Émiettez le tofu à la fourchette."
+  },
+  "Sofríe la cebolla, el chile y el jitomate con el aceite; agrega el tofu y cocina 5 minutos.": {
+   "en": "Sauté the onion, chili and tomato with the oil; add the tofu and cook for 5 minutes.",
+   "pt-BR": "Refogue a cebola, a pimenta e o tomate com o azeite; adicione o tofu e cozinhe por 5 minutos.",
+   "fr": "Faites revenir l'oignon, le piment et la tomate avec l'huile ; ajoutez le tofu et faites cuire 5 minutes."
+  },
+  "Sirve con los frijoles, las tortillas y el aguacate.": {
+   "en": "Serve with the beans, tortillas and avocado.",
+   "pt-BR": "Sirva com o feijão, as tortilhas e o abacate.",
+   "fr": "Servez avec les haricots, les tortillas et l'avocat."
+  },
+  "Bate el huevo, las claras y la leche; remoja el pan en la mezcla.": {
+   "en": "Beat the egg, egg whites and milk; soak the bread in the mixture.",
+   "pt-BR": "Bata o ovo, as claras e o leite; mergulhe o pão na mistura.",
+   "fr": "Battez l'œuf, les blancs et le lait ; trempez le pain dans le mélange."
+  },
+  "Dora el pan en un sartén antiadherente, 2 minutos por lado.": {
+   "en": "Brown the bread in a non-stick pan, 2 minutes per side.",
+   "pt-BR": "Doure o pão em frigideira antiaderente, 2 minutos de cada lado.",
+   "fr": "Faites dorer le pain dans une poêle antiadhésive, 2 minutes par face."
+  },
+  "Sirve con el yogur griego, las fresas y la miel.": {
+   "en": "Serve with the Greek yogurt, strawberries and honey.",
+   "pt-BR": "Sirva com o iogurte grego, os morangos e o mel.",
+   "fr": "Servez avec le yaourt grec, les fraises et le miel."
+  },
+  "Sofríe la cebolla y el jitomate picados; agrega la machaca y cocina 2 minutos.": {
+   "en": "Sauté the chopped onion and tomato; add the dried beef and cook for 2 minutes.",
+   "pt-BR": "Refogue a cebola e o tomate picados; adicione a carne seca e cozinhe por 2 minutos.",
+   "fr": "Faites revenir l'oignon et la tomate hachés ; ajoutez la viande séchée et faites cuire 2 minutes."
+  },
+  "Tuesta el pan y unta el aguacate machacado con sal y limón.": {
+   "en": "Toast the bread and spread the avocado mashed with salt and lime.",
+   "pt-BR": "Toste o pão e passe o abacate amassado com sal e limão.",
+   "fr": "Grillez le pain et tartinez l'avocat écrasé avec du sel et du citron vert."
+  },
+  "Cocina los huevos a tu gusto y ponlos encima.": {
+   "en": "Cook the eggs to your liking and place them on top.",
+   "pt-BR": "Cozinhe os ovos a gosto e coloque por cima.",
+   "fr": "Faites cuire les œufs à votre goût et posez-les dessus."
+  },
+  "Acompaña con el queso cottage y el jitomate en rebanadas.": {
+   "en": "Serve with the cottage cheese and the sliced tomato.",
+   "pt-BR": "Acompanhe com o queijo cottage e o tomate em fatias.",
+   "fr": "Accompagnez de cottage cheese et de tomate en tranches."
+  },
+  "Mezcla la chía con la leche de soya y la avena; refrigera toda la noche.": {
+   "en": "Mix the chia with the soy milk and oats; refrigerate overnight.",
+   "pt-BR": "Misture a chia com o leite de soja e a aveia; leve à geladeira durante a noite.",
+   "fr": "Mélangez le chia avec le lait de soja et l'avoine ; réfrigérez toute la nuit."
+  },
+  "Sirve con el yogur griego y el mango en cubos.": {
+   "en": "Serve with the Greek yogurt and the diced mango.",
+   "pt-BR": "Sirva com o iogurte grego e a manga em cubos.",
+   "fr": "Servez avec le yaourt grec et la mangue en dés."
+  },
+  "Licúa los frijoles con un poco de su caldo hasta tener una salsa espesa y caliéntala.": {
+   "en": "Blend the beans with a little of their broth into a thick sauce and heat it.",
+   "pt-BR": "Bata o feijão com um pouco do caldo até obter um molho grosso e aqueça.",
+   "fr": "Mixez les haricots avec un peu de leur bouillon pour obtenir une sauce épaisse et réchauffez-la."
+  },
+  "Pasa las tortillas calientes por la salsa, rellénalas con queso y dóblalas.": {
+   "en": "Dip the warm tortillas in the sauce, fill them with cheese and fold.",
+   "pt-BR": "Passe as tortilhas quentes no molho, recheie com queijo e dobre.",
+   "fr": "Passez les tortillas chaudes dans la sauce, garnissez-les de fromage et pliez-les."
+  },
+  "Sirve con la crema, la cebolla y la lechuga.": {
+   "en": "Serve with the cream, onion and lettuce.",
+   "pt-BR": "Sirva com o creme, a cebola e a alface.",
+   "fr": "Servez avec la crème, l'oignon et la laitue."
+  },
+  "Saltea los champiñones rebanados en un sartén caliente.": {
+   "en": "Sauté the sliced mushrooms in a hot pan.",
+   "pt-BR": "Salteie os cogumelos fatiados em uma frigideira quente.",
+   "fr": "Faites sauter les champignons émincés dans une poêle chaude."
+  },
+  "Rellena las tortillas con el queso y los champiñones; dóralas en el comal.": {
+   "en": "Fill the tortillas with the cheese and mushrooms; brown them on the griddle.",
+   "pt-BR": "Recheie as tortilhas com o queijo e os cogumelos; doure na chapa.",
+   "fr": "Garnissez les tortillas de fromage et de champignons ; faites-les dorer sur la plaque."
+  },
+  "Sirve con la salsa, el aguacate y los frijoles.": {
+   "en": "Serve with the salsa, avocado and beans.",
+   "pt-BR": "Sirva com o molho, o abacate e o feijão.",
+   "fr": "Servez avec la sauce, l'avocat et les haricots."
+  },
+  "Sirve el queso cottage con la papaya en cubos.": {
+   "en": "Serve the cottage cheese with the diced papaya.",
+   "pt-BR": "Sirva o queijo cottage com o mamão em cubos.",
+   "fr": "Servez le cottage cheese avec la papaye en dés."
+  },
+  "Agrega el amaranto, las nueces y la miel.": {
+   "en": "Add the amaranth, walnuts and honey.",
+   "pt-BR": "Adicione o amaranto, as nozes e o mel.",
+   "fr": "Ajoutez l'amarante, les noix et le miel."
+  },
+  "Cuece los nopales en tiras 8 minutos y escúrrelos.": {
+   "en": "Boil the cactus strips for 8 minutes and drain.",
+   "pt-BR": "Cozinhe o nopal em tiras por 8 minutos e escorra.",
+   "fr": "Faites cuire les lanières de nopal 8 minutes et égouttez."
+  },
+  "Sofríe la cebolla y el jitomate, agrega los nopales, el huevo y las claras; revuelve hasta que cuajen.": {
+   "en": "Sauté the onion and tomato, add the cactus, egg and egg whites; stir until set.",
+   "pt-BR": "Refogue a cebola e o tomate, adicione o nopal, o ovo e as claras; mexa até firmarem.",
+   "fr": "Faites revenir l'oignon et la tomate, ajoutez le nopal, l'œuf et les blancs ; remuez jusqu'à ce qu'ils prennent."
+  },
+  "Dora el tofu en láminas en un sartén con sal y pimienta.": {
+   "en": "Brown the sliced tofu in a pan with salt and pepper.",
+   "pt-BR": "Doure o tofu em fatias em uma frigideira com sal e pimenta.",
+   "fr": "Faites dorer le tofu en tranches dans une poêle avec du sel et du poivre."
+  },
+  "Abre el bolillo, unta los frijoles, pon el tofu encima y hornea 5 minutos.": {
+   "en": "Split the roll, spread the beans, top with the tofu and bake for 5 minutes.",
+   "pt-BR": "Abra o pão, passe o feijão, coloque o tofu por cima e asse por 5 minutos.",
+   "fr": "Ouvrez le petit pain, tartinez les haricots, posez le tofu dessus et enfournez 5 minutes."
+  },
+  "Sofríe la cebolla y el jitomate picados con el aceite; agrega la soya y dórala.": {
+   "en": "Sauté the chopped onion and tomato with the oil; add the soy and brown it.",
+   "pt-BR": "Refogue a cebola e o tomate picados com o óleo; adicione a soja e doure.",
+   "fr": "Faites revenir l'oignon et la tomate hachés avec l'huile ; ajoutez le soja et faites-le dorer."
+  },
+  "Agrega los nopales cocidos en tiras y cocina 3 minutos.": {
+   "en": "Add the cooked cactus strips and cook for 3 minutes.",
+   "pt-BR": "Adicione o nopal cozido em tiras e cozinhe por 3 minutos.",
+   "fr": "Ajoutez les lanières de nopal cuites et faites cuire 3 minutes."
+  },
+  "Arma los tacos con el aguacate y la salsa.": {
+   "en": "Build the tacos with the avocado and salsa.",
+   "pt-BR": "Monte os tacos com o abacate e o molho.",
+   "fr": "Montez les tacos avec l'avocat et la sauce."
+  },
+  "Mezcla la chía, la leche de soya, la proteína y la avena; refrigera toda la noche.": {
+   "en": "Mix the chia, soy milk, protein and oats; refrigerate overnight.",
+   "pt-BR": "Misture a chia, o leite de soja, a proteína e a aveia; leve à geladeira durante a noite.",
+   "fr": "Mélangez le chia, le lait de soja, la protéine et l'avoine ; réfrigérez toute la nuit."
+  },
+  "Sirve con el mango en cubos.": {
+   "en": "Serve with the diced mango.",
+   "pt-BR": "Sirva com a manga em cubos.",
+   "fr": "Servez avec la mangue en dés."
+  },
+  "Sazona la pechuga con sal, pimienta y ajo; cocínala a la plancha 6 minutos por lado.": {
+   "en": "Season the chicken breast with salt, pepper and garlic; grill it 6 minutes per side.",
+   "pt-BR": "Tempere o peito de frango com sal, pimenta e alho; grelhe 6 minutos de cada lado.",
+   "fr": "Assaisonnez le blanc de poulet de sel, poivre et ail ; faites-le griller 6 minutes par face."
+  },
+  "Cuece el brócoli al vapor 5 minutos.": {
+   "en": "Steam the broccoli for 5 minutes.",
+   "pt-BR": "Cozinhe o brócolis no vapor por 5 minutos.",
+   "fr": "Faites cuire le brocoli à la vapeur 5 minutes."
+  },
+  "Sirve con el arroz y rocía el aceite de oliva.": {
+   "en": "Serve with the rice and drizzle with the olive oil.",
+   "pt-BR": "Sirva com o arroz e regue com o azeite.",
+   "fr": "Servez avec le riz et arrosez d'huile d'olive."
+  },
+  "Licúa el jitomate con el chipotle; sofríe la cebolla en rodajas y agrega la salsa.": {
+   "en": "Blend the tomato with the chipotle; sauté the sliced onion and add the sauce.",
+   "pt-BR": "Bata o tomate com o chipotle; refogue a cebola em rodelas e adicione o molho.",
+   "fr": "Mixez la tomate avec le chipotle ; faites revenir l'oignon en rondelles et ajoutez la sauce."
+  },
+  "Añade el pollo deshebrado y cocina 8 minutos.": {
+   "en": "Add the shredded chicken and cook for 8 minutes.",
+   "pt-BR": "Adicione o frango desfiado e cozinhe por 8 minutos.",
+   "fr": "Ajoutez le poulet effiloché et faites cuire 8 minutes."
+  },
+  "Unta las tostadas con frijoles y sirve la tinga con lechuga, crema y aguacate.": {
+   "en": "Spread the tostadas with beans and serve the tinga with lettuce, cream and avocado.",
+   "pt-BR": "Passe feijão nas tostadas e sirva a tinga com alface, creme e abacate.",
+   "fr": "Tartinez les tostadas de haricots et servez la tinga avec laitue, crème et avocat."
+  },
+  "Corta el pollo, el pimiento y la cebolla en tiras.": {
+   "en": "Cut the chicken, pepper and onion into strips.",
+   "pt-BR": "Corte o frango, o pimentão e a cebola em tiras.",
+   "fr": "Coupez le poulet, le poivron et l'oignon en lanières."
+  },
+  "Saltea el pollo con el aceite a fuego alto; agrega las verduras y cocina 5 minutos más.": {
+   "en": "Sauté the chicken with the oil over high heat; add the vegetables and cook 5 more minutes.",
+   "pt-BR": "Salteie o frango com o azeite em fogo alto; adicione os legumes e cozinhe mais 5 minutos.",
+   "fr": "Faites sauter le poulet avec l'huile à feu vif ; ajoutez les légumes et faites cuire 5 minutes de plus."
+  },
+  "Sirve con las tortillas calientes, el guacamole y los frijoles.": {
+   "en": "Serve with the warm tortillas, guacamole and beans.",
+   "pt-BR": "Sirva com as tortilhas quentes, o guacamole e o feijão.",
+   "fr": "Servez avec les tortillas chaudes, le guacamole et les haricots."
+  },
+  "Corta el bistec en tiras y séllalo con el aceite.": {
+   "en": "Cut the steak into strips and sear it with the oil.",
+   "pt-BR": "Corte o bife em tiras e sele com o óleo.",
+   "fr": "Coupez le steak en lanières et saisissez-le avec l'huile."
+  },
+  "Agrega la cebolla, el chile y el jitomate picados; cocina 8 minutos.": {
+   "en": "Add the chopped onion, chili and tomato; cook for 8 minutes.",
+   "pt-BR": "Adicione a cebola, a pimenta e o tomate picados; cozinhe por 8 minutos.",
+   "fr": "Ajoutez l'oignon, le piment et la tomate hachés ; faites cuire 8 minutes."
+  },
+  "Sirve con el arroz, los frijoles y las tortillas.": {
+   "en": "Serve with the rice, beans and tortillas.",
+   "pt-BR": "Sirva com o arroz, o feijão e as tortilhas.",
+   "fr": "Servez avec le riz, les haricots et les tortillas."
+  },
+  "Sofríe la cebolla con el aceite y dora la carne molida.": {
+   "en": "Sauté the onion with the oil and brown the ground beef.",
+   "pt-BR": "Refogue a cebola com o óleo e doure a carne moída.",
+   "fr": "Faites revenir l'oignon avec l'huile et faites dorer la viande hachée."
+  },
+  "Agrega el jitomate molido, la zanahoria y la papa en cubos; cocina tapado 12 minutos.": {
+   "en": "Add the puréed tomato, carrot and diced potato; cook covered for 12 minutes.",
+   "pt-BR": "Adicione o tomate batido, a cenoura e a batata em cubos; cozinhe tampado por 12 minutos.",
+   "fr": "Ajoutez la tomate mixée, la carotte et la pomme de terre en dés ; faites cuire à couvert 12 minutes."
+  },
+  "Sirve con el arroz.": {
+   "en": "Serve with the rice.",
+   "pt-BR": "Sirva com o arroz.",
+   "fr": "Servez avec le riz."
+  },
+  "Sazona el salmón con sal, pimienta y limón.": {
+   "en": "Season the salmon with salt, pepper and lime.",
+   "pt-BR": "Tempere o salmão com sal, pimenta e limão.",
+   "fr": "Assaisonnez le saumon de sel, poivre et citron vert."
+  },
+  "Hornea el salmón y los espárragos con el aceite a 200 °C durante 12 minutos.": {
+   "en": "Bake the salmon and asparagus with the oil at 200 °C for 12 minutes.",
+   "pt-BR": "Asse o salmão e os aspargos com o azeite a 200 °C por 12 minutos.",
+   "fr": "Enfournez le saumon et les asperges avec l'huile à 200 °C pendant 12 minutes."
+  },
+  "Sirve con la papa horneada.": {
+   "en": "Serve with the baked potato.",
+   "pt-BR": "Sirva com a batata assada.",
+   "fr": "Servez avec la pomme de terre au four."
+  },
+  "Sazona el pescado con sal, pimienta y limón; cocínalo a la plancha 3 minutos por lado.": {
+   "en": "Season the fish with salt, pepper and lime; grill it 3 minutes per side.",
+   "pt-BR": "Tempere o peixe com sal, pimenta e limão; grelhe 3 minutos de cada lado.",
+   "fr": "Assaisonnez le poisson de sel, poivre et citron vert ; faites-le griller 3 minutes par face."
+  },
+  "Calienta las tortillas y desmenuza el pescado.": {
+   "en": "Warm the tortillas and flake the fish.",
+   "pt-BR": "Aqueça as tortilhas e desfie o peixe.",
+   "fr": "Réchauffez les tortillas et émiettez le poisson."
+  },
+  "Arma los tacos con la col, el jitomate, el aguacate y la salsa.": {
+   "en": "Build the tacos with the cabbage, tomato, avocado and salsa.",
+   "pt-BR": "Monte os tacos com o repolho, o tomate, o abacate e o molho.",
+   "fr": "Montez les tacos avec le chou, la tomate, l'avocat et la sauce."
+  },
+  "Corta el pescado en cubos pequeños y cúbrelo con el jugo de limón 15 minutos.": {
+   "en": "Cut the fish into small cubes and cover it with the lime juice for 15 minutes.",
+   "pt-BR": "Corte o peixe em cubos pequenos e cubra com o suco de limão por 15 minutos.",
+   "fr": "Coupez le poisson en petits dés et couvrez-le de jus de citron vert 15 minutes."
+  },
+  "Mezcla con el jitomate, la cebolla, el pepino y el cilantro picados.": {
+   "en": "Mix with the chopped tomato, onion, cucumber and cilantro.",
+   "pt-BR": "Misture com o tomate, a cebola, o pepino e o coentro picados.",
+   "fr": "Mélangez avec la tomate, l'oignon, le concombre et la coriandre hachés."
+  },
+  "Sirve con el aguacate y las tostadas.": {
+   "en": "Serve with the avocado and tostadas.",
+   "pt-BR": "Sirva com o abacate e as tostadas.",
+   "fr": "Servez avec l'avocat et les tostadas."
+  },
+  "Dora el ajo picado con el aceite a fuego bajo.": {
+   "en": "Brown the chopped garlic with the oil over low heat.",
+   "pt-BR": "Doure o alho picado com o azeite em fogo baixo.",
+   "fr": "Faites dorer l'ail haché avec l'huile à feu doux."
+  },
+  "Agrega los camarones y la calabacita en medias lunas; cocina 5 minutos.": {
+   "en": "Add the shrimp and the sliced zucchini; cook for 5 minutes.",
+   "pt-BR": "Adicione os camarões e a abobrinha em meias-luas; cozinhe por 5 minutos.",
+   "fr": "Ajoutez les crevettes et la courgette en demi-lunes ; faites cuire 5 minutes."
+  },
+  "Pica la lechuga, el jitomate y el pepino.": {
+   "en": "Chop the lettuce, tomato and cucumber.",
+   "pt-BR": "Pique a alface, o tomate e o pepino.",
+   "fr": "Coupez la laitue, la tomate et le concombre."
+  },
+  "Mezcla con el atún y los garbanzos.": {
+   "en": "Mix with the tuna and chickpeas.",
+   "pt-BR": "Misture com o atum e o grão-de-bico.",
+   "fr": "Mélangez avec le thon et les pois chiches."
+  },
+  "Adereza con el aceite de oliva, limón y sal.": {
+   "en": "Dress with the olive oil, lime and salt.",
+   "pt-BR": "Tempere com o azeite, limão e sal.",
+   "fr": "Assaisonnez d'huile d'olive, de citron vert et de sel."
+  },
+  "Mezcla el atún con el jitomate, la cebolla y el elote; sazona con limón y sal.": {
+   "en": "Mix the tuna with the tomato, onion and corn; season with lime and salt.",
+   "pt-BR": "Misture o atum com o tomate, a cebola e o milho; tempere com limão e sal.",
+   "fr": "Mélangez le thon avec la tomate, l'oignon et le maïs ; assaisonnez de citron vert et de sel."
+  },
+  "Unta el aguacate en las tostadas.": {
+   "en": "Spread the avocado on the tostadas.",
+   "pt-BR": "Passe o abacate nas tostadas.",
+   "fr": "Tartinez l'avocat sur les tostadas."
+  },
+  "Sirve la mezcla de atún encima.": {
+   "en": "Serve the tuna mixture on top.",
+   "pt-BR": "Sirva a mistura de atum por cima.",
+   "fr": "Servez le mélange de thon par-dessus."
+  },
+  "Cuece la pasta en agua con sal según el paquete.": {
+   "en": "Cook the pasta in salted water following the package.",
+   "pt-BR": "Cozinhe o macarrão em água com sal conforme a embalagem.",
+   "fr": "Faites cuire les pâtes dans de l'eau salée selon le paquet."
+  },
+  "Sofríe la cebolla y el ajo con el aceite, dora la carne y agrega el jitomate molido; cocina 12 minutos.": {
+   "en": "Sauté the onion and garlic with the oil, brown the meat and add the puréed tomato; cook for 12 minutes.",
+   "pt-BR": "Refogue a cebola e o alho com o azeite, doure a carne e adicione o tomate batido; cozinhe por 12 minutos.",
+   "fr": "Faites revenir l'oignon et l'ail avec l'huile, faites dorer la viande et ajoutez la tomate mixée ; faites cuire 12 minutes."
+  },
+  "Mezcla la pasta con la salsa y sirve con el parmesano.": {
+   "en": "Toss the pasta with the sauce and serve with the Parmesan.",
+   "pt-BR": "Misture o macarrão com o molho e sirva com o parmesão.",
+   "fr": "Mélangez les pâtes avec la sauce et servez avec le parmesan."
+  },
+  "Corta el pollo en cubos y dóralo con el aceite.": {
+   "en": "Cut the chicken into cubes and brown it with the oil.",
+   "pt-BR": "Corte o frango em cubos e doure com o azeite.",
+   "fr": "Coupez le poulet en dés et faites-le dorer avec l'huile."
+  },
+  "Agrega los champiñones y la espinaca; cocina 4 minutos.": {
+   "en": "Add the mushrooms and spinach; cook for 4 minutes.",
+   "pt-BR": "Adicione os cogumelos e o espinafre; cozinhe por 4 minutos.",
+   "fr": "Ajoutez les champignons et les épinards ; faites cuire 4 minutes."
+  },
+  "Mezcla con la pasta y sirve con el parmesano.": {
+   "en": "Toss with the pasta and serve with the Parmesan.",
+   "pt-BR": "Misture com o macarrão e sirva com o parmesão.",
+   "fr": "Mélangez avec les pâtes et servez avec le parmesan."
+  },
+  "Sazona el pollo y cocínalo a la plancha; córtalo en tiras.": {
+   "en": "Season the chicken and grill it; cut it into strips.",
+   "pt-BR": "Tempere o frango e grelhe; corte em tiras.",
+   "fr": "Assaisonnez le poulet et faites-le griller ; coupez-le en lanières."
+  },
+  "Calienta el arroz, los frijoles y el elote.": {
+   "en": "Warm the rice, beans and corn.",
+   "pt-BR": "Aqueça o arroz, o feijão e o milho.",
+   "fr": "Réchauffez le riz, les haricots et le maïs."
+  },
+  "Arma el bowl con todo y termina con el aguacate y la salsa.": {
+   "en": "Build the bowl with everything and finish with the avocado and salsa.",
+   "pt-BR": "Monte o bowl com tudo e finalize com o abacate e o molho.",
+   "fr": "Montez le bol avec le tout et terminez par l'avocat et la sauce."
+  },
+  "Corta el pollo en cubos pequeños y dóralo con el aceite.": {
+   "en": "Cut the chicken into small cubes and brown it with the oil.",
+   "pt-BR": "Corte o frango em cubos pequenos e doure com o óleo.",
+   "fr": "Coupez le poulet en petits dés et faites-le dorer avec l'huile."
+  },
+  "Agrega la zanahoria, los chícharos y el huevo; revuelve hasta que cuaje.": {
+   "en": "Add the carrot, peas and egg; stir until set.",
+   "pt-BR": "Adicione a cenoura, as ervilhas e o ovo; mexa até firmar.",
+   "fr": "Ajoutez la carotte, les petits pois et l'œuf ; remuez jusqu'à ce qu'il prenne."
+  },
+  "Añade el arroz frío, saltea 3 minutos y termina con el cebollín.": {
+   "en": "Add the cold rice, stir-fry for 3 minutes and finish with the chives.",
+   "pt-BR": "Adicione o arroz frio, salteie por 3 minutos e finalize com a cebolinha.",
+   "fr": "Ajoutez le riz froid, faites sauter 3 minutes et terminez par la ciboulette."
+  },
+  "Cuece el pollo en agua con sal, cebolla y ajo durante 20 minutos; deshébralo.": {
+   "en": "Simmer the chicken in salted water with onion and garlic for 20 minutes; shred it.",
+   "pt-BR": "Cozinhe o frango em água com sal, cebola e alho por 20 minutos; desfie.",
+   "fr": "Faites cuire le poulet dans de l'eau salée avec oignon et ail 20 minutes ; effilochez-le."
+  },
+  "Agrega las verduras en trozos al caldo y cocina 10 minutos.": {
+   "en": "Add the chopped vegetables to the broth and cook for 10 minutes.",
+   "pt-BR": "Adicione os legumes em pedaços ao caldo e cozinhe por 10 minutos.",
+   "fr": "Ajoutez les légumes en morceaux au bouillon et faites cuire 10 minutes."
+  },
+  "Sirve con el pollo, el arroz, el aguacate y las tortillas.": {
+   "en": "Serve with the chicken, rice, avocado and tortillas.",
+   "pt-BR": "Sirva com o frango, o arroz, o abacate e as tortilhas.",
+   "fr": "Servez avec le poulet, le riz, l'avocat et les tortillas."
+  },
+  "Calienta la salsa verde y las tortillas.": {
+   "en": "Heat the green salsa and the tortillas.",
+   "pt-BR": "Aqueça o molho verde e as tortilhas.",
+   "fr": "Réchauffez la sauce verte et les tortillas."
+  },
+  "Rellena las tortillas con el pollo deshebrado, enróllalas y báñalas con la salsa.": {
+   "en": "Fill the tortillas with the shredded chicken, roll them up and cover with the salsa.",
+   "pt-BR": "Recheie as tortilhas com o frango desfiado, enrole e cubra com o molho.",
+   "fr": "Garnissez les tortillas de poulet effiloché, roulez-les et nappez-les de sauce."
+  },
+  "Sirve con la crema, el queso, la cebolla, la lechuga y los frijoles.": {
+   "en": "Serve with the cream, cheese, onion, lettuce and beans.",
+   "pt-BR": "Sirva com o creme, o queijo, a cebola, a alface e o feijão.",
+   "fr": "Servez avec la crème, le fromage, l'oignon, la laitue et les haricots."
+  },
+  "Sazona la carne y forma albóndigas pequeñas.": {
+   "en": "Season the meat and shape small meatballs.",
+   "pt-BR": "Tempere a carne e forme almôndegas pequenas.",
+   "fr": "Assaisonnez la viande et formez de petites boulettes."
+  },
+  "Hierve el jitomate molido con un poco de agua; agrega las albóndigas y las verduras, y cocina tapado 20 minutos.": {
+   "en": "Boil the puréed tomato with a little water; add the meatballs and vegetables, and cook covered for 20 minutes.",
+   "pt-BR": "Ferva o tomate batido com um pouco de água; adicione as almôndegas e os legumes e cozinhe tampado por 20 minutos.",
+   "fr": "Faites bouillir la tomate mixée avec un peu d'eau ; ajoutez les boulettes et les légumes, et faites cuire à couvert 20 minutes."
+  },
+  "Sirve con el arroz y las tortillas.": {
+   "en": "Serve with the rice and tortillas.",
+   "pt-BR": "Sirva com o arroz e as tortilhas.",
+   "fr": "Servez avec le riz et les tortillas."
+  },
+  "Sazona la carne, forma la hamburguesa y cocínala a la plancha 4 minutos por lado.": {
+   "en": "Season the meat, shape the patty and grill it 4 minutes per side.",
+   "pt-BR": "Tempere a carne, forme o hambúrguer e grelhe 4 minutos de cada lado.",
+   "fr": "Assaisonnez la viande, formez le steak et faites-le griller 4 minutes par face."
+  },
+  "Tuesta el pan y arma la hamburguesa con lechuga, jitomate, cebolla y aguacate.": {
+   "en": "Toast the bun and build the burger with lettuce, tomato, onion and avocado.",
+   "pt-BR": "Toste o pão e monte o hambúrguer com alface, tomate, cebola e abacate.",
+   "fr": "Grillez le pain et montez le burger avec laitue, tomate, oignon et avocat."
+  },
+  "Sirve con la papa al horno.": {
+   "en": "Serve with the baked potato.",
+   "pt-BR": "Sirva com a batata ao forno.",
+   "fr": "Servez avec la pomme de terre cuite au four."
+  },
+  "Dora el pavo molido con la cebolla; sazona con comino, ajo y sal.": {
+   "en": "Brown the ground turkey with the onion; season with cumin, garlic and salt.",
+   "pt-BR": "Doure o peru moído com a cebola; tempere com cominho, alho e sal.",
+   "fr": "Faites dorer la dinde hachée avec l'oignon ; assaisonnez de cumin, d'ail et de sel."
+  },
+  "Calienta las tortillas.": {
+   "en": "Warm the tortillas.",
+   "pt-BR": "Aqueça as tortilhas.",
+   "fr": "Réchauffez les tortillas."
+  },
+  "Arma los tacos con el jitomate, la lechuga, el aguacate y la salsa; acompaña con frijoles.": {
+   "en": "Build the tacos with the tomato, lettuce, avocado and salsa; serve with beans.",
+   "pt-BR": "Monte os tacos com o tomate, a alface, o abacate e o molho; acompanhe com feijão.",
+   "fr": "Montez les tacos avec la tomate, la laitue, l'avocat et la sauce ; accompagnez de haricots."
+  },
+  "Corta el lomo en cubos y séllalo con el aceite.": {
+   "en": "Cut the pork loin into cubes and sear it with the oil.",
+   "pt-BR": "Corte o lombo em cubos e sele com o óleo.",
+   "fr": "Coupez le filet de porc en dés et saisissez-le avec l'huile."
+  },
+  "Agrega la salsa verde y los nopales en tiras; cocina tapado 20 minutos.": {
+   "en": "Add the green salsa and the cactus strips; cook covered for 20 minutes.",
+   "pt-BR": "Adicione o molho verde e o nopal em tiras; cozinhe tampado por 20 minutos.",
+   "fr": "Ajoutez la sauce verte et les lanières de nopal ; faites cuire à couvert 20 minutes."
+  },
+  "Asa la arrachera a fuego alto 4 minutos por lado y déjala reposar.": {
+   "en": "Grill the skirt steak over high heat 4 minutes per side and let it rest.",
+   "pt-BR": "Grelhe a fraldinha em fogo alto 4 minutos de cada lado e deixe descansar.",
+   "fr": "Faites griller la bavette à feu vif 4 minutes par face et laissez-la reposer."
+  },
+  "Asa los nopales y la cebolla en la misma plancha.": {
+   "en": "Grill the cactus and onion on the same griddle.",
+   "pt-BR": "Grelhe o nopal e a cebola na mesma chapa.",
+   "fr": "Faites griller le nopal et l'oignon sur la même plaque."
+  },
+  "Rebana la carne y sirve con el guacamole, las tortillas y los frijoles.": {
+   "en": "Slice the meat and serve with the guacamole, tortillas and beans.",
+   "pt-BR": "Fatie a carne e sirva com o guacamole, as tortilhas e o feijão.",
+   "fr": "Tranchez la viande et servez avec le guacamole, les tortillas et les haricots."
+  },
+  "Sazona el pollo con sal, pimienta, ajo y paprika.": {
+   "en": "Season the chicken with salt, pepper, garlic and paprika.",
+   "pt-BR": "Tempere o frango com sal, pimenta, alho e páprica.",
+   "fr": "Assaisonnez le poulet de sel, poivre, ail et paprika."
+  },
+  "Hornea el pollo a 200 °C durante 25 minutos; a media cocción agrega los ejotes con el aceite.": {
+   "en": "Bake the chicken at 200 °C for 25 minutes; halfway through, add the green beans with the oil.",
+   "pt-BR": "Asse o frango a 200 °C por 25 minutos; na metade do tempo, adicione as vagens com o azeite.",
+   "fr": "Enfournez le poulet à 200 °C pendant 25 minutes ; à mi-cuisson, ajoutez les haricots verts avec l'huile."
+  },
+  "Sirve con el camote.": {
+   "en": "Serve with the sweet potato.",
+   "pt-BR": "Sirva com a batata-doce.",
+   "fr": "Servez avec la patate douce."
+  },
+  "Corta el pollo en trozos y dóralo con el aceite.": {
+   "en": "Cut the chicken into pieces and brown it with the oil.",
+   "pt-BR": "Corte o frango em pedaços e doure com o óleo.",
+   "fr": "Coupez le poulet en morceaux et faites-le dorer avec l'huile."
+  },
+  "Agrega salsa de soya, la miel y jengibre; cocina hasta que espese. Saltea aparte las verduras.": {
+   "en": "Add soy sauce, the honey and ginger; cook until it thickens. Stir-fry the vegetables separately.",
+   "pt-BR": "Adicione molho de soja, o mel e gengibre; cozinhe até engrossar. Salteie os legumes à parte.",
+   "fr": "Ajoutez de la sauce soja, le miel et du gingembre ; faites cuire jusqu'à épaississement. Faites sauter les légumes à part."
+  },
+  "Sirve sobre el arroz y espolvorea el ajonjolí.": {
+   "en": "Serve over the rice and sprinkle with the sesame seeds.",
+   "pt-BR": "Sirva sobre o arroz e polvilhe o gergelim.",
+   "fr": "Servez sur le riz et parsemez de sésame."
+  },
+  "Corta el atún en cubos y marínalo 5 minutos con salsa de soya y limón.": {
+   "en": "Cut the tuna into cubes and marinate it for 5 minutes with soy sauce and lime.",
+   "pt-BR": "Corte o atum em cubos e marine por 5 minutos com molho de soja e limão.",
+   "fr": "Coupez le thon en dés et faites-le mariner 5 minutes avec de la sauce soja et du citron vert."
+  },
+  "Corta el pepino, el aguacate y la zanahoria.": {
+   "en": "Cut the cucumber, avocado and carrot.",
+   "pt-BR": "Corte o pepino, o abacate e a cenoura.",
+   "fr": "Coupez le concombre, l'avocat et la carotte."
+  },
+  "Sirve todo sobre el arroz y termina con el edamame y el ajonjolí.": {
+   "en": "Serve everything over the rice and finish with the edamame and sesame seeds.",
+   "pt-BR": "Sirva tudo sobre o arroz e finalize com o edamame e o gergelim.",
+   "fr": "Servez le tout sur le riz et terminez par l'edamame et le sésame."
+  },
+  "Sazona la pechuga de pavo y cocínala a la plancha 5 minutos por lado.": {
+   "en": "Season the turkey breast and grill it 5 minutes per side.",
+   "pt-BR": "Tempere o peito de peru e grelhe 5 minutos de cada lado.",
+   "fr": "Assaisonnez le blanc de dinde et faites-le griller 5 minutes par face."
+  },
+  "Cuece los ejotes al vapor y rocíalos con el aceite.": {
+   "en": "Steam the green beans and drizzle them with the oil.",
+   "pt-BR": "Cozinhe as vagens no vapor e regue com o azeite.",
+   "fr": "Faites cuire les haricots verts à la vapeur et arrosez-les d'huile."
+  },
+  "Sirve con el puré de papa caliente.": {
+   "en": "Serve with the hot mashed potato.",
+   "pt-BR": "Sirva com o purê de batata quente.",
+   "fr": "Servez avec la purée de pommes de terre chaude."
+  },
+  "Dora la carne con la cebolla y el pimiento picados.": {
+   "en": "Brown the meat with the chopped onion and pepper.",
+   "pt-BR": "Doure a carne com a cebola e o pimentão picados.",
+   "fr": "Faites dorer la viande avec l'oignon et le poivron hachés."
+  },
+  "Agrega el jitomate molido, los frijoles, comino y chile en polvo; cocina 20 minutos.": {
+   "en": "Add the puréed tomato, beans, cumin and chili powder; cook for 20 minutes.",
+   "pt-BR": "Adicione o tomate batido, o feijão, cominho e pimenta em pó; cozinhe por 20 minutos.",
+   "fr": "Ajoutez la tomate mixée, les haricots, du cumin et du piment en poudre ; faites cuire 20 minutes."
+  },
+  "Sirve con el arroz y el aguacate.": {
+   "en": "Serve with the rice and avocado.",
+   "pt-BR": "Sirva com o arroz e o abacate.",
+   "fr": "Servez avec le riz et l'avocat."
+  },
+  "Rellena con el pollo en tiras, la lechuga, el jitomate, el queso y el aguacate.": {
+   "en": "Fill with the chicken strips, lettuce, tomato, cheese and avocado.",
+   "pt-BR": "Recheie com o frango em tiras, a alface, o tomate, o queijo e o abacate.",
+   "fr": "Garnissez de lanières de poulet, de laitue, de tomate, de fromage et d'avocat."
+  },
+  "Enrolla apretando y corta por la mitad.": {
+   "en": "Roll up tightly and cut in half.",
+   "pt-BR": "Enrole apertando e corte ao meio.",
+   "fr": "Roulez en serrant et coupez en deux."
+  },
+  "Agrega el pollo en cubos, el elote y el aguacate.": {
+   "en": "Add the diced chicken, corn and avocado.",
+   "pt-BR": "Adicione o frango em cubos, o milho e o abacate.",
+   "fr": "Ajoutez le poulet en dés, le maïs et l'avocat."
+  },
+  "Adereza con el aceite de oliva, limón y sal; acompaña con el pan.": {
+   "en": "Dress with the olive oil, lime and salt; serve with the bread.",
+   "pt-BR": "Tempere com o azeite, limão e sal; acompanhe com o pão.",
+   "fr": "Assaisonnez d'huile d'olive, de citron vert et de sel ; accompagnez de pain."
+  },
+  "Mezcla el yogur, el aceite, limón, ajo y la mitad del parmesano para el aderezo.": {
+   "en": "Mix the yogurt, oil, lime, garlic and half the Parmesan for the dressing.",
+   "pt-BR": "Misture o iogurte, o azeite, limão, alho e metade do parmesão para o molho.",
+   "fr": "Mélangez le yaourt, l'huile, le citron vert, l'ail et la moitié du parmesan pour la sauce."
+  },
+  "Tuesta el pan y córtalo en cubos.": {
+   "en": "Toast the bread and cut it into cubes.",
+   "pt-BR": "Toste o pão e corte em cubos.",
+   "fr": "Grillez le pain et coupez-le en dés."
+  },
+  "Mezcla la lechuga con el aderezo y sirve con el pollo, el pan y el resto del parmesano.": {
+   "en": "Toss the lettuce with the dressing and serve with the chicken, bread and remaining Parmesan.",
+   "pt-BR": "Misture a alface com o molho e sirva com o frango, o pão e o restante do parmesão.",
+   "fr": "Mélangez la laitue avec la sauce et servez avec le poulet, le pain et le reste du parmesan."
+  },
+  "Pon el jamón y el queso entre dos tortillas.": {
+   "en": "Place the ham and cheese between two tortillas.",
+   "pt-BR": "Coloque o presunto e o queijo entre duas tortilhas.",
+   "fr": "Placez le jambon et le fromage entre deux tortillas."
+  },
+  "Dora en el comal 2 minutos por lado, hasta que el queso se ablande.": {
+   "en": "Brown on the griddle 2 minutes per side, until the cheese softens.",
+   "pt-BR": "Doure na chapa 2 minutos de cada lado, até o queijo amolecer.",
+   "fr": "Faites dorer sur la plaque 2 minutes par face, jusqu'à ce que le fromage ramollisse."
+  },
+  "Corta en triángulos y sirve con el aguacate, el jitomate y la salsa.": {
+   "en": "Cut into triangles and serve with the avocado, tomato and salsa.",
+   "pt-BR": "Corte em triângulos e sirva com o abacate, o tomate e o molho.",
+   "fr": "Coupez en triangles et servez avec l'avocat, la tomate et la sauce."
+  },
+  "Mezcla el atún con la mayonesa y el apio picado.": {
+   "en": "Mix the tuna with the mayonnaise and chopped celery.",
+   "pt-BR": "Misture o atum com a maionese e o aipo picado.",
+   "fr": "Mélangez le thon avec la mayonnaise et le céleri haché."
+  },
+  "Arma el sándwich con la lechuga y el jitomate.": {
+   "en": "Build the sandwich with the lettuce and tomato.",
+   "pt-BR": "Monte o sanduíche com a alface e o tomate.",
+   "fr": "Montez le sandwich avec la laitue et la tomate."
+  },
+  "Acompaña con la manzana.": {
+   "en": "Serve with the apple.",
+   "pt-BR": "Acompanhe com a maçã.",
+   "fr": "Accompagnez de la pomme."
+  },
+  "Licúa el jitomate, la cebolla y el chile remojado; hierve la salsa con caldo 10 minutos.": {
+   "en": "Blend the tomato, onion and soaked chili; boil the sauce with broth for 10 minutes.",
+   "pt-BR": "Bata o tomate, a cebola e a pimenta hidratada; ferva o molho com caldo por 10 minutos.",
+   "fr": "Mixez la tomate, l'oignon et le piment réhydraté ; faites bouillir la sauce avec du bouillon 10 minutes."
+  },
+  "Rompe las tostadas en tiras.": {
+   "en": "Break the tostadas into strips.",
+   "pt-BR": "Quebre as tostadas em tiras.",
+   "fr": "Cassez les tostadas en lanières."
+  },
+  "Sirve la sopa con el pollo deshebrado, las tostadas, el aguacate y el queso.": {
+   "en": "Serve the soup with the shredded chicken, tostadas, avocado and cheese.",
+   "pt-BR": "Sirva a sopa com o frango desfiado, as tostadas, o abacate e o queijo.",
+   "fr": "Servez la soupe avec le poulet effiloché, les tostadas, l'avocat et le fromage."
+  },
+  "Asa el bistec con sal a fuego alto y pícalo.": {
+   "en": "Grill the steak with salt over high heat and chop it.",
+   "pt-BR": "Grelhe o bife com sal em fogo alto e pique.",
+   "fr": "Faites griller le steak avec du sel à feu vif et hachez-le."
+  },
+  "Asa los nopales y la cebolla.": {
+   "en": "Grill the cactus and onion.",
+   "pt-BR": "Grelhe o nopal e a cebola.",
+   "fr": "Faites griller le nopal et l'oignon."
+  },
+  "Arma los tacos con la carne, los nopales, la cebolla, el cilantro, la salsa y el aguacate.": {
+   "en": "Build the tacos with the meat, cactus, onion, cilantro, salsa and avocado.",
+   "pt-BR": "Monte os tacos com a carne, o nopal, a cebola, o coentro, o molho e o abacate.",
+   "fr": "Montez les tacos avec la viande, le nopal, l'oignon, la coriandre, la sauce et l'avocat."
+  },
+  "Saltea los champiñones rebanados con el aceite.": {
+   "en": "Sauté the sliced mushrooms with the oil.",
+   "pt-BR": "Salteie os cogumelos fatiados com o azeite.",
+   "fr": "Faites sauter les champignons émincés avec l'huile."
+  },
+  "Vierte los huevos batidos con las claras, agrega el queso y dobla el omelette.": {
+   "en": "Pour in the eggs beaten with the egg whites, add the cheese and fold the omelette.",
+   "pt-BR": "Despeje os ovos batidos com as claras, adicione o queijo e dobre a omelete.",
+   "fr": "Versez les œufs battus avec les blancs, ajoutez le fromage et pliez l'omelette."
+  },
+  "Sirve con la ensalada y el pan tostado.": {
+   "en": "Serve with the salad and the toast.",
+   "pt-BR": "Sirva com a salada e o pão tostado.",
+   "fr": "Servez avec la salade et le pain grillé."
+  },
+  "Sofríe la cebolla y el pimiento con el aceite; agrega el jitomate picado y cocina 8 minutos.": {
+   "en": "Sauté the onion and pepper with the oil; add the chopped tomato and cook for 8 minutes.",
+   "pt-BR": "Refogue a cebola e o pimentão com o azeite; adicione o tomate picado e cozinhe por 8 minutos.",
+   "fr": "Faites revenir l'oignon et le poivron avec l'huile ; ajoutez la tomate hachée et faites cuire 8 minutes."
+  },
+  "Acomoda el pescado sobre la salsa, tapa y cocina 8 minutos más.": {
+   "en": "Place the fish on the sauce, cover and cook 8 more minutes.",
+   "pt-BR": "Acomode o peixe sobre o molho, tampe e cozinhe mais 8 minutos.",
+   "fr": "Posez le poisson sur la sauce, couvrez et faites cuire 8 minutes de plus."
+  },
+  "Sofríe la cebolla y el jitomate picados con el aceite.": {
+   "en": "Sauté the chopped onion and tomato with the oil.",
+   "pt-BR": "Refogue a cebola e o tomate picados com o óleo.",
+   "fr": "Faites revenir l'oignon et la tomate hachés avec l'huile."
+  },
+  "Agrega las calabacitas en cubos y el elote; cocina tapado 8 minutos.": {
+   "en": "Add the diced zucchini and corn; cook covered for 8 minutes.",
+   "pt-BR": "Adicione a abobrinha em cubos e o milho; cozinhe tampado por 8 minutos.",
+   "fr": "Ajoutez la courgette en dés et le maïs ; faites cuire à couvert 8 minutes."
+  },
+  "Añade el pollo deshebrado y el queso; sirve con las tortillas.": {
+   "en": "Add the shredded chicken and cheese; serve with the tortillas.",
+   "pt-BR": "Adicione o frango desfiado e o queijo; sirva com as tortilhas.",
+   "fr": "Ajoutez le poulet effiloché et le fromage ; servez avec les tortillas."
+  },
+  "Deshebra la carne cocida.": {
+   "en": "Shred the cooked beef.",
+   "pt-BR": "Desfie a carne cozida.",
+   "fr": "Effilochez la viande cuite."
+  },
+  "Mezcla con la lechuga, el jitomate y la cebolla picados; adereza con el aceite, limón, orégano y sal.": {
+   "en": "Mix with the chopped lettuce, tomato and onion; dress with the oil, lime, oregano and salt.",
+   "pt-BR": "Misture com a alface, o tomate e a cebola picados; tempere com o azeite, limão, orégano e sal.",
+   "fr": "Mélangez avec la laitue, la tomate et l'oignon hachés ; assaisonnez d'huile, de citron vert, d'origan et de sel."
+  },
+  "Sirve sobre las tostadas con el aguacate.": {
+   "en": "Serve on the tostadas with the avocado.",
+   "pt-BR": "Sirva sobre as tostadas com o abacate.",
+   "fr": "Servez sur les tostadas avec l'avocat."
+  },
+  "Sofríe la cebolla, la zanahoria y el jitomate picados con el aceite.": {
+   "en": "Sauté the chopped onion, carrot and tomato with the oil.",
+   "pt-BR": "Refogue a cebola, a cenoura e o tomate picados com o azeite.",
+   "fr": "Faites revenir l'oignon, la carotte et la tomate hachés avec l'huile."
+  },
+  "Agrega las lentejas con un poco de su caldo y la espinaca; cocina 10 minutos.": {
+   "en": "Add the lentils with a little of their broth and the spinach; cook for 10 minutes.",
+   "pt-BR": "Adicione as lentilhas com um pouco do caldo e o espinafre; cozinhe por 10 minutos.",
+   "fr": "Ajoutez les lentilles avec un peu de leur bouillon et les épinards ; faites cuire 10 minutes."
+  },
+  "Licúa el chile remojado con ajo, vinagre y especias; marina la soya 10 minutos.": {
+   "en": "Blend the soaked chili with garlic, vinegar and spices; marinate the soy for 10 minutes.",
+   "pt-BR": "Bata a pimenta hidratada com alho, vinagre e especiarias; marine a soja por 10 minutos.",
+   "fr": "Mixez le piment réhydraté avec ail, vinaigre et épices ; faites mariner le soja 10 minutes."
+  },
+  "Dora la soya con el aceite y agrega la piña en cubos.": {
+   "en": "Brown the soy with the oil and add the diced pineapple.",
+   "pt-BR": "Doure a soja com o óleo e adicione o abacaxi em cubos.",
+   "fr": "Faites dorer le soja avec l'huile et ajoutez l'ananas en dés."
+  },
+  "Arma los tacos con cebolla, cilantro y aguacate; acompaña con frijoles.": {
+   "en": "Build the tacos with onion, cilantro and avocado; serve with beans.",
+   "pt-BR": "Monte os tacos com cebola, coentro e abacate; acompanhe com feijão.",
+   "fr": "Montez les tacos avec oignon, coriandre et avocat ; accompagnez de haricots."
+  },
+  "Corta el tofu en cubos y dóralo con el aceite.": {
+   "en": "Cut the tofu into cubes and brown it with the oil.",
+   "pt-BR": "Corte o tofu em cubos e doure com o óleo.",
+   "fr": "Coupez le tofu en dés et faites-le dorer avec l'huile."
+  },
+  "Agrega las verduras en trozos, salsa de soya y jengibre; saltea 5 minutos.": {
+   "en": "Add the chopped vegetables, soy sauce and ginger; stir-fry for 5 minutes.",
+   "pt-BR": "Adicione os legumes em pedaços, molho de soja e gengibre; salteie por 5 minutos.",
+   "fr": "Ajoutez les légumes en morceaux, de la sauce soja et du gingembre ; faites sauter 5 minutes."
+  },
+  "Sofríe la cebolla con el aceite, ajo, jengibre y curry en polvo.": {
+   "en": "Sauté the onion with the oil, garlic, ginger and curry powder.",
+   "pt-BR": "Refogue a cebola com o azeite, alho, gengibre e curry em pó.",
+   "fr": "Faites revenir l'oignon avec l'huile, l'ail, le gingembre et le curry en poudre."
+  },
+  "Agrega el jitomate molido, los garbanzos y la espinaca; cocina 12 minutos.": {
+   "en": "Add the puréed tomato, chickpeas and spinach; cook for 12 minutes.",
+   "pt-BR": "Adicione o tomate batido, o grão-de-bico e o espinafre; cozinhe por 12 minutos.",
+   "fr": "Ajoutez la tomate mixée, les pois chiches et les épinards ; faites cuire 12 minutes."
+  },
+  "Calienta la quinoa, los frijoles y el elote.": {
+   "en": "Warm the quinoa, beans and corn.",
+   "pt-BR": "Aqueça a quinoa, o feijão e o milho.",
+   "fr": "Réchauffez le quinoa, les haricots et le maïs."
+  },
+  "Arma el bowl con el jitomate picado y el edamame.": {
+   "en": "Build the bowl with the chopped tomato and edamame.",
+   "pt-BR": "Monte o bowl com o tomate picado e o edamame.",
+   "fr": "Montez le bol avec la tomate hachée et l'edamame."
+  },
+  "Termina con el aguacate, limón y sal.": {
+   "en": "Finish with the avocado, lime and salt.",
+   "pt-BR": "Finalize com o abacate, limão e sal.",
+   "fr": "Terminez par l'avocat, le citron vert et le sel."
+  },
+  "Rebana el tempeh y marínalo 5 minutos con salsa de soya y ajo.": {
+   "en": "Slice the tempeh and marinate it for 5 minutes with soy sauce and garlic.",
+   "pt-BR": "Fatie o tempeh e marine por 5 minutos com molho de soja e alho.",
+   "fr": "Tranchez le tempeh et faites-le mariner 5 minutes avec de la sauce soja et de l'ail."
+  },
+  "Dóralo a la plancha con el aceite, 3 minutos por lado.": {
+   "en": "Grill it with the oil, 3 minutes per side.",
+   "pt-BR": "Grelhe com o azeite, 3 minutos de cada lado.",
+   "fr": "Faites-le griller avec l'huile, 3 minutes par face."
+  },
+  "Sirve con el camote y el brócoli al vapor.": {
+   "en": "Serve with the sweet potato and steamed broccoli.",
+   "pt-BR": "Sirva com a batata-doce e o brócolis no vapor.",
+   "fr": "Servez avec la patate douce et le brocoli vapeur."
+  },
+  "Corta el seitán, el pimiento y la cebolla en tiras.": {
+   "en": "Cut the seitan, pepper and onion into strips.",
+   "pt-BR": "Corte o seitan, o pimentão e a cebola em tiras.",
+   "fr": "Coupez le seitan, le poivron et l'oignon en lanières."
+  },
+  "Saltea todo con el aceite a fuego alto 6 minutos.": {
+   "en": "Stir-fry everything with the oil over high heat for 6 minutes.",
+   "pt-BR": "Salteie tudo com o óleo em fogo alto por 6 minutos.",
+   "fr": "Faites sauter le tout avec l'huile à feu vif 6 minutes."
+  },
+  "Rellena las tortillas con el queso en tiras, enróllalas y báñalas con la salsa.": {
+   "en": "Fill the tortillas with the cheese strips, roll them up and cover with the salsa.",
+   "pt-BR": "Recheie as tortilhas com o queijo em tiras, enrole e cubra com o molho.",
+   "fr": "Garnissez les tortillas de lanières de fromage, roulez-les et nappez-les de sauce."
+  },
+  "Sirve con la crema, la cebolla, la lechuga y los frijoles.": {
+   "en": "Serve with the cream, onion, lettuce and beans.",
+   "pt-BR": "Sirva com o creme, a cebola, a alface e o feijão.",
+   "fr": "Servez avec la crème, l'oignon, la laitue et les haricots."
+  },
+  "Sofríe la cebolla y el pimiento picados; agrega la soya y dórala.": {
+   "en": "Sauté the chopped onion and pepper; add the soy and brown it.",
+   "pt-BR": "Refogue a cebola e o pimentão picados; adicione a soja e doure.",
+   "fr": "Faites revenir l'oignon et le poivron hachés ; ajoutez le soja et faites-le dorer."
+  },
+  "Agrega el jitomate molido, los frijoles, comino y chile en polvo; cocina 15 minutos.": {
+   "en": "Add the puréed tomato, beans, cumin and chili powder; cook for 15 minutes.",
+   "pt-BR": "Adicione o tomate batido, o feijão, cominho e pimenta em pó; cozinhe por 15 minutos.",
+   "fr": "Ajoutez la tomate mixée, les haricots, du cumin et du piment en poudre ; faites cuire 15 minutes."
+  },
+  "Sofríe ajo con el aceite y agrega el jitomate molido; cocina 8 minutos.": {
+   "en": "Sauté garlic with the oil and add the puréed tomato; cook for 8 minutes.",
+   "pt-BR": "Refogue alho com o azeite e adicione o tomate batido; cozinhe por 8 minutos.",
+   "fr": "Faites revenir de l'ail avec l'huile et ajoutez la tomate mixée ; faites cuire 8 minutes."
+  },
+  "Agrega las lentejas y la espinaca; cocina 5 minutos más.": {
+   "en": "Add the lentils and spinach; cook 5 more minutes.",
+   "pt-BR": "Adicione as lentilhas e o espinafre; cozinhe mais 5 minutos.",
+   "fr": "Ajoutez les lentilles et les épinards ; faites cuire 5 minutes de plus."
+  },
+  "Mezcla con la pasta caliente.": {
+   "en": "Toss with the hot pasta.",
+   "pt-BR": "Misture com o macarrão quente.",
+   "fr": "Mélangez avec les pâtes chaudes."
+  },
+  "Asa los chiles, pélalos y córtalos en rajas.": {
+   "en": "Roast the peppers, peel them and cut them into strips.",
+   "pt-BR": "Asse as pimentas, descasque e corte em tiras.",
+   "fr": "Faites griller les piments, pelez-les et coupez-les en lanières."
+  },
+  "Sofríe la cebolla, agrega las rajas, el elote y la crema; cocina 5 minutos.": {
+   "en": "Sauté the onion, add the pepper strips, corn and cream; cook for 5 minutes.",
+   "pt-BR": "Refogue a cebola, adicione as tiras de pimenta, o milho e o creme; cozinhe por 5 minutos.",
+   "fr": "Faites revenir l'oignon, ajoutez les lanières de piment, le maïs et la crème ; faites cuire 5 minutes."
+  },
+  "Agrega el queso en cubos y sirve con las tortillas y los frijoles.": {
+   "en": "Add the diced cheese and serve with the tortillas and beans.",
+   "pt-BR": "Adicione o queijo em cubos e sirva com as tortilhas e o feijão.",
+   "fr": "Ajoutez le fromage en dés et servez avec les tortillas et les haricots."
+  },
+  "Corta el pepino, el jitomate y la cebolla; mezcla con los garbanzos.": {
+   "en": "Cut the cucumber, tomato and onion; mix with the chickpeas.",
+   "pt-BR": "Corte o pepino, o tomate e a cebola; misture com o grão-de-bico.",
+   "fr": "Coupez le concombre, la tomate et l'oignon ; mélangez avec les pois chiches."
+  },
+  "Agrega el queso feta y los huevos cocidos en cuartos.": {
+   "en": "Add the feta and the quartered boiled eggs.",
+   "pt-BR": "Adicione o queijo feta e os ovos cozidos em quartos.",
+   "fr": "Ajoutez la feta et les œufs durs en quartiers."
+  },
+  "Adereza con el yogur griego, limón, orégano y sal.": {
+   "en": "Dress with the Greek yogurt, lime, oregano and salt.",
+   "pt-BR": "Tempere com o iogurte grego, limão, orégano e sal.",
+   "fr": "Assaisonnez de yaourt grec, de citron vert, d'origan et de sel."
+  },
+  "Agrega las fresas, las nueces y la miel.": {
+   "en": "Add the strawberries, walnuts and honey.",
+   "pt-BR": "Adicione os morangos, as nozes e o mel.",
+   "fr": "Ajoutez les fraises, les noix et le miel."
+  },
+  "Calienta el edamame y agrégale sal de grano.": {
+   "en": "Warm the edamame and add coarse salt.",
+   "pt-BR": "Aqueça o edamame e adicione sal grosso.",
+   "fr": "Réchauffez l'edamame et ajoutez du gros sel."
+  },
+  "Acompaña con la mandarina.": {
+   "en": "Serve with the mandarin.",
+   "pt-BR": "Acompanhe com a tangerina.",
+   "fr": "Accompagnez de la mandarine."
+  },
+  "Corta la zanahoria y el pepino en bastones.": {
+   "en": "Cut the carrot and cucumber into sticks.",
+   "pt-BR": "Corte a cenoura e o pepino em palitos.",
+   "fr": "Coupez la carotte et le concombre en bâtonnets."
+  },
+  "Sirve con el hummus, el pan pita y el edamame.": {
+   "en": "Serve with the hummus, pita bread and edamame.",
+   "pt-BR": "Sirva com o homus, o pão pita e o edamame.",
+   "fr": "Servez avec le houmous, le pain pita et l'edamame."
+  },
+  "Sirve el queso cottage con la piña en cubos.": {
+   "en": "Serve the cottage cheese with the diced pineapple.",
+   "pt-BR": "Sirva o queijo cottage com o abacaxi em cubos.",
+   "fr": "Servez le cottage cheese avec l'ananas en dés."
+  },
+  "Agrega las almendras.": {
+   "en": "Add the almonds.",
+   "pt-BR": "Adicione as amêndoas.",
+   "fr": "Ajoutez les amandes."
+  },
+  "Arma con el pavo, el queso, el jitomate y la lechuga.": {
+   "en": "Build it with the turkey, cheese, tomato and lettuce.",
+   "pt-BR": "Monte com o peru, o queijo, o tomate e a alface.",
+   "fr": "Montez avec la dinde, le fromage, la tomate et la laitue."
+  },
+  "Mezcla el atún con el jitomate picado, limón y sal.": {
+   "en": "Mix the tuna with the chopped tomato, lime and salt.",
+   "pt-BR": "Misture o atum com o tomate picado, limão e sal.",
+   "fr": "Mélangez le thon avec la tomate hachée, le citron vert et le sel."
+  },
+  "Sirve con las galletas y el aguacate.": {
+   "en": "Serve with the crackers and avocado.",
+   "pt-BR": "Sirva com as bolachas e o abacate.",
+   "fr": "Servez avec les crackers et l'avocat."
+  },
+  "Cuece los huevos 10 minutos en agua hirviendo; pélalos.": {
+   "en": "Boil the eggs for 10 minutes; peel them.",
+   "pt-BR": "Cozinhe os ovos por 10 minutos em água fervente; descasque.",
+   "fr": "Faites cuire les œufs 10 minutes dans l'eau bouillante ; écalez-les."
+  },
+  "Corta la jícama y el pepino en bastones; agrega limón, sal y chile en polvo.": {
+   "en": "Cut the jicama and cucumber into sticks; add lime, salt and chili powder.",
+   "pt-BR": "Corte a jicama e o pepino em palitos; adicione limão, sal e pimenta em pó.",
+   "fr": "Coupez le jicama et le concombre en bâtonnets ; ajoutez citron vert, sel et piment en poudre."
+  },
+  "Acompaña con los cacahuates y el edamame.": {
+   "en": "Serve with the peanuts and edamame.",
+   "pt-BR": "Acompanhe com os amendoins e o edamame.",
+   "fr": "Accompagnez de cacahuètes et d'edamame."
+  },
+  "Rellena las tortillas con el queso y dóralas en el comal.": {
+   "en": "Fill the tortillas with the cheese and brown them on the griddle.",
+   "pt-BR": "Recheie as tortilhas com o queijo e doure na chapa.",
+   "fr": "Garnissez les tortillas de fromage et faites-les dorer sur la plaque."
+  },
+  "Sirve con la salsa.": {
+   "en": "Serve with the salsa.",
+   "pt-BR": "Sirva com o molho.",
+   "fr": "Servez avec la sauce."
+  },
+  "Mezcla el yogur de soya con la proteína.": {
+   "en": "Mix the soy yogurt with the protein.",
+   "pt-BR": "Misture o iogurte de soja com a proteína.",
+   "fr": "Mélangez le yaourt de soja avec la protéine."
+  },
+  "Agrega las fresas, el amaranto y las nueces.": {
+   "en": "Add the strawberries, amaranth and walnuts.",
+   "pt-BR": "Adicione os morangos, o amaranto e as nozes.",
+   "fr": "Ajoutez les fraises, l'amarante et les noix."
+  },
+  "Enrolla el pavo con tiras de queso.": {
+   "en": "Roll the turkey with strips of cheese.",
+   "pt-BR": "Enrole o peru com tiras de queijo.",
+   "fr": "Roulez la dinde avec des lanières de fromage."
+  },
+  "Acompaña con las uvas y las almendras.": {
+   "en": "Serve with the grapes and almonds.",
+   "pt-BR": "Acompanhe com as uvas e as amêndoas.",
+   "fr": "Accompagnez de raisins et d'amandes."
+  },
+  "Tu plan no cubre este día.": {
+   "en": "Your plan doesn't cover this day.",
+   "pt-BR": "Seu plano não cobre este dia.",
+   "fr": "Votre plan ne couvre pas ce jour."
+  },
+  "Tu plan de la semana ya terminó.": {
+   "en": "Your plan for the week has ended.",
+   "pt-BR": "Seu plano da semana já terminou.",
+   "fr": "Votre plan de la semaine est terminé."
+  },
+  "Recetas a la medida de tus macros, repartidas entre tus comidas.": {
+   "en": "Recipes fitted to your macros, spread across your meals.",
+   "pt-BR": "Receitas sob medida para seus macros, distribuídas entre suas refeições.",
+   "fr": "Des recettes adaptées à vos macros, réparties entre vos repas."
+  },
+  "Ver mi plan": {
+   "en": "View my plan",
+   "pt-BR": "Ver meu plano",
+   "fr": "Voir mon plan"
+  },
+  "Hacer plan nuevo": {
+   "en": "Make a new plan",
+   "pt-BR": "Fazer novo plano",
+   "fr": "Faire un nouveau plan"
+  },
+  "Crear mi plan": {
+   "en": "Create my plan",
+   "pt-BR": "Criar meu plano",
+   "fr": "Créer mon plan"
+  },
+  "Ver recetas": {
+   "en": "Browse recipes",
+   "pt-BR": "Ver receitas",
+   "fr": "Voir les recettes"
+  },
+  "Ver semana ›": {
+   "en": "View week ›",
+   "pt-BR": "Ver semana ›",
+   "fr": "Voir la semaine ›"
+  },
+  "Registrada": {
+   "en": "Logged",
+   "pt-BR": "Registrada",
+   "fr": "Enregistrée"
+  },
+  "Tu plan de alimentación": {
+   "en": "Your meal plan",
+   "pt-BR": "Seu plano alimentar",
+   "fr": "Votre plan alimentaire"
+  },
+  "¿Cómo comes?": {
+   "en": "How do you eat?",
+   "pt-BR": "Como você come?",
+   "fr": "Comment mangez-vous ?"
+  },
+  "¿Algo que evites?": {
+   "en": "Anything you avoid?",
+   "pt-BR": "Algo que você evita?",
+   "fr": "Quelque chose à éviter ?"
+  },
+  "Comidas al día": {
+   "en": "Meals per day",
+   "pt-BR": "Refeições por dia",
+   "fr": "Repas par jour"
+  },
+  "Tiempo para cocinar": {
+   "en": "Time to cook",
+   "pt-BR": "Tempo para cozinhar",
+   "fr": "Temps pour cuisiner"
+  },
+  "Cambiar el reparto entre comidas": {
+   "en": "Change the split between meals",
+   "pt-BR": "Mudar a divisão entre refeições",
+   "fr": "Modifier la répartition entre les repas"
+  },
+  "Mostrar fotos (se cargan de Wikipedia)": {
+   "en": "Show photos (loaded from Wikipedia)",
+   "pt-BR": "Mostrar fotos (carregadas da Wikipédia)",
+   "fr": "Afficher les photos (chargées depuis Wikipédia)"
+  },
+  "Con esas opciones no hay recetas para": {
+   "en": "With those options there are no recipes for",
+   "pt-BR": "Com essas opções não há receitas para",
+   "fr": "Avec ces options, il n'y a pas de recettes pour"
+  },
+  "Tu meta del día": {
+   "en": "Your daily target",
+   "pt-BR": "Sua meta do dia",
+   "fr": "Votre objectif du jour"
+  },
+  "La proteína se reparte entre todas tus comidas, no en una sola.": {
+   "en": "Protein is spread across all your meals, not packed into one.",
+   "pt-BR": "A proteína é distribuída entre todas as refeições, não em uma só.",
+   "fr": "Les protéines sont réparties sur tous vos repas, pas sur un seul."
+  },
+  "Como de todo": {
+   "en": "I eat everything",
+   "pt-BR": "Como de tudo",
+   "fr": "Je mange de tout"
+  },
+  "Sin carne, sí pescado": {
+   "en": "No meat, fish is fine",
+   "pt-BR": "Sem carne, com peixe",
+   "fr": "Sans viande, avec poisson"
+  },
+  "Vegetariana": {
+   "en": "Vegetarian",
+   "pt-BR": "Vegetariana",
+   "fr": "Végétarienne"
+  },
+  "Vegana": {
+   "en": "Vegan",
+   "pt-BR": "Vegana",
+   "fr": "Végane"
+  },
+  "Lácteos": {
+   "en": "Dairy",
+   "pt-BR": "Laticínios",
+   "fr": "Produits laitiers"
+  },
+  "Gluten": {
+   "en": "Gluten",
+   "pt-BR": "Glúten",
+   "fr": "Gluten"
+  },
+  "Pescado y mariscos": {
+   "en": "Fish and seafood",
+   "pt-BR": "Peixes e frutos do mar",
+   "fr": "Poisson et fruits de mer"
+  },
+  "Frutos secos": {
+   "en": "Nuts",
+   "pt-BR": "Oleaginosas",
+   "fr": "Fruits à coque"
+  },
+  "Cerdo": {
+   "en": "Pork",
+   "pt-BR": "Porco",
+   "fr": "Porc"
+  },
+  "Mis macros": {
+   "en": "My macros",
+   "pt-BR": "Meus macros",
+   "fr": "Mes macros"
+  },
+  "Menos carbohidratos": {
+   "en": "Lower carb",
+   "pt-BR": "Menos carboidratos",
+   "fr": "Moins de glucides"
+  },
+  "El que haga falta": {
+   "en": "As long as it takes",
+   "pt-BR": "O que for preciso",
+   "fr": "Le temps qu'il faut"
+  },
+  "15 minutos o menos": {
+   "en": "15 minutes or less",
+   "pt-BR": "15 minutos ou menos",
+   "fr": "15 minutes ou moins"
+  },
+  "Este día": {
+   "en": "This day",
+   "pt-BR": "Este dia",
+   "fr": "Ce jour"
+  },
+  "Tu meta": {
+   "en": "Your target",
+   "pt-BR": "Sua meta",
+   "fr": "Votre objectif"
+  },
+  "Cambiar receta": {
+   "en": "Swap recipe",
+   "pt-BR": "Trocar receita",
+   "fr": "Changer de recette"
+  },
+  "Lista de compras": {
+   "en": "Shopping list",
+   "pt-BR": "Lista de compras",
+   "fr": "Liste de courses"
+  },
+  "No hay otra receta para esta comida con tus opciones.": {
+   "en": "There's no other recipe for this meal with your options.",
+   "pt-BR": "Não há outra receita para esta refeição com suas opções.",
+   "fr": "Il n'y a pas d'autre recette pour ce repas avec vos options."
+  },
+  "Esta receta": {
+   "en": "This recipe",
+   "pt-BR": "Esta receita",
+   "fr": "Cette recette"
+  },
+  "Meta de esta comida": {
+   "en": "Target for this meal",
+   "pt-BR": "Meta desta refeição",
+   "fr": "Objectif de ce repas"
+  },
+  "Ingredientes": {
+   "en": "Ingredients",
+   "pt-BR": "Ingredientes",
+   "fr": "Ingrédients"
+  },
+  "Las cantidades ya están ajustadas a lo que te toca en esta comida.": {
+   "en": "Amounts are already adjusted to your share for this meal.",
+   "pt-BR": "As quantidades já estão ajustadas à sua parte nesta refeição.",
+   "fr": "Les quantités sont déjà ajustées à votre part pour ce repas."
+  },
+  "Preparación": {
+   "en": "Preparation",
+   "pt-BR": "Preparo",
+   "fr": "Préparation"
+  },
+  "Registrar en": {
+   "en": "Log to",
+   "pt-BR": "Registrar em",
+   "fr": "Enregistrer dans"
+  },
+  "Elegir otra de la lista": {
+   "en": "Pick another from the list",
+   "pt-BR": "Escolher outra da lista",
+   "fr": "En choisir une autre dans la liste"
+  },
+  "Usar en mi plan": {
+   "en": "Use in my plan",
+   "pt-BR": "Usar no meu plano",
+   "fr": "Utiliser dans mon plan"
+  },
+  "No me gusta: no volver a ponerla": {
+   "en": "I don't like it: don't suggest it again",
+   "pt-BR": "Não gosto: não sugerir de novo",
+   "fr": "Je n'aime pas : ne plus la proposer"
+  },
+  "Registrada en": {
+   "en": "Logged to",
+   "pt-BR": "Registrada em",
+   "fr": "Enregistrée dans"
+  },
+  "Listo: ya no aparecerá en tus planes.": {
+   "en": "Done: it won't show up in your plans anymore.",
+   "pt-BR": "Pronto: não aparecerá mais nos seus planos.",
+   "fr": "C'est fait : elle n'apparaîtra plus dans vos plans."
+  },
+  "Recetas": {
+   "en": "Recipes",
+   "pt-BR": "Receitas",
+   "fr": "Recettes"
+  },
+  "Buscar receta…": {
+   "en": "Search recipes…",
+   "pt-BR": "Buscar receita…",
+   "fr": "Rechercher une recette…"
+  },
+  "No hay recetas para esta comida con tus opciones.": {
+   "en": "There are no recipes for this meal with your options.",
+   "pt-BR": "Não há receitas para esta refeição com suas opções.",
+   "fr": "Il n'y a pas de recettes pour ce repas avec vos options."
+  },
+  "Mis opciones": {
+   "en": "My options",
+   "pt-BR": "Minhas opções",
+   "fr": "Mes options"
+  },
+  "Lo que te falta por preparar de tu plan, desde hoy.": {
+   "en": "What you still need to prepare from your plan, starting today.",
+   "pt-BR": "O que falta preparar do seu plano, a partir de hoje.",
+   "fr": "Ce qu'il vous reste à préparer de votre plan, à partir d'aujourd'hui."
+  },
+  "Ya registraste todo lo de tu plan.": {
+   "en": "You've already logged everything in your plan.",
+   "pt-BR": "Você já registrou tudo do seu plano.",
+   "fr": "Vous avez déjà tout enregistré de votre plan."
+  },
+  "Copiar lista": {
+   "en": "Copy list",
+   "pt-BR": "Copiar lista",
+   "fr": "Copier la liste"
+  },
+  "Lista copiada": {
+   "en": "List copied",
+   "pt-BR": "Lista copiada",
+   "fr": "Liste copiée"
+  },
+  "Foto ilustrativa": {
+   "en": "Illustrative photo",
+   "pt-BR": "Foto ilustrativa",
+   "fr": "Photo d'illustration"
+  },
+  "Carnes": {
+   "en": "Meat",
+   "pt-BR": "Carnes",
+   "fr": "Viandes"
+  },
+  "Pescados y mariscos": {
+   "en": "Fish and seafood",
+   "pt-BR": "Peixes e frutos do mar",
+   "fr": "Poissons et fruits de mer"
+  },
+  "Proteína vegetal": {
+   "en": "Plant protein",
+   "pt-BR": "Proteína vegetal",
+   "fr": "Protéines végétales"
+  },
+  "Legumbres": {
+   "en": "Legumes",
+   "pt-BR": "Leguminosas",
+   "fr": "Légumineuses"
+  },
+  "Cereales, pan y tortillas": {
+   "en": "Grains, bread and tortillas",
+   "pt-BR": "Cereais, pão e tortilhas",
+   "fr": "Céréales, pain et tortillas"
+  },
+  "Semillas y frutos secos": {
+   "en": "Seeds and nuts",
+   "pt-BR": "Sementes e oleaginosas",
+   "fr": "Graines et fruits à coque"
+  },
+  "Aceites y aderezos": {
+   "en": "Oils and dressings",
+   "pt-BR": "Óleos e molhos",
+   "fr": "Huiles et sauces"
+  },
+  "Salsas y preparados": {
+   "en": "Salsas and prepared foods",
+   "pt-BR": "Molhos e preparados",
+   "fr": "Sauces et préparations"
+  },
+  "Endulzantes": {
+   "en": "Sweeteners",
+   "pt-BR": "Adoçantes",
+   "fr": "Édulcorants"
+  },
+  "Bebidas": {
+   "en": "Drinks",
+   "pt-BR": "Bebidas",
+   "fr": "Boissons"
+  },
+  "Otros": {
+   "en": "Other",
+   "pt-BR": "Outros",
+   "fr": "Autres"
+  },
+  "Huevos": {
+   "en": "Eggs",
+   "pt-BR": "Ovos",
+   "fr": "Œufs"
+  },
+  "Clara": {
+   "en": "Egg white",
+   "pt-BR": "Clara",
+   "fr": "Blanc d'œuf"
+  },
+  "Claras": {
+   "en": "Egg whites",
+   "pt-BR": "Claras",
+   "fr": "Blancs d'œufs"
+  },
+  "Tortilla": {
+   "en": "Tortilla",
+   "pt-BR": "Tortilha",
+   "fr": "Tortilla"
+  },
+  "Tortillas": {
+   "en": "Tortillas",
+   "pt-BR": "Tortilhas",
+   "fr": "Tortillas"
+  },
+  "Tostada": {
+   "en": "Tostada",
+   "pt-BR": "Tostada",
+   "fr": "Tostada"
+  },
+  "Tostadas": {
+   "en": "Tostadas",
+   "pt-BR": "Tostadas",
+   "fr": "Tostadas"
+  },
+  "Rebanada": {
+   "en": "Slice",
+   "pt-BR": "Fatia",
+   "fr": "Tranche"
+  },
+  "Rebanadas": {
+   "en": "Slices",
+   "pt-BR": "Fatias",
+   "fr": "Tranches"
+  },
+  "Pieza": {
+   "en": "Piece",
+   "pt-BR": "Unidade",
+   "fr": "Pièce"
+  },
+  "Piezas": {
+   "en": "Pieces",
+   "pt-BR": "Unidades",
+   "fr": "Pièces"
+  },
+  "Cucharadita": {
+   "en": "Teaspoon",
+   "pt-BR": "Colher de chá",
+   "fr": "Cuillère à café"
+  },
+  "Cucharaditas": {
+   "en": "Teaspoons",
+   "pt-BR": "Colheres de chá",
+   "fr": "Cuillères à café"
+  },
+  "Cucharada": {
+   "en": "Tablespoon",
+   "pt-BR": "Colher de sopa",
+   "fr": "Cuillère à soupe"
+  },
+  "Cucharadas": {
+   "en": "Tablespoons",
+   "pt-BR": "Colheres de sopa",
+   "fr": "Cuillères à soupe"
+  },
+  "Medida": {
+   "en": "Scoop",
+   "pt-BR": "Medida",
+   "fr": "Mesure"
+  },
+  "Medidas": {
+   "en": "Scoops",
+   "pt-BR": "Medidas",
+   "fr": "Mesures"
+  },
+  "Proteína en polvo": {
+   "en": "Protein powder",
+   "pt-BR": "Proteína em pó",
+   "fr": "Protéine en poudre"
+  },
+  "Sí la uso": {
+   "en": "I use it",
+   "pt-BR": "Uso",
+   "fr": "J'en utilise"
+  },
+  "No la uso": {
+   "en": "I don't use it",
+   "pt-BR": "Não uso",
+   "fr": "Je n'en utilise pas"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",
