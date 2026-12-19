@@ -12911,6 +12911,81 @@ window.__I18N_EXTRA = {
    "pt-BR": "Não uso",
    "fr": "Je n'en utilise pas"
   },
+  "Importar PDF o foto": {
+   "en": "Import PDF or photo",
+   "pt-BR": "Importar PDF ou foto",
+   "fr": "Importer un PDF ou une photo"
+  },
+  "La rutina que te mandaron, en PDF o en imagen.": {
+   "en": "The routine you were sent, as a PDF or an image.",
+   "pt-BR": "A rotina que te enviaram, em PDF ou em imagem.",
+   "fr": "La routine qu'on vous a envoyée, en PDF ou en image."
+  },
+  "Importar rutina": {
+   "en": "Import routine",
+   "pt-BR": "Importar rotina",
+   "fr": "Importer une routine"
+  },
+  "Este navegador no puede leer el texto de una imagen.": {
+   "en": "This browser can't read text from an image.",
+   "pt-BR": "Este navegador não consegue ler o texto de uma imagem.",
+   "fr": "Ce navigateur ne peut pas lire le texte d'une image."
+  },
+  "Actualízalo o sube la rutina en PDF.": {
+   "en": "Update it or upload the routine as a PDF.",
+   "pt-BR": "Atualize-o ou envie a rotina em PDF.",
+   "fr": "Mettez-le à jour ou envoyez la routine en PDF."
+  },
+  "Leyendo la imagen…": {
+   "en": "Reading the image…",
+   "pt-BR": "Lendo a imagem…",
+   "fr": "Lecture de l'image…"
+  },
+  "El texto se lee en tu teléfono, sin enviar la imagen a ningún lado. Puede tardar unos segundos.": {
+   "en": "The text is read on your phone; the image isn't sent anywhere. It can take a few seconds.",
+   "pt-BR": "O texto é lido no seu celular, sem enviar a imagem a lugar nenhum. Pode levar alguns segundos.",
+   "fr": "Le texte est lu sur votre téléphone, sans envoyer l'image nulle part. Cela peut prendre quelques secondes."
+  },
+  "No encontré una rutina en esta imagen.": {
+   "en": "I couldn't find a routine in this image.",
+   "pt-BR": "Não encontrei uma rotina nesta imagem.",
+   "fr": "Je n'ai pas trouvé de routine dans cette image."
+  },
+  "Funciona mejor con una captura nítida y derecha, donde se lea la tabla completa.": {
+   "en": "It works best with a sharp, straight screenshot where the whole table is readable.",
+   "pt-BR": "Funciona melhor com uma captura nítida e reta, onde a tabela inteira esteja legível.",
+   "fr": "Cela fonctionne mieux avec une capture nette et droite, où tout le tableau est lisible."
+  },
+  "Encontré": {
+   "en": "I found",
+   "pt-BR": "Encontrei",
+   "fr": "J'ai trouvé"
+  },
+  "rutina": {
+   "en": "routine",
+   "pt-BR": "rotina",
+   "fr": "routine"
+  },
+  "con": {
+   "en": "with",
+   "pt-BR": "com",
+   "fr": "avec"
+  },
+  "No pude leer las series o repeticiones de": {
+   "en": "I couldn't read the sets or reps of",
+   "pt-BR": "Não consegui ler as séries ou repetições de",
+   "fr": "Je n'ai pas pu lire les séries ou répétitions de"
+  },
+  "Están marcados; corrígelos al abrir la rutina.": {
+   "en": "They're highlighted; fix them when you open the routine.",
+   "pt-BR": "Estão marcados; corrija ao abrir a rotina.",
+   "fr": "Ils sont signalés ; corrigez-les en ouvrant la routine."
+  },
+  "Rutina importada": {
+   "en": "Imported routine",
+   "pt-BR": "Rotina importada",
+   "fr": "Routine importée"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

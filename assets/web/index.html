@@ -3078,6 +3078,10 @@
   /* Planes del atleta: acciones arriba, filtros y orden */
   .pl-acts { margin-bottom: 12px; } .pl-acts > .sp-act { width: 100%; } .pl-acts .sp-actions { margin-top: 8px; }
   .pl-f { display: grid; gap: 8px; margin: 4px 0 12px; padding: 10px 0 12px; border-bottom: 1px solid var(--border); }
+  /* Importar rutina desde foto o cualquier PDF (rt_import.js) */
+  .rx-ex.pp-has { grid-template-columns: 44px 1fr; column-gap: 10px; } .rx-ex.pp-has .pp-ph { grid-column: 1; grid-row: 1 / span 2; width: 44px; height: 44px; object-fit: cover; border-radius: 8px; background: var(--surface-2); } .rx-ex.pp-has .rx-ex-n, .rx-ex.pp-has .rx-ex-d { grid-column: 2; }
+  .rx-ex.pp-chk .rx-ex-d { color: var(--warn); font-weight: 600; }
+  .pp-warn { font-size: 13px; line-height: 1.4; color: var(--warn); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; margin: 0 0 12px; }
   /* Recetas y plan de alimentación (recipes.js) */
   .rc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px 14px 6px; margin-bottom: 20px; }
   .rc-card-h { display: flex; align-items: baseline; justify-content: space-between; font-size: 15px; }
@@ -4483,6 +4487,7 @@ try {
 <script src="i18n.js"></script>
 <script src="pro.js"></script>
 <script src="recipes.js"></script>
+<script src="rt_import.js"></script>
 <script>
 // ============================================================
 // STORAGE
@@ -11139,7 +11144,7 @@ function tplBrowserHtml(list, opts) {
   const LBL = { routine: 'Rutinas', diet: 'Planes de comidas', targets: 'Metas', note: 'Indicaciones', goal: 'Objetivos', phase: 'Fases' };
   const NEW = { routine: '+ Rutina', diet: '+ Plan de comidas', targets: '+ Metas', note: '+ Indicaciones', goal: '+ Objetivo', phase: '+ Fases' };
   return `<div class="tpl-new"><div class="tpl-new-h">Crear</div><div class="tpl-new-b">${kinds.map(k => `<button class="tpl-nb" data-tp-new="${k}">${NEW[k] || ASG_KINDS[k]}</button>`).join('')}
-      ${kinds.includes('routine') ? '<button class="tpl-nb" data-pkg-new="1">+ Grupo</button><button class="tpl-nb alt" id="tp-rx-plans">Prehechas</button><button class="tpl-nb alt" id="tp-rx-ai">Asistente</button><button class="tpl-nb alt" id="tp-rx-pdf">Importar PDF</button>' : ''}</div></div>
+      ${kinds.includes('routine') ? '<button class="tpl-nb" data-pkg-new="1">+ Grupo</button><button class="tpl-nb alt" id="tp-rx-plans">Prehechas</button><button class="tpl-nb alt" id="tp-rx-ai">Asistente</button><button class="tpl-nb alt" id="tp-rx-pdf">Importar PDF o foto</button>' : ''}</div></div>
     ${shown0.length || pkgs.length ? `<div class="pl-f tpl-f">
       <div class="pl-chips wrap" data-tpl-g="k"><button class="${!_tplF.k ? 'on' : ''}" data-v="">Todo</button>${kinds.filter(kc).map(k => `<button class="${_tplF.k === k ? 'on' : ''}" data-v="${k}">${LBL[k] || ASG_KINDS[k]} <small translate="no">${kc(k)}</small></button>`).join('')}${pkgs.length ? `<button class="${_tplF.k === 'week' ? 'on' : ''}" data-v="week">Grupos <small translate="no">${pkgs.length}</small></button>` : ''}</div>
       ${tags.length > 1 ? `<div class="pl-chips sub wrap" data-tpl-g="tag"><button class="${!_tplF.tag ? 'on' : ''}" data-v="">Todo</button>${tags.map(t2 => `<button class="${_tplF.tag === t2 ? 'on' : ''}" data-v="${escapeHtml(t2)}" translate="no">${escapeHtml(t2)}</button>`).join('')}</div>` : ''}
@@ -16322,7 +16327,7 @@ function renderGym() {
       <div class="gym-today-meta">${routines.length ? 'No tienes rutina asignada para hoy.' : lock ? `<span>Tus rutinas te las asigna</span> <b translate="no">${escapeHtml(lock.by || t('tu especialista'))}</b><span>. En cuanto te mande una, aparece aquí.</span>` : 'Importa el PDF de tu coach o arma tu rutina.'}</div>
       ${lock && !routines.length ? '' : routines.length
         ? '<button class="btn-secondary" id="gym-pick-today" style="margin-top:14px;">Entrenar otra rutina hoy</button>'
-        : '<div class="gym-actions" style="margin-top:14px;"><button class="btn-primary" id="gym-import-big" style="flex:1">Importar PDF</button><button class="btn-secondary" id="gym-new-big" style="flex:1">+ Nueva rutina</button></div><button class="btn-secondary" id="gym-sport-big" style="width:100%;margin-top:8px;">Plantillas y asistente</button>'}
+        : '<div class="gym-actions" style="margin-top:14px;"><button class="btn-primary" id="gym-import-big" style="flex:1">Importar PDF o foto</button><button class="btn-secondary" id="gym-new-big" style="flex:1">+ Nueva rutina</button></div><button class="btn-secondary" id="gym-sport-big" style="width:100%;margin-top:8px;">Plantillas y asistente</button>'}
     </div>`;
   }
 
@@ -16411,7 +16416,7 @@ function renderGym() {
     <h2>Historial <span class="gym-h2-btns"><button class="h2-btn" id="gym-progress">Progreso</button></span></h2>
     ${gymHistoryHtml(3)}` : ''}
     <div id="gym-acts"></div>
-    <input type="file" id="gym-pdf-input" accept="application/pdf,.pdf" style="display:none">
+    <input type="file" id="gym-pdf-input" accept="application/pdf,image/*,.pdf" style="display:none">
     <div class="gym-credit">Ejercicios e imágenes: free-exercise-db (dominio público)</div>`;
 
   gymMissedBind(el, renderGym);
@@ -18360,6 +18365,8 @@ function loadPdfJs() {
 async function gymImportPdf(file, ctx) {
   if (!(ctx && ctx.spec) && gymLock()) { gymLockToast(); return; }
   const t = s => (window.i18n && window.i18n.t) ? window.i18n.t(s) : s;
+  // Una foto o captura de la rutina: se lee el texto en el teléfono (rt_import.js)
+  if (/^image\//.test(file.type || '') || /\.(jpe?g|png|webp|bmp|gif)$/i.test(file.name || '')) return gymImportImage(file, ctx);
   openSheet('Importar PDF', '<div class="food-loader">Leyendo el PDF…</div>');
   try {
     const pdfjsLib = await loadPdfJs();
@@ -18376,7 +18383,28 @@ async function gymImportPdf(file, ctx) {
     let prog = null; try { prog = gymParsePdfProgram(pages); } catch (e) { prog = null; }
     if (prog) { await loadGymDb().catch(() => {}); return gymProgramPreview(prog, (file.name || '').replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').replace(/^[0-9a-f]{6,}\s+/i, '').trim(), ctx); }
     const parsed = gymParsePdfPages(pages);
+    // Cualquier otra tabla con encabezado (Ejercicio | Series | Repeticiones | Descanso… en el orden que sea) o lista «3x12»
+    const baseNm = (file.name || '').replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').replace(/^[0-9a-f]{6,}\s+/i, '').trim();
+    let gen = null; try { gen = rtParsePages(pages); } catch (e) { gen = null; }
+    const genN = gen ? gen.days.reduce((a, d) => a + d.ex.length, 0) : 0;
+    if (genN && genN > parsed.exercises.length) {
+      // Fotos de la columna «Imagen»: se recortan de la página dibujada
+      for (const tb of gen.tables) {
+        const pg = pages[tb.page]; if (!tb.cols.some(c => c.cls === 'img') || pg.src) continue;
+        try { const vp = pg.page.getViewport({ scale: 2 }), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; await pg.page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise; pg.src = cv; pg.srcScale = 2; } catch (e) {}
+      }
+      try { rtPhotos(gen, pages); } catch (e) {}
+      await loadGymDb().catch(() => {});
+      return gymProgramPreview(rtToProgram(gen, baseNm), gen.name || baseNm, ctx);
+    }
     if (!parsed.exercises.length) {
+      // PDF escaneado (páginas sin texto): se lee como imagen
+      const nText = pages.reduce((a, pg) => a + pg.items.filter(i => i.str && i.str.trim()).length, 0);
+      if (nText < 25 && pages.length <= 8 && typeof rtOcrSupported === 'function' && rtOcrSupported()) {
+        const cvs = [];
+        for (const pg of pages) { const vp = pg.page.getViewport({ scale: Math.min(3, 2000 / pg.w) }), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; await pg.page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise; cvs.push(cv); }
+        return gymImportImage(null, ctx, cvs, baseNm);
+      }
       openSheet('Importar PDF', `<div class="empty">No encontré ejercicios en este PDF. Puedes crear la rutina a mano.</div>`);
       return;
     }
@@ -18424,6 +18452,26 @@ async function gymImportPdf(file, ctx) {
     if (sb) sb.insertAdjacentHTML('afterbegin', `<div class="gym-import-ok">${t('Revisa lo que encontré en el PDF y guarda.')} <b>${draft.exercises.length}</b> ${t('ejercicios')}.</div>`);
   } catch (e) {
     openSheet('Importar PDF', `<div class="empty">No se pudo leer el PDF.</div><div class="fe-lbl">${escapeHtml(String(e && e.message || e))}</div>`);
+  }
+}
+// Foto o captura de una rutina (o las páginas de un PDF escaneado): el texto se lee en el teléfono y pasa por el mismo analizador
+async function gymImportImage(file, ctx, canvases, baseName) {
+  if (!(ctx && ctx.spec) && gymLock()) { gymLockToast(); return; }
+  const title = t('Importar rutina'), base = baseName || (file && file.name || '').replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ').replace(/^[0-9a-f]{6,}\s+/i, '').replace(/^(img|image|screenshot|captura|whatsapp image|photo)\b.*$/i, '').replace(/^[\d\s.()]+$/, '').trim();
+  if (typeof rtOcrSupported !== 'function' || !rtOcrSupported()) { openSheet(title, `<div class="empty">Este navegador no puede leer el texto de una imagen.</div><div class="fit-note" style="text-align:center;">Actualízalo o sube la rutina en PDF.</div>`); return; }
+  openSheet(title, `<div class="food-loader" id="rt-load"><span>${canvases ? 'Leyendo el PDF…' : 'Leyendo la imagen…'}</span> <b id="rt-prog" translate="no"></b></div><div class="fit-note" style="text-align:center;">El texto se lee en tu teléfono, sin enviar la imagen a ningún lado. Puede tardar unos segundos.</div>`);
+  const say = p => { const el = document.getElementById('rt-prog'); if (el) el.textContent = Math.max(0, Math.min(99, p)) + ' %'; };
+  try {
+    await new Promise(r => setTimeout(r, 60));
+    const cvs = canvases || [await rtLoadImage(file)];
+    const parsed = await rtImportCanvases(cvs, say);
+    if (!document.getElementById('rt-load') || !sheet.classList.contains('show')) return;   // se cerró mientras leía
+    const n = parsed.days.reduce((a, d) => a + d.ex.length, 0);
+    if (!n) { openSheet(title, `<div class="empty">No encontré una rutina en esta imagen.</div><div class="fit-note" style="text-align:center;">Funciona mejor con una captura nítida y derecha, donde se lea la tabla completa.</div>`); return; }
+    await loadGymDb().catch(() => {});
+    gymProgramPreview(rtToProgram(parsed, base), parsed.name || base, ctx);
+  } catch (e) {
+    openSheet(title, `<div class="empty">No se pudo leer la imagen.</div><div class="fe-lbl">${escapeHtml(String(e && e.message || e))}</div>`);
   }
 }
 // Recorta la celda del ejercicio y quita márgenes blancos; devuelve JPEG pequeño
@@ -18753,10 +18801,12 @@ function gymProgramRoutines(prog, progName) {
   return days.map(d => {
     const exs = d.ex.concat(absFor.has(d.n) ? prog.abs.ex.map(x => Object.assign({}, x, { _abs: 1 })) : []).map(ex => ({ id: uid(), name: ex.name,
       dbId: window.GYM_DB && typeof gymBestMatch === 'function' ? gymBestMatch(ex.name, d.title) : null, circuit: null,
-      sets: ex.sets, rir: ex.rir, rpe: ex.rpe, tempo: ex.tempo || '', rest: ex.rest || '', notes: ex.notes || '' }));
+      photo: ex.photo || null, sets: ex.sets, rir: ex.rir, rpe: ex.rpe, tempo: ex.tempo || '', rest: ex.rest || '', notes: ex.notes || '' }));
     const extra = [prog.meta.extra, d.extra.length ? d.extra.map(x => '• ' + x).join('\n') : '', absFor.has(d.n) && prog.abs.ex.length ? t('Abdomen al final de este día.') : '', prog.cardioNotes.length ? prog.cardioNotes.join('\n') : ''].filter(Boolean).join('\n\n');
-    return { id: uid(), name: `${t('Día')} ${d.n} · ${d.title}`, source: 'pdf', createdAt: Date.now(), tempo: '', _n: d.n,
-      meta: { programa: progName || '', musculos: d.title, calentamiento: prog.meta.calentamiento, descanso: prog.meta.descanso, notas: prog.meta.notas, extra, objetivo: '', periodo: '' },
+    // Importación general (rt_import.js): la rutina lleva el título de su tabla; si es una sola, el nombre que se escribió
+    const gname = prog.generic ? (days.length === 1 ? (progName || d.name) : d.name) : '';
+    return { id: uid(), name: prog.generic ? gname : `${t('Día')} ${d.n} · ${d.title}`, source: 'pdf', createdAt: Date.now(), tempo: '', _n: d.n,
+      meta: { programa: prog.generic && days.length === 1 ? '' : (progName || ''), musculos: prog.generic ? '' : d.title, calentamiento: prog.meta.calentamiento, descanso: prog.meta.descanso, notas: prog.meta.notas, extra, objetivo: d.objetivo || '', periodo: d.periodo || '' },
       exercises: exs };
   });
 }
@@ -18765,10 +18815,14 @@ function gymProgramPreview(prog, progName, ctx) {
   Object.entries(prog.sched).forEach(([wd, n]) => { (dowOf[n] = dowOf[n] || []).push(+wd); });
   const wdn = d => { const x = new Date(2024, 0, 7 + d).toLocaleDateString(_loc(), { weekday: 'short' }); return x.charAt(0).toUpperCase() + x.slice(1); };
   const absSet = new Set(prog.abs.days || []), g = prog.goal || {};
-  openSheet('Importar PDF', `<div class="gym-import-ok"><span>Encontré un programa de</span> <b translate="no">${prog.days.length}</b> <span>${prog.days.length === 1 ? 'día' : 'días'}</span>. <span>Revisa y guarda; después puedes editar cada rutina.</span></div>
-    <label class="auth-field"><span>${spec ? 'Nombre del programa (prefijo de las plantillas)' : 'Nombre del programa'}</span><input class="auth-in" id="pp-name" maxlength="60" value="${escapeHtml(progName)}"></label>
-    ${prog.days.map(d => `<div class="rx-day"><div class="rx-day-h"><b translate="no">${escapeHtml(t('Día') + ' ' + d.n + ' · ' + d.title)}</b>${(dowOf[d.n] || []).length ? `<span translate="no">${dowOf[d.n].sort((a, b) => WDN.indexOf(a) - WDN.indexOf(b)).map(wdn).join(' · ')}</span>` : ''}</div>
-      ${d.ex.concat(absSet.has(d.n) ? prog.abs.ex.map(x => Object.assign({ _abs: 1 }, x)) : []).map(ex => `<div class="rx-ex${ex._abs ? ' pp-abs' : ''}"><div class="rx-ex-n" translate="no">${escapeHtml(ex.name)}${ex.notes ? ' <span class="pp-note" title="Tiene indicación">✎</span>' : ''}</div><div class="rx-ex-d" translate="no">${ex.sets.map(s => s.count + '×' + escapeHtml(s.reps)).join(', ')}${ex.rir ? ' · RIR ' + escapeHtml(ex.rir) : ''}</div></div>`).join('')}
+  const gen = !!prog.generic, one = gen && prog.days.length === 1, nEx = prog.days.reduce((a, d) => a + d.ex.length, 0), nChk = prog.days.reduce((a, d) => a + d.ex.filter(x => x._check).length, 0);
+  const exMore = ex => !gen ? '' : `${ex.sets[0] && ex.sets[0].note ? ' (' + escapeHtml(ex.sets[0].note) + ')' : ''}${ex.rpe ? ' · RPE ' + escapeHtml(ex.rpe) : ''}${ex.rest ? ' · ' + escapeHtml(ex.rest) : ''}${ex.tempo ? ' · ' + escapeHtml(ex.tempo) : ''}`;
+  openSheet(gen ? t('Importar rutina') : 'Importar PDF', `<div class="gym-import-ok">${gen ? `<span>Encontré</span> <b translate="no">${prog.days.length}</b> <span>${one ? 'rutina' : 'rutinas'}</span> <span>con</span> <b translate="no">${nEx}</b> <span>ejercicios</span>` : `<span>Encontré un programa de</span> <b translate="no">${prog.days.length}</b> <span>${prog.days.length === 1 ? 'día' : 'días'}</span>`}. <span>Revisa y guarda; después puedes editar cada rutina.</span></div>
+    ${nChk ? `<div class="pp-warn"><span>No pude leer las series o repeticiones de</span> <b translate="no">${nChk}</b> <span>${nChk === 1 ? 'ejercicio' : 'ejercicios'}</span>. <span>Están marcados; corrígelos al abrir la rutina.</span></div>` : ''}
+    <label class="auth-field"><span>${one ? 'Nombre de la rutina' : spec ? 'Nombre del programa (prefijo de las plantillas)' : 'Nombre del programa'}</span><input class="auth-in" id="pp-name" maxlength="60" value="${escapeHtml(progName)}"></label>
+    ${prog.days.map(d => `<div class="rx-day"><div class="rx-day-h"${one ? ' style="display:none"' : ''}><b translate="no">${escapeHtml(gen ? d.name : t('Día') + ' ' + d.n + ' · ' + d.title)}</b>${(dowOf[d.n] || []).length ? `<span translate="no">${dowOf[d.n].sort((a, b) => WDN.indexOf(a) - WDN.indexOf(b)).map(wdn).join(' · ')}</span>` : ''}</div>
+      ${d.ex.concat(absSet.has(d.n) ? prog.abs.ex.map(x => Object.assign({ _abs: 1 }, x)) : []).map(ex => `<div class="rx-ex${ex._abs ? ' pp-abs' : ''}${ex._check ? ' pp-chk' : ''}${ex.photo ? ' pp-has' : ''}">${ex.photo ? `<img class="pp-ph" src="${ex.photo}" alt="">` : ''}<div class="rx-ex-n" translate="no">${escapeHtml(ex.name)}${ex.notes ? ' <span class="pp-note" title="Tiene indicación">✎</span>' : ''}</div><div class="rx-ex-d" translate="no">${ex.sets.map(s => s.count + '×' + escapeHtml(s.reps || '?')).join(', ')}${ex.rir ? ' · RIR ' + escapeHtml(ex.rir) : ''}${exMore(ex)}</div></div>`).join('')}
+      ${gen && d.objetivo ? `<div class="pp-tip" translate="no">${escapeHtml(d.objetivo)}</div>` : ''}
       ${d.extra.length ? `<div class="pp-tip">${d.extra.map(x => escapeHtml(x)).join('<br>')}</div>` : ''}</div>`).join('')}
     ${Object.keys(prog.sched).length && !spec ? '<label class="usr-check" style="margin-top:10px;"><input type="checkbox" id="pp-sched" checked><span>Programarla en mi semana como dice el PDF</span></label>' : ''}
     ${spec ? '' : `<label class="fe-lbl" style="margin-top:12px;" for="pp-dur">¿Cuánto tiempo la vas a usar?</label>${gymDurHtml('pp-dur', '')}`}
@@ -18780,7 +18834,7 @@ function gymProgramPreview(prog, progName, ctx) {
     if (spec) {
       const sv = document.getElementById('sheet-save'); if (sv) sv.disabled = true;
       let rows = null;
-      try { rows = await sbRest('templates?select=id,kind,name,payload', { method: 'POST', body: rs.map(r => { const c = Object.assign({}, r); delete c._n; c.name = (name ? name + ' · ' : '') + r.name; return { kind: 'routine', name: c.name, payload: c }; }), headers: { Prefer: 'return=representation' } }); }
+      try { rows = await sbRest('templates?select=id,kind,name,payload', { method: 'POST', body: rs.map(r => { const c = Object.assign({}, r); delete c._n; c.name = (name && !(prog.generic && rs.length === 1) ? name + ' · ' : '') + r.name; return { kind: 'routine', name: c.name, payload: c }; }), headers: { Prefer: 'return=representation' } }); }
       catch (e) { document.getElementById('pp-msg').textContent = authErr(e.code); if (sv) sv.disabled = false; return; }
       if (typeof tplSaved === 'function') return tplSaved(rows, ctx.forClient, () => openTemplates(ctx.forClient));
       return openTemplates(ctx.forClient);
@@ -18801,7 +18855,7 @@ function gymProgramPreview(prog, progName, ctx) {
 }
 // Elegir un PDF desde cualquier lado (también para plantillas del especialista)
 function gymPickPdf(ctx) {
-  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/pdf,.pdf'; inp.style.display = 'none';
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/pdf,image/*,.pdf'; inp.style.display = 'none';
   document.body.appendChild(inp);
   inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.remove(); if (f) gymImportPdf(f, ctx); });
   inp.click();

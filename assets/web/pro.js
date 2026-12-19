@@ -1535,7 +1535,7 @@ function openRoutineHub(ctx) {
     <button data-hub="ai"><b>Asistente</b><span>Dime tu objetivo, días, equipo y tiempo, y te armo la semana con ejercicios, series, RIR y descansos.</span></button>
     <button data-hub="tpl"><b>Plantillas prehechas</b><span>AB torso/pierna, Push Pull Legs, cuerpo completo, Arnold, Weider, PHUL, 5×5 y glúteo.</span></button>
     ${ctx && ctx.spec ? '' : `<button data-hub="sport"><b>Por deporte</b><span>Box, Hyrox, running, natación, calistenia, escalada y más.</span></button>
-    <button data-hub="pdf"><b>Importar PDF</b><span>La rutina que te mandó tu coach en PDF.</span></button>
+    <button data-hub="pdf"><b>Importar PDF o foto</b><span>La rutina que te mandaron, en PDF o en imagen.</span></button>
     <button data-hub="new"><b>Desde cero</b><span>Tú eliges cada ejercicio.</span></button>`}
   </div>`);
   document.querySelectorAll('[data-hub]').forEach(b => b.addEventListener('click', () => {
@@ -4287,7 +4287,7 @@ async function spAssignRoutine(opts) {
     const pk = tplPackages(all), inPk = new Set(pk.flatMap(p => p.items.map(it => it.tp.id)));
     const singles = all.filter(tp => tp.kind === 'routine' && !inPk.has(tp.id));
     openSheet(TT, `${steps(1)}<h3 class="ar-q"><span>¿Qué rutina le pones a</span> <span translate="no">${escapeHtml(whoTxt())}</span>?</h3>
-      <div class="ar-new"><button id="ar-pdf"><b>Importar PDF</b><small>El archivo que ya tienes</small></button><button id="ar-blank"><b>Crear nueva</b><small>Desde cero</small></button><button id="ar-rx"><b>Prehechas</b><small>Listas para usar</small></button></div>
+      <div class="ar-new"><button id="ar-pdf"><b>Importar PDF o foto</b><small>El archivo que ya tienes</small></button><button id="ar-blank"><b>Crear nueva</b><small>Desde cero</small></button><button id="ar-rx"><b>Prehechas</b><small>Listas para usar</small></button></div>
       ${pk.length + singles.length > 6 ? `<input class="sp-search" id="ar-q" type="search" autocomplete="off" placeholder="${escapeHtml(t('Buscar en tu biblioteca…'))}" value="${escapeHtml(st.q)}">` : ''}
       <div id="ar-lib"></div>`);
     wireSteps();
