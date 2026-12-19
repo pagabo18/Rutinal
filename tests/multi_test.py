@@ -14,7 +14,7 @@ sb.users['nora']['specs']=['coach','nutriologo']
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     N=ctx2(b,SEEDN); N.fill('#auth-user','nora'); N.fill('#auth-pass','secreta3'); N.click('#auth-submit'); N.wait_for_timeout(1200); N.click('[data-who="spec"]'); N.wait_for_timeout(700)
-    N.click('#sp-invite'); N.wait_for_timeout(600); N.wait_for_timeout(900); (N.click('#ca-code') if N.locator('#ca-code').count() else None); N.wait_for_timeout(400); print('1 invitar:',body(N)[:150],'| botón',N.inner_text('#sheet-save')); N.click('#sheet-save'); N.wait_for_timeout(600)
+    N.click('#sp-invite'); N.wait_for_timeout(600); N.wait_for_timeout(900); N.click('[data-add="code"]'); N.wait_for_timeout(400); print('1 invitar:',body(N)[:150],'| botón',N.inner_text('#sheet-save')); N.click('#sheet-save'); N.wait_for_timeout(600)
     print('2 código:',body(N)[:40],'|',N.evaluate("[...document.querySelectorAll('#sheet-body .usr-badge')].map(x=>x.innerText).join('+')")); code=N.inner_text('.lk-code'); N.evaluate("closeSheet()")
     A=new_ctx(b,lang,True); login(A,'ana','secreta1',True)
     A.evaluate("openLinks()"); A.wait_for_timeout(500); A.fill('#lk-code',code); A.click('#lk-go'); A.wait_for_timeout(500); print('3 vista previa:',body(A)[:230]); A.click('#lk-accept'); A.wait_for_timeout(900)

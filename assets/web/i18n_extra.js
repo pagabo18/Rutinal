@@ -10096,6 +10096,821 @@ window.__I18N_EXTRA = {
    "pt-BR": "Todas as semanas e no grupo em uso.",
    "fr": "Toutes les semaines et dans le groupe en cours."
   },
+  "8 semanas": {
+   "en": "8 weeks",
+   "pt-BR": "8 semanas",
+   "fr": "8 semaines"
+  },
+  "Hasta una fecha": {
+   "en": "Until a date",
+   "pt-BR": "Até uma data",
+   "fr": "Jusqu'à une date"
+  },
+  "Último día": {
+   "en": "Last day",
+   "pt-BR": "Último dia",
+   "fr": "Dernier jour"
+  },
+  "Después se quita sola de tu lista; tu historial se queda.": {
+   "en": "After that it leaves your list on its own; your history stays.",
+   "pt-BR": "Depois ela sai sozinha da sua lista; seu histórico fica.",
+   "fr": "Ensuite elle quitte votre liste toute seule ; votre historique reste."
+  },
+  "Se queda en tu lista hasta que la borres.": {
+   "en": "It stays in your list until you delete it.",
+   "pt-BR": "Fica na sua lista até você apagar.",
+   "fr": "Elle reste dans votre liste jusqu'à ce que vous la supprimiez."
+  },
+  "Elige una fecha de hoy en adelante.": {
+   "en": "Choose a date from today onward.",
+   "pt-BR": "Escolha uma data de hoje em diante.",
+   "fr": "Choisissez une date à partir d'aujourd'hui."
+  },
+  "Último día hoy": {
+   "en": "Last day today",
+   "pt-BR": "Último dia hoje",
+   "fr": "Dernier jour aujourd'hui"
+  },
+  "Último día mañana": {
+   "en": "Last day tomorrow",
+   "pt-BR": "Último dia amanhã",
+   "fr": "Dernier jour demain"
+  },
+  "Le quedan": {
+   "en": "Days left:",
+   "pt-BR": "Restam",
+   "fr": "Il reste"
+  },
+  "Hasta el": {
+   "en": "Until",
+   "pt-BR": "Até",
+   "fr": "Jusqu'au"
+  },
+  "Terminó": {
+   "en": "Ended:",
+   "pt-BR": "Terminou",
+   "fr": "Terminée :"
+  },
+  "Terminaron": {
+   "en": "Ended:",
+   "pt-BR": "Terminaram",
+   "fr": "Terminées :"
+  },
+  "¿Cuánto tiempo la vas a usar?": {
+   "en": "How long will you use it?",
+   "pt-BR": "Por quanto tempo vai usar?",
+   "fr": "Combien de temps allez-vous l'utiliser ?"
+  },
+  "toca un día para ver qué hiciste": {
+   "en": "tap a day to see what you did",
+   "pt-BR": "toque em um dia para ver o que fez",
+   "fr": "touchez un jour pour voir ce que vous avez fait"
+  },
+  "Toca": {
+   "en": "Scheduled",
+   "pt-BR": "Previsto",
+   "fr": "Prévu"
+  },
+  "Toca hoy": {
+   "en": "Today's plan",
+   "pt-BR": "Hoje é",
+   "fr": "Prévu aujourd'hui"
+  },
+  "Tocaba": {
+   "en": "Was scheduled",
+   "pt-BR": "Estava previsto",
+   "fr": "Était prévu"
+  },
+  "solo esta semana": {
+   "en": "this week only",
+   "pt-BR": "só esta semana",
+   "fr": "cette semaine seulement"
+  },
+  "En tu plan": {
+   "en": "In your plan",
+   "pt-BR": "No seu plano",
+   "fr": "Dans votre plan"
+  },
+  "La cubriste": {
+   "en": "Covered with",
+   "pt-BR": "Você cobriu com",
+   "fr": "Remplacée par"
+  },
+  "Hiciste": {
+   "en": "You did",
+   "pt-BR": "Você fez",
+   "fr": "Vous avez fait"
+  },
+  "Sesión marcada como hecha.": {
+   "en": "Session marked as done.",
+   "pt-BR": "Sessão marcada como feita.",
+   "fr": "Séance marquée comme faite."
+  },
+  "No hay entrenamiento registrado este día.": {
+   "en": "No workout logged this day.",
+   "pt-BR": "Nenhum treino registrado neste dia.",
+   "fr": "Aucun entraînement enregistré ce jour-là."
+  },
+  "Registrar lo que hice": {
+   "en": "Log what I did",
+   "pt-BR": "Registrar o que fiz",
+   "fr": "Enregistrer ce que j'ai fait"
+  },
+  "Cambiar la rutina de este día": {
+   "en": "Change this day's routine",
+   "pt-BR": "Mudar a rotina deste dia",
+   "fr": "Changer la routine de ce jour"
+  },
+  "No encontré ese usuario. Pídele que lo revise en Más → Cuenta.": {
+   "en": "I couldn't find that username. Ask them to check it in More → Account.",
+   "pt-BR": "Não encontrei esse usuário. Peça para conferir em Mais → Conta.",
+   "fr": "Utilisateur introuvable. Demandez-lui de vérifier dans Plus → Compte."
+  },
+  "Esa cuenta ya se usó: quien la tiene puede cambiar su contraseña desde la app.": {
+   "en": "That account has already been used: its owner can change the password in the app.",
+   "pt-BR": "Essa conta já foi usada: quem a tem pode mudar a senha no app.",
+   "fr": "Ce compte a déjà été utilisé : son titulaire peut changer le mot de passe dans l'app."
+  },
+  "No ha entrado": {
+   "en": "Hasn't signed in",
+   "pt-BR": "Não entrou",
+   "fr": "Jamais connecté"
+  },
+  "Reenviar acceso": {
+   "en": "Resend access",
+   "pt-BR": "Reenviar acesso",
+   "fr": "Renvoyer l'accès"
+  },
+  "Acceso nuevo": {
+   "en": "New access",
+   "pt-BR": "Novo acesso",
+   "fr": "Nouvel accès"
+  },
+  "Generar contraseña nueva": {
+   "en": "Generate new password",
+   "pt-BR": "Gerar nova senha",
+   "fr": "Générer un nouveau mot de passe"
+  },
+  "Se le pone una contraseña nueva a la cuenta de": {
+   "en": "A new password will be set on the account of",
+   "pt-BR": "Uma nova senha será definida na conta de",
+   "fr": "Un nouveau mot de passe sera défini pour le compte de"
+  },
+  "y te doy el mensaje para mandársela. La anterior deja de servir.": {
+   "en": "and I'll give you the message to send. The old one stops working.",
+   "pt-BR": "e eu te dou a mensagem para enviar. A anterior deixa de funcionar.",
+   "fr": "et je vous donne le message à envoyer. L'ancien ne fonctionnera plus."
+  },
+  "Escribe su usuario de Rutinal. La invitación le aparece al abrir la app y la acepta con un toque: así no se crean dos cuentas.": {
+   "en": "Type their Rutinal username. The invitation shows up when they open the app and they accept with one tap, so no duplicate account is created.",
+   "pt-BR": "Escreva o usuário dela no Rutinal. O convite aparece ao abrir o app e ela aceita com um toque: assim não se criam duas contas.",
+   "fr": "Saisissez son nom d'utilisateur Rutinal. L'invitation apparaît à l'ouverture de l'app et s'accepte d'un geste : pas de compte en double."
+  },
+  "Su usuario": {
+   "en": "Their username",
+   "pt-BR": "Usuário",
+   "fr": "Son nom d'utilisateur"
+  },
+  "Lo ve en Más → Cuenta. No es su nombre ni su correo.": {
+   "en": "They can see it in More → Account. It's not their name or email.",
+   "pt-BR": "Ela vê em Mais → Conta. Não é o nome nem o e-mail.",
+   "fr": "Visible dans Plus → Compte. Ce n'est ni son nom ni son e-mail."
+  },
+  "No sé su usuario: darle un código": {
+   "en": "I don't know the username: give a code",
+   "pt-BR": "Não sei o usuário: dar um código",
+   "fr": "Je ne connais pas son identifiant : donner un code"
+  },
+  "Enviar invitación": {
+   "en": "Send invitation",
+   "pt-BR": "Enviar convite",
+   "fr": "Envoyer l'invitation"
+  },
+  "Ya es tu atleta": {
+   "en": "Already your athlete",
+   "pt-BR": "Já é seu atleta",
+   "fr": "Déjà votre athlète"
+  },
+  "ya es tu atleta con esos servicios. Búscalo en tu lista.": {
+   "en": "is already your athlete with those services. Find them in your list.",
+   "pt-BR": "já é seu atleta com esses serviços. Procure na sua lista.",
+   "fr": "est déjà votre athlète pour ces services. Cherchez dans votre liste."
+  },
+  "Te invité a Rutinal como tu especialista. Abre la app y toca «Aceptar y compartir».": {
+   "en": "I invited you on Rutinal as your specialist. Open the app and tap “Accept and share”.",
+   "pt-BR": "Convidei você no Rutinal como seu especialista. Abra o app e toque em «Aceitar e compartilhar».",
+   "fr": "Je vous ai invité sur Rutinal en tant que spécialiste. Ouvrez l'app et touchez « Accepter et partager »."
+  },
+  "Si no te aparece, ve a Más → Especialistas y atletas y escribe este código:": {
+   "en": "If it doesn't show up, go to More → Specialists and athletes and type this code:",
+   "pt-BR": "Se não aparecer, vá em Mais → Especialistas e atletas e escreva este código:",
+   "fr": "Si elle n'apparaît pas, allez dans Plus → Spécialistes et athlètes et saisissez ce code :"
+  },
+  "Invitación enviada": {
+   "en": "Invitation sent",
+   "pt-BR": "Convite enviado",
+   "fr": "Invitation envoyée"
+  },
+  "Invitación para": {
+   "en": "Invitation for",
+   "pt-BR": "Convite para",
+   "fr": "Invitation pour"
+  },
+  "Le aparece al abrir Rutinal. En cuanto acepte sale en tu lista y ya le puedes asignar rutinas.": {
+   "en": "It shows up when they open Rutinal. Once accepted they appear in your list and you can assign routines.",
+   "pt-BR": "Aparece ao abrir o Rutinal. Assim que aceitar, aparece na sua lista e você já pode atribuir rotinas.",
+   "fr": "Elle apparaît à l'ouverture de Rutinal. Dès acceptation, la personne figure dans votre liste."
+  },
+  "Avisarle por WhatsApp": {
+   "en": "Let them know on WhatsApp",
+   "pt-BR": "Avisar por WhatsApp",
+   "fr": "Prévenir sur WhatsApp"
+  },
+  "Si no le aparece, que escriba este código en Más → Especialistas y atletas:": {
+   "en": "If it doesn't show up, have them type this code in More → Specialists and athletes:",
+   "pt-BR": "Se não aparecer, peça para escrever este código em Mais → Especialistas e atletas:",
+   "fr": "Si elle n'apparaît pas, saisir ce code dans Plus → Spécialistes et athlètes :"
+  },
+  "Vence en 14 días.": {
+   "en": "Expires in 14 days.",
+   "pt-BR": "Vence em 14 dias.",
+   "fr": "Expire dans 14 jours."
+  },
+  "¿Esta persona ya usa Rutinal?": {
+   "en": "Does this person already use Rutinal?",
+   "pt-BR": "Essa pessoa já usa o Rutinal?",
+   "fr": "Cette personne utilise-t-elle déjà Rutinal ?"
+  },
+  "Es nueva: crearle su cuenta": {
+   "en": "New: create their account",
+   "pt-BR": "É nova: criar a conta",
+   "fr": "Nouvelle : créer son compte"
+  },
+  "Le das usuario y contraseña y queda como tu atleta de una vez": {
+   "en": "You give them a username and password and they're your athlete right away",
+   "pt-BR": "Você dá usuário e senha e já fica como seu atleta",
+   "fr": "Vous lui donnez identifiant et mot de passe ; c'est votre athlète tout de suite"
+  },
+  "La invitas con su usuario; acepta desde su app": {
+   "en": "Invite them by username; they accept in their app",
+   "pt-BR": "Convide pelo usuário; ela aceita no app",
+   "fr": "Invitez par identifiant ; acceptation dans son app"
+  },
+  "Si ya tiene cuenta, no le crees otra: lo que le asignes llegaría a una cuenta que no usa.": {
+   "en": "If they already have an account, don't create another: what you assign would go to an account they don't use.",
+   "pt-BR": "Se já tem conta, não crie outra: o que você atribuir iria para uma conta que ela não usa.",
+   "fr": "S'il a déjà un compte, n'en créez pas un autre : vos attributions iraient sur un compte inutilisé."
+  },
+  "Prefiero darle un código": {
+   "en": "I'd rather give a code",
+   "pt-BR": "Prefiro dar um código",
+   "fr": "Je préfère donner un code"
+  },
+  "Ya tiene cuenta: invitarla": {
+   "en": "Already has an account: invite",
+   "pt-BR": "Já tem conta: convidar",
+   "fr": "A déjà un compte : inviter"
+  },
+  "Lo verá al entrar con este usuario.": {
+   "en": "They'll see it when they sign in with this username.",
+   "pt-BR": "Vai ver ao entrar com este usuário.",
+   "fr": "Visible dès la connexion avec cet identifiant."
+  },
+  "Todavía no entra a su cuenta": {
+   "en": "Hasn't signed in to their account yet",
+   "pt-BR": "Ainda não entrou na conta",
+   "fr": "Ne s'est pas encore connecté"
+  },
+  "todavía no entra a esta cuenta": {
+   "en": "hasn't signed in to this account yet",
+   "pt-BR": "ainda não entrou nesta conta",
+   "fr": "ne s'est pas encore connecté à ce compte"
+  },
+  "Lo que le asignes aquí no lo verá hasta que entre con el usuario": {
+   "en": "What you assign here won't be seen until they sign in with the username",
+   "pt-BR": "O que você atribuir aqui não será visto até entrar com o usuário",
+   "fr": "Vos attributions ne seront visibles qu'après connexion avec l'identifiant"
+  },
+  "Si ya usa Rutinal con otra cuenta, invita esa.": {
+   "en": "If they already use Rutinal with another account, invite that one.",
+   "pt-BR": "Se já usa o Rutinal com outra conta, convide essa.",
+   "fr": "S'il utilise déjà Rutinal avec un autre compte, invitez celui-là."
+  },
+  "Usa otra cuenta": {
+   "en": "Uses another account",
+   "pt-BR": "Usa outra conta",
+   "fr": "Utilise un autre compte"
+  },
+  "te invita para acompañarte como": {
+   "en": "invites you, to support you as",
+   "pt-BR": "convida você para te acompanhar como",
+   "fr": "vous invite pour vous accompagner en tant que"
+  },
+  "Ojo:": {
+   "en": "Heads up:",
+   "pt-BR": "Atenção:",
+   "fr": "Attention :"
+  },
+  "todavía no entra a su cuenta y no lo verá hasta que entre.": {
+   "en": "hasn't signed in yet and won't see it until they do.",
+   "pt-BR": "ainda não entrou na conta e não verá até entrar.",
+   "fr": "ne s'est pas encore connecté et ne le verra pas avant."
+  },
+  "Poner rutina": {
+   "en": "Assign routine",
+   "pt-BR": "Passar rotina",
+   "fr": "Attribuer une routine"
+  },
+  "Poner rutina a un atleta": {
+   "en": "Assign a routine to an athlete",
+   "pt-BR": "Passar rotina a um atleta",
+   "fr": "Attribuer une routine à un athlète"
+  },
+  "Para quién": {
+   "en": "For whom",
+   "pt-BR": "Para quem",
+   "fr": "Pour qui"
+  },
+  "Qué rutina": {
+   "en": "Which routine",
+   "pt-BR": "Qual rotina",
+   "fr": "Quelle routine"
+  },
+  "Qué días": {
+   "en": "Which days",
+   "pt-BR": "Quais dias",
+   "fr": "Quels jours"
+  },
+  "Aún no tienes atletas a los que puedas ponerles rutinas.": {
+   "en": "You have no athletes you can assign routines to yet.",
+   "pt-BR": "Você ainda não tem atletas para passar rotinas.",
+   "fr": "Vous n'avez pas encore d'athlètes à qui attribuer des routines."
+  },
+  "¿A quién le pones la rutina?": {
+   "en": "Who is the routine for?",
+   "pt-BR": "Para quem é a rotina?",
+   "fr": "Pour qui est la routine ?"
+  },
+  "Tu propio atleta": {
+   "en": "Your own athlete",
+   "pt-BR": "Seu próprio atleta",
+   "fr": "Votre propre athlète"
+  },
+  "¿Qué rutina le pones a": {
+   "en": "Which routine for",
+   "pt-BR": "Qual rotina para",
+   "fr": "Quelle routine pour"
+  },
+  "El archivo que ya tienes": {
+   "en": "The file you already have",
+   "pt-BR": "O arquivo que você já tem",
+   "fr": "Le fichier que vous avez déjà"
+  },
+  "Crear nueva": {
+   "en": "Create new",
+   "pt-BR": "Criar nova",
+   "fr": "Créer"
+  },
+  "Listas para usar": {
+   "en": "Ready to use",
+   "pt-BR": "Prontas para usar",
+   "fr": "Prêtes à l'emploi"
+  },
+  "Tu biblioteca no tiene rutinas todavía. Importa un PDF o crea la primera aquí arriba.": {
+   "en": "Your library has no routines yet. Import a PDF or create the first one above.",
+   "pt-BR": "Sua biblioteca ainda não tem rotinas. Importe um PDF ou crie a primeira aqui em cima.",
+   "fr": "Votre bibliothèque n'a pas encore de routines. Importez un PDF ou créez la première ci-dessus."
+  },
+  "Semanas completas": {
+   "en": "Full weeks",
+   "pt-BR": "Semanas completas",
+   "fr": "Semaines complètes"
+  },
+  "Rutinas sueltas": {
+   "en": "Single routines",
+   "pt-BR": "Rotinas avulsas",
+   "fr": "Routines isolées"
+  },
+  "semana completa": {
+   "en": "full week",
+   "pt-BR": "semana completa",
+   "fr": "semaine complète"
+  },
+  "¿Qué día va cada rutina?": {
+   "en": "Which day for each routine?",
+   "pt-BR": "Qual dia para cada rotina?",
+   "fr": "Quel jour pour chaque routine ?"
+  },
+  "Quitar las rutinas que ya le habías puesto": {
+   "en": "Remove the routines you had already assigned",
+   "pt-BR": "Tirar as rotinas que você já tinha passado",
+   "fr": "Retirer les routines déjà attribuées"
+  },
+  "¿Qué días la hace?": {
+   "en": "Which days?",
+   "pt-BR": "Em quais dias?",
+   "fr": "Quels jours ?"
+  },
+  "Le aparece esos días en su semana. Si ese día ya tenía una rutina tuya, esta la reemplaza. Sin días, el atleta decide cuándo hacerla.": {
+   "en": "It shows on those days in their week. If that day already had one of your routines, this one replaces it. With no days, the athlete decides when.",
+   "pt-BR": "Aparece nesses dias na semana. Se o dia já tinha uma rotina sua, esta substitui. Sem dias, o atleta decide quando.",
+   "fr": "Elle apparaît ces jours-là. Si ce jour avait déjà une de vos routines, celle-ci la remplace. Sans jour, l'athlète décide."
+  },
+  "Poniendo…": {
+   "en": "Assigning…",
+   "pt-BR": "Passando…",
+   "fr": "Attribution…"
+  },
+  "Poner a": {
+   "en": "Assign to",
+   "pt-BR": "Passar para",
+   "fr": "Attribuer à"
+  },
+  "Te puse la rutina": {
+   "en": "I assigned you the routine",
+   "pt-BR": "Passei a rotina",
+   "fr": "Je vous ai attribué la routine"
+  },
+  "Todavía no entra a su cuenta: no la verá hasta que entre con el usuario": {
+   "en": "Hasn't signed in yet: they won't see it until they sign in with the username",
+   "pt-BR": "Ainda não entrou: não verá até entrar com o usuário",
+   "fr": "Pas encore connecté : invisible avant connexion avec l'identifiant"
+  },
+  "Ya está en tu modo Atleta": {
+   "en": "It's already in your Athlete mode",
+   "pt-BR": "Já está no seu modo Atleta",
+   "fr": "Déjà dans votre mode Athlète"
+  },
+  "La ve al abrir la app y le llegó un aviso al chat": {
+   "en": "They'll see it when they open the app, and got a chat notice",
+   "pt-BR": "Vê ao abrir o app e recebeu um aviso no chat",
+   "fr": "Visible à l'ouverture de l'app ; un message a été envoyé"
+  },
+  "Poner otra rutina": {
+   "en": "Assign another routine",
+   "pt-BR": "Passar outra rotina",
+   "fr": "Attribuer une autre routine"
+  },
+  "Ver su semana": {
+   "en": "See their week",
+   "pt-BR": "Ver a semana",
+   "fr": "Voir sa semaine"
+  },
+  "Cerrar": {
+   "en": "Close",
+   "pt-BR": "Fechar",
+   "fr": "Fermer"
+  },
+  "Asignar dieta, metas u otra plantilla": {
+   "en": "Assign diet, targets or another template",
+   "pt-BR": "Atribuir dieta, metas ou outro modelo",
+   "fr": "Attribuer régime, objectifs ou autre modèle"
+  },
+  "Asignar otra plantilla": {
+   "en": "Assign another template",
+   "pt-BR": "Atribuir outro modelo",
+   "fr": "Attribuer un autre modèle"
+  },
+  "Sentado casi todo el día": {
+   "en": "Sitting most of the day",
+   "pt-BR": "Sentado quase o dia todo",
+   "fr": "Assis presque toute la journée"
+  },
+  "Oficina, clases o manejar. Menos de 5 mil pasos": {
+   "en": "Office, classes or driving. Under 5,000 steps",
+   "pt-BR": "Escritório, aulas ou dirigir. Menos de 5 mil passos",
+   "fr": "Bureau, cours ou conduite. Moins de 5 000 pas"
+  },
+  "De pie o caminando parte del día": {
+   "en": "On your feet or walking part of the day",
+   "pt-BR": "Em pé ou caminhando parte do dia",
+   "fr": "Debout ou en marche une partie de la journée"
+  },
+  "Ventas, docencia, mandados. 5 a 8 mil pasos": {
+   "en": "Retail, teaching, errands. 5,000–8,000 steps",
+   "pt-BR": "Vendas, ensino, tarefas. 5 a 8 mil passos",
+   "fr": "Vente, enseignement, courses. 5 000 à 8 000 pas"
+  },
+  "Caminas mucho": {
+   "en": "You walk a lot",
+   "pt-BR": "Caminha muito",
+   "fr": "Vous marchez beaucoup"
+  },
+  "Mesero, enfermería, reparto a pie. 8 a 12 mil pasos": {
+   "en": "Waiting tables, nursing, delivery on foot. 8,000–12,000 steps",
+   "pt-BR": "Garçom, enfermagem, entregas a pé. 8 a 12 mil passos",
+   "fr": "Service, soins, livraison à pied. 8 000 à 12 000 pas"
+  },
+  "Trabajo físico pesado": {
+   "en": "Heavy physical work",
+   "pt-BR": "Trabalho físico pesado",
+   "fr": "Travail physique intense"
+  },
+  "Construcción, campo, carga. Más de 12 mil pasos": {
+   "en": "Construction, farm work, loading. Over 12,000 steps",
+   "pt-BR": "Construção, campo, carga. Mais de 12 mil passos",
+   "fr": "Chantier, agriculture, manutention. Plus de 12 000 pas"
+  },
+  "Sin ejercicio planeado": {
+   "en": "No planned exercise",
+   "pt-BR": "Sem exercício planejado",
+   "fr": "Pas d'exercice planifié"
+  },
+  "1 o 2 días": {
+   "en": "1 or 2 days",
+   "pt-BR": "1 ou 2 dias",
+   "fr": "1 ou 2 jours"
+  },
+  "3 o 4 días": {
+   "en": "3 or 4 days",
+   "pt-BR": "3 ou 4 dias",
+   "fr": "3 ou 4 jours"
+  },
+  "5 o 6 días": {
+   "en": "5 or 6 days",
+   "pt-BR": "5 ou 6 dias",
+   "fr": "5 ou 6 jours"
+  },
+  "Por semana, sesiones de 45 a 75 min": {
+   "en": "Per week, 45–75 min sessions",
+   "pt-BR": "Por semana, sessões de 45 a 75 min",
+   "fr": "Par semaine, séances de 45 à 75 min"
+  },
+  "Todos los días o doble sesión": {
+   "en": "Every day or two-a-days",
+   "pt-BR": "Todos os dias ou sessão dupla",
+   "fr": "Tous les jours ou biquotidien"
+  },
+  "Deportista de alto volumen": {
+   "en": "High-volume athlete",
+   "pt-BR": "Atleta de alto volume",
+   "fr": "Sportif à gros volume"
+  },
+  "Suave": {
+   "en": "Gentle",
+   "pt-BR": "Suave",
+   "fr": "Doux"
+  },
+  "Déficit 10%. Más fácil de sostener": {
+   "en": "10% deficit. Easier to sustain",
+   "pt-BR": "Déficit de 10%. Mais fácil de manter",
+   "fr": "Déficit de 10 %. Plus facile à tenir"
+  },
+  "Déficit 20%. El recomendado": {
+   "en": "20% deficit. Recommended",
+   "pt-BR": "Déficit de 20%. O recomendado",
+   "fr": "Déficit de 20 %. Recommandé"
+  },
+  "Déficit 25%. Por pocas semanas": {
+   "en": "25% deficit. For a few weeks only",
+   "pt-BR": "Déficit de 25%. Por poucas semanas",
+   "fr": "Déficit de 25 %. Quelques semaines seulement"
+  },
+  "Déficit de calorías con proteína alta": {
+   "en": "Calorie deficit with high protein",
+   "pt-BR": "Déficit calórico com proteína alta",
+   "fr": "Déficit calorique, protéines élevées"
+  },
+  "Comes lo que gastas": {
+   "en": "You eat what you burn",
+   "pt-BR": "Você come o que gasta",
+   "fr": "Vous mangez ce que vous dépensez"
+  },
+  "Superávit pequeño, casi sin grasa": {
+   "en": "Small surplus, almost no fat gain",
+   "pt-BR": "Superávit pequeno, quase sem gordura",
+   "fr": "Petit surplus, presque sans gras"
+  },
+  "Superávit mayor; sube también algo de grasa": {
+   "en": "Bigger surplus; some fat gain too",
+   "pt-BR": "Superávit maior; sobe também um pouco de gordura",
+   "fr": "Surplus plus grand ; un peu de gras aussi"
+  },
+  "Peso estable": {
+   "en": "Stable weight",
+   "pt-BR": "Peso estável",
+   "fr": "Poids stable"
+  },
+  "Bajarías": {
+   "en": "You'd lose",
+   "pt-BR": "Você perderia",
+   "fr": "Vous perdriez"
+  },
+  "Subirías": {
+   "en": "You'd gain",
+   "pt-BR": "Você ganharia",
+   "fr": "Vous prendriez"
+  },
+  "En reposo": {
+   "en": "At rest",
+   "pt-BR": "Em repouso",
+   "fr": "Au repos"
+  },
+  "Gasto diario": {
+   "en": "Daily burn",
+   "pt-BR": "Gasto diário",
+   "fr": "Dépense quotidienne"
+  },
+  "con tus registros": {
+   "en": "from your logs",
+   "pt-BR": "com seus registros",
+   "fr": "d'après vos données"
+  },
+  "Afinamos el cálculo": {
+   "en": "We refined the calculation",
+   "pt-BR": "Ajustamos o cálculo",
+   "fr": "Calcul affiné"
+  },
+  "Usar el cálculo nuevo": {
+   "en": "Use the new calculation",
+   "pt-BR": "Usar o cálculo novo",
+   "fr": "Utiliser le nouveau calcul"
+  },
+  "Revisa abajo «Tu día» y «Entrenas» para que quede exacto.": {
+   "en": "Check “Your day” and “Training” below to make it exact.",
+   "pt-BR": "Confira abaixo «Seu dia» e «Treina» para ficar exato.",
+   "fr": "Vérifiez « Votre journée » et « Entraînement » ci-dessous."
+  },
+  "Tu gasto según tus registros": {
+   "en": "Your burn according to your logs",
+   "pt-BR": "Seu gasto segundo seus registros",
+   "fr": "Votre dépense d'après vos données"
+  },
+  "Usar mi gasto real": {
+   "en": "Use my real burn",
+   "pt-BR": "Usar meu gasto real",
+   "fr": "Utiliser ma dépense réelle"
+  },
+  "Volver a la fórmula": {
+   "en": "Back to the formula",
+   "pt-BR": "Voltar à fórmula",
+   "fr": "Revenir à la formule"
+  },
+  "Lo calculé con tus registros de comida y peso.": {
+   "en": "Calculated from your food and weight logs.",
+   "pt-BR": "Calculei com seus registros de comida e peso.",
+   "fr": "Calculé d'après vos repas et votre poids."
+  },
+  "(sin contar el ejercicio)": {
+   "en": "(not counting exercise)",
+   "pt-BR": "(sem contar o exercício)",
+   "fr": "(hors exercice)"
+  },
+  "Entrenas": {
+   "en": "Training",
+   "pt-BR": "Treina",
+   "fr": "Entraînement"
+  },
+  "Ritmo para bajar": {
+   "en": "Pace",
+   "pt-BR": "Ritmo para perder",
+   "fr": "Rythme"
+  },
+  "Tus pasos de los últimos días:": {
+   "en": "Your steps in recent days:",
+   "pt-BR": "Seus passos dos últimos dias:",
+   "fr": "Vos pas ces derniers jours :"
+  },
+  "en promedio": {
+   "en": "on average",
+   "pt-BR": "em média",
+   "fr": "en moyenne"
+  },
+  "¿Cómo es tu día?": {
+   "en": "What's your day like?",
+   "pt-BR": "Como é o seu dia?",
+   "fr": "Comment est votre journée ?"
+  },
+  "Sin contar el ejercicio: tu trabajo o escuela y lo que caminas. Es lo que más mueve tus calorías.": {
+   "en": "Not counting exercise: your job or school and how much you walk. It's what moves your calories the most.",
+   "pt-BR": "Sem contar o exercício: seu trabalho ou escola e o quanto caminha. É o que mais mexe nas calorias.",
+   "fr": "Hors exercice : votre travail ou vos études et vos déplacements à pied. C'est ce qui pèse le plus."
+  },
+  "¿Cuántos días entrenas?": {
+   "en": "How many days do you train?",
+   "pt-BR": "Quantos dias você treina?",
+   "fr": "Combien de jours vous entraînez-vous ?"
+  },
+  "Pesas, deporte o cardio planeado, en una semana normal. Si dudas entre dos, elige la menor.": {
+   "en": "Weights, sport or planned cardio in a normal week. If unsure between two, pick the lower.",
+   "pt-BR": "Musculação, esporte ou cardio planejado, em uma semana normal. Na dúvida entre duas, escolha a menor.",
+   "fr": "Musculation, sport ou cardio planifié, sur une semaine normale. Entre deux, choisissez la plus basse."
+  },
+  "¿Qué tan rápido quieres bajar?": {
+   "en": "How fast do you want to lose?",
+   "pt-BR": "Com que rapidez quer perder?",
+   "fr": "À quel rythme voulez-vous perdre ?"
+  },
+  "Más rápido no siempre es mejor: con un déficit grande se pierde más músculo y cuesta sostenerlo.": {
+   "en": "Faster isn't always better: a big deficit costs more muscle and is hard to sustain.",
+   "pt-BR": "Mais rápido nem sempre é melhor: com déficit grande perde-se mais músculo e é difícil manter.",
+   "fr": "Plus vite n'est pas toujours mieux : un gros déficit coûte du muscle et tient mal."
+  },
+  "Según tus pasos de los últimos días": {
+   "en": "Based on your recent steps",
+   "pt-BR": "Segundo seus passos dos últimos dias",
+   "fr": "D'après vos pas récents"
+  },
+  "te marqué la opción que te toca.": {
+   "en": "I preselected the matching option.",
+   "pt-BR": "marquei a opção que te corresponde.",
+   "fr": "j'ai présélectionné l'option correspondante."
+  },
+  "Listo: tu meta usa el cálculo nuevo": {
+   "en": "Done: your target uses the new calculation",
+   "pt-BR": "Pronto: sua meta usa o cálculo novo",
+   "fr": "C'est fait : votre objectif utilise le nouveau calcul"
+  },
+  "Culturismo": {
+   "en": "Bodybuilding",
+   "pt-BR": "Fisiculturismo",
+   "fr": "Culturisme"
+  },
+  "Especialización": {
+   "en": "Specialization",
+   "pt-BR": "Especialização",
+   "fr": "Spécialisation"
+  },
+  "Sin equipo": {
+   "en": "No equipment",
+   "pt-BR": "Sem equipamento",
+   "fr": "Sans matériel"
+  },
+  "Solo Smith": {
+   "en": "Smith only",
+   "pt-BR": "Só Smith",
+   "fr": "Smith seul"
+  },
+  "Solo barra": {
+   "en": "Barbell only",
+   "pt-BR": "Só barra",
+   "fr": "Barre seule"
+  },
+  "Gym en casa": {
+   "en": "Home gym",
+   "pt-BR": "Academia em casa",
+   "fr": "Salle à domicile"
+  },
+  "Kettlebells": {
+   "en": "Kettlebells",
+   "pt-BR": "Kettlebells",
+   "fr": "Kettlebells"
+  },
+  "Máquinas": {
+   "en": "Machines",
+   "pt-BR": "Máquinas",
+   "fr": "Machines"
+  },
+  "Poleas": {
+   "en": "Cables",
+   "pt-BR": "Polias",
+   "fr": "Poulies"
+  },
+  "Solo máquina Smith": {
+   "en": "Smith machine only",
+   "pt-BR": "Só máquina Smith",
+   "fr": "Machine Smith uniquement"
+  },
+  "Solo barra y discos": {
+   "en": "Barbell and plates only",
+   "pt-BR": "Só barra e anilhas",
+   "fr": "Barre et disques uniquement"
+  },
+  "Gimnasio en casa: barra, mancuernas y dominadas": {
+   "en": "Home gym: barbell, dumbbells and pull-up bar",
+   "pt-BR": "Academia em casa: barra, halteres e barra fixa",
+   "fr": "Salle à domicile : barre, haltères et barre de traction"
+  },
+  "Solo kettlebells": {
+   "en": "Kettlebells only",
+   "pt-BR": "Só kettlebells",
+   "fr": "Kettlebells uniquement"
+  },
+  "Solo bandas elásticas": {
+   "en": "Resistance bands only",
+   "pt-BR": "Só elásticos",
+   "fr": "Élastiques uniquement"
+  },
+  "Solo máquinas y poleas": {
+   "en": "Machines and cables only",
+   "pt-BR": "Só máquinas e polias",
+   "fr": "Machines et poulies uniquement"
+  },
+  "Solo poleas": {
+   "en": "Cables only",
+   "pt-BR": "Só polias",
+   "fr": "Poulies uniquement"
+  },
+  "rutinas listas. Elige con qué equipo cuentas y el tipo de entrenamiento; quedan en tus plantillas para asignarlas y puedes editar todo.": {
+   "en": "ready-made routines. Choose the equipment you have and the type of training; they go to your templates to assign, and you can edit everything.",
+   "pt-BR": "rotinas prontas. Escolha o equipamento que tem e o tipo de treino; ficam nos seus modelos para atribuir e você pode editar tudo.",
+   "fr": "routines prêtes. Choisissez votre matériel et le type d'entraînement ; elles vont dans vos modèles et tout est modifiable."
+  },
+  "rutinas listas. Elige con qué equipo cuentas y el tipo de entrenamiento; quedan en Mis rutinas, programadas en tu semana y puedes editar todo.": {
+   "en": "ready-made routines. Choose the equipment you have and the type of training; they go to My routines, scheduled in your week, and you can edit everything.",
+   "pt-BR": "rotinas prontas. Escolha o equipamento que tem e o tipo de treino; ficam em Minhas rotinas, programadas na sua semana, e você pode editar tudo.",
+   "fr": "routines prêtes. Choisissez votre matériel et le type d'entraînement ; elles vont dans Mes routines, planifiées dans votre semaine, et tout est modifiable."
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

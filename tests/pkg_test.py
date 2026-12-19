@@ -70,7 +70,7 @@ with sync_playwright() as p:
     pg.evaluate("(()=>{const l=spClients(_sp.links).find(x=>x.username==='lau'); _sp.tab='plan'; spOpenClient(l,true);})()"); pg.wait_for_timeout(1800)
     r = pg.evaluate("[...document.querySelectorAll('.spf-days .spf-dw')].map(b=>b.querySelector('.spf-dw-b b').textContent)")
     check('ficha: lun A, mié Pierna A, vie A', r[0] == 'Full body · A' and r[2] == 'Torso/Pierna · Pierna A' and r[4] == 'Full body · A' and r[3] == 'Descanso', r)
-    check('ficha: botón «Asignar un grupo»', pg.inner_text('#sp-week-pkg') == 'Asignar un grupo')
+    check('ficha: botón «Poner rutina»', pg.inner_text('#sp-put') == 'Poner rutina' and pg.locator('#sp-week-pkg').count() == 0)
     # Editar: renombrar y mover días cambia las mismas plantillas
     pg.click('nav button[data-tab="sp-templates"]'); pg.wait_for_timeout(1200)
     pg.click('[data-pkg-edit="Semana fuerza"]'); pg.wait_for_timeout(500)

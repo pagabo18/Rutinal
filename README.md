@@ -216,6 +216,33 @@ Un grupo junta varias rutinas con sus días para no buscarlas una por una. Antes
 
 Pruebas: `tests/grp_test.py` (atleta) y `tests/pkg_test.py` (especialista).
 
+### Repertorio de rutinas por equipo (dic 2026)
+El catálogo de plantillas (pro.js) pasa de 37 a 63 divisiones y de 4 a 11 equipos: **612 rutinas** contando cada división con cada equipo que la puede armar, más «Otra variante» y el cambio de ejercicio (⇄) en la vista previa.
+- **Equipo** (`RX_EQUIP`): gimnasio, mancuernas, calistenia, sin equipo y los nuevos solo Smith, solo barra, gimnasio en casa (barra + mancuernas + dominadas), kettlebells, bandas, máquinas y poleas. Cada ejercicio lleva letras de equipo (`G D B K P R S T C M`) y puede tener varias; `rxOptions` ordena primero lo propio del equipo.
+- **Ejercicios**: `RX_TAG_ADD` da letras nuevas a los que ya estaban; `RX_EX_ADD` y `RX_EX_ADD2` suman ~230 opciones (trapecio, aductores y antebrazo como patrones nuevos).
+- **Divisiones nuevas**: culturismo (pecho-bíceps / espalda-tríceps / pierna-hombro, pecho-tríceps / espalda-bíceps, pierna dividida, un grupo por día), alta frecuencia (cuerpo completo 4 y 5 días), torso/pierna 5 y 6, empuje/tracción, potencia + hipertrofia, especialización (brazos, hombro, pecho, espalda, pierna), fuerza por levantamiento y powerbuilding, definición 5 y 6 días.
+- **Solo se ofrece lo que se puede armar** (`rxFeasible`): cada día junta al menos 4 ejercicios distintos, con un básico, y la mayoría del equipo elegido. El navegador muestra el equipo como chips con su conteo.
+
+Prueba: `tests/rxcat_test.py`.
+
+### Calorías y macros: método 2 (dic 2026)
+Auditoría del cálculo: el reposo (Mifflin-St Jeor / Katch-McArdle) estaba bien; lo que inflaba la meta era el factor de actividad de una sola pregunta («Alto» 1.725, «Atleta» 1.9), el superávit de 20% y la proteína por kilo de peso total en personas con mucha grasa. El déficit de 15% además quedaba corto.
+- **Factor de actividad** (`nutriPal`): `NUTRI_NEAT` (tu día sin ejercicio: 1.35 / 1.45 / 1.60 / 1.75) + `NUTRI_TRAIN` (0 / +0.04 / +0.09 / +0.14 / +0.19). Si hay pasos de los últimos 14 días, la entrevista marca sola «Tu día» (`nutriStepsNeat`).
+- **Calorías**: bajar 10 / 20 / 25% según `cutPace` (`NUTRI_PACE`), ganar +8% o +15% (`NUTRI_V2`). Piso al bajar: 1200 (mujeres) / 1500 (hombres) (`nutriKcalFloor`). El resumen dice el cambio de peso esperado por semana (`weekKg`).
+- **Proteína y grasa** por kilo de un peso de referencia (`nutriRefWeight`: masa magra si hay % de grasa; peso ajustado con IMC > 27.5). Proteína 2.0 / 1.6 / 1.8 / 1.6 g/kg (máx. 40% de las kcal); grasa 0.8–1.0 g/kg dentro de 20–35% de las kcal; el resto, carbohidratos. Los repartos elegidos a mano se respetan.
+- **Perfiles viejos** (sin `v: 2`) siguen con el cálculo anterior hasta que el usuario acepta «Usar el cálculo nuevo» (muestra antes y después), toca «Tu día»/«Entrenas»/«Ritmo» o rehace la entrevista.
+- **Gasto real** (`nutriRealTdee`): con 21 días, ≥ 14 de comida completa y peso al inicio y al final, estima el gasto como lo comido menos el cambio de peso (7,700 kcal/kg), acotado a ±25% de la fórmula. Se ofrece como sugerencia (`tdeeReal`).
+
+Prueba: `tests/nutri2_test.py`.
+
+### Duración de las rutinas, vista del día y entrega (dic 2026)
+- **Duración**: `routine.until` (último día). Se elige al importar un PDF, al agregar una plantilla y en el editor (`gymDurHtml`): Permanente, 1/2/4/8 semanas o una fecha. Al pasar ese día `gymExpire` la quita de la lista, la semana y los grupos (con registros queda archivada para el historial).
+- **Tocar un día** de la semana abre lo que pasó ese día (`openGymDay`): estado, rutina, series con peso, volumen y tiempo. Cambiar la rutina es un botón dentro (`gymDayChange`).
+- **Entrega al atleta** (`supabase/rutinal_delivery.sql`, función `athletes`): «Agregar atleta» pregunta si ya usa Rutinal; si ya tiene cuenta se invita por usuario (`rutinal_invite_user`) y le aparece sola al abrir la app. Una cuenta creada por el especialista que nadie ha abierto se marca «No ha entrado» (`seen` en `rutinal_my_links`), con aviso en la ficha y al asignar, y «Reenviar acceso» (acción `reset`, solo si la cuenta no se ha usado).
+- **«Poner rutina»** (`spAssignRoutine`, pro.js): camino único del especialista en tres pasos (para quién · qué rutina · qué días), desde Inicio, Atletas y la ficha. Sirve para una rutina suelta o una semana completa; importar PDF, crear o elegir prehecha siguen en el mismo camino (`_arAfter`).
+
+Pruebas: `tests/dur_test.py`, `tests/deliver_test.py`, `tests/put_test.py`.
+
 ### Semana: plan fijo, cambios de esta semana y lo que se hizo (dic 2026)
 - **Plan:** `gym_schedule` (rutina por día de la semana). Solo cambia con «Cambiar el plan», el editor de la rutina o un grupo.
 - **Cambios de una fecha:** `gym_week[fecha] = { rid }` (solo esa semana; `rid: null` = descanso) y `{ cov, by }` (la rutina de ese día se cubrió el día `cov` con la rutina `by`). Se respalda con la cuenta y guarda 60 días. `gymPlanId(fecha)` da la rutina que toca; la usan la tarjeta de hoy, Inicio y las faltas.

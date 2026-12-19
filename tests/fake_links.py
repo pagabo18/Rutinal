@@ -152,11 +152,16 @@ class SB(FakeSB):
             if base.endswith('my_slots'): s.J(route,{'used':act,'pending':pen,'limit':lim,'unlimited':s.users[me]['admin']}); return True
             if base.endswith('reserved_invite'):
                 l=next((l for l in reversed(s.links) if l['client']==myid and l['status']=='pending' and l['code']),None); s.J(route,l['code'] if l else None); return True
-            un=body['username']
             if not s.users[me]['specs']: s.J(route,{'ok':False,'error':'forbidden'}); return True
+            if body.get('action')=='reset':
+                c=next((v for v in s.users.values() if v['id']==body.get('client_id')),None)
+                if not c or c.get('created_by')!=myid: s.J(route,{'ok':False,'error':'forbidden'}); return True
+                if c.get('seen'): s.J(route,{'ok':False,'error':'in_use'}); return True
+                c['pass']=body['password']; s.J(route,{'ok':True,'username':next(k for k,v in s.users.items() if v is c)}); return True
+            un=body['username']
             if not s.users[me]['admin'] and act+pen>=lim: s.J(route,{'ok':False,'error':'athlete_limit'}); return True
             if un in s.users: s.J(route,{'ok':False,'error':'taken'}); return True
-            s.add(un,body['password'],name=body.get('display_name') or None)
+            s.add(un,body['password'],name=body.get('display_name') or None); s.users[un]['created_by']=myid
             # La cuenta creada por el especialista queda vinculada de una vez (como la función real)
             for r in body['roles']: s.links.append({'id':'l%d'%len(s.links),'spec':myid,'client':s.users[un]['id'],'role':r,'status':'active','code':None,'accepted_at':'2026-12-01T12:00:00Z','created_at':'2026-12-01T12:00:00Z'})
             s.J(route,{'ok':True,'username':un,'id':s.users[un]['id'],'roles':body['roles']}); return True
@@ -171,11 +176,23 @@ class SB(FakeSB):
             code=''.join(random.choice('ABCDEFGHJKMNPQRSTUVWXYZ23456789') for _ in range(8))
             for r in roles: s.links.append({'id':'l%d'%len(s.links),'spec':myid,'client':None,'role':r,'status':'pending','code':code})
             return J({'ok':True,'code':code,'roles':roles})
+        if fn=='rutinal_invite_user':
+            roles=body['p_roles']
+            if not roles or any(r not in s.users[me]['specs'] for r in roles): return J({'ok':False,'error':'forbidden'})
+            c=s.users.get((body.get('p_username') or '').strip().lower())
+            if not c: return J({'ok':False,'error':'no_user'})
+            if c['id']==myid: return J({'ok':False,'error':'own_code'})
+            s.links[:]=[l for l in s.links if not (l['spec']==myid and l['client']==c['id'] and l['status']=='pending')]
+            new=[r for r in roles if not any(l['spec']==myid and l['client']==c['id'] and l['role']==r and l['status']=='active' for l in s.links)]
+            if not new: return J({'ok':True,'already':True,'name':s.name(c['id'])})
+            code=''.join(random.choice('ABCDEFGHJKMNPQRSTUVWXYZ23456789') for _ in range(8))
+            for r in new: s.links.append({'id':'l%d'%len(s.links),'spec':myid,'client':c['id'],'role':r,'status':'pending','code':code})
+            return J({'ok':True,'already':False,'code':code,'name':s.name(c['id']),'roles':roles})
         if fn in('rutinal_invite_preview','rutinal_invite_accept'):
             ls=[l for l in s.links if l['code']==body['p_code'].strip().upper() and l['status']=='pending']
             if not ls: return J({'ok':False,'error':'bad_code'})
             if ls[0]['spec']==myid: return J({'ok':False,'error':'own_code'})
-            if fn=='rutinal_invite_preview': return J({'ok':True,'role':ls[0]['role'],'roles':[l['role'] for l in ls],'specialist':s.name(ls[0]['spec']),'username':next((k for k,v in s.users.items() if v['id']==ls[0]['spec']),None),'keys':sorted(set(k for l in ls for k in ROLE_KEYS[l['role']]))})
+            if fn=='rutinal_invite_preview': return J({'ok':True,'role':ls[0]['role'],'roles':[l['role'] for l in ls],'specialist':s.name(ls[0]['spec']),'username':next((k for k,v in s.users.items() if v['id']==ls[0]['spec']),None),'creator':s.users[me].get('created_by')==ls[0]['spec'],'keys':sorted(set(k for l in ls for k in ROLE_KEYS[l['role']]))})
             sp_=ls[0]['spec']; spn=next(k for k,v in s.users.items() if v['id']==sp_)
             if not s.users[spn]['admin'] and not any(x['status']=='active' and x['spec']==sp_ and x['client']==myid for x in s.links) and len(set(l['client'] for l in s.links if l['spec']==sp_ and l['status']=='active'))>=s.__dict__.setdefault('limits',{}).get(spn,5): s.J(route,{'code':'P0001','message':'athlete_limit'},400); return True
             for l in ls:
@@ -209,6 +226,8 @@ class SB(FakeSB):
                 d=[(k,v) for k,v in s.docs.items() if k[0]==l['client'] and k[1] in ROLE_KEYS[l['role']]]
                 o={'id':l['id'],'role':l['role'],'status':l['status'],'code':l['code'],'client_id':l['client'],'name':s.name(l['client']) if l['client'] else None,'username':next((k for k,v in s.users.items() if v['id']==l['client']),None),
                    'last_activity':'2026-11-19T10:00:00+00:00' if d else None,'meals7':None,'workouts7':None,'pain7':None,'own_routines':bool(l.get('own'))}
+                cu=next((v for v in s.users.values() if v['id']==l['client']),None)
+                if cu: o['created_by_me']=cu.get('created_by')==myid; o['seen']=bool(cu.get('seen'))
                 if l['role']=='nutriologo': o['meals7']=sum(1 for k,v in d if k[1]=='meal_log' and v['value'])
                 else:
                     g=[v['value'] for k,v in d if k[1]=='gym_logs' and v['value']]; o['workouts7']=sum(1 for x in g if x.get('done')); ps=[x['feel']['pain'] for x in g if x.get('feel') and isinstance(x['feel'].get('pain'),(int,float))]; o['pain7']=max(ps) if ps else None

@@ -28,6 +28,7 @@ class FakeSB:
         if qs.get('grant_type')==['password']:
             un=body['email'].split('@')[0]; U=s.users.get(un)
             if not U or U['pass']!=body['password']: return J({'error_code':'invalid_credentials'},400)
+            U['seen']=True
             if not U['active']: return J({'error_code':'user_banned'},400)
             U['last']='2026-11-22T05:30:00Z'; return J(s.mint(un))
         if qs.get('grant_type')==['refresh_token']:

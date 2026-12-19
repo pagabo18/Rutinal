@@ -2906,6 +2906,59 @@
   .pkg-week i { font-style: normal; font-size: 10px; font-weight: 700; opacity: .75; }
   .pkg-week b { font-size: 10px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pkg-week span:not(.on) b { color: var(--text-3); font-weight: 500; }
+  /* Plantillas de rutina: filas de equipo y tipo */
+  .pl-chips.rp-eqs { flex-wrap: wrap; overflow: visible; margin-right: 0; padding-right: 0; }
+  .rp-h { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); margin: 6px 0 6px; }
+  /* Nutrición: opciones con descripción, ritmo esperado y avisos del cálculo */
+  .nutri-opts { display: grid; gap: 6px; margin-top: 6px; }
+  .nutri-opt { display: flex; flex-direction: column; gap: 1px; text-align: left; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+  .nutri-opt b { font-size: 14px; font-weight: 600; } .nutri-opt span { font-size: 12px; color: var(--text-3); }
+  .nutri-opt.selected { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+  .nutri-steps { font-size: 12px; color: var(--text-3); margin-top: 6px; } .nutri-steps b { color: var(--text-2); }
+  .nutri-sum-week { font-size: 13px; color: var(--text-2); margin-top: 6px; } .nutri-sum-week b { color: var(--text); }
+  .nutri-note { font-size: 12px; color: var(--dsub-t); margin-top: 8px; }
+  .nutri-upd { margin: 12px 0; padding: 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-2); }
+  .nutri-upd > b { display: block; font-size: 15px; } .nutri-upd p { font-size: 13px; line-height: 1.5; color: var(--text-2); margin: 6px 0 10px; }
+  .nutri-upd button { width: 100%; margin: 0; } .nutri-upd-n { font-size: 11px; color: var(--text-3); margin-top: 6px; text-align: center; }
+  /* «Poner rutina»: pasos, lista de atletas y opciones */
+  .sp-put, .spf-put { width: 100%; margin: 0 0 12px; }
+  .ar-steps { display: flex; gap: 6px; list-style: none; margin: 0 0 14px; padding: 0; }
+  .ar-steps li { flex: 1; display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 8px; border-radius: 10px; background: var(--surface-2); font-size: 12px; font-weight: 600; color: var(--text-3); min-width: 0; }
+  .ar-steps li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ar-steps i { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; background: var(--border); color: var(--text-2); }
+  .ar-steps li.on { background: var(--text); color: var(--bg); } .ar-steps li.on i { background: var(--bg); color: var(--text); }
+  .ar-steps li.done { color: var(--text); cursor: pointer; } .ar-steps li.done i { background: var(--dok-bg); color: var(--dok-t); border: 1px solid var(--dok-bd); }
+  .ar-q { font-size: 17px; font-weight: 700; margin: 0 0 10px; line-height: 1.3; }
+  .ar-list { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+  .ar-ath { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px; border-bottom: 1px solid var(--border); cursor: pointer; } .ar-ath:last-child { border-bottom: 0; } .ar-ath[hidden] { display: none; }
+  .ar-ath input { flex: none; width: 20px; height: 20px; accent-color: var(--text); } .ar-ath .sp-av { flex: none; }
+  .ar-ath-b { min-width: 0; } .ar-ath-b b { display: block; font-size: 15px; font-weight: 600; } .ar-ath-b small { display: block; font-size: 12px; color: var(--text-3); margin-top: 1px; line-height: 1.35; } .ar-ath-b small.warn { color: var(--dsub-t); }
+  .ar-res { cursor: default; }
+  .ar-new { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+  .ar-new button { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; text-align: left; min-height: 60px; padding: 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+  .ar-new b { font-size: 13px; font-weight: 700; } .ar-new small { font-size: 11px; color: var(--text-3); line-height: 1.25; }
+  .ar-go { width: 100%; margin: 18px 0 0; }
+  .ar-it { width: 100%; } #ar-lib .lk-h { margin-top: 14px; }
+  .ar-sum { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); margin: 0 0 16px; }
+  .ar-sum-b { flex: 1; min-width: 0; } .ar-sum-b b { display: block; font-size: 15px; } .ar-sum-b small { display: block; font-size: 12px; color: var(--text-3); margin-top: 2px; }
+  /* Atleta que no ha entrado a la cuenta que se le creó */
+  .sp-unseen { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--dsub-bg); border: 1px solid var(--dsub-bd); color: var(--dsub-t); vertical-align: middle; margin-left: 4px; }
+  .sp-unseen-box { margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; background: var(--dsub-bg); border: 1px solid var(--dsub-bd); font-size: 14px; }
+  .sp-unseen-box > b { display: block; color: var(--dsub-t); } .sp-unseen-box p { margin: 4px 0 10px; color: var(--text-2); font-size: 13px; line-height: 1.45; }
+  .sp-unseen-b { display: flex; gap: 8px; } .sp-unseen-b button { flex: 1; width: auto; margin: 0; padding: 9px 10px; font-size: 13px; }
+  /* Hoja de un día de la semana */
+  .gd-st { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1.5px solid; margin-bottom: 10px; }
+  .gd-st.st-ok { background: var(--dok-bg); border-color: var(--dok-bd); color: var(--dok-t); } .gd-st.st-sub { background: var(--dsub-bg); border-color: var(--dsub-bd); color: var(--dsub-t); }
+  .gd-st.st-miss { background: var(--dmiss-bg); border-color: var(--dmiss-bd); color: var(--dmiss-t); } .gd-st.st-today { background: var(--dtod-bg); border-color: var(--dtod-bd); color: var(--dtod-t); }
+  .gd-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; } .gd-row span { color: var(--text-3); flex: none; } .gd-row b { text-align: right; min-width: 0; }
+  .gd-note { font-weight: 500; color: var(--text-3); font-size: 12px; }
+  .gd-sum { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 6px; font-size: 13px; color: var(--text-2); } .gd-sum b { color: var(--text); font-size: 16px; }
+  .gd-ex { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; } .gd-ex span { font-size: 13px; color: var(--text-2); }
+  .gd .lk-d { margin: 10px 0 0; }
+  .gd-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; } .gd-btns button { width: 100%; margin: 0; }
+  /* Duración de las rutinas */
+  .gym-dur { display: flex; gap: 8px; } .gym-dur .field-input { flex: 1; min-width: 0; } .gym-dur input[hidden] { display: none; }
+  .gym-until { color: var(--text-2); } .gym-until.soon { color: var(--dsub-t); font-weight: 600; }
   /* Filtros de rutinas: tipo, variante, etapa y músculo */
   .gym-filt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; }
   .gym-fsel { display: inline-flex; align-items: center; min-height: 40px; max-width: 100%; padding: 0 2px 0 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 13px; color: var(--text-3); cursor: pointer; }
@@ -8533,11 +8586,85 @@ const ACTIVITY_LEVELS = [
   { id: 'high',        label: 'Alto',            factor: 1.725, desc: 'Ejercicio duro 6–7 d/sem' },
   { id: 'athlete',     label: 'Atleta',          factor: 1.90,  desc: 'Ejercicio + trabajo físico' },
 ];
+// Método 2 (dic 2026): la actividad se pregunta en dos partes, porque «moderado» o «alto» se sobreestiman fácil.
+// Factor de actividad = movimiento del día (sin contar ejercicio) + lo que suma el entrenamiento.
+// Bases: Westerterp 2013 y FAO/OMS/UNU 2001 (vida sedentaria 1.40–1.69; con trabajo de escritorio y pocos pasos ~1.35–1.45).
+// Una sesión de pesas de ~1 h gasta 200–350 kcal netas: 3–4 a la semana suman ~0.09 al factor, no 0.35.
+const NUTRI_NEAT = [
+  { id: 'desk',   label: 'Sentado casi todo el día', desc: 'Oficina, clases o manejar. Menos de 5 mil pasos', f: 1.35 },
+  { id: 'light',  label: 'De pie o caminando parte del día', desc: 'Ventas, docencia, mandados. 5 a 8 mil pasos', f: 1.45 },
+  { id: 'active', label: 'Caminas mucho', desc: 'Mesero, enfermería, reparto a pie. 8 a 12 mil pasos', f: 1.60 },
+  { id: 'heavy',  label: 'Trabajo físico pesado', desc: 'Construcción, campo, carga. Más de 12 mil pasos', f: 1.75 },
+];
+const NUTRI_TRAIN = [
+  { id: '0',   label: 'No entreno', desc: 'Sin ejercicio planeado', f: 0 },
+  { id: '1-2', label: '1 o 2 días', desc: 'Por semana, sesiones de 45 a 75 min', f: 0.04 },
+  { id: '3-4', label: '3 o 4 días', desc: 'Por semana, sesiones de 45 a 75 min', f: 0.09 },
+  { id: '5-6', label: '5 o 6 días', desc: 'Por semana, sesiones de 45 a 75 min', f: 0.14 },
+  { id: '7+',  label: 'Todos los días o doble sesión', desc: 'Deportista de alto volumen', f: 0.19 },
+];
+// Ritmo al bajar grasa: 0.5–1% del peso por semana cuida el músculo (Helms 2014; Garthe 2011)
+const NUTRI_PACE = [
+  { id: 'slow', label: 'Suave', adj: -0.10, desc: 'Déficit 10%. Más fácil de sostener' },
+  { id: 'mod',  label: 'Medio', adj: -0.20, desc: 'Déficit 20%. El recomendado' },
+  { id: 'fast', label: 'Rápido', adj: -0.25, desc: 'Déficit 25%. Por pocas semanas' },
+];
+// Por objetivo en el método 2: ajuste de kcal, proteína y grasa en g por kg de peso de referencia
+const NUTRI_V2 = { cut: { adj: -0.20, prot: 2.0, fat: 0.8 }, maintain: { adj: 0, prot: 1.6, fat: 0.9 }, gain_lean: { adj: 0.08, prot: 1.8, fat: 1.0 }, gain_fast: { adj: 0.15, prot: 1.6, fat: 1.0 } };
+const NUTRI_LEGACY_ACT = { sedentary: ['desk', '0'], light: ['desk', '1-2'], moderate: ['desk', '3-4'], high: ['desk', '5-6'], athlete: ['heavy', '5-6'] };
+function nutriIsV2(p) { return !!(p && p.v === 2 && p.neat && p.train); }
+// Pasa un perfil viejo al método nuevo (sin guardarlo): una sola «actividad» → movimiento del día + entrenamiento
+function nutriToV2(p) {
+  if (nutriIsV2(p)) return p;
+  const m = NUTRI_LEGACY_ACT[p.activity] || NUTRI_LEGACY_ACT.moderate, st = nutriStepsNeat();
+  return Object.assign({}, p, { v: 2, neat: p.neat || (st ? st.id : m[0]), train: p.train || m[1], cutPace: p.cutPace || 'mod' });
+}
+// Movimiento del día según tus pasos (promedio de los últimos 14 días, con al menos 5 días contados)
+function nutriStepsNeat() {
+  try {
+    const l = typeof stepsLog === 'function' ? stepsLog() : {}, vs = [];
+    for (let i = 1; i <= 14; i++) { const v = l[keyDate(new Date(Date.now() - i * 864e5))], n = +(v && typeof v === 'object' ? v.steps || v.n : v); if (n > 500) vs.push(n); }
+    if (vs.length < 5) return null;
+    const avg = Math.round(vs.reduce((a, b) => a + b, 0) / vs.length);
+    return { avg, days: vs.length, id: avg < 5000 ? 'desk' : avg < 8000 ? 'light' : 'active' };
+  } catch (e) { return null; }
+}
+function nutriPal(p) {
+  if (!nutriIsV2(p)) return (ACTIVITY_LEVELS.find(a => a.id === p.activity) || ACTIVITY_LEVELS[2]).factor;
+  return Math.round(((NUTRI_NEAT.find(x => x.id === p.neat) || NUTRI_NEAT[0]).f + (NUTRI_TRAIN.find(x => x.id === p.train) || NUTRI_TRAIN[0]).f) * 100) / 100;
+}
+// Peso de referencia para proteína y grasa: con mucha grasa corporal, los gramos por kilo no se calculan sobre el
+// peso total (saldrían de más). Con % de grasa: el peso que tendrías con grasa saludable. Sin él y con IMC > 27.5:
+// peso ajustado (el de IMC 25 más un cuarto del excedente).
+function nutriRefWeight(p) {
+  const w = +p.weightKg || 0, h = (+p.heightCm || 0) / 100;
+  if (p.bodyFatPct && p.bodyFatPct > 0 && p.bodyFatPct < 60) return Math.min(w, w * (1 - p.bodyFatPct / 100) / (p.sex === 'F' ? 0.75 : 0.85));
+  if (h > 1 && w / (h * h) > 27.5) { const w25 = 25 * h * h; return w25 + 0.25 * (w - w25); }
+  return w;
+}
+// Gasto real estimado con tus registros: lo que comiste en promedio menos lo que cambió tu peso (7,700 kcal por kg).
+// Pide 3 semanas con al menos 14 días de comida completa y peso al inicio y al final. Es más fiable que cualquier fórmula
+// si registras todo; por eso se limita a ±25% de la fórmula y se muestra como sugerencia.
+function nutriRealTdee(p) {
+  try {
+    p = p || nutriProfile();
+    const bmr = calcBMR(p), wl = S.get('weight_log', {}) || {}, N = 21, days = [];
+    for (let i = 1; i <= N; i++) days.push(keyDate(new Date(Date.now() - i * 864e5)));
+    const eaten = days.map(d => { const tt = dayMealTotals(d); return tt ? tt.kcal : 0; }).filter(k => k >= bmr * 0.75 && k < 8000);
+    if (eaten.length < 14) return null;
+    const avgW = ds => { const v = ds.map(d => +wl[d]).filter(x => x > 30); return v.length >= 2 ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+    const w1 = avgW(days.slice(14)), w2 = avgW(days.slice(0, 7)); // primera y última semana
+    if (w1 == null || w2 == null) return null;
+    const intake = eaten.reduce((a, b) => a + b, 0) / eaten.length, perDay = (w2 - w1) / 14 * 7700;
+    const formula = Math.round(bmr * nutriPal(p)), real = Math.round(Math.min(formula * 1.25, Math.max(formula * 0.75, intake - perDay)) / 10) * 10;
+    return { kcal: real, formula, intake: Math.round(intake), dKg: Math.round((w2 - w1) * 10) / 10, days: eaten.length };
+  } catch (e) { return null; }
+}
 const NUTRI_GOALS = [
-  { id: 'cut',       label: 'Bajar grasa',    kcalAdj: -0.15, proteinPerKg: 2.0, macroSplit: [0.40, 0.25, 0.35], desc: 'Déficit 15%, alta proteína' },
-  { id: 'maintain',  label: 'Mantener',       kcalAdj:  0.00, proteinPerKg: 1.6, macroSplit: [0.30, 0.30, 0.40], desc: 'TDEE, balanceado' },
-  { id: 'gain_lean', label: 'Ganar músculo', kcalAdj:  0.10, proteinPerKg: 2.0, macroSplit: [0.35, 0.25, 0.40], desc: 'Superávit 10%, alta proteína' },
-  { id: 'gain_fast', label: 'Ganar rápido',  kcalAdj:  0.20, proteinPerKg: 1.8, macroSplit: [0.25, 0.25, 0.50], desc: 'Superávit 20%' },
+  { id: 'cut',       label: 'Bajar grasa',    kcalAdj: -0.15, proteinPerKg: 2.0, macroSplit: [0.40, 0.25, 0.35], desc: 'Déficit de calorías con proteína alta' },
+  { id: 'maintain',  label: 'Mantener',       kcalAdj:  0.00, proteinPerKg: 1.6, macroSplit: [0.30, 0.30, 0.40], desc: 'Comes lo que gastas' },
+  { id: 'gain_lean', label: 'Ganar músculo', kcalAdj:  0.10, proteinPerKg: 2.0, macroSplit: [0.35, 0.25, 0.40], desc: 'Superávit pequeño, casi sin grasa' },
+  { id: 'gain_fast', label: 'Ganar rápido',  kcalAdj:  0.20, proteinPerKg: 1.8, macroSplit: [0.25, 0.25, 0.50], desc: 'Superávit mayor; sube también algo de grasa' },
 ];
 const MACRO_SPLITS = [
   { id: 'balanced',   label: 'Balanceado (30/30/40)',      split: [0.30, 0.30, 0.40], proteinPerKg: 1.6 },
@@ -8591,9 +8718,16 @@ function calcBMR(p) {
 }
 
 function calcTDEE(p) {
-  const bmr = calcBMR(p);
-  const lvl = ACTIVITY_LEVELS.find(a => a.id === p.activity) || ACTIVITY_LEVELS[2];
-  return Math.round(bmr * lvl.factor);
+  // Si el usuario aceptó su gasto real (con sus registros), manda sobre la fórmula
+  if (p.tdeeReal && p.tdeeReal.kcal > 800) return Math.round(p.tdeeReal.kcal);
+  return Math.round(calcBMR(p) * nutriPal(p));
+}
+// Piso de calorías sin supervisión profesional
+function nutriKcalFloor(p) { return p.sex === 'F' ? 1200 : 1500; }
+function nutriGoalAdj(p) {
+  if (!nutriIsV2(p)) return (NUTRI_GOALS.find(g => g.id === p.goal) || NUTRI_GOALS[1]).kcalAdj;
+  if (p.goal === 'cut') return (NUTRI_PACE.find(x => x.id === p.cutPace) || NUTRI_PACE[1]).adj;
+  return (NUTRI_V2[p.goal] || NUTRI_V2.maintain).adj;
 }
 
 function calcNutriTargets(pIn, foreign) {
@@ -8601,7 +8735,10 @@ function calcNutriTargets(pIn, foreign) {
   const bmr = calcBMR(p);
   const tdee = calcTDEE(p);
   const goalDef = NUTRI_GOALS.find(g => g.id === p.goal) || NUTRI_GOALS[1];
-  const kcalGoal = p.manualKcal ? p.manualKcal : Math.round(tdee * (1 + goalDef.kcalAdj));
+  const v2 = nutriIsV2(p), kcalAuto = Math.round(tdee * (1 + nutriGoalAdj(p)));
+  // Método 2: al bajar grasa no se baja del piso (1200 mujeres / 1500 hombres) sin supervisión
+  const floored = v2 && !p.manualKcal && p.goal === 'cut' && kcalAuto < nutriKcalFloor(p);
+  const kcalGoal = p.manualKcal ? p.manualKcal : floored ? nutriKcalFloor(p) : kcalAuto;
 
   // Override manual completo: si el usuario fijó sus macros en gramos,
   // se respetan tal cual (kcal manual si la puso, o la suma de macros).
@@ -8632,12 +8769,22 @@ function calcNutriTargets(pIn, foreign) {
   }
 
   // Proteína fija por peso (más preciso). Ajusta el resto proporcional.
-  const proteinG = Math.round(proteinPerKg * p.weightKg);
+  const auto = splitDef.id === 'auto' || !splitDef.split, g2 = NUTRI_V2[p.goal] || NUTRI_V2.maintain, refW = v2 ? nutriRefWeight(p) : p.weightKg;
+  if (v2 && auto) proteinPerKg = g2.prot;
+  // La proteína nunca pasa del 40% de las calorías (con metas muy bajas se comería todo lo demás)
+  const proteinG = Math.round(v2 ? Math.min(proteinPerKg * refW, kcalGoal * 0.40 / 4) : proteinPerKg * p.weightKg);
   const proteinKcal = proteinG * 4;
   const remainingKcal = Math.max(0, kcalGoal - proteinKcal);
-  // El split original define ratio grasa/carbo del sobrante
-  const fatRatio = split[1] / (split[1] + split[2]);
-  const fatKcal = Math.round(remainingKcal * fatRatio);
+  let fatKcal;
+  if (v2 && auto) {
+    // Método 2: grasa por kilo de peso de referencia, dentro de 20–35% de las calorías; lo demás son carbohidratos
+    fatKcal = Math.round(Math.min(kcalGoal * 0.35, Math.max(kcalGoal * 0.20, g2.fat * refW * 9)));
+    fatKcal = Math.min(fatKcal, remainingKcal);
+  } else {
+    // El split original define ratio grasa/carbo del sobrante
+    const fatRatio = split[1] / (split[1] + split[2]);
+    fatKcal = Math.round(remainingKcal * fatRatio);
+  }
   const carbKcal = Math.max(0, remainingKcal - fatKcal);
   const fatG = Math.round(fatKcal / 9);
   const carbG = Math.round(carbKcal / 4);
@@ -8650,6 +8797,9 @@ function calcNutriTargets(pIn, foreign) {
     fat: fatG,
     carbs: carbG,
     proteinKcal, fatKcal, carbKcal,
+    v2, pal: nutriPal(p), floored, refW: Math.round(refW * 10) / 10,
+    // Cambio de peso esperado por semana con esta meta (kg; negativo = baja)
+    weekKg: Math.round((kcalGoal - tdee) * 7 / 7700 * 100) / 100,
   };
   // Metas asignadas por el nutriólogo (solo para la cuenta propia, no al ver a un atleta)
   if (!foreign && typeof assignedTargets === 'function') {
@@ -8701,9 +8851,19 @@ function nutriMetForDay(dateKey) {
   return true;
 }
 
+// «−0.45 kg por semana» / «+0.2 kg por semana» / «peso estable»
+function t2s(x) { return (typeof window.t === 'function' ? window.t(x) : null) || x; }
+function nutriWeekText(t) {
+  if (t.weekKg == null || t.manual) return '';
+  const k = Math.abs(t.weekKg);
+  if (k < 0.05) return `<span>Peso estable</span>`;
+  return `<span>${t.weekKg < 0 ? 'Bajarías' : 'Subirías'}</span> <b translate="no">~${(+bwDisp(k)).toLocaleString(_loc(), { maximumFractionDigits: 2 })} ${bwUnit()}</b> <span>por semana</span>`;
+}
 function renderEditNutri() {
   const p = nutriProfile();
   const t = calcNutriTargets(p);
+  const isV2 = nutriIsV2(p), pv = nutriToV2(p), tNew = isV2 ? null : calcNutriTargets(pv, true), real = (hasNutriProfile() && !p.tdeeReal) ? nutriRealTdee(pv) : null;
+  const stp = nutriStepsNeat();
   const hasProfile = S.get('nutri_profile', null) !== null;
   const panel = document.getElementById('nutri-panel');
   panel.innerHTML = `
@@ -8717,14 +8877,23 @@ function renderEditNutri() {
 
     <div class="nutri-summary">
       <div class="nutri-sum-num">${t.kcal}</div>
-      <div class="nutri-sum-lbl">kcal / día objetivo${t.manual || p.manualKcal ? ' · <b style="color:#A855F7;">meta manual</b>' : ''}</div>
-      <div class="nutri-sum-sub">BMR ${t.bmr} · TDEE ${t.tdee}${p.bodyFatPct ? ' · Katch-McArdle' : ' · Mifflin-St Jeor'}</div>
+      <div class="nutri-sum-lbl">kcal / día objetivo${t.manual || p.manualKcal ? ' · <b>meta manual</b>' : ''}</div>
+      <div class="nutri-sum-sub"><span>En reposo</span> ${t.bmr} · <span>Gasto diario</span> ${t.tdee}${p.tdeeReal ? ' · <span>con tus registros</span>' : ` (×${t.pal})`}</div>
+      ${!t.assigned && !t.phase && nutriWeekText(t) ? `<div class="nutri-sum-week">${nutriWeekText(t)}</div>` : ''}
       <div class="nutri-sum-macros">
         <div class="nutri-sum-macro" style="--mc:#E5484D;"><b>${t.protein}g</b><span>Proteína</span></div>
         <div class="nutri-sum-macro" style="--mc:#F2A20C;"><b>${t.carbs}g</b><span>Carbos</span></div>
         <div class="nutri-sum-macro" style="--mc:#6BA31A;"><b>${t.fat}g</b><span>Grasa</span></div>
       </div>
+      ${t.floored ? `<div class="nutri-note">No bajamos de ${nutriKcalFloor(p)} kcal sin que te acompañe un profesional.</div>` : ''}
     </div>
+    ${hasProfile && !isV2 && !p.manualKcal && !p.manualMacros && tNew && Math.abs(tNew.kcal - t.kcal) >= 50 ? `<div class="nutri-upd" id="nutri-upd"><b>Afinamos el cálculo</b>
+      <p>Antes se preguntaba un solo «nivel de actividad» y era fácil pasarse. Ahora se separa tu día de tu entrenamiento. Con eso tu meta sería <b translate="no">${tNew.kcal} kcal</b> (hoy: <span translate="no">${t.kcal}</span>): P <span translate="no">${tNew.protein}</span> g · C <span translate="no">${tNew.carbs}</span> g · G <span translate="no">${tNew.fat}</span> g.</p>
+      <button class="btn-primary" id="nutri-upd-ok">Usar el cálculo nuevo</button><div class="nutri-upd-n">Revisa abajo «Tu día» y «Entrenas» para que quede exacto.</div></div>` : ''}
+    ${real && Math.abs(real.kcal - real.formula) >= 100 ? `<div class="nutri-upd" id="nutri-real"><b>Tu gasto según tus registros</b>
+      <p>En 3 semanas comiste en promedio <b translate="no">${real.intake} kcal</b> y tu peso ${real.dKg === 0 ? 'no cambió' : `${real.dKg < 0 ? 'bajó' : 'subió'} <span translate="no">${Math.abs(+bwDisp(Math.abs(real.dKg))).toLocaleString(_loc(), { maximumFractionDigits: 1 })} ${bwUnit()}</span>`}. Eso apunta a un gasto de <b translate="no">~${real.kcal} kcal</b> al día; la fórmula estima <span translate="no">${real.formula}</span>.</p>
+      <button class="btn-primary" id="nutri-real-ok">Usar mi gasto real</button><div class="nutri-upd-n">Solo es fiable si registraste todo lo que comiste (${real.days} días contados).</div></div>` : ''}
+    ${p.tdeeReal ? `<div class="nutri-upd"><b>Usando tu gasto real: <span translate="no">${Math.round(p.tdeeReal.kcal)} kcal</span></b><p>Lo calculé con tus registros de comida y peso.</p><button class="btn-secondary" id="nutri-real-off">Volver a la fórmula</button></div>` : ''}
 
     <div class="nutri-form">
       <div class="nutri-field-row">
@@ -8755,9 +8924,16 @@ function renderEditNutri() {
         <input type="number" id="nutri-bf" value="${p.bodyFatPct || ''}" min="5" max="55" step="0.5" placeholder="—"/>
       </div>
       <div class="nutri-field">
-        <label>Nivel de actividad</label>
-        <div class="chips small" id="nutri-act">
-          ${ACTIVITY_LEVELS.map(a => `<div class="chip${a.id === p.activity ? ' selected' : ''}" data-v="${a.id}" title="${a.desc}">${a.label}</div>`).join('')}
+        <label>Tu día <span style="color:var(--text-3);font-weight:400;">(sin contar el ejercicio)</span></label>
+        <div class="nutri-opts" id="nutri-neat">
+          ${NUTRI_NEAT.map(a => `<button type="button" class="nutri-opt${a.id === pv.neat ? ' selected' : ''}" data-v="${a.id}"><b>${a.label}</b><span>${a.desc}</span></button>`).join('')}
+        </div>
+        ${stp ? `<div class="nutri-steps"><span>Tus pasos de los últimos días:</span> <b translate="no">${stp.avg.toLocaleString(_loc())}</b> <span>en promedio</span></div>` : ''}
+      </div>
+      <div class="nutri-field">
+        <label>Entrenas</label>
+        <div class="chips small" id="nutri-train">
+          ${NUTRI_TRAIN.map(a => `<div class="chip${a.id === pv.train ? ' selected' : ''}" data-v="${a.id}" title="${a.desc}">${a.label}</div>`).join('')}
         </div>
       </div>
       <div class="nutri-field">
@@ -8766,6 +8942,12 @@ function renderEditNutri() {
           ${NUTRI_GOALS.map(g => `<div class="chip${g.id === p.goal ? ' selected' : ''}" data-v="${g.id}" title="${g.desc}">${g.label}</div>`).join('')}
         </div>
       </div>
+      ${p.goal === 'cut' ? `<div class="nutri-field">
+        <label>Ritmo para bajar</label>
+        <div class="chips small" id="nutri-pace">
+          ${NUTRI_PACE.map(a => `<div class="chip${a.id === pv.cutPace ? ' selected' : ''}" data-v="${a.id}" title="${a.desc}">${a.label}</div>`).join('')}
+        </div>
+      </div>` : ''}
       <div class="nutri-field">
         <label>Reparto de macros</label>
         <div class="chips small" id="nutri-split">
@@ -8793,14 +8975,15 @@ function renderEditNutri() {
       <details class="nutri-science" style="margin-top:14px;">
         <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--text-2);">¿De dónde salen estos números?</summary>
         <div style="font-size:12px;color:var(--text-3);line-height:1.6;margin-top:8px;">
-          Tu meta usa las ecuaciones con mayor respaldo científico en nutrición clínica y deportiva:
+          Así se calcula tu meta:
           <ul style="padding-left:16px;margin:6px 0;">
-            <li><b>Metabolismo basal:</b> ${p.bodyFatPct ? 'Katch-McArdle (usa tu masa magra a partir de tu % de grasa — la más precisa cuando conoces tu composición corporal)' : 'Mifflin-St Jeor (1990), señalada por la Academy of Nutrition and Dietetics como la más precisa en adultos tras revisar decenas de estudios'}. Tu BMR: <b>${t.bmr} kcal</b>.</li>
-            <li><b>Gasto total (TDEE):</b> multiplicadores de actividad estilo FAO/OMS (1.2–1.9). Tu TDEE: <b>${t.tdee} kcal</b>.</li>
-            <li><b>Proteína:</b> 1.6–2.2 g/kg según objetivo, el rango del consenso de la International Society of Sports Nutrition (2017) y del meta-análisis de Morton et al. (2018, 49 estudios / 1863 personas).</li>
-            <li><b>Déficit/superávit:</b> ±10–20% moderado, el rango con mejor adherencia y retención de masa magra en la literatura.</li>
-            <li><b>Reparto restante:</b> grasa y carbohidratos dentro de los rangos aceptables (AMDR) del Institute of Medicine: grasa 20–35%, carbos 45–65% de las kcal.</li>
+            <li><b>Gasto en reposo:</b> ${p.bodyFatPct ? 'Katch-McArdle (usa tu masa magra a partir de tu % de grasa)' : 'Mifflin-St Jeor (1990), la más precisa en adultos según la Academy of Nutrition and Dietetics'}. El tuyo: <b>${t.bmr} kcal</b>.</li>
+            <li><b>Gasto diario:</b> reposo × <b>${t.pal}</b>. ${isV2 ? 'El factor suma tu día (1.35 sentado a 1.75 con trabajo pesado) y tu entrenamiento (cada sesión semanal suma ~0.025). Viene de mediciones con agua doblemente marcada (Westerterp 2013; FAO/OMS 2001).' : 'Factor de actividad clásico (1.2–1.9).'} El tuyo: <b>${t.tdee} kcal</b>.</li>
+            <li><b>Calorías:</b> ${isV2 ? 'para bajar, 10, 20 o 25% menos según el ritmo (0.5–1% del peso por semana cuida el músculo: Helms 2014); para subir, 8 o 15% más.' : '±10–20% sobre tu gasto.'}</li>
+            <li><b>Proteína:</b> 1.6–2.0 g por kilo (ISSN 2017; Morton 2018)${isV2 && t.refW < p.weightKg - 0.5 ? `, sobre un peso de referencia de <b>${t.refW} kg</b> para que no salga de más` : ''}.</li>
+            <li><b>Grasa y carbohidratos:</b> ${isV2 ? 'grasa de 0.8 a 1 g por kilo, siempre entre 20 y 35% de las calorías; el resto, carbohidratos.' : 'el resto, repartido según tu objetivo.'}</li>
           </ul>
+          Toda fórmula se puede equivocar ±10%. Pésate 2 o 3 veces por semana: si en 3 semanas tu peso no va al ritmo esperado, ajusta 100 a 150 kcal.<br>
           Aún así, ninguna fórmula te conoce mejor que tú: si sabes lo que te funciona, escribe tu meta arriba y la app la respetará tal cual.
         </div>
       </details>
@@ -8814,7 +8997,12 @@ function renderEditNutri() {
       heightCm: parseInt(document.getElementById('nutri-h').value) || p.heightCm,
       weightKg: (w => (w >= 35 && w <= 250 ? w : p.weightKg))(bwStore(document.getElementById('nutri-w').value)),
       bodyFatPct: parseFloat(document.getElementById('nutri-bf').value) || null,
-      activity: document.querySelector('#nutri-act .chip.selected')?.dataset.v || p.activity,
+      activity: p.activity,
+      neat: document.querySelector('#nutri-neat .selected')?.dataset.v || pv.neat,
+      train: document.querySelector('#nutri-train .chip.selected')?.dataset.v || pv.train,
+      cutPace: document.querySelector('#nutri-pace .chip.selected')?.dataset.v || pv.cutPace,
+      v: (isV2 || _nutriV2Touch) ? 2 : p.v,
+      tdeeReal: p.tdeeReal || null,
       goal: document.querySelector('#nutri-goal .chip.selected')?.dataset.v || p.goal,
       macroSplit: document.querySelector('#nutri-split .chip.selected')?.dataset.v || p.macroSplit,
       tolerance: document.querySelector('#nutri-tol .chip.selected')?.dataset.v || p.tolerance,
@@ -8840,16 +9028,21 @@ function renderEditNutri() {
     }
   }
 
-  // Bind chips
-  ['nutri-sex','nutri-act','nutri-goal','nutri-split','nutri-tol'].forEach(gid => {
-    document.querySelectorAll('#' + gid + ' .chip').forEach(c => {
+  // Bind chips (tocar «Tu día», «Entrenas» o «Ritmo» pasa el perfil al cálculo nuevo)
+  let _nutriV2Touch = false;
+  ['nutri-sex','nutri-neat','nutri-train','nutri-pace','nutri-goal','nutri-split','nutri-tol'].forEach(gid => {
+    document.querySelectorAll('#' + gid + ' .chip, #' + gid + ' .nutri-opt').forEach(c => {
       c.addEventListener('click', () => {
-        document.querySelectorAll('#' + gid + ' .chip').forEach(x => x.classList.remove('selected'));
+        document.querySelectorAll('#' + gid + ' .chip, #' + gid + ' .nutri-opt').forEach(x => x.classList.remove('selected'));
         c.classList.add('selected');
+        if (gid === 'nutri-neat' || gid === 'nutri-train' || gid === 'nutri-pace') _nutriV2Touch = true;
         saveAndRefresh();
       });
     });
   });
+  { const b = document.getElementById('nutri-upd-ok'); if (b) b.addEventListener('click', () => { _nutriV2Touch = true; saveAndRefresh(); showToast(t2s('Listo: tu meta usa el cálculo nuevo')); }); }
+  { const b = document.getElementById('nutri-real-ok'); if (b) b.addEventListener('click', () => { const cur = readForm(); cur.tdeeReal = { kcal: real.kcal, at: keyDate() }; cur.v = 2; saveNutriProfile(cur); S.set('food_goal_kcal', calcNutriTargets(cur).kcal); renderEditNutri(); }); }
+  { const b = document.getElementById('nutri-real-off'); if (b) b.addEventListener('click', () => { const cur = readForm(); cur.tdeeReal = null; saveNutriProfile(cur); S.set('food_goal_kcal', calcNutriTargets(cur).kcal); renderEditNutri(); }); }
   // Bind inputs (guardar on blur / change)
   ['nutri-age','nutri-h','nutri-w','nutri-bf','nutri-manual','nutri-mm-p','nutri-mm-c','nutri-mm-g'].forEach(id => {
     document.getElementById(id).addEventListener('change', saveAndRefresh);
@@ -8874,7 +9067,10 @@ function renderEditNutri() {
 // ============================================================
 function startNutriWizard(initial) {
   // Copia editable del perfil
-  const draft = Object.assign({}, initial || nutriProfile());
+  const draft = nutriToV2(Object.assign({}, initial || nutriProfile()));
+  draft.tdeeReal = null; // la entrevista vuelve a calcular con la fórmula
+  const wizSteps = nutriStepsNeat();
+  if (wizSteps && !nutriIsV2(initial || nutriProfile())) draft.neat = wizSteps.id;
   const steps = [
     {
       title: 'Sexo biológico',
@@ -8944,25 +9140,47 @@ function startNutriWizard(initial) {
       valid: () => true,
     },
     {
-      title: 'Nivel de actividad física',
-      hint: 'Incluye tu ejercicio y tu vida diaria. Sé honesto para no sobreestimar tus kcal.',
+      title: '¿Cómo es tu día?',
+      hint: 'Sin contar el ejercicio: tu trabajo o escuela y lo que caminas. Es lo que más mueve tus calorías.',
       render: () => `
         <div class="wiz-choice-list">
-          ${ACTIVITY_LEVELS.map(a => `
-            <button class="wiz-choice${draft.activity === a.id ? ' selected' : ''}" data-v="${a.id}">
+          ${NUTRI_NEAT.map(a => `
+            <button class="wiz-choice${draft.neat === a.id ? ' selected' : ''}" data-v="${a.id}">
+              <b>${a.label}</b><span>${a.desc}</span>
+            </button>`).join('')}
+        </div>
+        ${wizSteps ? `<div class="wiz-tip"><span>Según tus pasos de los últimos días</span> (<b translate="no">${wizSteps.avg.toLocaleString(_loc())}</b> <span>en promedio</span>) <span>te marqué la opción que te toca.</span></div>` : ''}`,
+      bind: (root) => {
+        root.querySelectorAll('.wiz-choice').forEach(el => {
+          el.addEventListener('click', () => {
+            draft.neat = el.dataset.v;
+            root.querySelectorAll('.wiz-choice').forEach(x => x.classList.remove('selected'));
+            el.classList.add('selected');
+          });
+        });
+      },
+      valid: () => !!draft.neat,
+    },
+    {
+      title: '¿Cuántos días entrenas?',
+      hint: 'Pesas, deporte o cardio planeado, en una semana normal. Si dudas entre dos, elige la menor.',
+      render: () => `
+        <div class="wiz-choice-list">
+          ${NUTRI_TRAIN.map(a => `
+            <button class="wiz-choice${draft.train === a.id ? ' selected' : ''}" data-v="${a.id}">
               <b>${a.label}</b><span>${a.desc}</span>
             </button>`).join('')}
         </div>`,
       bind: (root) => {
         root.querySelectorAll('.wiz-choice').forEach(el => {
           el.addEventListener('click', () => {
-            draft.activity = el.dataset.v;
+            draft.train = el.dataset.v;
             root.querySelectorAll('.wiz-choice').forEach(x => x.classList.remove('selected'));
             el.classList.add('selected');
           });
         });
       },
-      valid: () => !!draft.activity,
+      valid: () => !!draft.train,
     },
     {
       title: '¿Cuál es tu objetivo?',
@@ -8984,6 +9202,28 @@ function startNutriWizard(initial) {
         });
       },
       valid: () => !!draft.goal,
+    },
+    {
+      title: '¿Qué tan rápido quieres bajar?',
+      hint: 'Más rápido no siempre es mejor: con un déficit grande se pierde más músculo y cuesta sostenerlo.',
+      skip: () => draft.goal !== 'cut',
+      render: () => `
+        <div class="wiz-choice-list">
+          ${NUTRI_PACE.map(a => `
+            <button class="wiz-choice${draft.cutPace === a.id ? ' selected' : ''}" data-v="${a.id}">
+              <b>${a.label}</b><span>${a.desc}</span>
+            </button>`).join('')}
+        </div>`,
+      bind: (root) => {
+        root.querySelectorAll('.wiz-choice').forEach(el => {
+          el.addEventListener('click', () => {
+            draft.cutPace = el.dataset.v;
+            root.querySelectorAll('.wiz-choice').forEach(x => x.classList.remove('selected'));
+            el.classList.add('selected');
+          });
+        });
+      },
+      valid: () => !!draft.cutPace,
     },
     {
       title: 'Reparto de macros',
@@ -9033,13 +9273,15 @@ function startNutriWizard(initial) {
       render: () => {
         const t = calcNutriTargets(draft);
         const goalLbl = (NUTRI_GOALS.find(g => g.id === draft.goal) || {}).label || '—';
-        const actLbl  = (ACTIVITY_LEVELS.find(a => a.id === draft.activity) || {}).label || '—';
+        const actLbl  = `${(NUTRI_NEAT.find(a => a.id === draft.neat) || {}).label || '—'} · ${(NUTRI_TRAIN.find(a => a.id === draft.train) || {}).label || '—'}`;
         return `
           <div class="wiz-summary">
             <div class="wiz-sum-hero">
               <div class="wiz-sum-num">${t.kcal}</div>
               <div class="wiz-sum-lbl">kcal / día</div>
-              <div class="wiz-sum-sub">BMR ${t.bmr} · TDEE ${t.tdee}</div>
+              <div class="wiz-sum-sub"><span>En reposo</span> ${t.bmr} · <span>Gasto diario</span> ${t.tdee} (×${t.pal})</div>
+              ${nutriWeekText(t) ? `<div class="nutri-sum-week">${nutriWeekText(t)}</div>` : ''}
+              ${t.floored ? `<div class="nutri-note">No bajamos de ${nutriKcalFloor(draft)} kcal sin que te acompañe un profesional.</div>` : ''}
             </div>
             <div class="wiz-sum-macros">
               <div class="wiz-sum-macro" style="--mc:#E5484D;"><b>${t.protein}g</b><span>Proteína</span></div>
@@ -9063,10 +9305,13 @@ function startNutriWizard(initial) {
   ];
 
   let idx = 0;
-  const total = steps.length;
+  // Los pasos que no aplican (el ritmo, si no es para bajar) se saltan
+  const vis = () => steps.filter(x => !x.skip || !x.skip());
 
   function renderStep() {
-    const step = steps[idx];
+    const list = vis(), total = list.length;
+    if (idx >= total) idx = total - 1;
+    const step = list[idx];
     const isLast = idx === total - 1;
     const body = `
       <div class="wiz">
@@ -9093,7 +9338,7 @@ function startNutriWizard(initial) {
         alert('Completa este paso antes de continuar.');
         return;
       }
-      if (idx < total - 1) {
+      if (idx < vis().length - 1) {
         idx++;
         renderStep();
       } else {
@@ -10004,7 +10249,7 @@ async function reservedInvitePrompt(tries) {
   if (document.getElementById('sheet').classList.contains('show')) { if ((tries || 0) < 40) setTimeout(() => reservedInvitePrompt((tries || 0) + 1), 3000); return; }
   const pv = await linkRpc('rutinal_invite_preview', { p_code: code }); if (!pv.ok) return;
   try { sessionStorage.setItem('__resv', s.uid); } catch (e) {}
-  openSheet('Tu especialista', `<p style="font-size:15px;line-height:1.5;"><b translate="no">${escapeHtml(pv.specialist)}</b> <span>creó tu cuenta para acompañarte como</span> ${(pv.roles || [pv.role]).map(r => `<b>${escapeHtml(AUTH_SPECS[r] || r)}</b>`).join(', ')}.</p>
+  openSheet('Tu especialista', `<p style="font-size:15px;line-height:1.5;"><b translate="no">${escapeHtml(pv.specialist)}</b> <span>${pv.creator === false ? 'te invita para acompañarte como' : 'creó tu cuenta para acompañarte como'}</span> ${(pv.roles || [pv.role]).map(r => `<b>${escapeHtml(AUTH_SPECS[r] || r)}</b>`).join(', ')}.</p>
     <div data-badge="${escapeHtml(pv.username || '')}" style="margin:-4px 0 8px;"></div>
     <div class="lk-row"><div class="lk-d" style="margin-top:0;font-size:14px;color:var(--text-2);"><span>Podrá ver:</span> ${linkSees(pv.keys)}</div></div>
     <div class="fit-note" style="margin:10px 0;">Para compartir se activa el respaldo en la nube. No podrá cambiar tus registros, y puedes dejar de compartir cuando quieras en Más → Especialistas y atletas.</div>
@@ -10684,7 +10929,7 @@ const ROLE_SEES = { coach: ['entrenamientos', 'peso', 'pasos'], fisioterapeuta: 
 // El servidor decide qué documentos puede leer cada rol (política de user_docs).
 // ============================================================
 const LINK_KEY_LABELS = { meal_photos: 'fotos de comidas', goals: 'objetivos', phases: 'fases del plan', act_log: 'cardio y otros deportes', steps_log: 'pasos', athlete_profile: 'perfil de atleta', gym_logs: 'entrenamientos', gym_routines: 'rutinas', weight_log: 'peso', meal_log: 'comidas', nutri_profile: 'metas de nutrición', hydration_log: 'agua' };
-const LINK_ERRORS = { bad_code: 'Ese código no existe o ya venció.', own_code: 'Ese código es tuyo; compártelo con tu atleta.', too_many: 'Tienes demasiadas invitaciones pendientes. Cancela alguna.', forbidden: 'Tu cuenta no tiene esa especialidad.', athlete_limit: 'Llegaste a tu límite de atletas. Para sumar más, pide un plan mayor a quien administra Rutinal, o termina el vínculo con un atleta que ya no acompañes.', athlete_limit_client: 'Tu especialista ya llegó a su límite de atletas. Avísale para que libere un lugar o amplíe su plan.', taken: 'Ese usuario ya existe. Si es la misma persona, vuelve atrás, elige «Ya tiene cuenta» y dale un código. Si es otra persona, prueba con otro usuario.' };
+const LINK_ERRORS = { no_user: 'No encontré ese usuario. Pídele que lo revise en Más → Cuenta.', in_use: 'Esa cuenta ya se usó: quien la tiene puede cambiar su contraseña desde la app.', bad_code: 'Ese código no existe o ya venció.', own_code: 'Ese código es tuyo; compártelo con tu atleta.', too_many: 'Tienes demasiadas invitaciones pendientes. Cancela alguna.', forbidden: 'Tu cuenta no tiene esa especialidad.', athlete_limit: 'Llegaste a tu límite de atletas. Para sumar más, pide un plan mayor a quien administra Rutinal, o termina el vínculo con un atleta que ya no acompañes.', athlete_limit_client: 'Tu especialista ya llegó a su límite de atletas. Avísale para que libere un lugar o amplíe su plan.', taken: 'Ese usuario ya existe. Si es la misma persona, vuelve atrás, elige «Ya tiene cuenta» y dale un código. Si es otra persona, prueba con otro usuario.' };
 function linkErr(code) { return LINK_ERRORS[code] || authErr(code); }
 async function linkRpc(fn, args) {
   try {
@@ -11086,6 +11331,9 @@ async function asgInsert(tp, sel, note, until) {
   }
   await sbRest('assignments', { method: 'POST', headers: { Prefer: 'return=minimal' },
     body: sel.map(l => Object.assign({ client_id: l.client_id, role: asgRoleFor(l, tp.kind) || l.role, kind: tp.kind, name: tp.name, payload: asgWithSrc(tp), note: note || null, author_name: s.name || s.user }, until ? { expires_at: until } : {})) });
+  // Si la cuenta que creaste nadie la ha abierto, se avisa: lo asignado no se ve hasta que entre
+  const un = sel.filter(l => typeof spUnseen === 'function' && spUnseen(l));
+  if (un.length) { clearTimeout(asgInsert._t); asgInsert._t = setTimeout(() => { try { showToast(`${t('Ojo:')} ${un.map(l => (l.name || l.username || '').split(/\s+/)[0]).join(', ')} ${t('todavía no entra a su cuenta y no lo verá hasta que entre.')}`); } catch (e) {} }, 2600); }
 }
 // Tu propio vínculo de atleta (lo crea si aún no existe)
 async function asgSelfLink() {
@@ -11127,6 +11375,8 @@ function tplWireMe(root, list) {
 }
 // Tras guardar plantillas nuevas desde «Mis plantillas»: ofrecer asignártelas en un toque
 function tplSaved(rows, forClient, back) {
+  // Si venimos de «Poner rutina», lo guardado sigue en ese camino
+  if (typeof _arAfter === 'function') { const f = _arAfter; _arAfter = null; return f(rows); }
   rows = (Array.isArray(rows) ? rows : [rows]).filter(x => x && x.id);
   const fin = back || (() => tplDone(forClient));
   if (!rows.length || forClient) return fin();
@@ -11648,6 +11898,58 @@ function spStatusLine(l) {
   return bits.join(' · ');
 }
 // «@usuario» junto al nombre: el nombre se puede repetir (dos «Javi»), el usuario no
+// El atleta tiene una cuenta que tú creaste y que nadie ha abierto: lo que le asignes no lo verá hasta que entre
+function spUnseen(l) { return !!(l && !l.self && l.created_by_me && l.seen === false); }
+function spUnseenBadge(l) { return spUnseen(l) ? ' <span class="sp-unseen">No ha entrado</span>' : ''; }
+// Contraseña nueva para una cuenta que creaste y nadie ha abierto, con el mensaje listo para mandar
+async function spResendAccess(l) {
+  const pass = authGenPass();
+  openSheet(t('Reenviar acceso'), `<p style="font-size:14px;line-height:1.5;color:var(--text-2);margin:0 0 12px;"><span>Se le pone una contraseña nueva a la cuenta de</span> <b translate="no">${escapeHtml(l.name || l.username || '')}</b> <span>y te doy el mensaje para mandársela. La anterior deja de servir.</span></p>
+    <div class="auth-msg" id="ra-msg"></div>`, async () => {
+    const sv = document.getElementById('sheet-save'), msg = document.getElementById('ra-msg'); if (sv) sv.disabled = true;
+    let r = null;
+    try { const x = await sbFetch('/functions/v1/athletes', { method: 'POST', body: { action: 'reset', client_id: l.client_id, password: pass } }); r = await x.json().catch(() => null); } catch (e) { r = { ok: false, error: e && e.code === 'session' ? 'session' : 'network' }; }
+    if (!r || !r.ok) { if (sv) sv.disabled = false; msg.textContent = linkErr((r && r.error) === 'action' ? 'network' : (r && r.error) || 'network'); return; }
+    if (sv) sv.disabled = false;
+    const user = r.username || l.username, text = caShareText(user, pass);
+    openSheet(t('Acceso nuevo'), `<div class="usr-cred" translate="no"><span>${t('Usuario')}:</span> <b>${escapeHtml(user)}</b><br><span>${t('Contraseña')}:</span> <b>${escapeHtml(pass)}</b></div>
+      <div class="fit-note" style="margin:0 0 12px;">Pásale estos datos por un medio privado. La contraseña no se vuelve a mostrar.</div>
+      <a class="btn-primary ca-wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <button class="btn-secondary" id="ra-copy" style="width:100%;margin-top:8px;">Copiar datos</button>`);
+    document.getElementById('ra-copy').addEventListener('click', async ev => { let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (x) {} ev.target.textContent = ok ? t('Copiado') : t('No se pudo copiar'); });
+  });
+  const sv = document.getElementById('sheet-save'); if (sv) { sv.textContent = t('Generar contraseña nueva'); sv.disabled = false; }
+}
+// «Ya tiene cuenta»: se le invita por su usuario y la invitación le aparece sola al abrir la app
+async function spInviteUser(prefill) {
+  const specs = (authGet() || {}).specs || [];
+  openSheet(t('Ya tiene cuenta'), `<p style="font-size:14px;line-height:1.5;color:var(--text-2);margin:0 0 12px;">Escribe su usuario de Rutinal. La invitación le aparece al abrir la app y la acepta con un toque: así no se crean dos cuentas.</p>
+    <label class="auth-field"><span>Su usuario</span><input class="auth-in" id="iu-user" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="33" placeholder="ana.lopez" value="${escapeHtml(prefill || '')}"></label>
+    <div class="lk-d" style="margin:-4px 0 10px;">Lo ve en Más → Cuenta. No es su nombre ni su correo.</div>
+    ${specs.length > 1 ? `<div class="setting-label">Le das</div><div class="ca-chips">${specs.map(k => `<label class="ca-chip"><input type="checkbox" data-iu="${k}" checked><span>${AUTH_SPECS[k]}</span></label>`).join('')}</div>` : ''}
+    <div class="auth-msg" id="iu-msg"></div>
+    <button class="btn-secondary" id="iu-code" style="width:100%;margin-top:6px;">No sé su usuario: darle un código</button>`, async () => {
+    const msg = document.getElementById('iu-msg'), user = document.getElementById('iu-user').value.trim().toLowerCase().replace(/^@/, '');
+    const roles = specs.length > 1 ? Array.from(document.querySelectorAll('[data-iu]')).filter(c => c.checked).map(c => c.dataset.iu) : specs;
+    if (!/^[a-z0-9._-]{3,32}$/.test(user)) { msg.textContent = authErr('bad_user'); return; }
+    if (!roles.length) { msg.textContent = t('Elige al menos un servicio.'); return; }
+    const sv = document.getElementById('sheet-save'); if (sv) sv.disabled = true; msg.textContent = '';
+    const e = await linkRpc('rutinal_invite_user', { p_username: user, p_roles: roles });
+    if (sv) sv.disabled = false;
+    if (!e.ok) { msg.textContent = linkErr(e.error); return; }
+    _sp.at = 0;
+    if (e.already) { openSheet(t('Ya es tu atleta'), `<p style="font-size:15px;line-height:1.5;"><b translate="no">${escapeHtml(e.name || user)}</b> <span>ya es tu atleta con esos servicios. Búscalo en tu lista.</span></p>`); try { tabRenderers['sp-clients'](); } catch (x) {} return; }
+    const text = `${t('Te invité a Rutinal como tu especialista. Abre la app y toca «Aceptar y compartir».')} ${t('Si no te aparece, ve a Más → Especialistas y atletas y escribe este código:')} ${e.code}`;
+    openSheet(t('Invitación enviada'), `<div class="ca-ok"><span class="ca-ok-i"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span>
+      <h3><span>Invitación para</span> <span translate="no">${escapeHtml(e.name || user)}</span></h3>
+      <p>Le aparece al abrir Rutinal. En cuanto acepte sale en tu lista y ya le puedes asignar rutinas.</p></div>
+      <a class="btn-primary ca-wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Avisarle por WhatsApp</a>
+      <div class="fit-note" style="margin-top:10px;"><span>Si no le aparece, que escriba este código en Más → Especialistas y atletas:</span> <b translate="no" style="letter-spacing:.08em;">${escapeHtml(e.code)}</b>. <span>Vence en 14 días.</span></div>`);
+    try { tabRenderers['sp-clients'](); } catch (x) {}
+  });
+  const sv = document.getElementById('sheet-save'); if (sv) { sv.textContent = t('Enviar invitación'); sv.disabled = false; }
+  document.getElementById('iu-code').addEventListener('click', () => spInviteCode());
+}
 function spAt(l) { return l && l.username && l.username !== l.name ? ` <span class="sp-at" translate="no">@${escapeHtml(l.username)}</span>` : ''; }
 function spRowHtml(l, i) {
   if (l.self) return `<div class="sp-row sp-self" data-sp-open="${i}"><div class="sp-av">${escapeHtml((l.name || '?').slice(0, 1))}</div>
@@ -11665,7 +11967,16 @@ async function spSlots(force) {
 function spSlotsText(sl) { return !sl ? '' : sl.unlimited ? '<span>Sin límite de atletas</span>' : `<span translate="no">${sl.used}</span> <span>de</span> <span translate="no">${sl.limit}</span> <span>lugares ocupados</span>`; }
 // Punto de entrada: «Agregar atleta» abre directo la hoja para crear su cuenta (y asignarle de una vez);
 // si ya tiene cuenta, desde ahí se le da un código.
-function spInvite() { spCreateAthlete(); }
+function spInvite() {
+  openSheet('Agregar atleta', `<p style="font-size:14px;line-height:1.5;color:var(--text-2);margin:0 0 12px;">¿Esta persona ya usa Rutinal?</p>
+    <button class="sp-box sp-line" id="ai-new" data-add="new"><span class="sp-row-b"><span class="sp-row-n">Es nueva: crearle su cuenta</span><span class="sp-row-d">Le das usuario y contraseña y queda como tu atleta de una vez</span></span><span class="sp-chev">›</span></button>
+    <button class="sp-box sp-line" id="ai-has" data-add="user" style="margin-top:8px;"><span class="sp-row-b"><span class="sp-row-n">Ya tiene cuenta</span><span class="sp-row-d">La invitas con su usuario; acepta desde su app</span></span><span class="sp-chev">›</span></button>
+    <div class="fit-note" style="margin-top:12px;">Si ya tiene cuenta, no le crees otra: lo que le asignes llegaría a una cuenta que no usa.</div>
+    <button class="auth-link" id="ai-code" data-add="code" style="display:block;margin:10px auto 0;">Prefiero darle un código</button>`);
+  document.getElementById('ai-code').addEventListener('click', () => spInviteCode());
+  document.getElementById('ai-new').addEventListener('click', () => spCreateAthlete());
+  document.getElementById('ai-has').addEventListener('click', () => spInviteUser());
+}
 // Usuario sugerido a partir del nombre: «Ana López» → ana.lopez
 function caUserFrom(name) {
   const w = String(name || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').trim().split(/\s+/).filter(Boolean);
@@ -11708,7 +12019,7 @@ async function spCreateAthlete() {
       <div class="fit-note" style="margin:2px 0 0;">Un programa queda programado en su semana.</div>` : ''}
     <div class="fit-note" style="margin-top:12px;">Queda como tu atleta en cuanto crees la cuenta. Al entrar, la app le avisa que tú la creaste y qué ves de sus registros.</div>
     <div class="auth-msg" id="ca-msg"></div>
-    <button class="btn-secondary" id="ca-code" data-add="code" style="width:100%;margin-top:6px;">Ya tiene cuenta: darle un código</button>`, async () => {
+    <button class="btn-secondary" id="ca-code" style="width:100%;margin-top:6px;">Ya tiene cuenta: invitarla</button>`, async () => {
     const msg = document.getElementById('ca-msg'), user = document.getElementById('ca-user').value.trim().toLowerCase(), pass = document.getElementById('ca-pass').value;
     const roles = specs.length > 1 ? Array.from(document.querySelectorAll('[data-ca]')).filter(c => c.checked).map(c => c.dataset.ca) : specs;
     if (full) { msg.textContent = linkErr('athlete_limit'); return; }
@@ -11737,7 +12048,7 @@ async function spCreateAthlete() {
     done.filter(tp => tp.kind !== 'routine').forEach(tp => got.push(tp.name));
     openSheet('Listo', `<div class="ca-ok"><span class="ca-ok-i"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span>
       <h3><span translate="no">${escapeHtml(first)}</span> <span>ya es tu atleta</span></h3>
-      ${got.length ? `<p><span>Le asignaste</span> <b translate="no">${escapeHtml(got.join(' · '))}</b>. <span>Lo verá al entrar.</span></p>` : '<p>Ya puedes asignarle rutinas y planes desde su ficha.</p>'}
+      ${got.length ? `<p><span>Le asignaste</span> <b translate="no">${escapeHtml(got.join(' · '))}</b>. <span>Lo verá al entrar con este usuario.</span></p>` : '<p>Ya puedes asignarle rutinas y planes desde su ficha.</p>'}
       ${failed.length ? `<p class="auth-msg">${escapeHtml(t('No se pudo asignar:'))} <span translate="no">${escapeHtml(failed.map(x => x.name).join(', '))}</span></p>` : ''}</div>
       <div class="usr-cred" translate="no"><span>${t('Usuario')}:</span> <b>${escapeHtml(user)}</b><br><span>${t('Contraseña')}:</span> <b>${escapeHtml(pass)}</b></div>
       <div class="fit-note" style="margin:0 0 12px;">Pásale estos datos por un medio privado. La contraseña no se vuelve a mostrar.</div>
@@ -11754,7 +12065,7 @@ async function spCreateAthlete() {
   nmEl.addEventListener('input', () => { if (!userTouched) usEl.value = caUserFrom(nmEl.value); });
   usEl.addEventListener('input', () => { userTouched = true; });
   document.getElementById('ca-gen').addEventListener('click', () => { document.getElementById('ca-pass').value = authGenPass(); });
-  document.getElementById('ca-code').addEventListener('click', () => spInviteCode());
+  document.getElementById('ca-code').addEventListener('click', () => spInviteUser());
   const upd = () => { if (!sv) return; const any = ['ca-rt', 'ca-diet', 'ca-tg'].some(id => (document.getElementById(id) || {}).value); sv.textContent = t(any ? 'Crear y asignar' : 'Crear'); };
   ['ca-rt', 'ca-diet', 'ca-tg'].forEach(id => { const e = document.getElementById(id); if (e) e.addEventListener('change', upd); });
 }
@@ -11844,6 +12155,7 @@ tabRenderers['sp-home'] = async function () {
   } catch (e) { noPlan = []; }
   el.innerHTML = `<div class="sp-top"><div><div class="sp-hello"><span>Hola</span>, <span translate="no">${escapeHtml(s.name || s.user || '')}</span></div><div class="sp-sub" style="margin:0;">${escapeHtml(today.charAt(0).toUpperCase() + today.slice(1))}</div></div>
       <button class="sp-round" id="sp-invite" aria-label="Agregar atleta" title="Agregar atleta">${SP_PLUS}</button></div>
+    ${others.length && typeof spAssignRoutine === 'function' && (s.specs || []).some(r => (ASG_ROLE_KINDS[r] || []).includes('routine')) ? '<button class="btn-primary sp-put" id="sp-put-h">Poner rutina a un atleta</button>' : ''}
     ${att.length ? `<div class="sp-box"><div class="sp-box-h"><b>Por atender</b><small translate="no">${att.length}</small></div>${att.map(x => spAttnRow(x.l, cs.indexOf(x.l), x.at)).join('')}</div>`
       : `<div class="sp-box sp-ok"><b>${others.length ? 'Todo al día' : 'Aún no tienes atletas'}</b><span>${others.length ? 'Nadie tiene check-ins sin responder, días sin registrar ni dolor alto.' : 'Agrega a tu primer atleta con el botón +.'}</span></div>`}
     ${noPlan.length ? `<div class="sp-box"><div class="sp-box-h"><b>Sin plan</b><small translate="no">${noPlan.length}</small></div>${noPlan.map(x => `<button class="sp-at-row" data-sp-plan="${cs.indexOf(x.l)}"><span class="sp-av">${escapeHtml((x.l.name || '?').slice(0, 1))}</span><span class="sp-row-b"><span class="sp-row-n" translate="no">${escapeHtml(x.l.name || '')}</span><span class="sp-row-d"><span class="warn">${x.miss.map(escapeHtml).join(' · ')}</span></span></span><span class="sp-arm">Armar ›</span></button>`).join('')}</div>` : ''}
@@ -11853,6 +12165,7 @@ tabRenderers['sp-home'] = async function () {
   el.querySelectorAll('[data-sp-open]').forEach(x => x.addEventListener('click', () => { _sp.tab = x.dataset.spAt === 'ck' ? 'checkins' : 'resumen'; spGo('sp-clients'); spOpenClient(cs[+x.dataset.spOpen], true); }));
   el.querySelectorAll('[data-sp-plan]').forEach(x => x.addEventListener('click', () => { _sp.tab = 'plan'; spGo('sp-clients'); spOpenClient(cs[+x.dataset.spPlan], true); }));
   document.getElementById('sp-invite').addEventListener('click', spInvite);
+  { const pb = document.getElementById('sp-put-h'); if (pb) pb.addEventListener('click', () => spAssignRoutine()); }
   el.querySelectorAll('[data-sp-agenda]').forEach(x => x.addEventListener('click', () => openAgenda()));
 };
 // ---- Atletas (lista y ficha) ----
@@ -11875,8 +12188,9 @@ tabRenderers['sp-clients'] = async function () {
   if (_sp.lf === 'att' && !nAttn) _sp.lf = '';
   const shown = others.filter(l => (!q || normalizeFoodQuery((l.name || '') + ' ' + (l.username || '')).includes(q)) && (_sp.lf !== 'att' || attn(l)));
   const row = l => `<button class="sp-at-row" data-sp-open="${cs.indexOf(l)}"><span class="sp-av">${escapeHtml((l.name || '?').slice(0, 1))}</span>
-    <span class="sp-row-b"><span class="sp-row-n"><span translate="no">${escapeHtml(l.name || '')}</span>${spAt(l)}</span><span class="sp-row-d">${spStatusWords(l)}</span><span class="sp-row-r">${escapeHtml(rolesText(l))}${l.principal ? ` · <span>${t('Principal')}</span>` : ''}</span></span><span class="sp-chev">›</span></button>`;
+    <span class="sp-row-b"><span class="sp-row-n"><span translate="no">${escapeHtml(l.name || '')}</span>${spAt(l)}${spUnseenBadge(l)}</span><span class="sp-row-d">${spUnseen(l) ? '<span class="warn">Todavía no entra a su cuenta</span>' : spStatusWords(l)}</span><span class="sp-row-r">${escapeHtml(rolesText(l))}${l.principal ? ` · <span>${t('Principal')}</span>` : ''}</span></span><span class="sp-chev">›</span></button>`;
   el.innerHTML = `<div class="sp-top"><div class="sp-hello">Atletas</div><button class="sp-round" id="sp-invite2" aria-label="Agregar atleta" title="Agregar atleta">${SP_PLUS}</button></div>
+    ${others.length && typeof spAssignRoutine === 'function' && ((authGet() || {}).specs || []).some(r => (ASG_ROLE_KINDS[r] || []).includes('routine')) ? '<button class="btn-primary sp-put" id="sp-put-l">Poner rutina</button>' : ''}
     <input class="sp-search" id="sp-q" type="search" placeholder="Buscar por nombre…" value="${escapeHtml(_sp.q || '')}">
     ${others.length ? `<div class="pl-chips sp-lf"><button data-lf="" class="${_sp.lf !== 'att' ? 'on' : ''}"><span>Todos</span> <small translate="no">${others.length}</small></button>${nAttn ? `<button data-lf="att" class="${_sp.lf === 'att' ? 'on' : ''}"><span>Por atender</span> <small translate="no">${nAttn}</small></button>` : ''}</div>` : ''}
     <div class="sp-box sp-list" id="sp-list">${shown.map(row).join('') || `<div class="sp-empty">${others.length ? 'Nadie coincide con la búsqueda.' : 'Aún no tienes atletas. Agrega al primero con el botón +.'}</div>`}</div>
@@ -11890,6 +12204,7 @@ tabRenderers['sp-clients'] = async function () {
   el.querySelectorAll('[data-sp-open]').forEach(x => x.addEventListener('click', () => spOpenClient(cs[+x.dataset.spOpen], true)));
   el.querySelectorAll('[data-sp-cancel]').forEach(x => x.addEventListener('click', async () => { for (const id of x.dataset.spCancel.split(',')) await linkRpc('rutinal_link_end', { p_id: id }); _sp.at = 0; tabRenderers['sp-clients'](); }));
   document.getElementById('sp-invite2').addEventListener('click', spInvite);
+  { const pb = document.getElementById('sp-put-l'); if (pb) pb.addEventListener('click', () => spAssignRoutine()); }
 };
 // ---- Gráficas por semana con números (peso del atleta, volumen, etc.) ----
 function wkMonday(k) { const d = parseKey(k); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return keyDate(d); }
@@ -12170,10 +12485,10 @@ async function spOpenClient(l, fresh) {
   const groups = PL_GROUPS.concat(Object.keys(ASG_KINDS).filter(k => !PL_GROUPS.some(g => g[0] === k)).map(k => [k, ASG_KINDS[k]]))
     .map(([k, n]) => { const its = asg.filter(a => a.kind === k); return its.length ? `<div class="sp-box"><div class="sp-box-h"><b>${t(n)}</b><small translate="no">${its.length}</small></div>${its.map(plRow).join('')}</div>` : ''; }).join('');
   const gymPl = gymR && typeof spfDaysHtml === 'function';
-  const plans = `${gymPl ? `${spfDaysHtml(D, asg)}<button class="btn-secondary pl-week" id="sp-week-pkg">Asignar un grupo</button>` : ''}
+  const plans = `${gymPl ? spfDaysHtml(D, asg) : ''}
     ${nutri && typeof spfFoodHtml === 'function' ? spfFoodHtml(asg) : ''}
     <div class="sp-h" style="margin-top:16px;">Todo lo asignado</div>
-    <button class="btn-primary pl-assign" id="sp-assign">Asignar desde la biblioteca</button>
+    <button class="btn-secondary pl-assign" id="sp-assign">${nutri ? 'Asignar dieta, metas u otra plantilla' : 'Asignar otra plantilla'}</button>
     <div class="pl-more"><button class="sp-act" id="sp-goal-new">Poner objetivo</button>${linkRoles(l).some(r => r !== 'fisioterapeuta') ? '<button class="sp-act" id="sp-phase-edit">Fases del plan</button>' : ''}</div>
     ${groups || '<div class="sp-empty">Nada asignado todavía.</div>'}${asg.length ? '<div class="pl-hint">Toca una fila para editarla, ver sus cargas o quitarla.</div>' : ''}`;
   // --- Resumen: lo pendiente arriba, la semana en tres números, el peso por semana y la fase ---
@@ -12212,8 +12527,14 @@ async function spOpenClient(l, fresh) {
       ${l.self ? '' : `<button class="sp-round${unread ? ' has-dot' : ''}" id="sp-c-notes" aria-label="Mensajes" title="Mensajes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></button>`}
       <button class="sp-round" id="sp-c-more" aria-label="Más opciones" title="Más opciones"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
     ${l.self ? '<div class="sp-self-note">Eres tu propio atleta: lo que te asignes aquí te aparece en tu modo Atleta. No ocupa lugar en tu límite.</div>' : ''}
+    ${gymR && typeof spAssignRoutine === 'function' ? '<button class="btn-primary spf-put" id="sp-put">Poner rutina</button>' : ''}
+    ${spUnseen(l) ? `<div class="sp-unseen-box"><b><span translate="no">${escapeHtml((l.name || '').split(/\s+/)[0])}</span> <span>todavía no entra a esta cuenta</span></b>
+      <p><span>Lo que le asignes aquí no lo verá hasta que entre con el usuario</span> <b translate="no">${escapeHtml(l.username || '')}</b>. <span>Si ya usa Rutinal con otra cuenta, invita esa.</span></p>
+      <div class="sp-unseen-b"><button class="btn-secondary" id="sp-resend">Reenviar acceso</button><button class="btn-secondary" id="sp-other">Usa otra cuenta</button></div></div>` : ''}
     <div class="sp-tabs spf-tabs">${T.map(([k, n]) => `<button data-sp-t="${k}" class="${_sp.tab === k ? 'on' : ''}">${n}</button>`).join('')}</div>
     <div id="sp-tabbody">${body(_sp.tab)}</div>`;
+  { const pb = document.getElementById('sp-put'); if (pb) pb.addEventListener('click', () => spAssignRoutine({ client: l })); }
+  { const b1 = document.getElementById('sp-resend'), b2 = document.getElementById('sp-other'); if (b1) b1.addEventListener('click', () => spResendAccess(l)); if (b2) b2.addEventListener('click', () => spInviteUser()); }
   const editRt = a => { const src = (a.payload || {}).src, tpl = src && Array.isArray(_tpls) ? _tpls.find(x => x.id === src) : null; const tg = {
     title: 'Editar rutina', alsoTpl: false,
     sub: () => `<span>Solo para</span> <b translate="no">${escapeHtml(l.name || '')}</b>${tpl ? `<label class="usr-check rt-also"><input type="checkbox" data-also-tpl${tg.alsoTpl ? ' checked' : ''}><span>Guardar también en la plantilla</span> <b translate="no">${escapeHtml(tpl.name)}</b></label>` : ''}`,
@@ -12352,6 +12673,7 @@ async function spOpenClient(l, fresh) {
 function tplDone(forClient) { closeSheet(); _sp.tpls = null; if (forClient && spCurrentTab() === 'sp-clients') spOpenClient(forClient); else spRender(); }
 // ---- Plantillas ----
 tabRenderers['sp-templates'] = async function (cached) {
+  try { _arAfter = null; } catch (e) {}
   const el = document.getElementById('tab-sp-templates');
   if (!el.innerHTML) el.innerHTML = '<div class="skel" aria-busy="true"><i class="a"></i><i></i><i></i><i class="s"></i></div>';
   let list = [];
@@ -15255,6 +15577,51 @@ function gymTodayRoutine(dateKey) {
   return r && gymLock() && !r.assigned ? null : r;
 }
 
+// ---------- Duración de las rutinas ----------
+// routine.until = último día (YYYY-MM-DD) en que la rutina sigue en tu lista; sin until es permanente. Se elige al
+// importar un PDF, al agregar una plantilla y en el editor. Al pasar ese día se quita sola (si tiene registros
+// queda archivada para el historial). Las que asigna un especialista usan la vigencia que él puso.
+const GYM_DUR = [['', 'Permanente'], ['7', '1 semana'], ['14', '2 semanas'], ['28', '4 semanas'], ['56', '8 semanas'], ['date', 'Hasta una fecha']];
+function gymDurHtml(id, until) {
+  const cur = until ? 'date' : '';
+  return `<div class="gym-dur"><select class="field-input" id="${id}" aria-label="${escapeHtml(t('Duración'))}">${GYM_DUR.map(([v, l]) => `<option value="${v}"${v === cur ? ' selected' : ''}>${escapeHtml(t(l))}</option>`).join('')}</select>
+    <input class="field-input" type="date" id="${id}-d" min="${keyDate()}" value="${escapeHtml(until || '')}" aria-label="${escapeHtml(t('Último día'))}"${cur === 'date' ? '' : ' hidden'}></div>
+    <div class="lk-d gym-dur-n" id="${id}-n" style="margin:4px 0 0;">${gymDurNote(until)}</div>`;
+}
+function gymDurNote(until) { return until ? `${escapeHtml(gymUntilText(until))}. ${escapeHtml(t('Después se quita sola de tu lista; tu historial se queda.'))}` : escapeHtml(t('Se queda en tu lista hasta que la borres.')); }
+function gymDurWire(id) {
+  const s = document.getElementById(id), d = document.getElementById(id + '-d'), n = document.getElementById(id + '-n'); if (!s) return;
+  const upd = () => { d.hidden = s.value !== 'date'; const v = gymDurValue(id); if (n) n.innerHTML = v === 'bad' ? escapeHtml(t('Elige una fecha de hoy en adelante.')) : gymDurNote(v); };
+  s.addEventListener('change', () => { upd(); if (s.value === 'date' && !d.value) { try { d.showPicker(); } catch (e) {} } }); d.addEventListener('change', upd);
+}
+// '' = permanente, 'YYYY-MM-DD' = último día, 'bad' = fecha que falta o ya pasó
+function gymDurValue(id) {
+  const s = document.getElementById(id); if (!s || !s.value) return '';
+  if (s.value === 'date') { const v = (document.getElementById(id + '-d') || {}).value || ''; return /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= keyDate() ? v : 'bad'; }
+  const d = new Date(); d.setDate(d.getDate() + (+s.value) - 1); return keyDate(d);
+}
+function gymUntilText(until) {
+  const today = keyDate(); if (!until) return '';
+  const days = Math.round((new Date(until + 'T00:00:00') - new Date(today + 'T00:00:00')) / 864e5);
+  if (days <= 0) return t('Último día hoy');
+  if (days === 1) return t('Último día mañana');
+  if (days <= 6) return `${t('Le quedan')} ${days + 1} ${t('días')}`;
+  return `${t('Hasta el')} ${new Date(until + 'T00:00:00').toLocaleDateString(_loc(), { day: 'numeric', month: 'short' })}`;
+}
+// Quita las rutinas cuya duración ya pasó (no la que tengas abierta) y limpia su lugar en la semana
+function gymExpire() {
+  const today = keyDate(), all = gymRoutines(), open = typeof _gymWoOpen !== 'undefined' && _gymWoOpen ? _gymWoOpen.rid : null;
+  const gone = all.filter(r => r.until && !r.assigned && r.until < today && r.id !== open);
+  if (!gone.length) return [];
+  const ids = new Set(gone.map(r => r.id));
+  saveGymRoutines(all.filter(r => !ids.has(r.id)));
+  const s = gymSchedule(); let ch = false; Object.keys(s).forEach(d => { if (ids.has(s[d])) { delete s[d]; ch = true; } }); if (ch) saveGymSchedule(s);
+  const w = gymWeekX(); let cw = false; Object.keys(w).forEach(d => { if (w[d] && w[d].rid && ids.has(w[d].rid) && d >= today) { delete w[d].rid; cw = true; } }); if (cw) saveGymWeekX(w);
+  const gl = gymGroupsRaw(); if (gl.some(g => (g.items || []).some(it => ids.has(it.rid)))) saveGymGroups(gl.map(g => Object.assign({}, g, { items: (g.items || []).filter(it => !ids.has(it.rid)) })).filter(g => g.items.length));
+  try { showToast(gone.length === 1 ? `${t('Terminó')} «${gone[0].name}»` : `${t('Terminaron')} ${gone.length} ${t('rutinas') || 'rutinas'}`); } catch (e) {}
+  return gone;
+}
+
 // ---------- Filtros de rutinas: tipo, variante, etapa y músculo ----------
 // Cada rutina puede llevar meta.tipo, meta.variante y meta.etapa (se eligen en el editor, texto libre de hasta 30
 // letras). Sin ellos, el tipo sale del deporte o del objetivo y la etapa del periodo; con strict solo cuenta lo
@@ -15870,6 +16237,7 @@ const GYM_DOW = () => _dn(['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']);
 function renderGym() {
   const el = document.getElementById('gym-content');
   if (!el) return;
+  try { gymExpire(); } catch (e) {}
   const lock = gymLock();
   const routines = gymShownRoutines();
   const sched = gymSchedule();
@@ -15951,6 +16319,7 @@ function renderGym() {
         <div class="gym-routine-name">${escapeHtml(r.name)}</div>${gymGroupChips(r, 2)}
         <div class="gym-routine-meta">${r.exercises.length} ejercicios${days ? ' · ' + escapeHtml(days) : ''}${r.assigned && !oneBy ? ` · <span translate="no">${escapeHtml(r.assigned.by || '')}</span>` : ''}</div>
         ${r.assigned && r.assigned.until ? `<div class="gym-routine-meta asg-until">${asgUntilText(r.assigned.until)}</div>` : ''}
+        ${!r.assigned && r.until ? `<div class="gym-routine-meta gym-until${r.until <= keyDate(new Date(Date.now() + 2 * 864e5)) ? ' soon' : ''}">${escapeHtml(gymUntilText(r.until))}</div>` : ''}
         ${GYM_CLS.some(([k]) => (r.meta || {})[k]) ? `<div class="gym-routine-meta gym-cls" translate="no">${GYM_CLS.map(([k]) => (r.meta || {})[k]).filter(Boolean).map(escapeHtml).join(' · ')}</div>` : ''}
       </div>
       ${lock ? '' : `<button class="gym-icon-btn" data-gym-edit="${r.id}" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>`}
@@ -15993,7 +16362,7 @@ function renderGym() {
     ${gymMissedHtml()}
     ${todayCard}
     ${routines.length ? `
-    <h2>Semana ${lock ? '' : '<span class="gym-h2-hint">toca un día para cambiarlo</span>'}</h2>
+    <h2>Semana <span class="gym-h2-hint">toca un día para ver qué hiciste</span></h2>
     <div class="gym-week">${week}</div>${weekLeg}${weekGrp}
     <h2>Mis rutinas${oneBy ? ` <span class="gym-h2-by"><span>de</span> <span translate="no">${escapeHtml(oneBy)}</span></span>` : ''}
       ${lock ? '' : `<span class="gym-h2-btns">${routines.length > 1 ? '<button class="h2-btn" id="gym-grp-new">+ Grupo</button>' : ''}<button class="h2-btn gym-add" id="gym-sport" aria-label="Agregar rutina: plantillas, importar PDF o nueva"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="gym-import" hidden></button><button id="gym-new" hidden></button></span>`}
@@ -16026,25 +16395,8 @@ function renderGym() {
   on('gym-hist-more', () => openGymHistory());
   on('gym-new', () => openGymEditor(null)); on('gym-new-big', () => openGymEditor(null));
   inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.value = ''; if (f) gymImportPdf(f); });
-  if (!lock) el.querySelectorAll('[data-gym-dow]').forEach(d => d.addEventListener('click', () => {
-    const dow = d.dataset.gymDow, dk = d.dataset.gymDate;
-    gymPickRoutine(`${GYM_DOW()[dow]}: ¿qué rutina toca?`, id => {
-      id = id || null;
-      const base = gymSchedule()[dow] || null, wx = gymWeekX();
-      const plan = () => { gymGroupFollow(() => { const s = gymSchedule(); if (id) s[dow] = id; else delete s[dow]; saveGymSchedule(s); }); const w = gymWeekX(); if (w[dk]) { delete w[dk].rid; saveGymWeekX(w); } renderGym(); try { renderHoyDash(); } catch (e) {} };
-      const once = () => { const w = gymWeekX(); w[dk] = Object.assign({}, w[dk] || {}); if (id === base) delete w[dk].rid; else w[dk].rid = id; saveGymWeekX(w); renderGym(); try { renderHoyDash(); } catch (e) {} };
-      // Si vuelve a la del plan, solo se quita el cambio de esta semana
-      if (id === base) { if (wx[dk] && 'rid' in wx[dk]) once(); return; }
-      const r = id ? gymRoutineById(id) : null;
-      openSheet(t('¿Solo esta semana?'), `<div class="sp-sub" style="margin:0 0 12px;"><b translate="no">${escapeHtml(GYM_DOW()[dow])}</b>: <span translate="no">${escapeHtml(r ? r.name : t('Descanso'))}</span></div>
-        <button class="btn-primary" id="gd-once" style="width:100%;">Solo esta semana</button>
-        <div class="lk-d" style="margin:6px 0 12px;">Se marca en amarillo. La próxima semana vuelve tu plan.</div>
-        <button class="btn-secondary" id="gd-plan" style="width:100%;">Cambiar el plan</button>
-        <div class="lk-d" style="margin:6px 0 0;">${gymGroups().some(g => !g.ro && gymGroupActive(g)) ? 'Todas las semanas y en tu grupo en uso.' : 'Todas las semanas.'}</div>`);
-      document.getElementById('gd-once').addEventListener('click', () => { closeSheet(); once(); });
-      document.getElementById('gd-plan').addEventListener('click', () => { closeSheet(); plan(); });
-    }, true);
-  }));
+  // Tocar un día muestra lo que pasó ese día; cambiar la rutina es un botón dentro
+  el.querySelectorAll('[data-gym-dow]').forEach(d => d.addEventListener('click', () => openGymDay(d.dataset.gymDow, d.dataset.gymDate)));
   el.querySelectorAll('[data-gym-open]').forEach(c => c.addEventListener('click', (ev) => {
     if (ev.target.closest('[data-gym-edit]')) return;
     openGymWorkout(c.dataset.gymOpen, todayKey);
@@ -16092,6 +16444,69 @@ function gymHistoryHtml(show) {
   }).join('') + more;
 }
 // Historial completo en una hoja (desde «Ver todo el historial»)
+// Cambiar la rutina de un día: «Solo esta semana» o «Cambiar el plan»
+function gymDayChange(dow, dk) {
+  const renderGym_ = () => { try { renderGym(); } catch (e) {} };
+    gymPickRoutine(`${GYM_DOW()[dow]}: ¿qué rutina toca?`, id => {
+      id = id || null;
+      const base = gymSchedule()[dow] || null, wx = gymWeekX();
+      const plan = () => { gymGroupFollow(() => { const s = gymSchedule(); if (id) s[dow] = id; else delete s[dow]; saveGymSchedule(s); }); const w = gymWeekX(); if (w[dk]) { delete w[dk].rid; saveGymWeekX(w); } renderGym_(); try { renderHoyDash(); } catch (e) {} };
+      const once = () => { const w = gymWeekX(); w[dk] = Object.assign({}, w[dk] || {}); if (id === base) delete w[dk].rid; else w[dk].rid = id; saveGymWeekX(w); renderGym_(); try { renderHoyDash(); } catch (e) {} };
+      // Si vuelve a la del plan, solo se quita el cambio de esta semana
+      if (id === base) { if (wx[dk] && 'rid' in wx[dk]) once(); return; }
+      const r = id ? gymRoutineById(id) : null;
+      openSheet(t('¿Solo esta semana?'), `<div class="sp-sub" style="margin:0 0 12px;"><b translate="no">${escapeHtml(GYM_DOW()[dow])}</b>: <span translate="no">${escapeHtml(r ? r.name : t('Descanso'))}</span></div>
+        <button class="btn-primary" id="gd-once" style="width:100%;">Solo esta semana</button>
+        <div class="lk-d" style="margin:6px 0 12px;">Se marca en amarillo. La próxima semana vuelve tu plan.</div>
+        <button class="btn-secondary" id="gd-plan" style="width:100%;">Cambiar el plan</button>
+        <div class="lk-d" style="margin:6px 0 0;">${gymGroups().some(g => !g.ro && gymGroupActive(g)) ? 'Todas las semanas y en tu grupo en uso.' : 'Todas las semanas.'}</div>`);
+      document.getElementById('gd-once').addEventListener('click', () => { closeSheet(); once(); });
+      document.getElementById('gd-plan').addEventListener('click', () => { closeSheet(); plan(); });
+    }, true);
+}
+// Lo que pasó un día de la semana: qué tocaba, qué hiciste (series, peso), si se reemplazó o faltó
+function openGymDay(dow, dk) {
+  const today = keyDate(), sched = gymSchedule(), wx = gymWeekX(), logs = gymLogs(), lg = logs[dk], lock = gymLock();
+  const ds = gymDayState(dk, today, sched, wx, logs), base = sched[String(dow)] || null, o = wx[dk] || {};
+  const rn = id => { const r = id ? gymRoutineHist(id) : null; return r ? r.name : ''; };
+  const did = gymLogDid(lg), dr = did ? gymRoutineHist(lg.routineId) : null;
+  const title = new Date(dk + 'T00:00:00').toLocaleDateString(_loc(), { weekday: 'long', day: 'numeric', month: 'long' });
+  const stTxt = { ok: 'Hecho', sub: 'Reemplazado', miss: 'No se hizo' }, st = ds.st.split(' ').find(x => stTxt[x]);
+  const chip = st ? `<span class="gd-st st-${st}">${t(stTxt[st])}</span>` : dk === today ? `<span class="gd-st st-today">${t('Hoy')}</span>` : '';
+  const row = (k, v) => `<div class="gd-row"><span>${k}</span><b translate="no">${v}</b></div>`;
+  let info = '';
+  const planName = rn(ds.plan);
+  if (!(did && !ds.plan)) info += row(t(dk > today ? 'Toca' : dk === today ? 'Toca hoy' : 'Tocaba'), escapeHtml(planName || t('Descanso')) + ('rid' in o && (o.rid || null) !== base ? ` <small class="gd-note">${t('solo esta semana')}</small>` : ''));
+  if ('rid' in o && (o.rid || null) !== base) info += row(t('En tu plan'), escapeHtml(rn(base) || t('Descanso')));
+  if (o.cov) info += row(t('La cubriste'), `${escapeHtml(rn(o.by) || '—')} <small class="gd-note">${escapeHtml(new Date(o.cov + 'T00:00:00').toLocaleDateString(_loc(), { weekday: 'short', day: 'numeric' }))}</small>`);
+  let detail = '';
+  if (did) {
+    if (lg.routineId !== ds.plan || !dr) info += row(t('Hiciste'), escapeHtml((dr && dr.name) || '—'));
+    const exs = (dr && dr.exercises) || []; let U = gymUnit(); const fmt = x => { const kg = parseFloat(x.kg), rp = x.reps; return x.sec ? `${x.sec} s` : kg ? `${gymDispW(x.kg, U)}×${rp || '?'}` : rp ? `${rp} ${t('reps') || 'reps'}` : '✓'; };
+    let sets = 0, vol = 0;
+    const lines = Object.keys(lg.ex || {}).map(id => {
+      const arr = (lg.ex[id] || []).filter(x => x && x.done); if (!arr.length) return '';
+      sets += arr.length; arr.forEach(x => { vol += (parseFloat(x.kg) || 0) * (parseInt(x.reps, 10) || 0); });
+      const e = exs.find(e => e && e.id === id); U = gymLogUnit(lg, id);
+      const hasW = arr.some(x => parseFloat(x.kg));
+      return `<div class="gd-ex"><b translate="no">${escapeHtml(e ? e.name : t('Ejercicio'))}</b><span translate="no">${arr.map(fmt).map(escapeHtml).join(' · ')}${hasW ? ' ' + U : ''}</span></div>`;
+    }).filter(Boolean).join('');
+    const mins = lg.start && lg.end && lg.end > lg.start ? Math.round((lg.end - lg.start) / 60000) : 0;
+    detail = `<div class="gd-sum"><span><b translate="no">${sets}</b> ${sets === 1 ? (t('serie') || 'serie') : (t('series') || 'series')}</span>${vol ? `<span><b translate="no">${Math.round(gymVolU(vol)).toLocaleString(_loc())}</b> ${gymUnit()}</span>` : ''}${mins ? `<span><b translate="no">${mins}</b> min</span>` : ''}${lg.feel && lg.feel.mood ? `<span>${GYM_MOODS[lg.feel.mood - 1][1]}</span>` : ''}</div>${lines || (lg.done ? `<div class="lk-d">${t('Sesión marcada como hecha.')}</div>` : '')}`;
+  } else if (ds.st.includes('miss')) detail = `<div class="lk-d">${t('No hay entrenamiento registrado este día.')}</div>`;
+  else if (ds.plan && dk >= today) { const r = gymRoutineById(ds.plan); if (r) detail = `<div class="lk-d" translate="no">${r.exercises.slice(0, 8).map(e => escapeHtml(e.name)).join(' · ')}${r.exercises.length > 8 ? ' …' : ''}</div>`; }
+  const btns = [];
+  if (did) btns.push(`<button class="btn-primary" id="gd-open">${t('Ver entrenamiento')}</button>`);
+  else if (ds.plan && dk === today && gymRoutineById(ds.plan)) btns.push(`<button class="btn-primary" id="gd-start">${t('Empezar')}</button>`);
+  else if (ds.plan && dk < today && gymRoutineById(ds.plan) && !o.cov) btns.push(`<button class="btn-secondary" id="gd-log">${t('Registrar lo que hice')}</button>`);
+  if (!lock) btns.push(`<button class="btn-secondary" id="gd-chg">${t('Cambiar la rutina de este día')}</button>`);
+  openSheet(title.charAt(0).toUpperCase() + title.slice(1), `<div class="gd">${chip}${info}${detail}<div class="gd-btns">${btns.join('')}</div></div>`);
+  const on = (id, f) => { const b = document.getElementById(id); if (b) b.addEventListener('click', f); };
+  on('gd-open', () => { closeSheet(); openGymWorkout(lg.routineId, dk); });
+  on('gd-start', () => { closeSheet(); openGymWorkout(ds.plan, dk); });
+  on('gd-log', () => { closeSheet(); openGymWorkout(ds.plan, dk); });
+  on('gd-chg', () => { closeSheet(); gymDayChange(dow, dk); });
+}
 function openGymHistory() {
   openSheet('Historial', `<div class="gym-hist-all">${gymHistoryHtml(0)}</div>`);
   const sb = document.getElementById('sheet-body');
@@ -17649,6 +18064,7 @@ function gymEditorSync() {
     if (sv === '__new') cn[k] = 1; else delete cn[k];
     if (val) _gymEdit.meta[k] = val; else delete _gymEdit.meta[k];
   });
+  if (v('ge-dur') !== undefined) _gymEdit._until = gymDurValue('ge-dur');
   if (v('ge-grp') !== undefined) { _gymEdit._grp = v('ge-grp'); if (v('ge-grp-name') !== undefined) _gymEdit._grpName = v('ge-grp-name').trim().replace(/\s+/g, ' '); }
   if (v('ge-sport') !== undefined) { _gymEdit.meta = _gymEdit.meta || {}; if (v('ge-sport')) _gymEdit.meta.sport = v('ge-sport'); else delete _gymEdit.meta.sport; }
   try { cvEditorSync(sb, _gymEdit); } catch (e) {}
@@ -17719,7 +18135,8 @@ function gymDrawEditor(isNew) {
       <label class="fe-lbl" style="margin-top:12px;" for="ge-grp">Grupo</label>
       <select class="field-input" id="ge-grp"><option value="">Sin grupo</option>${gymGroups().filter(g => !g.ro).map(g => `<option value="${escapeHtml(g.id)}"${e._grp === g.id ? ' selected' : ''} translate="no">${escapeHtml(g.name)}</option>`).join('')}<option value="__new"${e._grp === '__new' ? ' selected' : ''}>Nuevo grupo…</option></select>
       <input class="field-input" id="ge-grp-name" maxlength="50" style="margin-top:6px;" value="${escapeHtml(e._grpName || '')}" placeholder="${escapeHtml(t('Nombre del grupo'))}" aria-label="${escapeHtml(t('Nombre del grupo'))}"${e._grp === '__new' ? '' : ' hidden'}>
-      <div class="lk-d" style="margin:4px 0 0;">Junta las rutinas de una semana en un grupo para ponerlas todas de un toque.</div>`}
+      <div class="lk-d" style="margin:4px 0 0;">Junta las rutinas de una semana en un grupo para ponerlas todas de un toque.</div>
+      ${e.assigned ? '' : `<label class="fe-lbl" style="margin-top:12px;" for="ge-dur">Duración</label>${gymDurHtml('ge-dur', e._until !== undefined ? e._until : (e.until || ''))}`}`}
       <label class="fe-lbl" style="margin-top:12px;">Clasificación <span class="gym-h2-hint">para filtrar tus rutinas</span></label>
       <div class="ge-cls">${GYM_CLS.map(([k, lbl]) => { const cur = (e.meta || {})[k] || '', nw = !!(e._cn && e._cn[k]); return `<label><span>${lbl}</span><select class="field-input" id="ge-c-${k}"><option value="">—</option>${gymClsOptions(k, nw ? '' : cur).map(v => `<option value="${escapeHtml(v)}"${!nw && cur.toLowerCase() === v.toLowerCase() ? ' selected' : ''}>${escapeHtml(v)}</option>`).join('')}<option value="__new"${nw ? ' selected' : ''}>Otro…</option></select></label>`; }).join('')}</div>
       ${GYM_CLS.map(([k, lbl]) => { const nw = !!(e._cn && e._cn[k]); return `<input class="field-input ge-cls-t" id="ge-c-${k}-t" maxlength="30" value="${nw ? escapeHtml((e.meta || {})[k] || '') : ''}" placeholder="${escapeHtml(t({ tipo: 'Escribe el tipo', variante: 'Escribe la variante', etapa: 'Escribe la etapa' }[k]))}" aria-label="${escapeHtml(t({ tipo: 'Escribe el tipo', variante: 'Escribe la variante', etapa: 'Escribe la etapa' }[k]))}"${nw ? '' : ' hidden'}>`; }).join('')}
@@ -17749,7 +18166,9 @@ function gymDrawEditor(isNew) {
     ['warmup', 'cardio'].forEach(k => { if (Array.isArray(_gymEdit[k]) && !_gymEdit[k].length) delete _gymEdit[k]; });
     _gymEdit.exercises.forEach(ex => { if (!ex.name) ex.name = '—'; });
     const days = _gymEdit._days;
-    const clean = JSON.parse(JSON.stringify(_gymEdit)); delete clean._days; delete clean._open; delete clean._grp; delete clean._grp0; delete clean._grpName; delete clean._cn;
+    const clean = JSON.parse(JSON.stringify(_gymEdit)); delete clean._days; delete clean._open; delete clean._grp; delete clean._grp0; delete clean._grpName; delete clean._cn; delete clean._until;
+    if (_gymEdit._until === 'bad') { alert(t('Elige una fecha de hoy en adelante.')); return; }
+    if (_gymEdit._until !== undefined && !_gymEditTarget) { if (_gymEdit._until) clean.until = _gymEdit._until; else delete clean.until; }
     const grpSel = _gymEditTarget ? null : { to: _gymEdit._grp || '', from: _gymEdit._grp0 || '', name: _gymEdit._grpName || '' };
     if (grpSel && grpSel.to === '__new' && !grpSel.name) { alert(t('Ponle nombre al grupo.')); return; }
     if (_gymEditTarget) { const tg = _gymEditTarget; _gymEditTarget = null; _gymEdit = null; tg.onSave(clean); return; }
@@ -17800,6 +18219,7 @@ function gymDrawEditor(isNew) {
   });
   const sb = document.getElementById('sheet-body');
   GYM_CLS.forEach(([k]) => { const x = document.getElementById('ge-c-' + k), n = document.getElementById('ge-c-' + k + '-t'); if (x && n) x.addEventListener('change', () => { n.hidden = x.value !== '__new'; if (!n.hidden) n.focus(); }); });
+  gymDurWire('ge-dur');
   const gsel = document.getElementById('ge-grp');
   if (gsel) gsel.addEventListener('change', () => { const n = document.getElementById('ge-grp-name'); n.hidden = gsel.value !== '__new'; if (!n.hidden) n.focus(); });
   sb.querySelectorAll('#ge-days .chip').forEach(c => c.addEventListener('click', () => {
@@ -18312,6 +18732,7 @@ function gymProgramPreview(prog, progName, ctx) {
       ${d.ex.concat(absSet.has(d.n) ? prog.abs.ex.map(x => Object.assign({ _abs: 1 }, x)) : []).map(ex => `<div class="rx-ex${ex._abs ? ' pp-abs' : ''}"><div class="rx-ex-n" translate="no">${escapeHtml(ex.name)}${ex.notes ? ' <span class="pp-note" title="Tiene indicación">✎</span>' : ''}</div><div class="rx-ex-d" translate="no">${ex.sets.map(s => s.count + '×' + escapeHtml(s.reps)).join(', ')}${ex.rir ? ' · RIR ' + escapeHtml(ex.rir) : ''}</div></div>`).join('')}
       ${d.extra.length ? `<div class="pp-tip">${d.extra.map(x => escapeHtml(x)).join('<br>')}</div>` : ''}</div>`).join('')}
     ${Object.keys(prog.sched).length && !spec ? '<label class="usr-check" style="margin-top:10px;"><input type="checkbox" id="pp-sched" checked><span>Programarla en mi semana como dice el PDF</span></label>' : ''}
+    ${spec ? '' : `<label class="fe-lbl" style="margin-top:12px;" for="pp-dur">¿Cuánto tiempo la vas a usar?</label>${gymDurHtml('pp-dur', '')}`}
     ${(g.steps || g.min) && !spec ? `<label class="usr-check"><input type="checkbox" id="pp-goal" checked><span><span>Usar sus metas:</span> <span translate="no">${[g.steps ? g.steps.toLocaleString(_loc()) + ' ' + t('pasos al día') : '', g.min ? g.min + ' min ' + t('de cardio') : ''].filter(Boolean).join(' · ')}</span></span></label>` : ''}
     ${prog.meta.notas || prog.meta.extra ? `<details class="pp-det"><summary>Indicaciones generales del PDF</summary><div>${escapeHtml([prog.meta.calentamiento && t('Calentamiento') + ': ' + prog.meta.calentamiento, prog.meta.descanso && t('Descanso') + ': ' + prog.meta.descanso, prog.meta.extra, prog.meta.notas].filter(Boolean).join('\n\n'))}</div><small>Se guardan en cada rutina.</small></details>` : ''}
     <div class="auth-msg" id="pp-msg"></div>`, async () => {
@@ -18326,7 +18747,8 @@ function gymProgramPreview(prog, progName, ctx) {
       return openTemplates(ctx.forClient);
     }
     const all = gymRoutines(), sch = gymSchedule(), doS = document.getElementById('pp-sched'), doG = document.getElementById('pp-goal');
-    const byN = {}; rs.forEach(r => { byN[r._n] = r.id; delete r._n; all.push(r); });
+    const until = gymDurValue('pp-dur'); if (until === 'bad') { alert(t('Elige una fecha de hoy en adelante.')); return; }
+    const byN = {}; rs.forEach(r => { byN[r._n] = r.id; delete r._n; if (until) r.until = until; all.push(r); });
     saveGymRoutines(all);
     // Las rutinas del programa quedan juntas en un grupo, con los días del PDF
     if (rs.length > 1) { const dw = {}; Object.entries(prog.sched).forEach(([wd, n]) => { if (byN[n]) (dw[byN[n]] = dw[byN[n]] || []).push(+wd); }); gymGroupAdd(name || t('Programa'), rs.map(r => ({ rid: r.id, dows: dw[r.id] || [] }))); }
@@ -18336,6 +18758,7 @@ function gymProgramPreview(prog, progName, ctx) {
     try { showToast(rs.length + ' ' + (t('rutinas agregadas') || 'rutinas agregadas')); } catch (e) {}
   });
   const sv = document.getElementById('sheet-save'); if (sv) sv.textContent = t(spec ? 'Guardar plantillas' : 'Agregar rutinas');
+  gymDurWire('pp-dur');
 }
 // Elegir un PDF desde cualquier lado (también para plantillas del especialista)
 function gymPickPdf(ctx) {

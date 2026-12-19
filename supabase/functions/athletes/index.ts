@@ -8,6 +8,7 @@
 //     vinculada con él de una vez (vínculos activos): no hay que esperar a que el atleta acepte.
 //     Al entrar, la app le avisa quién creó su cuenta, qué comparte y cómo dejar de compartir.
 //   - devuelve el id del atleta para asignarle plantillas en el mismo paso.
+// Acción `reset` { client_id, password }: nueva contraseña para una cuenta creada por él que nadie ha abierto.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const DOMAIN = "rutinal.invalid";
@@ -44,6 +45,23 @@ Deno.serve(async (req: Request) => {
       .eq("id", got.user.id).maybeSingle();
     if (!me || !me.active || !(me.specialties ?? []).length) return json({ ok: false, error: "forbidden" });
 
+    // Acción `reset` { client_id, password }: contraseña nueva para una cuenta que este especialista creó y que
+    // nadie ha abierto todavía (sirve para reenviar el acceso). Si la cuenta ya se usó, no se toca.
+    if (String(body.action ?? "") === "reset") {
+      const cid = String(body.client_id ?? "");
+      const password = String(body.password ?? "");
+      if (password.length < 8 || password.length > 72) return json({ ok: false, error: "weak" });
+      const { data: c } = await db.from("profiles").select("id, username, created_by").eq("id", cid).maybeSingle();
+      if (!c || c.created_by !== me.id) return json({ ok: false, error: "forbidden" });
+      const { data: lk } = await db.from("links").select("id").eq("specialist_id", me.id).eq("client_id", cid).eq("status", "active").limit(1);
+      if (!lk || !lk.length) return json({ ok: false, error: "forbidden" });
+      const { data: au, error: ae } = await db.auth.admin.getUserById(cid);
+      if (ae || !au?.user) return json({ ok: false, error: "server" }, 500);
+      if (au.user.last_sign_in_at) return json({ ok: false, error: "in_use" });
+      const { error: ue } = await db.auth.admin.updateUserById(cid, { password });
+      if (ue) return json({ ok: false, error: "server" }, 500);
+      return json({ ok: true, username: c.username });
+    }
     if (String(body.action ?? "") !== "create") return json({ ok: false, error: "action" }, 400);
 
     const username = String(body.username ?? "").trim().toLowerCase();

@@ -46,19 +46,19 @@ with sync_playwright() as p:
     A.click('[data-miss-sub]'); A.wait_for_timeout(300); A.click('[data-pick="ra"]'); A.wait_for_timeout(500)
     check('«Hice otra» cubre sin abrir el entrenamiento si ya está registrada', A.evaluate("gymMissed().length") == 0 and st()[2][0] == 'st-sub' and A.locator('.miss-card').count() == 0, st()[2])
     # Cambiar un día solo esta semana
-    A.click('.gym-day[data-gym-dow="0"]'); A.wait_for_timeout(300); A.click('[data-pick="re"]'); A.wait_for_timeout(300)
+    A.click('.gym-day[data-gym-dow="0"]'); A.wait_for_timeout(300); A.click('#gd-chg'); A.wait_for_timeout(300); A.click('[data-pick="re"]'); A.wait_for_timeout(300)
     check('pregunta si es solo esta semana', A.locator('#gd-once').count() == 1 and A.locator('#gd-plan').count() == 1)
     A.screenshot(path='/tmp/t/wk_ask.png')
     A.click('#gd-once'); A.wait_for_timeout(400)
     check('solo esta semana: el plan no cambia y el día sale amarillo', A.evaluate("gymSchedule()['0']") is None and A.evaluate("gymPlanId('2026-12-06')") == 're' and st()[6][0] == 'st-sub' and st()[6][1] == 'Espalda', st()[6])
     check('la semana siguiente vuelve el plan', A.evaluate("gymPlanId('2026-12-13')") is None)
-    A.click('.gym-day[data-gym-dow="0"]'); A.wait_for_timeout(300); A.click('[data-pick=""]'); A.wait_for_timeout(400)
+    A.click('.gym-day[data-gym-dow="0"]'); A.wait_for_timeout(300); A.click('#gd-chg'); A.wait_for_timeout(300); A.click('[data-pick=""]'); A.wait_for_timeout(400)
     check('regresar a lo del plan quita el cambio sin preguntar', A.locator('#gd-once').count() == 0 and st()[6][0] == '' and A.evaluate("'rid' in (gymWeekX()['2026-12-06']||{})") is False)
     # Cambiar el plan
-    A.click('.gym-day[data-gym-dow="4"]'); A.wait_for_timeout(300); A.click('[data-pick="ra"]'); A.wait_for_timeout(300); A.click('#gd-plan'); A.wait_for_timeout(400)
+    A.click('.gym-day[data-gym-dow="4"]'); A.wait_for_timeout(300); A.click('#gd-chg'); A.wait_for_timeout(300); A.click('[data-pick="ra"]'); A.wait_for_timeout(300); A.click('#gd-plan'); A.wait_for_timeout(400)
     check('cambiar el plan: todas las semanas', A.evaluate("gymSchedule()['4']") == 'ra' and A.evaluate("gymPlanId('2026-12-10')") == 'ra')
     # Hoy: cambiar solo hoy cambia la tarjeta de hoy
-    A.click('.gym-day[data-gym-dow="6"]'); A.wait_for_timeout(300); A.click('[data-pick="rl"]'); A.wait_for_timeout(300); A.click('#gd-once'); A.wait_for_timeout(400)
+    A.click('.gym-day[data-gym-dow="6"]'); A.wait_for_timeout(300); A.click('#gd-chg'); A.wait_for_timeout(300); A.click('[data-pick="rl"]'); A.wait_for_timeout(300); A.click('#gd-once'); A.wait_for_timeout(400)
     check('la tarjeta de hoy sigue el cambio de esta semana', A.evaluate("gymTodayRoutine().id") == 'rl')
     # Falta en un día cambiado solo esta semana cuenta con la rutina de ese día
     A.evaluate("(()=>{const w=gymWeekX(); w['%s']={rid:'re'}; saveGymWeekX(w);})()" % K(2))
