@@ -2615,6 +2615,8 @@ MAP = [
 ("No pude leer las series o repeticiones de", "I couldn't read the sets or reps of", "Não consegui ler as séries ou repetições de", "Je n'ai pas pu lire les séries ou répétitions de"),
 ("Están marcados; corrígelos al abrir la rutina.", "They're highlighted; fix them when you open the routine.", "Estão marcados; corrija ao abrir a rotina.", "Ils sont signalés ; corrigez-les en ouvrant la routine."),
 ("Rutina importada", "Imported routine", "Rotina importada", "Routine importée"),
+("toca un día para verlo", "tap a day to view it", "toque em um dia para vê-lo", "touchez un jour pour le voir"),
+("Cambiar la rutina de hoy", "Change today's routine", "Mudar a rotina de hoje", "Changer la routine d'aujourd'hui"),
 # --- Acceso / inicio de sesión ---
 ("Perfil de atleta", "Athlete profile", "Perfil de atleta", "Profil d'athlète"),
 ("Tus deportes, nivel y marcas", "Your sports, level and personal bests", "Seus esportes, nível e marcas", "Vos sports, niveau et records"),

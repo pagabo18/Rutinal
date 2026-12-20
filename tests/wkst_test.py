@@ -29,7 +29,7 @@ with sync_playwright() as p:
     A.add_init_script("(()=>{const T=new Date('2026-12-05T10:00:00').getTime();const O=Date;const off=T-O.now();class D extends O{constructor(...a){if(a.length===0){super(O.now()+off)}else super(...a)}static now(){return O.now()+off}};window.Date=D;})();")
     A.route('**/*', sb.handle); A.add_init_script(SEED); A.goto('http://localhost:8765/index.html'); A.wait_for_timeout(600)
     login(A, 'ana', 'secreta1', False); A.evaluate("try{closeSheet()}catch(e){}"); A.click('nav button[data-tab="gym"]'); A.wait_for_timeout(1200)
-    st = lambda: A.evaluate("[...document.querySelectorAll('.gym-week .gym-day')].map(d=>[d.className.replace('gym-day','').replace(/\\bhas\\b/,'').trim().replace(/\\s+/g,' '), d.querySelector('.gym-day-v').textContent, (d.querySelector('.gym-day-s')||{}).textContent||''])")
+    st = lambda: A.evaluate("[...document.querySelectorAll('.gym-week .gym-day')].map(d=>[d.className.replace('gym-day','').replace(/\\bhas\\b/,'').replace(/\\bsel\\b/,'').trim().replace(/\\s+/g,' '), d.querySelector('.gym-day-v').textContent, (d.querySelector('.gym-day-s')||{}).textContent||''])")
     A.evaluate("S.set('gym_sched_since','2026-11-01'); renderGym()"); A.wait_for_timeout(300)
     w = st()
     check('colores de la semana', [x[0] for x in w] == ['st-ok', 'st-sub', 'st-miss', '', 'st-miss', 'today', ''], w)

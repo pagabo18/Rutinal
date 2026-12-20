@@ -3078,6 +3078,10 @@
   /* Planes del atleta: acciones arriba, filtros y orden */
   .pl-acts { margin-bottom: 12px; } .pl-acts > .sp-act { width: 100%; } .pl-acts .sp-actions { margin-top: 8px; }
   .pl-f { display: grid; gap: 8px; margin: 4px 0 12px; padding: 10px 0 12px; border-bottom: 1px solid var(--border); }
+  /* Día elegido en la tira de la semana: su tarjeta ocupa el lugar de la de hoy */
+  .gym-day.sel { box-shadow: 0 0 0 2px var(--text); }
+  .gym-dayc-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; } #gym-day-today { background: none; border: 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--text); padding: 10px 0 10px 12px; margin: -10px 0; white-space: nowrap; cursor: pointer; } .gym-dayc .gym-today-k { letter-spacing: .04em; }
+  .gym-day-chg { display: block; margin: 6px auto 0; padding: 10px 12px; min-height: 44px; background: none; border: 0; font: inherit; font-size: 13px; color: var(--text-3); text-decoration: underline; cursor: pointer; }
   /* Importar rutina desde foto o cualquier PDF (rt_import.js) */
   .rx-ex.pp-has { grid-template-columns: 44px 1fr; column-gap: 10px; } .rx-ex.pp-has .pp-ph { grid-column: 1; grid-row: 1 / span 2; width: 44px; height: 44px; object-fit: cover; border-radius: 8px; background: var(--surface-2); } .rx-ex.pp-has .rx-ex-n, .rx-ex.pp-has .rx-ex-d { grid-column: 2; }
   .rx-ex.pp-chk .rx-ex-d { color: var(--warn); font-weight: 600; }
@@ -16333,6 +16337,14 @@ function renderGym() {
 
   // ---- Semana ----
   const wDates = gymWeekDates(todayKey), wx = gymWeekX(), wSt = {};
+  // Otro día de esta semana elegido en la tira: su tarjeta va en lugar de la de hoy
+  if (_gymDay && (_gymDay === todayKey || !wDates.includes(_gymDay))) _gymDay = null;
+  let dayParts = null;
+  if (_gymDay) {
+    dayParts = gymDayParts(new Date(_gymDay + 'T00:00:00').getDay(), _gymDay);
+    todayCard = `<div class="gym-today gym-dayc" id="gym-day-card"><div class="gym-dayc-h"><div class="gym-today-k">${escapeHtml(dayParts.title)}</div><button class="food-inline-link" id="gym-day-today">Volver a hoy</button></div>
+      <div class="gd">${dayParts.chip}${dayParts.body}</div></div>`;
+  } else if (!lock && routines.length) todayCard += `<button class="gym-day-chg" id="gd-chg">Cambiar la rutina de hoy</button>`;
   const stTxt = { ok: 'Hecho', sub: 'Reemplazado', miss: 'No se hizo', today: 'Hoy' };
   const week = order.map((d, i) => {
     const dk = wDates[i], ds = gymDayState(dk, todayKey, sched, wx, logs);
@@ -16342,7 +16354,7 @@ function renderGym() {
     ds.st.split(' ').forEach(x => { if (x) wSt[x] = 1; });
     if (dk === todayKey) wSt.today = 1;
     const lab = ds.st.split(' ').filter(Boolean).map(x => t(stTxt[x])).join(', ');
-    return `<div class="gym-day${dk === todayKey ? ' today' : ''}${r ? ' has' : ''}${ds.st.split(' ').filter(x => x && x !== 'today').map(x => ' st-' + x).join('')}" data-gym-dow="${d}" data-gym-date="${dk}"${lab ? ` title="${escapeHtml(lab)}"` : ''}>
+    return `<div class="gym-day${dk === todayKey ? ' today' : ''}${dk === (_gymDay || todayKey) ? ' sel' : ''}${r ? ' has' : ''}${ds.st.split(' ').filter(x => x && x !== 'today').map(x => ' st-' + x).join('')}" data-gym-dow="${d}" data-gym-date="${dk}"${lab ? ` title="${escapeHtml(lab)}"` : ''}>
       <div class="gym-day-k">${escapeHtml(dows[d])}</div>
       <div class="gym-day-v">${r ? escapeHtml(gymShortName(r)) : '—'}</div>
       ${did ? `<div class="gym-day-s" translate="no">→ ${escapeHtml(gymShortName(did))}</div>` : ''}
@@ -16406,7 +16418,7 @@ function renderGym() {
     ${gymMissedHtml()}
     ${todayCard}
     ${routines.length ? `
-    <h2>Semana <span class="gym-h2-hint">toca un día para ver qué hiciste</span></h2>
+    <h2>Semana <span class="gym-h2-hint">toca un día para verlo</span></h2>
     <div class="gym-week">${week}</div>${weekLeg}${weekGrp}
     <h2>Mis rutinas${oneBy ? ` <span class="gym-h2-by"><span>de</span> <span translate="no">${escapeHtml(oneBy)}</span></span>` : ''}
       ${lock ? '' : `<span class="gym-h2-btns">${routines.length > 1 ? '<button class="h2-btn" id="gym-grp-new">+ Grupo</button>' : ''}<button class="h2-btn gym-add" id="gym-sport" aria-label="Agregar rutina: plantillas, importar PDF o nueva"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="gym-import" hidden></button><button id="gym-new" hidden></button></span>`}
@@ -16439,8 +16451,18 @@ function renderGym() {
   on('gym-hist-more', () => openGymHistory());
   on('gym-new', () => openGymEditor(null)); on('gym-new-big', () => openGymEditor(null));
   inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.value = ''; if (f) gymImportPdf(f); });
-  // Tocar un día muestra lo que pasó ese día; cambiar la rutina es un botón dentro
-  el.querySelectorAll('[data-gym-dow]').forEach(d => d.addEventListener('click', () => openGymDay(d.dataset.gymDow, d.dataset.gymDate)));
+  // Tocar un día cambia la tarjeta de arriba a ese día (lo que tocaba y lo que hiciste); cambiar su rutina es un botón dentro.
+  // La tira de la semana se queda donde estaba en la pantalla aunque la tarjeta cambie de alto.
+  el.querySelectorAll('[data-gym-dow]').forEach(d => d.addEventListener('click', () => {
+    const wk = el.querySelector('.gym-week'), y0 = wk ? wk.getBoundingClientRect().top : 0, c0 = el.querySelector('.gym-today'), h0 = c0 ? c0.offsetHeight : 0;
+    _gymDay = d.dataset.gymDate === todayKey ? null : d.dataset.gymDate; renderGym();
+    // Si la tarjeta nueva es más baja conserva el alto de la anterior (arriba de la página no se puede compensar con scroll); si es más alta, se compensa
+    const c1 = document.querySelector('#gym-content .gym-today'); if (c1 && c1.offsetHeight < h0) c1.style.minHeight = h0 + 'px';
+    const w2 = document.querySelector('#gym-content .gym-week'); if (w2) { const dy = w2.getBoundingClientRect().top - y0; if (Math.abs(dy) > 1) window.scrollBy(0, dy); }
+  }));
+  if (dayParts) dayParts.wire();
+  else on('gd-chg', () => gymDayChange(todayDow, todayKey));
+  on('gym-day-today', () => { _gymDay = null; renderGym(); });
   el.querySelectorAll('[data-gym-open]').forEach(c => c.addEventListener('click', (ev) => {
     if (ev.target.closest('[data-gym-edit]')) return;
     openGymWorkout(c.dataset.gymOpen, todayKey);
@@ -16508,8 +16530,10 @@ function gymDayChange(dow, dk) {
       document.getElementById('gd-plan').addEventListener('click', () => { closeSheet(); plan(); });
     }, true);
 }
+// Día que se está viendo en Gym: null = hoy. Tocar un día de la semana cambia la tarjeta de arriba a ese día.
+let _gymDay = null;
 // Lo que pasó un día de la semana: qué tocaba, qué hiciste (series, peso), si se reemplazó o faltó
-function openGymDay(dow, dk) {
+function gymDayParts(dow, dk) {
   const today = keyDate(), sched = gymSchedule(), wx = gymWeekX(), logs = gymLogs(), lg = logs[dk], lock = gymLock();
   const ds = gymDayState(dk, today, sched, wx, logs), base = sched[String(dow)] || null, o = wx[dk] || {};
   const rn = id => { const r = id ? gymRoutineHist(id) : null; return r ? r.name : ''; };
@@ -16544,12 +16568,14 @@ function openGymDay(dow, dk) {
   else if (ds.plan && dk === today && gymRoutineById(ds.plan)) btns.push(`<button class="btn-primary" id="gd-start">${t('Empezar')}</button>`);
   else if (ds.plan && dk < today && gymRoutineById(ds.plan) && !o.cov) btns.push(`<button class="btn-secondary" id="gd-log">${t('Registrar lo que hice')}</button>`);
   if (!lock) btns.push(`<button class="btn-secondary" id="gd-chg">${t('Cambiar la rutina de este día')}</button>`);
-  openSheet(title.charAt(0).toUpperCase() + title.slice(1), `<div class="gd">${chip}${info}${detail}<div class="gd-btns">${btns.join('')}</div></div>`);
-  const on = (id, f) => { const b = document.getElementById(id); if (b) b.addEventListener('click', f); };
-  on('gd-open', () => { closeSheet(); openGymWorkout(lg.routineId, dk); });
-  on('gd-start', () => { closeSheet(); openGymWorkout(ds.plan, dk); });
-  on('gd-log', () => { closeSheet(); openGymWorkout(ds.plan, dk); });
-  on('gd-chg', () => { closeSheet(); gymDayChange(dow, dk); });
+  return { title: title.charAt(0).toUpperCase() + title.slice(1), chip, body: `${info}${detail}<div class="gd-btns">${btns.join('')}</div>`,
+    wire: after => { const on = (id, f) => { const b = document.getElementById(id); if (b) b.addEventListener('click', () => { if (after) after(); f(); }); };
+      on('gd-open', () => openGymWorkout(lg.routineId, dk)); on('gd-start', () => openGymWorkout(ds.plan, dk)); on('gd-log', () => openGymWorkout(ds.plan, dk)); on('gd-chg', () => gymDayChange(dow, dk)); } };
+}
+function openGymDay(dow, dk) {
+  const p = gymDayParts(dow, dk);
+  openSheet(p.title, `<div class="gd">${p.chip}${p.body}</div>`);
+  p.wire(() => closeSheet());
 }
 function openGymHistory() {
   openSheet('Historial', `<div class="gym-hist-all">${gymHistoryHtml(0)}</div>`);

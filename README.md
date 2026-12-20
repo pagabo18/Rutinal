@@ -255,6 +255,8 @@ Prueba: `tests/nutri2_test.py`.
 Pruebas: `tests/dur_test.py`, `tests/deliver_test.py`, `tests/put_test.py`.
 
 ### Semana: plan fijo, cambios de esta semana y lo que se hizo (dic 2026)
+**Tocar un día cambia de día** (20 dic): la tarjeta de arriba pasa a ser la de ese día (`_gymDay`, `gymDayParts`): qué tocaba, qué hiciste, «Ver entrenamiento» y «Cambiar la rutina de este día», sin abrir otra página. El día elegido queda marcado en la tira, que no se mueve de su lugar al cambiar; «Volver a hoy» o tocar hoy regresa. La rutina de hoy se cambia con «Cambiar la rutina de hoy», bajo su tarjeta.
+
 - **Plan:** `gym_schedule` (rutina por día de la semana). Solo cambia con «Cambiar el plan», el editor de la rutina o un grupo.
 - **Cambios de una fecha:** `gym_week[fecha] = { rid }` (solo esa semana; `rid: null` = descanso) y `{ cov, by }` (la rutina de ese día se cubrió el día `cov` con la rutina `by`). Se respalda con la cuenta y guarda 60 días. `gymPlanId(fecha)` da la rutina que toca; la usan la tarjeta de hoy, Inicio y las faltas.
 - **Tira de la semana** (`gymDayState`): verde = entrenó lo del plan; amarillo = hizo otra, la cubrió con otra o se cambió solo esta semana (muestra «→ Brazo»); rojo = pasó y no se hizo; azul = hoy. Leyenda debajo.

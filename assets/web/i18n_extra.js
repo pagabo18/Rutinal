@@ -12986,6 +12986,16 @@ window.__I18N_EXTRA = {
    "pt-BR": "Rotina importada",
    "fr": "Routine importée"
   },
+  "toca un día para verlo": {
+   "en": "tap a day to view it",
+   "pt-BR": "toque em um dia para vê-lo",
+   "fr": "touchez un jour pour le voir"
+  },
+  "Cambiar la rutina de hoy": {
+   "en": "Change today's routine",
+   "pt-BR": "Mudar a rotina de hoje",
+   "fr": "Changer la routine d'aujourd'hui"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",
