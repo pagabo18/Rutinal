@@ -3,7 +3,9 @@
 # - el plan de la semana reparte calorías y proteína entre las comidas, sin repetir de un día al otro;
 # - opciones: vegetariana/vegana, cosas a evitar, 3/4/5 comidas, menos carbohidratos, recetas rápidas;
 # - ver receta, registrarla en el diario, cambiarla, «no me gusta», lista de compras;
-# - fotos ilustrativas de Wikipedia (una consulta, con caché), que se pueden apagar.
+# - fotos ilustrativas de Wikipedia (una consulta, con caché), que se pueden apagar;
+#   las miniaturas llegan de thumb.wikimedia.org (antes upload.wikimedia.org): se aceptan las dos y nada de fuera de Wikimedia;
+# - quitar el plan (desde la semana o desde la tarjeta), sin tocar las opciones ni lo ya registrado.
 import json, base64, urllib.parse
 from playwright.sync_api import sync_playwright
 exec(open('fake_links.py').read())
@@ -19,19 +21,28 @@ def wiki(route):
     wiki_calls.append(titles); pages = {}; red = []
     for i, ti in enumerate(titles):
         final = ti
-        if ti in ('Licuado', 'Huevos a la mexicana'): pages[str(-i - 1)] = {'title': ti, 'missing': ''}; continue
+        if ti in ('Milkshake', 'Huevos a la mexicana'): pages[str(-i - 1)] = {'title': ti, 'missing': ''}; continue
         if ti == 'Poke (dish)': final = 'Poke (Hawaiian dish)'; red.append({'from': ti, 'to': final})
         n = len(wiki_calls) * 100 + i
-        pages[str(n)] = {'pageid': n, 'title': final, 'pageimage': 'Foto_%d.jpg' % n, 'thumbnail': {'source': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/F%d.jpg/500px-F%d.jpg' % (n, n), 'width': 500, 'height': 333}}
+        # Como responde hoy Wikipedia: miniaturas en thumb.wikimedia.org con parámetros; las que no se escalan, en upload.wikimedia.org
+        src = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/F%d.jpg/500px-F%d.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail' % (n, n)
+        if ti == 'Ceviche': src = 'https://upload.wikimedia.org/wikipedia/commons/a/ab/F%d.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled' % n
+        if ti == 'Hummus': src = 'https://wikimedia.org.example.com/F%d.jpg' % n
+        if ti == 'Edamame': src = 'http://thumb.wikimedia.org/F%d.jpg' % n
+        pages[str(n)] = {'pageid': n, 'title': final, 'pageimage': 'Foto_%d.jpg' % n, 'thumbnail': {'source': src, 'width': 500, 'height': 333}}
     route.fulfill(status=200, content_type='application/json', headers={'access-control-allow-origin': '*'}, body=json.dumps({'query': {'redirects': red, 'pages': pages}}))
 FLAGS = "(pl=>{const f={meat:0,fish:0,dairy:0,egg:0,gluten:0,nuts:0,pork:0,honey:0};Object.values(pl.days).forEach(d=>Object.values(d).forEach(e=>{const x=rcFlags(rcById(e.r));Object.keys(f).forEach(k=>{if(x[k])f[k]++})}));return f})"
 DEV = "(pl=>Object.values(pl.days).map(d=>{const t=rcDayTotal(d);return [Math.abs(t.kcal-pl.t.kcal)/pl.t.kcal,Math.abs(t.protein-pl.t.protein)/pl.t.protein]}))"
+def t_en(pg, s): return pg.evaluate('s=>t(s)', s)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     c = b.new_context(viewport={'width': 390, 'height': 844}, locale='es'); A = c.new_page(); errs = []
-    A.on('pageerror', lambda e: errs.append(str(e))); A.on('dialog', lambda d: d.accept())
+    accept = lambda d: d.accept()
+    A.on('pageerror', lambda e: errs.append(str(e))); A.on('dialog', accept)
     A.add_init_script(MOCK); A.route('**/*', sb.handle)
-    A.route('https://en.wikipedia.org/**', wiki); A.route('https://upload.wikimedia.org/**', lambda r: r.fulfill(status=200, content_type='image/png', body=PNG))
+    A.route('https://en.wikipedia.org/**', wiki); img_hosts = []
+    def img(r): img_hosts.append(urllib.parse.urlparse(r.request.url).hostname); r.fulfill(status=200, content_type='image/png', body=PNG)
+    A.route('https://upload.wikimedia.org/**', img); A.route('https://thumb.wikimedia.org/**', img)
     A.add_init_script(SEED); A.goto('http://localhost:8765/index.html'); A.wait_for_timeout(600)
     login(A, 'ana', 'secreta1', False); A.evaluate("try{closeSheet()}catch(e){}"); A.click('nav button[data-tab="comida"]'); A.wait_for_timeout(900)
 
@@ -82,10 +93,15 @@ with sync_playwright() as p:
     A.wait_for_timeout(400)
     imgs = A.evaluate("document.querySelectorAll('#sheet-body .rc-ph img').length")
     check('las recetas traen foto', imgs >= 3 and len(wiki_calls) >= 1 and all(len(x) <= 50 for x in wiki_calls), (imgs, [len(x) for x in wiki_calls]))
-    cache = A.evaluate("(()=>{const c=S.get('rc_ph',{});return [Object.keys(c).length, c['Licuado']&&c['Licuado'].u, !!(c['Poke (dish)']&&c['Poke (dish)'].u), !!rcPhotoOf(rcById('b_licuado')), !!rcPhotoOf(rcById('b_mexicana'))]})()")
+    cache = A.evaluate("(()=>{const c=S.get('rc_ph2',{});return [Object.keys(c).length, c['Milkshake']&&c['Milkshake'].u, !!(c['Poke (dish)']&&c['Poke (dish)'].u), !!rcPhotoOf(rcById('b_licuado')), !!rcPhotoOf(rcById('b_mexicana'))]})()")
     check('la consulta se guarda; si un título no tiene foto se usa el siguiente, y las redirecciones cuentan', cache[0] >= 80 and cache[1] == '' and cache[2] and cache[3] and cache[4], cache)
     n0 = len(wiki_calls); A.evaluate("rcPhotoLoad()"); A.wait_for_timeout(200)
     check('no vuelve a consultar lo que ya tiene', len(wiki_calls) == n0)
+    hosts = A.evaluate("(()=>{const c=S.get('rc_ph2',{}),h={};Object.values(c).forEach(e=>{if(e.u){const x=new URL(e.u).hostname;h[x]=(h[x]||0)+1}});return [h, c['Hummus'].u, c['Edamame'].u, [...document.querySelectorAll('#sheet-body .rc-ph img')].filter(i=>i.complete&&i.naturalWidth>0).length, rcPhOk('https://thumb.wikimedia.org/a.jpg'), rcPhOk('https://evilwikimedia.org/a.jpg'), rcPhOk('javascript:alert(1)')]})()")
+    check('acepta las miniaturas del servidor nuevo de Wikimedia (thumb.) y las del anterior (upload.)', hosts[0].get('thumb.wikimedia.org', 0) >= 70 and hosts[0].get('upload.wikimedia.org', 0) >= 1 and 'thumb.wikimedia.org' in img_hosts and hosts[3] >= 3, (hosts[0], hosts[3]))
+    check('y nada que no sea de Wikimedia por https', hosts[1] == '' and hosts[2] == '' and hosts[4] is True and hosts[5] is False and hosts[6] is False and set(hosts[0]) <= {'thumb.wikimedia.org', 'upload.wikimedia.org'}, hosts[1:])
+    old = A.evaluate("(async()=>{S.set('rc_ph',{Oatmeal:{u:'',f:'',t:Date.now()}});S.del('rc_ph2');await rcPhotoLoad();return [localStorage.getItem('rc_ph'), !!rcPhotoOf(rcById('b_avena'))]})()")
+    check('la caché vieja, que había guardado todo como «sin foto», se descarta y se vuelve a consultar', old[0] is None and old[1] is True and len(wiki_calls) > n0, old)
 
     # --- Una receta del plan ---
     A.click('#sheet-body [data-rc-open="breakfast"]'); A.wait_for_timeout(400)
@@ -199,11 +215,30 @@ with sync_playwright() as p:
     check('cuando el plan ya pasó, ofrece hacer otro', 'ya terminó' in card and 'Hacer plan nuevo' in card, card[:80])
     check('el plan y las opciones se sincronizan con la cuenta', A.evaluate("SYNC_WHOLE.includes('meal_plan') && SYNC_WHOLE.includes('meal_prefs') && !SYNC_WHOLE.includes('rc_ph')"))
 
+    # --- Quitar el plan ---
+    check('con el plan vencido, la tarjeta deja quitarlo', A.evaluate("!!document.getElementById('rc-del2')") and 'Quitar plan' in card)
+    A.evaluate("rcSavePlan(rcBuildPlan(rcPrefs(),'2026-12-05',7,3)); renderComida()"); A.wait_for_timeout(300)
+    A.click('#rc-week'); A.wait_for_timeout(400)
+    check('la semana tiene «Quitar plan» junto a «Hacer plan nuevo»', A.inner_text('#rc-del') == 'Quitar plan' and A.inner_text('#rc-redo') == 'Hacer plan nuevo')
+    asked = []; A.remove_listener('dialog', accept); A.once('dialog', lambda d: (asked.append(d.message), d.dismiss()))
+    A.click('#rc-del'); A.wait_for_timeout(300)
+    check('pregunta antes, y si dices que no, el plan sigue', len(asked) == 1 and 'Quitar tu plan' in asked[0] and A.evaluate("!!rcPlan()") and A.evaluate("!!document.getElementById('rc-del')"), asked)
+    A.on('dialog', accept); prefs0 = A.evaluate("JSON.stringify(rcPrefs())"); logged0 = A.evaluate("JSON.stringify(mealLog())")
+    A.click('#rc-del'); A.wait_for_timeout(500)
+    card = A.inner_text('#rc-card')
+    check('al aceptar, el plan se quita y la tarjeta vuelve a ofrecer crearlo', A.evaluate("rcPlan()") is None and A.evaluate("localStorage.getItem('meal_plan')") is None and 'Crear mi plan' in card and 'Quitar plan' not in card and A.evaluate("!document.getElementById('sheet').classList.contains('open') || !document.getElementById('rc-del')"), card[:80])
+    check('tus opciones y lo que ya registraste en Comida se quedan', A.evaluate("JSON.stringify(rcPrefs())") == prefs0 and A.evaluate("JSON.stringify(mealLog())") == logged0 and len(A.evaluate("mealLog()['2026-12-05'].breakfast")) >= 3)
+    A.evaluate("localStorage.setItem('__sync', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('__sync')||'{}'),{dirty:{}}))); rcSavePlan(rcBuildPlan(rcPrefs(),'2026-12-05',7,3)); rcClearPlan()")
+    check('quitarlo también se respalda en la cuenta', A.evaluate("!syncOn() || 'meal_plan|' in (syncMeta().dirty||{})"), A.evaluate("[syncOn(), Object.keys(syncMeta().dirty||{})]"))
+
     # --- En inglés ---
     A.evaluate("localStorage.setItem('__lang','en'); localStorage.setItem('rutinal_lang','en'); S.set('meal_plan', null)"); A.reload(); A.wait_for_timeout(1200)
     A.evaluate("try{closeSheet()}catch(e){}"); A.click('nav button[data-tab="comida"]'); A.wait_for_timeout(700)
     card = A.inner_text('#rc-card')
     check('en inglés la tarjeta está traducida', 'Meal plan' in card and 'Create my plan' in card, card[:80])
+    A.evaluate("rcSavePlan(rcBuildPlan(rcPrefs(),'2026-12-05',7,2)); renderComida(); rcOpenPlan()"); A.wait_for_timeout(500)
+    check('y «Quitar plan» también', A.inner_text('#rc-del') == 'Remove plan' and t_en(A, '¿Quitar tu plan de alimentación? Lo que ya registraste en Comida se queda.').startswith('Remove your meal plan?') and t_en(A, 'Plan de alimentación quitado') == 'Meal plan removed', A.inner_text('#rc-del'))
+    A.evaluate("closeSheet()")
     A.evaluate("rcSavePlan(rcBuildPlan(rcPrefs(),'2026-12-05',7,2)); rcSet('2026-12-05','breakfast','b_avena'); renderComida(); rcOpenRecipe({dk:'2026-12-05',key:'breakfast'})"); A.wait_for_timeout(600)
     body = A.inner_text('#sheet-body')
     check('la receta, sus pasos y las piezas también', A.inner_text('#sheet-title') == 'Oatmeal with banana and protein' and 'Cook the oats with the milk' in body and 'Log to Breakfast' in body and ('scoop' in body or 'piece' in body), body[:200])

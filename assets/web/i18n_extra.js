@@ -12996,6 +12996,21 @@ window.__I18N_EXTRA = {
    "pt-BR": "Mudar a rotina de hoje",
    "fr": "Changer la routine d'aujourd'hui"
   },
+  "Quitar plan": {
+   "en": "Remove plan",
+   "pt-BR": "Remover plano",
+   "fr": "Retirer le plan"
+  },
+  "¿Quitar tu plan de alimentación? Lo que ya registraste en Comida se queda.": {
+   "en": "Remove your meal plan? What you already logged in Food stays.",
+   "pt-BR": "Remover seu plano alimentar? O que você já registrou em Alimentação continua.",
+   "fr": "Retirer ton plan alimentaire ? Ce que tu as déjà enregistré dans Nutrition est conservé."
+  },
+  "Plan de alimentación quitado": {
+   "en": "Meal plan removed",
+   "pt-BR": "Plano alimentar removido",
+   "fr": "Plan alimentaire retiré"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

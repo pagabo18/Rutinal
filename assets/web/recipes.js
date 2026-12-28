@@ -22,7 +22,7 @@ const RC_UNIT = {
 const RC = (id, n, meals, min, ph, ing, steps) => ({ id, n, meals, min, ph, ing, steps });
 const RC_RECIPES = [
   // ——— Desayunos ———
-  RC('b_avena', 'Avena con plátano y proteína', 'b', 8, 'Oatmeal',
+  RC('b_avena', 'Avena con plátano y proteína', 'b', 8, 'Porridge|Oatmeal',
     [['Avena en hojuelas (cruda)', 60, 'C'], ['Leche descremada', 200, 'X'], ['Proteína whey en polvo', 25, 'P'], ['Plátano', 100, 'C'], ['Crema de cacahuate', 10, 'F']],
     ['Cuece la avena con la leche a fuego bajo 5 minutos, sin dejar de mover.', 'Retira del fuego y mezcla la proteína.', 'Sirve con el plátano en rodajas y la crema de cacahuate.']),
   RC('b_avena_veg', 'Avena con proteína vegetal y frutos rojos', 'b', 8, 'Porridge|Oatmeal',
@@ -49,7 +49,7 @@ const RC_RECIPES = [
   RC('b_hotcakes', 'Hot cakes de avena y plátano', 'b', 15, 'Pancake',
     [['Avena en hojuelas (cruda)', 50, 'C'], ['Plátano', 100, 'C'], ['Huevo entero', 50, 'F'], ['Clara de huevo', 100, 'P'], ['Yogur griego natural', 100, 'P'], ['Miel de abeja', 10, 'C']],
     ['Licúa la avena, el plátano, el huevo y las claras hasta tener una mezcla tersa.', 'Cocina porciones pequeñas en un sartén antiadherente, 2 minutos por lado.', 'Sirve con el yogur griego y la miel.']),
-  RC('b_licuado', 'Licuado de plátano, avena y proteína', 'bs', 5, 'Licuado|Smoothie',
+  RC('b_licuado', 'Licuado de plátano, avena y proteína', 'bs', 5, 'Milkshake|Smoothie',
     [['Leche descremada', 300, 'X'], ['Plátano', 120, 'C'], ['Avena en hojuelas (cruda)', 30, 'C'], ['Proteína whey en polvo', 30, 'P'], ['Crema de cacahuate', 12, 'F']],
     ['Pon todos los ingredientes en la licuadora con hielo.', 'Licúa 30 segundos y sirve de inmediato.']),
   RC('b_yogur', 'Yogur griego con fruta y granola', 'bs', 5, 'Parfait',
@@ -61,7 +61,7 @@ const RC_RECIPES = [
   RC('b_burrito', 'Burrito de huevo con frijoles', 'b', 12, 'Breakfast burrito',
     [['Tortilla integral', 80, 'C'], ['Huevo entero', 100, 'F'], ['Clara de huevo', 66, 'P'], ['Frijoles negros cocidos', 80, 'C'], ['Queso panela', 30, 'P'], ['Salsa verde', 40, 'X']],
     ['Revuelve los huevos y las claras en un sartén hasta que cuajen.', 'Calienta las tortillas y los frijoles.', 'Rellena las tortillas con el huevo, los frijoles, el queso y la salsa; enrolla.']),
-  RC('b_tofu', 'Tofu revuelto a la mexicana', 'bd', 12, 'Tofu scramble|Scrambled tofu|Tofu',
+  RC('b_tofu', 'Tofu revuelto a la mexicana', 'bd', 12, 'Tofu',
     [['Tofu firme', 200, 'P'], ['Jitomate', 80, 'V'], ['Cebolla', 30, 'V'], ['Chile serrano', 5, 'X'], ['Frijoles negros cocidos', 120, 'C'], ['Tortilla de maíz', 60, 'C'], ['Aguacate', 40, 'F'], ['Aceite de oliva', 5, 'F']],
     ['Desmorona el tofu con un tenedor.', 'Sofríe la cebolla, el chile y el jitomate con el aceite; agrega el tofu y cocina 5 minutos.', 'Sirve con los frijoles, las tortillas y el aguacate.']),
   RC('b_frances', 'Pan francés con yogur y fresas', 'b', 12, 'French toast',
@@ -73,7 +73,7 @@ const RC_RECIPES = [
   RC('b_aguacate', 'Pan tostado con aguacate, huevo y cottage', 'b', 10, 'Avocado toast',
     [['Pan integral', 56, 'C'], ['Aguacate', 60, 'F'], ['Huevo entero', 100, 'F'], ['Jitomate', 50, 'V'], ['Queso cottage', 150, 'P']],
     ['Tuesta el pan y unta el aguacate machacado con sal y limón.', 'Cocina los huevos a tu gusto y ponlos encima.', 'Acompaña con el queso cottage y el jitomate en rebanadas.']),
-  RC('b_chia', 'Pudín de chía con yogur y mango', 'bs', 5, 'Chia pudding|Chia seed',
+  RC('b_chia', 'Pudín de chía con yogur y mango', 'bs', 5, 'Tapioca pudding|Chia seed',
     [['Semillas de chía', 24, 'F'], ['Leche de soya sin azúcar', 200, 'X'], ['Yogur griego natural', 150, 'P'], ['Mango', 120, 'C'], ['Avena en hojuelas (cruda)', 20, 'C']],
     ['Mezcla la chía con la leche de soya y la avena; refrigera toda la noche.', 'Sirve con el yogur griego y el mango en cubos.']),
   RC('b_enfrijoladas', 'Enfrijoladas con panela', 'bd', 15, 'Enfrijoladas|Enchilada',
@@ -98,12 +98,12 @@ const RC_RECIPES = [
   RC('b_tacos_soya', 'Tacos de soya con nopales', 'bd', 15, 'Taco',
     [['Soya texturizada (hidratada)', 180, 'P'], ['Nopal', 100, 'V'], ['Cebolla', 30, 'V'], ['Jitomate', 60, 'V'], ['Tortilla de maíz', 90, 'C'], ['Aguacate', 40, 'F'], ['Aceite vegetal', 5, 'F'], ['Salsa verde', 30, 'X']],
     ['Sofríe la cebolla y el jitomate picados con el aceite; agrega la soya y dórala.', 'Agrega los nopales cocidos en tiras y cocina 3 minutos.', 'Arma los tacos con el aguacate y la salsa.']),
-  RC('b_chia_veg', 'Pudín de chía con leche de soya y mango', 'bs', 5, 'Chia pudding|Chia seed',
+  RC('b_chia_veg', 'Pudín de chía con leche de soya y mango', 'bs', 5, 'Tapioca pudding|Chia seed',
     [['Semillas de chía', 24, 'F'], ['Leche de soya sin azúcar', 250, 'X'], ['Proteína vegana (chícharo)', 20, 'P'], ['Mango', 120, 'C'], ['Avena en hojuelas (cruda)', 20, 'C']],
     ['Mezcla la chía, la leche de soya, la proteína y la avena; refrigera toda la noche.', 'Sirve con el mango en cubos.']),
 
   // ——— Comidas y cenas ———
-  RC('l_pollo_arroz', 'Pechuga a la plancha con arroz y brócoli', 'ld', 20, 'Arroz con pollo|Chicken as food',
+  RC('l_pollo_arroz', 'Pechuga a la plancha con arroz y brócoli', 'ld', 20, 'Chicken and broccoli|Arroz con pollo',
     [['Pechuga de pollo (cruda)', 160, 'P'], ['Arroz blanco cocido', 180, 'C'], ['Brócoli', 120, 'V'], ['Aceite de oliva', 8, 'F']],
     ['Sazona la pechuga con sal, pimienta y ajo; cocínala a la plancha 6 minutos por lado.', 'Cuece el brócoli al vapor 5 minutos.', 'Sirve con el arroz y rocía el aceite de oliva.']),
   RC('l_tinga', 'Tostadas de tinga de pollo', 'ld', 20, 'Tinga (dish)|Tostada (tortilla)',
@@ -121,16 +121,16 @@ const RC_RECIPES = [
   RC('l_salmon', 'Salmón al horno con papa y espárragos', 'ld', 25, 'Salmon as food|Salmon (food)',
     [['Salmón', 140, 'P'], ['Papa horneada con cáscara', 200, 'C'], ['Espárragos', 120, 'V'], ['Aceite de oliva', 5, 'F']],
     ['Sazona el salmón con sal, pimienta y limón.', 'Hornea el salmón y los espárragos con el aceite a 200 °C durante 12 minutos.', 'Sirve con la papa horneada.']),
-  RC('l_tacos_pescado', 'Tacos de pescado a la plancha', 'ld', 15, 'Fish taco|Taco',
+  RC('l_tacos_pescado', 'Tacos de pescado a la plancha', 'ld', 15, 'Taco',
     [['Tilapia', 170, 'P'], ['Tortilla de maíz', 90, 'C'], ['Col', 60, 'V'], ['Jitomate', 50, 'V'], ['Aguacate', 50, 'F'], ['Salsa verde', 30, 'X']],
     ['Sazona el pescado con sal, pimienta y limón; cocínalo a la plancha 3 minutos por lado.', 'Calienta las tortillas y desmenuza el pescado.', 'Arma los tacos con la col, el jitomate, el aguacate y la salsa.']),
   RC('l_ceviche', 'Ceviche de pescado con tostadas', 'ld', 20, 'Ceviche',
     [['Tilapia', 180, 'P'], ['Limón', 60, 'X'], ['Jitomate', 100, 'V'], ['Cebolla morada', 40, 'V'], ['Pepino', 80, 'V'], ['Cilantro', 5, 'X'], ['Aguacate', 60, 'F'], ['Tostada horneada', 48, 'C']],
     ['Corta el pescado en cubos pequeños y cúbrelo con el jugo de limón 15 minutos.', 'Mezcla con el jitomate, la cebolla, el pepino y el cilantro picados.', 'Sirve con el aguacate y las tostadas.']),
-  RC('l_camarones', 'Camarones al ajillo con arroz', 'ld', 15, 'Shrimp scampi|Gambas al ajillo',
+  RC('l_camarones', 'Camarones al ajillo con arroz', 'ld', 15, 'Gambas al ajillo',
     [['Camarón', 200, 'P'], ['Ajo', 6, 'X'], ['Aceite de oliva', 10, 'F'], ['Arroz blanco cocido', 180, 'C'], ['Calabacita', 120, 'V']],
     ['Dora el ajo picado con el aceite a fuego bajo.', 'Agrega los camarones y la calabacita en medias lunas; cocina 5 minutos.', 'Sirve con el arroz.']),
-  RC('l_atun_garbanzo', 'Ensalada de atún con garbanzos', 'ld', 10, 'Tuna salad',
+  RC('l_atun_garbanzo', 'Ensalada de atún con garbanzos', 'ld', 10, 'Chickpea salad|Tuna salad',
     [['Atún en agua (drenado)', 140, 'P'], ['Garbanzos cocidos', 120, 'C'], ['Lechuga', 80, 'V'], ['Jitomate', 100, 'V'], ['Pepino', 80, 'V'], ['Aceite de oliva', 10, 'F']],
     ['Pica la lechuga, el jitomate y el pepino.', 'Mezcla con el atún y los garbanzos.', 'Adereza con el aceite de oliva, limón y sal.']),
   RC('l_tostadas_atun', 'Tostadas de atún con aguacate', 'ld', 10, 'Tostada (tortilla)',
@@ -163,7 +163,7 @@ const RC_RECIPES = [
   RC('l_tacos_pavo', 'Tacos de pavo molido', 'ld', 15, 'Taco',
     [['Pavo molido', 160, 'P'], ['Tortilla de maíz', 90, 'C'], ['Jitomate', 60, 'V'], ['Cebolla', 30, 'V'], ['Lechuga', 40, 'V'], ['Aguacate', 30, 'F'], ['Salsa roja', 40, 'X'], ['Frijoles de la olla', 100, 'C']],
     ['Dora el pavo molido con la cebolla; sazona con comino, ajo y sal.', 'Calienta las tortillas.', 'Arma los tacos con el jitomate, la lechuga, el aguacate y la salsa; acompaña con frijoles.']),
-  RC('l_cerdo_verde', 'Lomo de cerdo en salsa verde con nopales', 'ld', 30, 'Chile verde|Chili verde',
+  RC('l_cerdo_verde', 'Lomo de cerdo en salsa verde con nopales', 'ld', 30, 'Salsa verde|Pork loin',
     [['Lomo de cerdo', 160, 'P'], ['Salsa verde', 150, 'X'], ['Nopal', 100, 'V'], ['Arroz blanco cocido', 150, 'C'], ['Tortilla de maíz', 60, 'C'], ['Aceite vegetal', 5, 'F']],
     ['Corta el lomo en cubos y séllalo con el aceite.', 'Agrega la salsa verde y los nopales en tiras; cocina tapado 20 minutos.', 'Sirve con el arroz y las tortillas.']),
   RC('l_arrachera', 'Arrachera con nopales y guacamole', 'ld', 20, 'Carne asada',
@@ -208,10 +208,10 @@ const RC_RECIPES = [
   RC('d_omelette', 'Omelette de champiñones con ensalada', 'd', 10, 'Omelette',
     [['Huevo entero', 100, 'F'], ['Clara de huevo', 130, 'P'], ['Champiñones', 100, 'V'], ['Queso panela', 40, 'P'], ['Ensalada mixta', 100, 'V'], ['Pan integral', 56, 'C'], ['Aceite de oliva', 5, 'F']],
     ['Saltea los champiñones rebanados con el aceite.', 'Vierte los huevos batidos con las claras, agrega el queso y dobla el omelette.', 'Sirve con la ensalada y el pan tostado.']),
-  RC('d_veracruzana', 'Pescado a la veracruzana con arroz', 'ld', 25, 'Huachinango a la Veracruzana|Veracruz-style red snapper',
+  RC('d_veracruzana', 'Pescado a la veracruzana con arroz', 'ld', 25, 'Huachinango a la Veracruzana',
     [['Huachinango', 170, 'P'], ['Jitomate', 150, 'V'], ['Cebolla', 40, 'V'], ['Pimiento morrón', 50, 'V'], ['Aceite de oliva', 8, 'F'], ['Arroz blanco cocido', 150, 'C']],
     ['Sofríe la cebolla y el pimiento con el aceite; agrega el jitomate picado y cocina 8 minutos.', 'Acomoda el pescado sobre la salsa, tapa y cocina 8 minutos más.', 'Sirve con el arroz.']),
-  RC('d_calabacitas', 'Calabacitas con elote, pollo y queso', 'ld', 20, 'Calabacitas con puerco|Zucchini',
+  RC('d_calabacitas', 'Calabacitas con elote, pollo y queso', 'ld', 20, 'Zucchini',
     [['Calabacita', 200, 'V'], ['Elote (granos)', 100, 'C'], ['Pechuga de pollo (cocida)', 130, 'P'], ['Queso panela', 40, 'P'], ['Jitomate', 80, 'V'], ['Cebolla', 30, 'V'], ['Tortilla de maíz', 60, 'C'], ['Aceite vegetal', 5, 'F']],
     ['Sofríe la cebolla y el jitomate picados con el aceite.', 'Agrega las calabacitas en cubos y el elote; cocina tapado 8 minutos.', 'Añade el pollo deshebrado y el queso; sirve con las tortillas.']),
   RC('d_salpicon', 'Salpicón de res con tostadas', 'ld', 15, 'Salpicón|Salpicon',
@@ -259,7 +259,7 @@ const RC_RECIPES = [
   RC('s_yogur', 'Yogur griego con fresas y nuez', 's', 3, 'Yogurt',
     [['Yogur griego natural', 200, 'P'], ['Fresa', 120, 'C'], ['Nueces', 12, 'F'], ['Miel de abeja', 7, 'C']],
     ['Sirve el yogur en un tazón.', 'Agrega las fresas, las nueces y la miel.']),
-  RC('s_licuado', 'Licuado de proteína con plátano', 's', 3, 'Smoothie',
+  RC('s_licuado', 'Licuado de proteína con plátano', 's', 3, 'Milkshake|Smoothie',
     [['Leche descremada', 250, 'X'], ['Proteína whey en polvo', 30, 'P'], ['Plátano', 100, 'C'], ['Crema de cacahuate', 8, 'F']],
     ['Pon todos los ingredientes en la licuadora con hielo.', 'Licúa 30 segundos y sirve de inmediato.']),
   RC('s_licuado_veg', 'Licuado vegano de proteína y frutos rojos', 's', 3, 'Smoothie',
@@ -292,7 +292,7 @@ const RC_RECIPES = [
   RC('s_soya', 'Yogur de soya con proteína, amaranto y fresas', 's', 3, 'Yogurt',
     [['Yogur de soya', 200, 'X'], ['Proteína vegana (chícharo)', 20, 'P'], ['Amaranto reventado', 20, 'C'], ['Fresa', 100, 'C'], ['Nueces', 10, 'F']],
     ['Mezcla el yogur de soya con la proteína.', 'Agrega las fresas, el amaranto y las nueces.']),
-  RC('s_pavo_fruta', 'Rollitos de pavo con queso y uvas', 's', 3, 'Charcuterie',
+  RC('s_pavo_fruta', 'Rollitos de pavo con queso y uvas', 's', 3, 'Lunch meat|Charcuterie',
     [['Pechuga de pavo ahumada', 80, 'P'], ['Queso panela', 30, 'P'], ['Uvas', 120, 'C'], ['Almendras', 10, 'F']],
     ['Enrolla el pavo con tiras de queso.', 'Acompaña con las uvas y las almendras.']),
 ];
@@ -462,6 +462,13 @@ function rcBuildPlan(p, start, nDays, seed) {
 }
 function rcPlan() { const pl = S.get('meal_plan', null); return pl && pl.v === 1 && pl.days ? pl : null; }
 function rcSavePlan(pl) { S.set('meal_plan', pl); }
+// Quitar el plan: se borra el plan (y su lista de compras); tus opciones y lo ya registrado en el diario se quedan.
+function rcClearPlan() { S.del('meal_plan'); Object.keys(_rcSeen).forEach(k => { delete _rcSeen[k]; }); }
+function rcAskRemove() {
+  if (!rcPlan()) return false;
+  if (!confirm(t('¿Quitar tu plan de alimentación? Lo que ya registraste en Comida se queda.'))) return false;
+  rcClearPlan(); try { closeSheet(); } catch (e) {} rcRefresh(); showToast(t('Plan de alimentación quitado')); return true;
+}
 function rcPlanEnd(pl) { const ks = Object.keys(pl.days).sort(); return ks[ks.length - 1]; }
 function rcPlanLive(pl) { return !!pl && rcPlanEnd(pl) >= keyDate(); }
 function rcDayTotal(day) { const t = { kcal: 0, protein: 0, carbs: 0, fat: 0 }; Object.values(day || {}).forEach(e => { t.kcal += e.k; t.protein += e.p; t.carbs += e.c; t.fat += e.f; }); return t; }
@@ -511,10 +518,14 @@ function rcShopping(pl, from) {
 
 // ---------- Fotos (ilustrativas, de Wikipedia) ----------
 const RC_PH_API = 'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail%7Cname&pithumbsize=500&pilimit=50';
+// La caché anterior (rc_ph) guardó como «sin foto» casi todo cuando Wikimedia movió sus miniaturas de servidor; por eso la clave es nueva.
+const RC_PH_KEY = 'rc_ph2';
+// Solo se aceptan fotos servidas por Wikimedia (upload., thumb. o el servidor que usen), siempre por https.
+function rcPhOk(u) { try { const x = new URL(u); return x.protocol === 'https:' && /(^|\.)wikimedia\.org$/.test(x.hostname); } catch (e) { return false; } }
 function rcPhotosOn() { return !S.get('rc_photos_off', false); }
 function rcPhotoOf(rc) {
   if (!rcPhotosOn()) return null;
-  const c = S.get('rc_ph', {}) || {};
+  const c = S.get(RC_PH_KEY, {}) || {};
   for (const ti of rc.ph.split('|')) { const e = c[ti]; if (e && e.u) return e; }
   return null;
 }
@@ -522,7 +533,8 @@ let _rcPhBusy = null;
 function rcPhotoLoad() {
   if (!rcPhotosOn()) return Promise.resolve(false);
   if (_rcPhBusy) return _rcPhBusy;
-  const c = S.get('rc_ph', {}) || {}, now = Date.now(), need = [];
+  try { if (localStorage.getItem('rc_ph') !== null) S.del('rc_ph'); } catch (e) {}
+  const c = S.get(RC_PH_KEY, {}) || {}, now = Date.now(), need = [];
   RC_RECIPES.forEach(r => r.ph.split('|').forEach(ti => { const e = c[ti]; if ((!e || now - e.t > (e.u ? 30 : 7) * 864e5) && !need.includes(ti)) need.push(ti); }));
   if (!need.length) return Promise.resolve(false);
   _rcPhBusy = (async () => {
@@ -537,13 +549,13 @@ function rcPhotoLoad() {
         Object.values(q.pages || {}).forEach(pg => { by[pg.title] = pg; });
         part.forEach(ti => {
           let cur = ti; for (let k = 0; k < 4 && mv[cur]; k++) cur = mv[cur];
-          const pg = by[cur], th = pg && pg.thumbnail && /^https:\/\/upload\.wikimedia\.org\//.test(pg.thumbnail.source || '') ? pg.thumbnail.source : '';
+          const pg = by[cur], th = pg && pg.thumbnail && rcPhOk(pg.thumbnail.source || '') ? pg.thumbnail.source : '';
           c[ti] = { u: th, f: th ? (pg.pageimage || '') : '', t: now };
         });
         any = true;
       } catch (e) {}
     }
-    if (any) S.set('rc_ph', c);
+    if (any) S.set(RC_PH_KEY, c);
     return any;
   })();
   _rcPhBusy.then(() => { _rcPhBusy = null; }, () => { _rcPhBusy = null; });
@@ -577,11 +589,12 @@ function rcRenderCard() {
   const pl = rcPlan(), dk = typeof foodViewDate !== 'undefined' ? foodViewDate : keyDate(), day = pl && pl.days[dk];
   if (!day) {
     const live = rcPlanLive(pl), txt = live ? 'Tu plan no cubre este día.' : pl ? 'Tu plan de la semana ya terminó.' : 'Recetas a la medida de tus macros, repartidas entre tus comidas.';
-    el.innerHTML = `<div class="rc-card"><div class="rc-card-h"><b>Plan de alimentación</b></div>
+    el.innerHTML = `<div class="rc-card"><div class="rc-card-h"><b>Plan de alimentación</b>${pl ? '<span class="food-inline-link" id="rc-del2">Quitar plan</span>' : ''}</div>
       <div class="rc-card-s">${txt}</div>
       <div class="rc-card-b"><button class="btn-primary" id="rc-new">${live ? 'Ver mi plan' : pl ? 'Hacer plan nuevo' : 'Crear mi plan'}</button><button class="btn-secondary" id="rc-browse">Ver recetas</button></div></div>`;
     document.getElementById('rc-new').addEventListener('click', () => live ? rcOpenPlan() : rcOpenPrefs());
     document.getElementById('rc-browse').addEventListener('click', () => rcOpenBrowse());
+    const d2 = document.getElementById('rc-del2'); if (d2) d2.addEventListener('click', () => rcAskRemove());
     return;
   }
   const tot = rcDayTotal(day);
@@ -640,7 +653,7 @@ function rcOpenPlan(dk) {
     ${rcSlotOrder(day).map(k => { const e = day[k], rc = rcById(e.r); if (!rc) return ''; return `<div class="rc-slot${e.done ? ' done' : ''}"><button class="rc-row" data-rc-open="${k}">${rcPh(rc)}<span class="rc-row-t"><small>${escapeHtml(t(rcSlotName(k)))} · <span translate="no">${rc.min} min</span>${e.done ? ` · <i>${escapeHtml(t('Registrada'))}</i>` : ''}</small><b>${escapeHtml(t(rc.n))}</b>${rcMac(e)}</span></button>
       <button class="rc-swap" data-rc-swap="${k}" aria-label="${escapeHtml(t('Cambiar receta'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button></div>`; }).join('')}
     <div class="rc-acts"><button class="btn-secondary" id="rc-shop">Lista de compras</button><button class="btn-secondary" id="rc-all">Ver recetas</button></div>
-    <div class="rc-acts"><button class="btn-secondary" id="rc-redo">Hacer plan nuevo</button></div>`);
+    <div class="rc-acts"><button class="btn-secondary" id="rc-redo">Hacer plan nuevo</button><button class="btn-secondary rc-del" id="rc-del">Quitar plan</button></div>`);
   const sb = document.getElementById('sheet-body');
   sb.querySelectorAll('[data-rc-day]').forEach(b => b.addEventListener('click', () => rcOpenPlan(b.dataset.rcDay)));
   sb.querySelectorAll('[data-rc-open]').forEach(b => b.addEventListener('click', () => rcOpenRecipe({ dk, key: b.dataset.rcOpen, back: 'plan' })));
@@ -648,6 +661,7 @@ function rcOpenPlan(dk) {
   document.getElementById('rc-shop').addEventListener('click', () => rcOpenShop(dk));
   document.getElementById('rc-all').addEventListener('click', () => rcOpenBrowse(null, null, dk));
   document.getElementById('rc-redo').addEventListener('click', () => rcOpenPrefs());
+  document.getElementById('rc-del').addEventListener('click', () => rcAskRemove());
   const on = sb.querySelector('.rc-days .on'); if (on && on.scrollIntoView) try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
   rcPhFill();
 }

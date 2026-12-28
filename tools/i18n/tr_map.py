@@ -2617,6 +2617,9 @@ MAP = [
 ("Rutina importada", "Imported routine", "Rotina importada", "Routine importée"),
 ("toca un día para verlo", "tap a day to view it", "toque em um dia para vê-lo", "touchez un jour pour le voir"),
 ("Cambiar la rutina de hoy", "Change today's routine", "Mudar a rotina de hoje", "Changer la routine d'aujourd'hui"),
+("Quitar plan", "Remove plan", "Remover plano", "Retirer le plan"),
+("¿Quitar tu plan de alimentación? Lo que ya registraste en Comida se queda.", "Remove your meal plan? What you already logged in Food stays.", "Remover seu plano alimentar? O que você já registrou em Alimentação continua.", "Retirer ton plan alimentaire ? Ce que tu as déjà enregistré dans Nutrition est conservé."),
+("Plan de alimentación quitado", "Meal plan removed", "Plano alimentar removido", "Plan alimentaire retiré"),
 # --- Acceso / inicio de sesión ---
 ("Perfil de atleta", "Athlete profile", "Perfil de atleta", "Profil d'athlète"),
 ("Tus deportes, nivel y marcas", "Your sports, level and personal bests", "Seus esportes, nível e marcas", "Vos sports, niveau et records"),
