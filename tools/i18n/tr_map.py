@@ -2751,6 +2751,7 @@ MAP = [
 ("Animación 3D:", "3D animation:", "Animação 3D:", "Animation 3D :"),
 ("· máquinas:", "· machines:", "· máquinas:", "· machines :"),
 ("· licencia MIT", "· MIT license", "· licença MIT", "· licence MIT"),
+("Descargando… La primera vez son unos 2 MB y puede tardar con mala señal.", "Downloading… The first time is about 2 MB and can take a while on a weak signal.", "Baixando… Na primeira vez são cerca de 2 MB e pode demorar com sinal fraco.", "Téléchargement… La première fois, environ 2 Mo : cela peut être long avec un réseau faible."),
 # --- Acceso / inicio de sesión ---
 ("Perfil de atleta", "Athlete profile", "Perfil de atleta", "Profil d'athlète"),
 ("Tus deportes, nivel y marcas", "Your sports, level and personal bests", "Seus esportes, nível e marcas", "Vos sports, niveau et records"),

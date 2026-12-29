@@ -17,9 +17,10 @@ exec(src[src.index('SEED3='):src.index('body=lambda')])
 ok = []
 def check(name, cond, extra=''):
     ok.append(bool(cond)); print(('OK ' if cond else 'FALLA ') + name, extra)
-asked = []; net = {'on': True}
+asked = []; net = {'on': True, 'hold': None}
 def data(route):
     path = route.request.url.split('/data/', 1)[1].split('?')[0]; asked.append(path)
+    if net['hold'] is not None and path.startswith('clips/'): net['hold'].append(route); return  # se queda esperando, como con mala señal
     f = os.path.realpath(os.path.join(TTF, 'data', path))
     if not net['on'] or not f.startswith(os.path.realpath(TTF) + os.sep) or not os.path.isfile(f): return route.fulfill(status=404, headers={'access-control-allow-origin': '*'}, body='')
     ct = 'application/json' if f.endswith('.json') else 'image/jpeg' if f.endswith('.jpg') else 'application/octet-stream'
@@ -118,6 +119,12 @@ with sync_playwright() as p:
     check('sin conexión avisa y deja reintentar', 'No se pudo cargar la animación' in pg.inner_text('#ex3d-msg') and pg.evaluate("document.getElementById('ex3d-msg').classList.contains('retry')") and not pg.is_visible('#ex3d-pp'))
     net['on'] = True; pg.click('#ex3d-msg'); pg.wait_for_function("document.getElementById('ex3d-stage').classList.contains('ready')", timeout=30000); pg.wait_for_timeout(300)
     check('al reintentar con conexión, carga', shot(pg)['n'] > 1200 and pg.inner_text('#ex3d-msg') == '')
+    pg.evaluate("closeSheet()"); pg.wait_for_timeout(300)
+    net['hold'] = []; pg.evaluate("openEx3D('Barbell_Curl',{})"); pg.wait_for_timeout(1000); first = pg.inner_text('#ex3d-msg'); pg.wait_for_timeout(3600); slow = pg.inner_text('#ex3d-msg')
+    held = net['hold']; net['hold'] = None
+    for r in held: data(r)
+    pg.wait_for_function("document.getElementById('ex3d-stage').classList.contains('ready')", timeout=30000)
+    check('con mala señal avisa que sigue descargando, y al terminar se quita el aviso', first == 'Cargando animación…' and len(held) == 1 and 'Descargando' in slow and '2 MB' in slow and pg.inner_text('#ex3d-msg') == '' and not pg.is_visible('#ex3d-msg'), slow)
     pg.evaluate("closeSheet()"); pg.wait_for_timeout(300)
     check('sin WebGL lo dice en vez de fallar', pg.evaluate("(()=>{const o=HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext=function(k){return /webgl/.test(k)?null:o.apply(this,arguments)}; openEx3D('Barbell_Squat',{}); const t=document.getElementById('ex3d-msg').textContent; HTMLCanvasElement.prototype.getContext=o; closeSheet(); return t})()") == 'Tu dispositivo no puede mostrar 3D.')
 

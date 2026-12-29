@@ -13666,6 +13666,11 @@ window.__I18N_EXTRA = {
    "pt-BR": "· licença MIT",
    "fr": "· licence MIT"
   },
+  "Descargando… La primera vez son unos 2 MB y puede tardar con mala señal.": {
+   "en": "Downloading… The first time is about 2 MB and can take a while on a weak signal.",
+   "pt-BR": "Baixando… Na primeira vez são cerca de 2 MB e pode demorar com sinal fraco.",
+   "fr": "Téléchargement… La première fois, environ 2 Mo : cela peut être long avec un réseau faible."
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

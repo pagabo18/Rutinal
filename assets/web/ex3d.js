@@ -94,6 +94,8 @@ function openEx3D(dbId, opts) {
   let loading = 0;
   const load = async () => {
     const turn = ++loading; say('Cargando animación…');
+    // Con mala señal la primera descarga (el cuerpo y su piel, ~2 MB) tarda: se avisa para que no parezca trabado.
+    const slow = setTimeout(() => { if (_ex3d === mine && turn === loading && !stage.classList.contains('ready')) say('Descargando… La primera vez son unos 2 MB y puede tardar con mala señal.'); }, 4000);
     try {
       const lib = await ex3dLoadLib(); if (_ex3d !== mine || turn !== loading) return;
       if (!mine.player) mine.player = new lib.ExercisePlayer(cv, { data: M.base, onMuscle: i => { if (_ex3d === mine && i <= mus.length) setMus(i === st.mus ? 0 : i); } });
@@ -101,7 +103,7 @@ function openEx3D(dbId, opts) {
       apply(); say(''); pp.hidden = false;
     } catch (err) {
       if (_ex3d === mine && turn === loading) say('No se pudo cargar la animación. Revisa tu conexión y toca para reintentar.', true);
-    }
+    } finally { clearTimeout(slow); }
   };
   msg.addEventListener('click', () => { if (msg.classList.contains('retry')) load(); });
   pp.addEventListener('click', () => { st.playing = !st.playing; pp.innerHTML = st.playing ? EX3D_PAUSE : EX3D_PLAY; pp.setAttribute('aria-label', ex3dT(st.playing ? 'Pausar' : 'Reproducir')); apply(); });
