@@ -291,6 +291,14 @@ Al asignar desde una plantilla, la asignación guarda `payload.src` (id de la pl
 **Auditoría.** `tests/ux_audit.py` recorre 21 pantallas del atleta a 390 y 360 px y cuenta objetivos táctiles chicos, letra menor a 11 px, contraste menor a 4.5:1, desbordes y controles sin nombre (capturas en `/tmp/aud`). Correcciones: `--text-3` más oscuro en claro y oscuro; letra mínima de 11 px; áreas táctiles de 44 px con `::after` (sin cambiar el diseño); barra fija Eliminar/Guardar en la porción (`.portion-bar`); «Recientes» en Añadir alimento (`foodRecents`); pie de cada comida en un renglón; íconos distintos en Más; Nutrición sin desborde a 360 px; `aria-label` en controles; fecha del encabezado con `Intl`. La pantalla de entreno no cambia de diseño. Prueba: `tests/ux_test.py`.
 
 ## Comida (rediseño)
+### Ejercicios en 3D (dic 2026)
+La ficha de un ejercicio (`openGymExerciseInfo`) ofrece **Ver en 3D** cuando el ejercicio tiene animación en [TalktoFit 3D Exercises](https://github.com/cihataykas/talktofit-3d-exercises) (MIT): 349 de los 876 ejercicios de la base, que usan 304 animaciones. El visor (`assets/web/ex3d.js`, `openEx3D`) deja girar el cuerpo, elegir hombre o mujer, bajar la velocidad, pausar, ver un solo músculo y comparar cada **error común** contra la forma correcta.
+- **Qué va en la app**: el reproductor empaquetado con three.js (`assets/web/lib/ex3d/player.js`, ~580 KB, se carga solo al abrir un ejercicio en 3D), las equivalencias y textos (`assets/web/ex3d_map.js`, generado) y las licencias (`lib/ex3d/LICENSE.txt`).
+- **Qué se descarga**: el movimiento (~150 KB), el cuerpo (~1.3 MB, una vez por cuerpo), la piel y la máquina si lleva, desde `raw.githubusercontent.com` fijado a un commit. En la PWA el service worker los guarda (`rutinal-ex3d`, últimos 150 archivos) y lo ya visto se abre sin conexión; en el APK queda a cargo de la caché del WebView.
+- **Equivalencias**: hechas a mano en `tools/ex3d/pairs.py` (solo cuando coinciden movimiento y equipo). Cómo regenerar todo: `tools/ex3d/README.md`.
+- **Límites**: los movimientos están calculados por código, no grabados de una persona; es una guía. Depende de que ese repo siga publicado en GitHub (si se quiere independencia, hay que alojar una copia de `data/` y cambiar `base` en `map.py`). No se ha medido el rendimiento en un teléfono real.
+- Prueba: `tests/ex3d_test.py` (usa una copia local del repo de origen, `TTF_DIR`; si no está, se salta).
+
 ### Recetas y plan de alimentación a la medida (dic 2026)
 `assets/web/recipes.js`. La pestaña Comida tiene la tarjeta **Plan de alimentación**: «Crear mi plan» hace unas preguntas (cómo comes, qué evitas, 3/4/5 comidas, reparto de macros, tiempo para cocinar, si usas proteína en polvo) y arma 7 días de recetas.
 

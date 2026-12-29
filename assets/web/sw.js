@@ -1,6 +1,6 @@
 // Service worker de Rutinal (PWA): app shell offline-first.
 // Sube la versión del caché en cada release para forzar actualización.
-const CACHE = 'rutinal-v2.9.2';
+const CACHE = 'rutinal-v2.9.3';
 const SHELL = [
   './',
   './index.html',
@@ -10,6 +10,8 @@ const SHELL = [
   './food_db.js',
   './recipes.js',
   './rt_import.js',
+  './ex3d.js',
+  './ex3d_map.js',
   './gym_db.js',
   './gym_steps.js',
   './gym_names_es.js',
@@ -40,7 +42,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== 'rutinal-gym-img').map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== 'rutinal-gym-img' && k !== 'rutinal-ex3d').map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -52,6 +54,15 @@ self.addEventListener('fetch', (e) => {
   if (url.hostname === 'raw.githubusercontent.com' && url.pathname.startsWith('/yuhonas/free-exercise-db/')) {
     e.respondWith(caches.open('rutinal-gym-img').then((c) => c.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
       if (res.ok || res.type === 'opaque') c.put(e.request, res.clone());
+      return res;
+    }))));
+    return;
+  }
+  // Ejercicios en 3D (movimientos, cuerpo y máquinas, de un commit fijo en GitHub): caché primero.
+  // Son archivos que no cambian; se guardan los últimos 150 para no llenar el teléfono.
+  if (url.hostname === 'raw.githubusercontent.com' && url.pathname.startsWith('/cihataykas/talktofit-3d-exercises/')) {
+    e.respondWith(caches.open('rutinal-ex3d').then((c) => c.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
+      if (res.ok) c.put(e.request, res.clone()).then(() => c.keys()).then((ks) => Promise.all(ks.slice(0, Math.max(0, ks.length - 150)).map((k) => c.delete(k)))).catch(() => {});
       return res;
     }))));
     return;

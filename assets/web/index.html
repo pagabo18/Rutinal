@@ -3112,6 +3112,21 @@
   .rc-steps { margin: 0; padding-left: 22px; font-size: 15px; line-height: 1.5; } .rc-steps li { margin-bottom: 8px; }
   .rc-note { font-size: 12px; color: var(--text-3); margin-top: 8px; }
   .rc-acts .rc-del { color: var(--danger); }
+  /* Ejercicios en 3D */
+  .ex3d { display: flex; flex-direction: column; gap: 10px; }
+  .ex3d-open { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .ex3d-stage { position: relative; width: 100%; height: min(100vw - 32px, 46vh, 440px); min-height: 240px; border-radius: 14px; background: var(--surface-2); overflow: hidden; }
+  .ex3d-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; opacity: 0; transition: opacity .25s; outline: none; }
+  .ex3d-stage.ready canvas { opacity: 1; }
+  .ex3d-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 28px; border: 0; background: none; font: inherit; font-size: 13px; color: var(--text-3); line-height: 1.4; }
+  .ex3d-msg[hidden] { display: none; } .ex3d-msg.retry { color: var(--text); cursor: pointer; }
+  .ex3d-pp { position: absolute; left: 10px; bottom: 10px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+  .ex3d-pp[hidden] { display: none; }
+  .ex3d-hint { font-size: 11px; color: var(--text-3); text-align: center; margin-top: -4px; }
+  .ex3d-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .ex3d-sec { font-size: 12px; font-weight: 700; color: var(--text-2); margin-top: 4px; }
+  .ex3d-cmp[hidden] { display: none; }
+  .ex3d-note { margin-top: 4px; font-size: 11px; line-height: 1.4; } .ex3d .gym-credit { margin: 6px 0 2px; }
   .rc-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; } .rc-acts.col { grid-template-columns: 1fr; margin-top: 18px; } .rc-acts > :only-child { grid-column: 1 / -1; } .rc-acts .btn-primary { width: 100%; } .rc-acts .btn-primary:disabled { opacity: .45; }
   .rc-slot { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--border); } .rc-slot .rc-row { border-top: 0; }
   .rc-swap { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -4493,6 +4508,8 @@ try {
 <script src="pro.js"></script>
 <script src="recipes.js"></script>
 <script src="rt_import.js"></script>
+<script src="ex3d_map.js"></script>
+<script src="ex3d.js"></script>
 <script>
 // ============================================================
 // STORAGE
@@ -17580,6 +17597,7 @@ function openGymExerciseInfo(routineId, exId, back) {
           ${fr.length ? `<img class="gym-anim" src="${fr[0]}" data-frames="${fr.join('|')}" alt="">` : ''}
           ${!ex.photo && !fr.length ? '<div class="empty">Sin imagen</div>' : ''}
         </div>
+        ${aid ? ex3dButton(aid) : ''}
         ${db ? `<div class="gym-db-name" translate="no">${escapeHtml(gymDbName(db))}${gymDbName(db) !== db.n ? ` <small lang="en">· ${escapeHtml(db.n)}</small>` : ''}</div>
           <div class="gym-chips">${mus ? `<span class="gym-chip"><b>Músculo</b> ${escapeHtml(mus)}</span>` : ''}${sec ? `<span class="gym-chip"><b>Secundarios</b> ${escapeHtml(sec)}</span>` : ''}${db.e ? `<span class="gym-chip"><b>Equipo</b> ${escapeHtml(GYM_EQUIP_ES[db.e] || db.e)}</span>` : ''}</div>
           ${db.t && db.t.length ? `<div id="gym-steps-box">${gymStepsHtml(db)}</div>` : ''}` : '<div class="fe-lbl">Este ejercicio no está vinculado a la base. Vincúlalo para ver su animación y músculos.</div>'}
@@ -17599,6 +17617,7 @@ function openGymExerciseInfo(routineId, exId, back) {
       openGymExerciseInfo(routineId, exId, back);
     };
     const gp = document.getElementById('gym-prog'); if (gp) gp.addEventListener('click', () => openExLog(localDayD(), ex.name, { back: () => openGymExerciseInfo(routineId, exId, back) }));
+    const g3 = document.getElementById('gym-3d'); if (g3) g3.addEventListener('click', () => openEx3D(aid, { title: ex.name, back: () => openGymExerciseInfo(routineId, exId, back) }));
     document.getElementById('gym-link').addEventListener('click', () => openGymExercisePicker(ex.name, (dbEx) => update(ee => { ee.dbId = dbEx.i; }), () => openGymExerciseInfo(routineId, exId, back)));
     document.getElementById('gym-photo').addEventListener('change', (e) => {
       const f = e.target.files && e.target.files[0];

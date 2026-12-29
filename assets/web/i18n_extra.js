@@ -13011,6 +13011,661 @@ window.__I18N_EXTRA = {
    "pt-BR": "Plano alimentar removido",
    "fr": "Plan alimentaire retiré"
   },
+  "Deltoides anterior": {
+   "en": "Front Delts",
+   "pt-BR": "Deltoide anterior",
+   "fr": "Deltoïde antérieur"
+  },
+  "Deltoides posterior": {
+   "en": "Rear Delts",
+   "pt-BR": "Deltoide posterior",
+   "fr": "Deltoïde postérieur"
+  },
+  "Deltoides lateral": {
+   "en": "Side Delts",
+   "pt-BR": "Deltoide lateral",
+   "fr": "Deltoïde latéral"
+  },
+  "Espalda alta": {
+   "en": "Upper Back",
+   "pt-BR": "Parte alta das costas",
+   "fr": "Haut du dos"
+  },
+  "Oblicuos": {
+   "en": "Obliques",
+   "pt-BR": "Oblíquos",
+   "fr": "Obliques"
+  },
+  "Flexores de cadera": {
+   "en": "Hip Flexors",
+   "pt-BR": "Flexores do quadril",
+   "fr": "Fléchisseurs de hanche"
+  },
+  "Tibial anterior": {
+   "en": "Tibialis",
+   "pt-BR": "Tibial anterior",
+   "fr": "Tibial antérieur"
+  },
+  "El brazo no se estira del todo": {
+   "en": "Arm does not straighten",
+   "pt-BR": "O braço não estende por completo",
+   "fr": "Le bras ne se tend pas complètement"
+  },
+  "El brazo se queda corto": {
+   "en": "Arm stops short",
+   "pt-BR": "O braço para antes do fim",
+   "fr": "Le bras s'arrête trop tôt"
+  },
+  "Los brazos no terminan de extenderse": {
+   "en": "Arms do not lock out",
+   "pt-BR": "Os braços não estendem até o fim",
+   "fr": "Les bras ne se verrouillent pas"
+  },
+  "Los brazos no se estiran del todo": {
+   "en": "Arms do not straighten",
+   "pt-BR": "Os braços não estendem por completo",
+   "fr": "Les bras ne se tendent pas complètement"
+  },
+  "Los brazos suben de más": {
+   "en": "Arms go too high",
+   "pt-BR": "Os braços sobem demais",
+   "fr": "Les bras montent trop haut"
+  },
+  "Los brazos bajan de más": {
+   "en": "Arms go too low",
+   "pt-BR": "Os braços descem demais",
+   "fr": "Les bras descendent trop bas"
+  },
+  "Los brazos se quedan cortos": {
+   "en": "Arms stop short",
+   "pt-BR": "Os braços param antes do fim",
+   "fr": "Les bras s'arrêtent trop tôt"
+  },
+  "La rodilla de atrás se queda muy arriba": {
+   "en": "Back knee stays too high",
+   "pt-BR": "O joelho de trás fica alto demais",
+   "fr": "Le genou arrière reste trop haut"
+  },
+  "La espalda se despega del respaldo": {
+   "en": "Back leaves the pad",
+   "pt-BR": "As costas saem do encosto",
+   "fr": "Le dos décolle du dossier"
+  },
+  "La espalda se mueve muy poco": {
+   "en": "Back moves only a little",
+   "pt-BR": "As costas se movem muito pouco",
+   "fr": "Le dos bouge très peu"
+  },
+  "La espalda se encorva": {
+   "en": "Back rounds",
+   "pt-BR": "As costas arredondam",
+   "fr": "Le dos s'arrondit"
+  },
+  "La espalda se encorva al jalar": {
+   "en": "Back rounds in the pull",
+   "pt-BR": "As costas arredondam na puxada",
+   "fr": "Le dos s'arrondit pendant le tirage"
+  },
+  "La espalda se queda plana": {
+   "en": "Back stays flat",
+   "pt-BR": "As costas ficam retas",
+   "fr": "Le dos reste plat"
+  },
+  "La barra se queda muy arriba": {
+   "en": "Bar stops too high",
+   "pt-BR": "A barra para alta demais",
+   "fr": "La barre s'arrête trop haut"
+  },
+  "Además te inclinas al frente": {
+   "en": "Bending forward as well",
+   "pt-BR": "Inclinar-se também para a frente",
+   "fr": "Se pencher aussi vers l'avant"
+  },
+  "El cuerpo sube de un tirón": {
+   "en": "Body jerks up",
+   "pt-BR": "O corpo sobe com um tranco",
+   "fr": "Le corps monte par à-coup"
+  },
+  "El cuerpo se inclina hacia el otro lado": {
+   "en": "Body leans away",
+   "pt-BR": "O corpo inclina para o outro lado",
+   "fr": "Le corps penche de l'autre côté"
+  },
+  "El cuerpo se inclina al frente para ayudarse": {
+   "en": "Body leans forward to help",
+   "pt-BR": "O corpo inclina para a frente para ajudar",
+   "fr": "Le corps se penche en avant pour aider"
+  },
+  "El cuerpo se va hacia el frente": {
+   "en": "Body rocks forward",
+   "pt-BR": "O corpo balança para a frente",
+   "fr": "Le corps bascule vers l'avant"
+  },
+  "El cuerpo se balancea": {
+   "en": "Body swings",
+   "pt-BR": "O corpo balança",
+   "fr": "Le corps se balance"
+  },
+  "El cuerpo se balancea para ayudarse": {
+   "en": "Body swings to help",
+   "pt-BR": "O corpo balança para ajudar",
+   "fr": "Le corps se balance pour aider"
+  },
+  "El cuerpo se va hacia un lado": {
+   "en": "Body tips to one side",
+   "pt-BR": "O corpo cai para um lado",
+   "fr": "Le corps penche d'un côté"
+  },
+  "Recibir con las piernas rígidas": {
+   "en": "Catching with stiff legs",
+   "pt-BR": "Receber com as pernas rígidas",
+   "fr": "Rattraper la charge jambes raides"
+  },
+  "El pecho se hunde": {
+   "en": "Chest caves in",
+   "pt-BR": "O peito afunda",
+   "fr": "La poitrine s'affaisse"
+  },
+  "El pecho se cae hacia el frente": {
+   "en": "Chest falls forward",
+   "pt-BR": "O peito cai para a frente",
+   "fr": "La poitrine tombe vers l'avant"
+  },
+  "El pecho se cierra hacia el frente": {
+   "en": "Chest rolls forward",
+   "pt-BR": "O peito rola para a frente",
+   "fr": "La poitrine s'enroule vers l'avant"
+  },
+  "El pecho se queda lejos de la barra": {
+   "en": "Chest stays far from the bar",
+   "pt-BR": "O peito fica longe da barra",
+   "fr": "La poitrine reste loin de la barre"
+  },
+  "El pecho sube con impulso": {
+   "en": "Chest swings up",
+   "pt-BR": "O peito sobe com impulso",
+   "fr": "La poitrine monte avec élan"
+  },
+  "La barbilla se pega al pecho": {
+   "en": "Chin is pulled to the chest",
+   "pt-BR": "O queixo é puxado para o peito",
+   "fr": "Le menton est tiré vers la poitrine"
+  },
+  "La barbilla se estira hacia la barra": {
+   "en": "Chin reaches for the bar",
+   "pt-BR": "O queixo se estica até a barra",
+   "fr": "Le menton se tend vers la barre"
+  },
+  "La barbilla no pasa la barra": {
+   "en": "Chin stays below the bar",
+   "pt-BR": "O queixo fica abaixo da barra",
+   "fr": "Le menton reste sous la barre"
+  },
+  "El codo se cae": {
+   "en": "Elbow drops",
+   "pt-BR": "O cotovelo cai",
+   "fr": "Le coude tombe"
+  },
+  "El codo se despega del costado": {
+   "en": "Elbow leaves the side",
+   "pt-BR": "O cotovelo se afasta do corpo",
+   "fr": "Le coude s'écarte du corps"
+  },
+  "Los codos se doblan y se vuelve un press": {
+   "en": "Elbows bend into a press",
+   "pt-BR": "Os cotovelos dobram e vira um press",
+   "fr": "Les coudes plient et ça devient un développé"
+  },
+  "Los codos se doblan y se vuelve un remo": {
+   "en": "Elbows bend into a row",
+   "pt-BR": "Os cotovelos dobram e vira uma remada",
+   "fr": "Les coudes plient et ça devient un rowing"
+  },
+  "Los codos se doblan de más": {
+   "en": "Elbows bend too much",
+   "pt-BR": "Os cotovelos dobram demais",
+   "fr": "Les coudes plient trop"
+  },
+  "Los codos se doblan y se vuelve una extensión de tríceps": {
+   "en": "Elbows bend, it becomes a pushdown",
+   "pt-BR": "Os cotovelos dobram e vira uma extensão de tríceps",
+   "fr": "Les coudes plient et ça devient une extension triceps"
+  },
+  "Los codos se van hacia el frente": {
+   "en": "Elbows drift forward",
+   "pt-BR": "Os cotovelos vão para a frente",
+   "fr": "Les coudes partent vers l'avant"
+  },
+  "Los codos se caen": {
+   "en": "Elbows drop",
+   "pt-BR": "Os cotovelos caem",
+   "fr": "Les coudes tombent"
+  },
+  "Los codos se abren": {
+   "en": "Elbows flare out",
+   "pt-BR": "Os cotovelos abrem",
+   "fr": "Les coudes s'écartent"
+  },
+  "Los codos suben de más": {
+   "en": "Elbows go too high",
+   "pt-BR": "Os cotovelos sobem demais",
+   "fr": "Les coudes montent trop haut"
+  },
+  "Los codos se separan": {
+   "en": "Elbows spread apart",
+   "pt-BR": "Os cotovelos se afastam",
+   "fr": "Les coudes s'éloignent l'un de l'autre"
+  },
+  "Los codos se detienen antes de tiempo": {
+   "en": "Elbows stop too early",
+   "pt-BR": "Os cotovelos param cedo demais",
+   "fr": "Les coudes s'arrêtent trop tôt"
+  },
+  "La vista se despega del peso": {
+   "en": "Eyes leave the weight",
+   "pt-BR": "Os olhos saem do peso",
+   "fr": "Le regard quitte la charge"
+  },
+  "El pie cae muy adelante": {
+   "en": "Foot lands too far in front",
+   "pt-BR": "O pé cai muito à frente",
+   "fr": "Le pied se pose trop loin devant"
+  },
+  "Los antebrazos se despegan de las piernas": {
+   "en": "Forearms lift off the legs",
+   "pt-BR": "Os antebraços saem das pernas",
+   "fr": "Les avant-bras décollent des cuisses"
+  },
+  "Subes de más": {
+   "en": "Going up too far",
+   "pt-BR": "Subir demais",
+   "fr": "Monter trop haut"
+  },
+  "Las manos se quedan muy arriba": {
+   "en": "Hands stop too high",
+   "pt-BR": "As mãos param altas demais",
+   "fr": "Les mains s'arrêtent trop haut"
+  },
+  "Colgarse de los agarres": {
+   "en": "Hanging on the handles",
+   "pt-BR": "Pendurar-se nas alças",
+   "fr": "Se suspendre aux poignées"
+  },
+  "La cabeza se cae hacia el frente": {
+   "en": "Head drops forward",
+   "pt-BR": "A cabeça cai para a frente",
+   "fr": "La tête tombe vers l'avant"
+  },
+  "La cabeza se va hacia atrás": {
+   "en": "Head is thrown back",
+   "pt-BR": "A cabeça é jogada para trás",
+   "fr": "La tête part en arrière"
+  },
+  "La cabeza se adelanta": {
+   "en": "Head pokes forward",
+   "pt-BR": "A cabeça avança",
+   "fr": "La tête avance"
+  },
+  "La cabeza empuja hacia el frente": {
+   "en": "Head pushes forward",
+   "pt-BR": "A cabeça empurra para a frente",
+   "fr": "La tête pousse vers l'avant"
+  },
+  "Los talones se despegan del piso": {
+   "en": "Heels come off the floor",
+   "pt-BR": "Os calcanhares saem do chão",
+   "fr": "Les talons décollent du sol"
+  },
+  "Los talones suben solo a la mitad": {
+   "en": "Heels rise only half of the way",
+   "pt-BR": "Os calcanhares sobem só até a metade",
+   "fr": "Les talons ne montent qu'à moitié"
+  },
+  "La cadera queda muy arriba": {
+   "en": "Hips are too high",
+   "pt-BR": "O quadril fica alto demais",
+   "fr": "Les hanches sont trop hautes"
+  },
+  "La cadera se dobla": {
+   "en": "Hips bend",
+   "pt-BR": "O quadril dobra",
+   "fr": "Les hanches se plient"
+  },
+  "La cadera se despega del banco": {
+   "en": "Hips come off the bench",
+   "pt-BR": "O quadril sai do banco",
+   "fr": "Les hanches décollent du banc"
+  },
+  "La cadera se cae": {
+   "en": "Hips drop",
+   "pt-BR": "O quadril cai",
+   "fr": "Les hanches tombent"
+  },
+  "La cadera sube para ayudarse": {
+   "en": "Hips lift to help",
+   "pt-BR": "O quadril sobe para ajudar",
+   "fr": "Les hanches montent pour aider"
+  },
+  "La cadera se abre": {
+   "en": "Hips roll open",
+   "pt-BR": "O quadril abre",
+   "fr": "Les hanches s'ouvrent"
+  },
+  "La cadera se hunde": {
+   "en": "Hips sag",
+   "pt-BR": "O quadril afunda",
+   "fr": "Les hanches s'affaissent"
+  },
+  "La cadera se va hacia atrás para jalar": {
+   "en": "Hips sit back to pull",
+   "pt-BR": "O quadril vai para trás para puxar",
+   "fr": "Les hanches reculent pour tirer"
+  },
+  "La cadera empieza muy abajo": {
+   "en": "Hips start too low",
+   "pt-BR": "O quadril começa baixo demais",
+   "fr": "Les hanches partent trop bas"
+  },
+  "La cadera se queda muy abajo": {
+   "en": "Hips stop too low",
+   "pt-BR": "O quadril para baixo demais",
+   "fr": "Les hanches s'arrêtent trop bas"
+  },
+  "La cadera gira con el remo": {
+   "en": "Hips turn with the row",
+   "pt-BR": "O quadril gira com a remada",
+   "fr": "Les hanches tournent avec le rowing"
+  },
+  "Las rodillas se doblan de más": {
+   "en": "Knees bend too much",
+   "pt-BR": "Os joelhos dobram demais",
+   "fr": "Les genoux plient trop"
+  },
+  "Las rodillas se meten": {
+   "en": "Knees cave in",
+   "pt-BR": "Os joelhos caem para dentro",
+   "fr": "Les genoux rentrent vers l'intérieur"
+  },
+  "Las rodillas no se estiran": {
+   "en": "Knees do not straighten",
+   "pt-BR": "Os joelhos não estendem",
+   "fr": "Les genoux ne se tendent pas"
+  },
+  "Las rodillas apuntan hacia afuera": {
+   "en": "Knees point outwards",
+   "pt-BR": "Os joelhos apontam para fora",
+   "fr": "Les genoux pointent vers l'extérieur"
+  },
+  "Las rodillas se suben": {
+   "en": "Knees pull up",
+   "pt-BR": "Os joelhos sobem",
+   "fr": "Les genoux remontent"
+  },
+  "Las rodillas se quedan muy abajo": {
+   "en": "Knees stay too low",
+   "pt-BR": "Os joelhos ficam baixos demais",
+   "fr": "Les genoux restent trop bas"
+  },
+  "Caer con las piernas rígidas": {
+   "en": "Landing on stiff legs",
+   "pt-BR": "Aterrissar com as pernas rígidas",
+   "fr": "Réception jambes raides"
+  },
+  "Inclinarse hacia atrás al final": {
+   "en": "Leaning back at the top",
+   "pt-BR": "Inclinar-se para trás no topo",
+   "fr": "Se pencher en arrière en haut"
+  },
+  "Inclinarse hacia atrás para ayudarse": {
+   "en": "Leaning back to help",
+   "pt-BR": "Inclinar-se para trás para ajudar",
+   "fr": "Se pencher en arrière pour aider"
+  },
+  "Inclinarse hacia atrás para jalar": {
+   "en": "Leaning back to pull",
+   "pt-BR": "Inclinar-se para trás para puxar",
+   "fr": "Se pencher en arrière pour tirer"
+  },
+  "Inclinarse mucho hacia atrás": {
+   "en": "Leaning far back",
+   "pt-BR": "Inclinar-se muito para trás",
+   "fr": "Se pencher loin en arrière"
+  },
+  "Recargarse en el peso": {
+   "en": "Leaning on the weight",
+   "pt-BR": "Apoiar-se no peso",
+   "fr": "S'appuyer sur la charge"
+  },
+  "Inclinarse para impulsarse": {
+   "en": "Leaning over to push off",
+   "pt-BR": "Inclinar-se para dar impulso",
+   "fr": "Se pencher pour prendre de l'élan"
+  },
+  "Inclinarse demasiado hacia atrás": {
+   "en": "Leaning too far back",
+   "pt-BR": "Inclinar-se demais para trás",
+   "fr": "Se pencher trop en arrière"
+  },
+  "La pierna se queda a la mitad": {
+   "en": "Leg stops halfway",
+   "pt-BR": "A perna para na metade",
+   "fr": "La jambe s'arrête à mi-chemin"
+  },
+  "Las piernas cierran solo a la mitad": {
+   "en": "Legs close only halfway",
+   "pt-BR": "As pernas fecham só até a metade",
+   "fr": "Les jambes ne se ferment qu'à moitié"
+  },
+  "Las piernas patean para ayudarse": {
+   "en": "Legs kick to help",
+   "pt-BR": "As pernas chutam para ajudar",
+   "fr": "Les jambes donnent un coup pour aider"
+  },
+  "Las piernas suben muy poco": {
+   "en": "Legs lift only a little",
+   "pt-BR": "As pernas sobem muito pouco",
+   "fr": "Les jambes montent très peu"
+  },
+  "Las piernas abren solo a la mitad": {
+   "en": "Legs open only halfway",
+   "pt-BR": "As pernas abrem só até a metade",
+   "fr": "Les jambes ne s'ouvrent qu'à moitié"
+  },
+  "Las piernas se quedan muy rectas": {
+   "en": "Legs stay too straight",
+   "pt-BR": "As pernas ficam retas demais",
+   "fr": "Les jambes restent trop tendues"
+  },
+  "La espalda baja se arquea": {
+   "en": "Lower back arches",
+   "pt-BR": "A lombar arqueia",
+   "fr": "Le bas du dos se cambre"
+  },
+  "La espalda baja se despega del piso": {
+   "en": "Lower back lifts off the floor",
+   "pt-BR": "A lombar sai do chão",
+   "fr": "Le bas du dos décolle du sol"
+  },
+  "El movimiento es muy corto": {
+   "en": "Movement is too small",
+   "pt-BR": "O movimento é curto demais",
+   "fr": "Le mouvement est trop court"
+  },
+  "Falta profundidad": {
+   "en": "Not deep enough",
+   "pt-BR": "Falta profundidade",
+   "fr": "Pas assez profond"
+  },
+  "Falta recorrido": {
+   "en": "Not far enough",
+   "pt-BR": "Falta amplitude",
+   "fr": "Pas assez loin"
+  },
+  "Solo la mitad del recorrido": {
+   "en": "Only half of the way",
+   "pt-BR": "Só metade do percurso",
+   "fr": "Seulement la moitié du mouvement"
+  },
+  "Bajas solo a la mitad": {
+   "en": "Only half of the way down",
+   "pt-BR": "Só metade da descida",
+   "fr": "Seulement la moitié de la descente"
+  },
+  "Solo se mueven los brazos": {
+   "en": "Only the arms move",
+   "pt-BR": "Só os braços se movem",
+   "fr": "Seuls les bras bougent"
+  },
+  "Jalar del cuello": {
+   "en": "Pulling on the neck",
+   "pt-BR": "Puxar o pescoço",
+   "fr": "Tirer sur la nuque"
+  },
+  "Las costillas se abren y la espalda se arquea": {
+   "en": "Ribs lift and the back arches",
+   "pt-BR": "As costelas sobem e as costas arqueiam",
+   "fr": "Les côtes se soulèvent et le dos se cambre"
+  },
+  "Repeticiones muy rápidas": {
+   "en": "Rushing the reps",
+   "pt-BR": "Repetições apressadas",
+   "fr": "Répétitions trop rapides"
+  },
+  "Los hombros se suben a las orejas": {
+   "en": "Shoulders creep up to the ears",
+   "pt-BR": "Os ombros sobem até as orelhas",
+   "fr": "Les épaules remontent vers les oreilles"
+  },
+  "Los hombros suben muy poco": {
+   "en": "Shoulders rise only a little",
+   "pt-BR": "Os ombros sobem muito pouco",
+   "fr": "Les épaules montent très peu"
+  },
+  "Los hombros se van hacia el frente": {
+   "en": "Shoulders roll forward",
+   "pt-BR": "Os ombros rolam para a frente",
+   "fr": "Les épaules s'enroulent vers l'avant"
+  },
+  "La sentadilla queda muy alta": {
+   "en": "Squat is too shallow",
+   "pt-BR": "O agachamento fica raso demais",
+   "fr": "Le squat n'est pas assez profond"
+  },
+  "Hacer sentadilla en vez de bisagra de cadera": {
+   "en": "Squatting instead of hinging",
+   "pt-BR": "Agachar em vez de dobrar o quadril",
+   "fr": "S'accroupir au lieu de fléchir les hanches"
+  },
+  "Detenerse antes de tiempo": {
+   "en": "Stopping too early",
+   "pt-BR": "Parar cedo demais",
+   "fr": "S'arrêter trop tôt"
+  },
+  "Demasiado sube y baja": {
+   "en": "Too much up and down",
+   "pt-BR": "Sobe e desce demais",
+   "fr": "Trop de mouvement de haut en bas"
+  },
+  "El torso se va sobre la pierna de adelante": {
+   "en": "Torso tips over the front leg",
+   "pt-BR": "O tronco cai sobre a perna da frente",
+   "fr": "Le buste bascule sur la jambe avant"
+  },
+  "El tronco cede al jalón": {
+   "en": "Trunk gives way to the pull",
+   "pt-BR": "O tronco cede à puxada",
+   "fr": "Le tronc cède à la traction"
+  },
+  "El tronco gira": {
+   "en": "Trunk twists",
+   "pt-BR": "O tronco gira",
+   "fr": "Le tronc pivote"
+  },
+  "La espalda alta se encorva": {
+   "en": "Upper back slouches",
+   "pt-BR": "A parte alta das costas curva",
+   "fr": "Le haut du dos s'affaisse"
+  },
+  "El peso se va hacia el frente": {
+   "en": "Weight drifts forward",
+   "pt-BR": "O peso vai para a frente",
+   "fr": "La charge part vers l'avant"
+  },
+  "Las muñecas se doblan hacia atrás": {
+   "en": "Wrists bend back",
+   "pt-BR": "Os punhos dobram para trás",
+   "fr": "Les poignets se cassent vers l'arrière"
+  },
+  "Ver en 3D": {
+   "en": "View in 3D",
+   "pt-BR": "Ver em 3D",
+   "fr": "Voir en 3D"
+  },
+  "Cargando animación…": {
+   "en": "Loading animation…",
+   "pt-BR": "Carregando animação…",
+   "fr": "Chargement de l'animation…"
+  },
+  "No se pudo cargar la animación. Revisa tu conexión y toca para reintentar.": {
+   "en": "Couldn't load the animation. Check your connection and tap to retry.",
+   "pt-BR": "Não foi possível carregar a animação. Verifique sua conexão e toque para tentar de novo.",
+   "fr": "Impossible de charger l'animation. Vérifie ta connexion et touche pour réessayer."
+  },
+  "Tu dispositivo no puede mostrar 3D.": {
+   "en": "Your device can't show 3D.",
+   "pt-BR": "Seu dispositivo não consegue mostrar 3D.",
+   "fr": "Ton appareil ne peut pas afficher la 3D."
+  },
+  "Arrastra para girar · pellizca para acercar · toca un músculo": {
+   "en": "Drag to rotate · pinch to zoom · tap a muscle",
+   "pt-BR": "Arraste para girar · faça pinça para aproximar · toque em um músculo",
+   "fr": "Fais glisser pour tourner · pince pour zoomer · touche un muscle"
+  },
+  "Errores comunes": {
+   "en": "Common mistakes",
+   "pt-BR": "Erros comuns",
+   "fr": "Erreurs fréquentes"
+  },
+  "Con el error": {
+   "en": "With the mistake",
+   "pt-BR": "Com o erro",
+   "fr": "Avec l'erreur"
+  },
+  "Forma correcta": {
+   "en": "Correct form",
+   "pt-BR": "Forma correta",
+   "fr": "Bonne exécution"
+  },
+  "Pausar": {
+   "en": "Pause",
+   "pt-BR": "Pausar",
+   "fr": "Pause"
+  },
+  "Reproducir": {
+   "en": "Play",
+   "pt-BR": "Reproduzir",
+   "fr": "Lecture"
+  },
+  "Animación de referencia hecha por computadora: es una guía, no sustituye a tu entrenador. Se descarga de internet la primera vez.": {
+   "en": "Computer-made reference animation: a guide, not a replacement for your coach. It downloads from the internet the first time.",
+   "pt-BR": "Animação de referência feita por computador: é um guia, não substitui seu treinador. É baixada da internet na primeira vez.",
+   "fr": "Animation de référence générée par ordinateur : un guide, qui ne remplace pas ton coach. Elle se télécharge depuis Internet la première fois."
+  },
+  "Animación 3D:": {
+   "en": "3D animation:",
+   "pt-BR": "Animação 3D:",
+   "fr": "Animation 3D :"
+  },
+  "· máquinas:": {
+   "en": "· machines:",
+   "pt-BR": "· máquinas:",
+   "fr": "· machines :"
+  },
+  "· licencia MIT": {
+   "en": "· MIT license",
+   "pt-BR": "· licença MIT",
+   "fr": "· licence MIT"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

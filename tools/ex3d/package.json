@@ -1,0 +1,14 @@
+{
+  "name": "rutinal-ex3d",
+  "private": true,
+  "description": "Empaqueta el reproductor de TalktoFit 3D Exercises y three.js en assets/web/lib/ex3d/player.js",
+  "scripts": {
+    "build": "esbuild entry.ts --bundle --minify --format=iife --target=es2020 --legal-comments=none --banner:js=\"/* Reproductor de ejercicios en 3D para Rutinal. Incluye TalktoFit 3D Exercises (c) 2026 Mustafa Cihat Aykas y three.js (c) 2010-2026 three.js authors, ambos con licencia MIT: ver LICENSE.txt. Generado con tools/ex3d (npm run build). */\" --outfile=../../assets/web/lib/ex3d/player.js"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
