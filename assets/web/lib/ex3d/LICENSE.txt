@@ -2,7 +2,9 @@ Ejercicios en 3D de Rutinal: licencias de terceros
 ====================================================
 
 1) TalktoFit 3D Exercises — reproductor (dentro de player.js), movimientos y modelos del cuerpo
-   https://github.com/cihataykas/talktofit-3d-exercises (los datos se descargan del commit 61230a8e997d0199d31db7978fc77ba22f13c1dd)
+   https://github.com/cihataykas/talktofit-3d-exercises
+   Los datos se descargan de una copia sin cambios de ese repo (https://github.com/pagabo18/talktofit-3d-exercises),
+   en el commit 61230a8e997d0199d31db7978fc77ba22f13c1dd.
 
 MIT License
 

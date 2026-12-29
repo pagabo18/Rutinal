@@ -37,7 +37,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     c = b.new_context(viewport={'width': 400, 'height': 860}, locale=lang, device_scale_factor=2, service_workers='block'); pg = c.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
-    pg.route('**/*', sb.handle); pg.route(re.compile(r'https://raw\.githubusercontent\.com/cihataykas/talktofit-3d-exercises/.*'), data)
+    pg.route('**/*', sb.handle); pg.route(re.compile(r'https://raw\.githubusercontent\.com/pagabo18/talktofit-3d-exercises/.*'), data)
     pg.add_init_script(SEED3); pg.goto('http://localhost:8765/index.html'); pg.wait_for_timeout(600)
     login(pg, 'ana', 'secreta1', False)
 
@@ -50,7 +50,7 @@ with sync_playwright() as p:
     check('y a movimientos que existen para los dos cuerpos', miss == [] and len(m['exd']) >= 280, miss[:3])
     same = all(len(m['exd'][k][1]) == len(cat[k]['muscles']) and [x[0] for x in m['exd'][k][2]] == [x['id'] for x in cat[k]['mistakes']] and [x[1] for x in m['exd'][k][2]] == [x['region'] for x in cat[k]['mistakes']] for k in m['exd'])
     check('con sus músculos y errores en el mismo orden que el catálogo', same)
-    check('los datos se piden a un commit fijo', re.fullmatch(r'https://raw\.githubusercontent\.com/cihataykas/talktofit-3d-exercises/[0-9a-f]{40}/data', m['base']) is not None, m['base'])
+    check('los datos se piden a un commit fijo de la copia propia', re.fullmatch(r'https://raw\.githubusercontent\.com/pagabo18/talktofit-3d-exercises/[0-9a-f]{40}/data', m['base']) is not None, m['base'])
     check('sentadilla, press de banca, peso muerto, dominadas y curl tienen 3D', all(pg.evaluate("id=>!!ex3dFor(id)", i) for i in ['Barbell_Squat', 'Barbell_Bench_Press_-_Medium_Grip', 'Barbell_Deadlift', 'Pullups', 'Dumbbell_Bicep_Curl', 'Leg_Press', 'Wide-Grip_Lat_Pulldown', 'Triceps_Pushdown']))
     check('un ejercicio sin equivalente no ofrece 3D', pg.evaluate("ex3dFor('Atlas_Stones')") is None and pg.evaluate("ex3dButton('Atlas_Stones')") == '' and pg.evaluate("ex3dFor(null)") is None)
 
@@ -142,7 +142,7 @@ with sync_playwright() as p:
 
     # --- PWA: lo ya visto queda guardado para verlo sin conexión (service worker) ---
     c = b.new_context(viewport={'width': 400, 'height': 860}, locale=lang, service_workers='allow'); net['on'] = True
-    c.route('**/*', sb.handle); c.route(re.compile(r'https://raw\.githubusercontent\.com/cihataykas/talktofit-3d-exercises/.*'), data)
+    c.route('**/*', sb.handle); c.route(re.compile(r'https://raw\.githubusercontent\.com/pagabo18/talktofit-3d-exercises/.*'), data)
     pg = c.new_page(); pg.add_init_script(SEED3); pg.goto('http://localhost:8765/index.html'); pg.wait_for_timeout(1500); pg.reload(); pg.wait_for_timeout(1500)
     login(pg, 'ana', 'secreta1', False); pg.evaluate("loadGymDb()"); pg.wait_for_timeout(1200)
     n0 = len(asked); pg.evaluate("openEx3D('Barbell_Squat',{})"); pg.wait_for_function("document.getElementById('ex3d-stage').classList.contains('ready')", timeout=30000); pg.wait_for_timeout(800)

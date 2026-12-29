@@ -2,7 +2,8 @@
 // - Qué ejercicios tienen animación y sus datos: ex3d_map.js (generado por tools/ex3d/map.py).
 // - Reproductor: lib/ex3d/player.js (TalktoFit 3D Exercises + three.js, licencia MIT). Pesa ~580 KB
 //   y solo se carga al abrir un ejercicio en 3D.
-// - Los movimientos, el cuerpo y las máquinas se descargan de internet la primera vez (GitHub, commit fijo):
+// - Los movimientos, el cuerpo y las máquinas se descargan de internet la primera vez (de una copia propia
+//   del repo de TalktoFit en GitHub, en un commit fijo):
 //   ~150 KB por ejercicio, más el cuerpo (~1.3 MB) y la máquina si lleva. No van dentro de la app.
 
 function ex3dFor(dbId) { const m = window.EX3D_MAP; return m && dbId && m.map[dbId] ? m.map[dbId] : null; }

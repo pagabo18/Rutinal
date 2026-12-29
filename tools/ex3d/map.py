@@ -14,7 +14,9 @@ sys.path.insert(0, HERE)
 from pairs import PAIRS
 from labels import MUSCLES, MISTAKES
 
-OWNER_REPO = 'cihataykas/talktofit-3d-exercises'
+# Copia propia (fork) de https://github.com/cihataykas/talktofit-3d-exercises: si el original se borra o
+# reescribe su historial, los archivos siguen aquí. Para mudarlos a otro servidor basta cambiar `base`.
+OWNER_REPO = 'pagabo18/talktofit-3d-exercises'
 COMMIT = '61230a8e997d0199d31db7978fc77ba22f13c1dd'  # v2.2.4
 WEB = os.path.join(HERE, '..', '..', 'assets', 'web')
 

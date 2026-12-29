@@ -1,6 +1,6 @@
 // Service worker de Rutinal (PWA): app shell offline-first.
 // Sube la versión del caché en cada release para forzar actualización.
-const CACHE = 'rutinal-v2.9.4';
+const CACHE = 'rutinal-v2.9.5';
 const SHELL = [
   './',
   './index.html',
@@ -58,9 +58,10 @@ self.addEventListener('fetch', (e) => {
     }))));
     return;
   }
-  // Ejercicios en 3D (movimientos, cuerpo y máquinas, de un commit fijo en GitHub): caché primero.
+  // Ejercicios en 3D (movimientos, cuerpo y máquinas, de un commit fijo en GitHub; la copia propia o,
+  // en apps sin actualizar, el repo original): caché primero.
   // Son archivos que no cambian; se guardan los últimos 150 para no llenar el teléfono.
-  if (url.hostname === 'raw.githubusercontent.com' && url.pathname.startsWith('/cihataykas/talktofit-3d-exercises/')) {
+  if (url.hostname === 'raw.githubusercontent.com' && /^\/(pagabo18|cihataykas)\/talktofit-3d-exercises\//.test(url.pathname)) {
     e.respondWith(caches.open('rutinal-ex3d').then((c) => c.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
       if (res.ok) c.put(e.request, res.clone()).then(() => c.keys()).then((ks) => Promise.all(ks.slice(0, Math.max(0, ks.length - 150)).map((k) => c.delete(k)))).catch(() => {});
       return res;
