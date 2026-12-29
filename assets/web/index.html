@@ -3282,6 +3282,10 @@
   .gym-hist-d { text-transform: none; } .gym-hist-d::first-letter { text-transform: uppercase; }
   #today-date::first-letter { text-transform: uppercase; } #today-date { text-transform: none; }
   /* Alimentos recientes en «Añadir alimento» */
+  .food-fav-btn { flex: 0 0 auto; width: 44px; height: 44px; margin: -8px -10px -8px -6px; border: 0; background: none; color: var(--text-3); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; border-radius: 10px; }
+  .food-fav-btn.on { color: var(--text); } .food-fav-btn.on svg { fill: currentColor; }
+  .food-recent-h:not(:first-child) { margin-top: 14px; }
+  .food-fav-hint { font-size: 11px; color: var(--text-3); text-align: center; margin: 8px 0 2px; }
   .food-recent-h { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); margin: 6px 2px 8px; }
   .food-recent .food-result-kcal small { display: block; font-size: 11px; color: var(--text-3); font-weight: 500; text-align: right; }
   /* Foco visible al navegar con teclado */
@@ -4945,7 +4949,7 @@ function renderMas() {
     <h2>Herramientas</h2>
     <div class="mas-card">${row('pomo', I.clock, 'Reloj', 'Pomodoro y temporizador')}${row('cal', I.cal, 'Calendario', 'Tu día, semana y mes')}</div>
     <h2>Tu contenido</h2>
-    <div class="mas-card">${row('blocks', I.blocks, 'Bloques', 'Tu horario del día')}${row('habits', I.check, 'Hábitos', 'Crea y ordena tus hábitos')}${row('imprs', I.alert, 'Imprevistos')}${row('cats', I.tag, 'Categorías')}${row('nutri', I.food, 'Nutrición', 'Perfil y metas de comida')}${row('plan', I.goal, 'Metas semanales')}</div>
+    <div class="mas-card">${row('blocks', I.blocks, 'Horario', 'Bloques, imprevistos y categorías')}${row('habits', I.check, 'Hábitos', 'Crea y ordena tus hábitos')}${row('nutri', I.food, 'Nutrición', 'Perfil y metas de comida')}${row('plan', I.goal, 'Metas semanales')}</div>
     <h2>Cuenta y app</h2>
     <div class="mas-card">${row('ajustes', I.gear, 'Ajustes', 'Tema, idioma y recordatorios')}${row('hoylayout', I.layout, 'Personalizar Hoy', 'Qué tarjetas ves y en qué orden')}${logged ? row('agenda', I.agenda, 'Agenda', 'Citas con tus especialistas o atletas') + row('photos', I.photo, 'Fotos de progreso') + row('assess', I.body, 'Composición corporal', 'Mediciones, % de grasa e índices') + row('checkins', I.msg, 'Check-ins', 'Tu reporte semanal y la respuesta') + row('daysum', I.doc, 'Resumen del día', 'Compártelo o mándaselo a tu especialista') + row('links', I.people, 'Especialistas y atletas') + row('sync', I.cloud, 'Respaldo en la nube') + row('logout', I.out, 'Cerrar sesión') : ''}</div>`;
   el.querySelectorAll('[data-mas]').forEach(b => b.addEventListener('click', () => {
@@ -10688,7 +10692,7 @@ function openAuthUserEditor(u) {
 const SYNC_DATED = ['meal_log', 'gym_logs', 'habitLog', 'weight_log', 'hydration_log', 'act_log', 'steps_log'];
 const SYNC_WHOLE = ['goals', 'phases', 'cardio_goal', 'athlete_profile', 'app_prefs', 'nutri_profile', 'food_goal_kcal', 'gym_routines', 'gym_schedule', 'gym_groups', 'gym_week', 'gym_sched_since', 'gym_missed_skip', 'habits', 'habitTimes', 'cats', 'catGoals',
   'sch_weekday', 'sch_saturday', 'sch_sunday', 'imprevistos', 'plan', 'planTasks', 'plan_start', 'hydration_settings',
-  'custom_foods', 'dishes', 'meal_prefs', 'meal_plan', 'diary', 'gym_unit', 'body_unit', 'achievements', 'bestStreak', 'streak_pauses', 'pomo_settings', 'pomo_sessions'];
+  'custom_foods', 'food_favs', 'dishes', 'meal_prefs', 'meal_plan', 'diary', 'gym_unit', 'body_unit', 'achievements', 'bestStreak', 'streak_pauses', 'pomo_settings', 'pomo_sessions'];
 const SYNC_MAX_DOC = 300000; // caracteres; documentos más grandes (p. ej. con fotos) no se suben
 function syncMeta() { try { return JSON.parse(localStorage.getItem('__sync') || '{}') || {}; } catch (e) { return {}; } }
 function syncSave(m) { try { localStorage.setItem('__sync', JSON.stringify(m)); } catch (e) {} }
@@ -19736,6 +19740,30 @@ function foodRecents(n) {
   }
   return out;
 }
+// Favoritos: alimentos fijados con la estrella. Salen siempre arriba en «Añadir alimento», antes de Recientes.
+const FOOD_FAV_MAX = 40;
+function foodKey(it) { return normalizeFoodQuery(it && it.name) + '|' + normalizeFoodQuery((it && it.brand) || ''); }
+function foodFavs() { const l = S.get('food_favs', []); return Array.isArray(l) ? l.filter(x => x && x.name && x.per100g) : []; }
+function foodIsFav(it) { const k = foodKey(it); return foodFavs().some(x => foodKey(x) === k); }
+// Devuelve true si quedó como favorito, false si se quitó, null si ya no caben más
+function foodFavToggle(it) {
+  const k = foodKey(it), l = foodFavs(), i = l.findIndex(x => foodKey(x) === k);
+  if (i >= 0) { l.splice(i, 1); S.set('food_favs', l); return false; }
+  if (l.length >= FOOD_FAV_MAX) return null;
+  const c = Object.assign({}, it); delete c.ts; delete c.recipe_id; delete c.photo_path;
+  // Las fotos propias (data:) no se copian: harían el respaldo demasiado pesado. La miniatura muestra el ícono de su grupo.
+  if (typeof c.image === 'string' && c.image.startsWith('data:')) c.image = '';
+  if (!(c.grams > 0)) c.grams = 100;
+  l.push(c); S.set('food_favs', l); return true;
+}
+// La última vez que se registró cada alimento (45 días), para proponer la misma cantidad
+function foodLastLogged() {
+  const log = mealLog(), keys = Object.keys(log).sort().reverse().slice(0, 45), out = {};
+  for (const k of keys) { const day = log[k] || {}; for (const mid of Object.keys(day)) { const arr = Array.isArray(day[mid]) ? day[mid] : []; for (let i = arr.length - 1; i >= 0; i--) { const it = arr[i]; if (!it || !it.name || !it.per100g) continue; const id = foodKey(it); if (!(id in out)) out[id] = it; } } }
+  return out;
+}
+const FOOD_STAR = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.78 5.63 6.22.9-4.5 4.39 1.06 6.19L12 17.19l-5.56 2.92 1.06-6.19L3 9.53l6.22-.9z"/></svg>';
+function foodStarBtn(it) { const on = foodIsFav(it); return `<button type="button" class="food-fav-btn${on ? ' on' : ''}" aria-pressed="${on}" aria-label="${escapeHtml(t(on ? 'Quitar de favoritos' : 'Agregar a favoritos') || '')}">${FOOD_STAR}</button>`; }
 function openFoodSearch(mealId) {
   _foodSearchMealId = mealId || 'lunch';
   loadOffMx().catch(() => {}); // precargar el catálogo de México
@@ -19760,16 +19788,32 @@ function openFoodSearch(mealId) {
   const res = document.getElementById('food-res');
   // Sin búsqueda: lo que comes seguido, para registrarlo con dos toques (con la última cantidad que usaste)
   function renderFoodRecents() {
-    const rec = foodRecents(8);
-    if (!rec.length) { res.innerHTML = '<div class="food-loader">Escribe al menos 2 letras para buscar</div>'; return; }
-    res.innerHTML = '<div class="food-recent-h">Recientes</div>';
-    rec.forEach(it => {
-      const el = document.createElement('div'); el.className = 'food-result-item food-recent';
+    const favs = foodFavs(), favKeys = new Set(favs.map(foodKey)), last = favs.length ? foodLastLogged() : {};
+    const rec = foodRecents(8 + favs.length).filter(it => !favKeys.has(foodKey(it))).slice(0, 8);
+    if (!rec.length && !favs.length) { res.innerHTML = '<div class="food-loader">Escribe al menos 2 letras para buscar</div>'; return; }
+    res.innerHTML = '';
+    const row = (it, fav) => {
+      const el = document.createElement('div'); el.className = 'food-result-item food-recent' + (fav ? ' food-fav' : '');
       const rt = foodTint(it); if (rt) { el.style.backgroundImage = rt.bg; el.style.borderLeft = '3px solid ' + rt.border; }
       const mm = calcItemMacros(it);
-      el.innerHTML = `${foodThumbHtml(it, 'food-result-img')}<div class="food-result-info"><div class="food-result-name">${escapeHtml(it.name || '')}</div><div class="food-result-brand">${it.portion ? escapeHtml(it.portion) : Math.round(it.grams || 0) + ' g'}${it.brand ? ' · ' + escapeHtml(it.brand) : ''}</div></div><div class="food-result-kcal">${mm.kcal} kcal</div>`;
+      el.innerHTML = `${foodThumbHtml(it, 'food-result-img')}<div class="food-result-info"><div class="food-result-name">${escapeHtml(it.name || '')}</div><div class="food-result-brand">${it.portion ? escapeHtml(it.portion) : Math.round(it.grams || 0) + ' g'}${it.brand ? ' · ' + escapeHtml(it.brand) : ''}</div></div><div class="food-result-kcal">${mm.kcal} kcal</div>${foodStarBtn(it)}`;
       el.addEventListener('click', () => { closeSheet(); openPortionEditor(Object.assign({}, it), _foodSearchMealId, -1); });
+      wireStar(el, it, renderFoodRecents);
       res.appendChild(el);
+    };
+    const head = txt => { const h = document.createElement('div'); h.className = 'food-recent-h'; h.textContent = txt; res.appendChild(h); };
+    if (favs.length) { head('Favoritos'); favs.forEach(f => row(last[foodKey(f)] || f, true)); }
+    if (rec.length) { head('Recientes'); rec.forEach(it => row(it, false)); }
+    if (!favs.length) { const n = document.createElement('div'); n.className = 'food-fav-hint'; n.textContent = 'Toca la estrella para dejar un alimento fijo arriba.'; res.appendChild(n); }
+  }
+  // La estrella fija o suelta el alimento sin abrirlo
+  function wireStar(el, it, after) {
+    const b = el.querySelector('.food-fav-btn'); if (!b) return;
+    b.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const r = foodFavToggle(it);
+      if (r === null) { showToast(t('Ya tienes 40 favoritos. Quita uno para agregar otro.')); return; }
+      if (after) after(); else { b.classList.toggle('on', r); b.setAttribute('aria-pressed', r); b.setAttribute('aria-label', t(r ? 'Quitar de favoritos' : 'Agregar a favoritos') || ''); }
     });
   }
   renderFoodRecents();
@@ -19799,11 +19843,12 @@ function openFoodSearch(mealId) {
           <div class="food-result-brand">${escapeHtml(p.brand || '—')}</div>
         </div>
         ${p.source === 'custom' ? '<button class="food-edit-btn" title="Editar"><svg class="mini-ico" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></button>' : ''}
-        <div class="food-result-kcal">${p.per100g.kcal} kcal/100g</div>`;
+        <div class="food-result-kcal">${p.per100g.kcal} kcal/100g</div>${foodStarBtn(p)}`;
       el.addEventListener('click', () => {
         closeSheet();
         openPortionEditor({ ...p, grams: 100 }, _foodSearchMealId, -1);
       });
+      wireStar(el, { ...p, grams: 100 }, null);
       const editBtn = el.querySelector('.food-edit-btn');
       if (editBtn) editBtn.addEventListener('click', (e) => {
         e.stopPropagation();

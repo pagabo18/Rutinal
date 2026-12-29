@@ -13671,6 +13671,41 @@ window.__I18N_EXTRA = {
    "pt-BR": "Baixando… Na primeira vez são cerca de 2 MB e pode demorar com sinal fraco.",
    "fr": "Téléchargement… La première fois, environ 2 Mo : cela peut être long avec un réseau faible."
   },
+  "Favoritos": {
+   "en": "Favorites",
+   "pt-BR": "Favoritos",
+   "fr": "Favoris"
+  },
+  "Agregar a favoritos": {
+   "en": "Add to favorites",
+   "pt-BR": "Adicionar aos favoritos",
+   "fr": "Ajouter aux favoris"
+  },
+  "Quitar de favoritos": {
+   "en": "Remove from favorites",
+   "pt-BR": "Remover dos favoritos",
+   "fr": "Retirer des favoris"
+  },
+  "Toca la estrella para dejar un alimento fijo arriba.": {
+   "en": "Tap the star to keep a food pinned at the top.",
+   "pt-BR": "Toque na estrela para deixar um alimento fixo no topo.",
+   "fr": "Touche l'étoile pour garder un aliment épinglé en haut."
+  },
+  "Ya tienes 40 favoritos. Quita uno para agregar otro.": {
+   "en": "You already have 40 favorites. Remove one to add another.",
+   "pt-BR": "Você já tem 40 favoritos. Remova um para adicionar outro.",
+   "fr": "Tu as déjà 40 favoris. Retires-en un pour en ajouter un autre."
+  },
+  "Horario": {
+   "en": "Schedule",
+   "pt-BR": "Horário",
+   "fr": "Horaire"
+  },
+  "Bloques, imprevistos y categorías": {
+   "en": "Blocks, unexpected events and categories",
+   "pt-BR": "Blocos, imprevistos e categorias",
+   "fr": "Blocs, imprévus et catégories"
+  },
   "Perfil de atleta": {
    "en": "Athlete profile",
    "pt-BR": "Perfil de atleta",

@@ -2752,6 +2752,13 @@ MAP = [
 ("· máquinas:", "· machines:", "· máquinas:", "· machines :"),
 ("· licencia MIT", "· MIT license", "· licença MIT", "· licence MIT"),
 ("Descargando… La primera vez son unos 2 MB y puede tardar con mala señal.", "Downloading… The first time is about 2 MB and can take a while on a weak signal.", "Baixando… Na primeira vez são cerca de 2 MB e pode demorar com sinal fraco.", "Téléchargement… La première fois, environ 2 Mo : cela peut être long avec un réseau faible."),
+("Favoritos", "Favorites", "Favoritos", "Favoris"),
+("Agregar a favoritos", "Add to favorites", "Adicionar aos favoritos", "Ajouter aux favoris"),
+("Quitar de favoritos", "Remove from favorites", "Remover dos favoritos", "Retirer des favoris"),
+("Toca la estrella para dejar un alimento fijo arriba.", "Tap the star to keep a food pinned at the top.", "Toque na estrela para deixar um alimento fixo no topo.", "Touche l'étoile pour garder un aliment épinglé en haut."),
+("Ya tienes 40 favoritos. Quita uno para agregar otro.", "You already have 40 favorites. Remove one to add another.", "Você já tem 40 favoritos. Remova um para adicionar outro.", "Tu as déjà 40 favoris. Retires-en un pour en ajouter un autre."),
+("Horario", "Schedule", "Horário", "Horaire"),
+("Bloques, imprevistos y categorías", "Blocks, unexpected events and categories", "Blocos, imprevistos e categorias", "Blocs, imprévus et catégories"),
 # --- Acceso / inicio de sesión ---
 ("Perfil de atleta", "Athlete profile", "Perfil de atleta", "Profil d'athlète"),
 ("Tus deportes, nivel y marcas", "Your sports, level and personal bests", "Seus esportes, nível e marcas", "Vos sports, niveau et records"),
